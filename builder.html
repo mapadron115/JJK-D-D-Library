@@ -5444,6 +5444,10 @@ function trackerHTML(hpMaxV, ceMaxV){
   if(hasGame()){
     html+='<div class="tracker-card"><div id="trkGameBody">'+gameCardHTML(st)+'</div></div>';
   }
+  /* Gear Shift gearbox (e561) — e561 characters only */
+  if(hasGear()){
+    html+='<div class="tracker-card"><div id="trkGearBody">'+gearCardHTML(st)+'</div></div>';
+  }
   /* Ten Shadows roster + Wheel (e035) — e035 characters only */
   if(hasTen()){
     html+='<div class="tracker-card"><div id="trkTenBody">'+tenCardHTML(st)+'</div></div>';
@@ -6535,6 +6539,130 @@ function gameCardHTML(st){
   return h;
 }
 /* ── Ten Shadows roster + Wheel (e035) ── */
+/* ── Gear Shift gearbox (e561) ── */
+var GEAR_NAMES=['Neutral','1st','2nd','3rd','4th','Top Gear'];
+var GEAR_ALSO=['no Heat; you cool fastest','','','difficult terrain costs you no extra movement','you can take the Dash action as a bonus action','your movement doesn\'t provoke opportunity attacks'];
+function hasGear(){
+  return (char.techniques||[]).some(function(t){ return t && t.id==='e561'; });
+}
+function gearState(st){
+  if(!st.gear) st.gear={running:false, gear:0, heat:0, steps:0, overdrive:false, odLeft:0, odRan:0, domain:false, domainRounds:0, coolTop:false, geared:[], neutralUsed:[], snap:null, where:'', rewindUsed:false, feats:{}};
+  var g=st.gear;
+  if(!Array.isArray(g.geared)) g.geared=[];
+  if(!Array.isArray(g.neutralUsed)) g.neutralUsed=[];
+  if(!g.feats) g.feats={};
+  return g;
+}
+/* the end of the gearbox: on a rest, dismissal is the same reset (1-minute effects end) */
+function gearRestReset(g){
+  g.running=false; g.gear=0; g.heat=0; g.steps=0; g.overdrive=false; g.odLeft=0; g.odRan=0;
+  g.domain=false; g.domainRounds=0; g.coolTop=false; g.geared=[]; g.neutralUsed=[]; g.snap=null; g.where=''; g.rewindUsed=false;
+}
+function gearTopFor(lvl){ return lvl>=6?5:(lvl>=3?4:3); }
+function gearDieFor(lvl){ return lvl>=18?'d12':lvl>=11?'d10':lvl>=6?'d8':'d6'; }
+function gearStepFt(lvl){ return lvl>=11?15:10; }
+function gearHeatLimit(lvl){ var ab=abilitiesAt(lvl); return pbFor(lvl)+mod(ab.CON||10); }
+/* Heat at the end of a turn: gear − 2 if above 0; Neutral or 1st sheds 2 */
+function gearHeatDelta(gear){ return gear>=3?gear-2:(gear<=1?-2:0); }
+function gearDiceFor(g){ return g.overdrive?5:Math.max(0,g.gear-1); }
+function gearFeat(g,key,name){ return g.feats[key]==null?hasFeatNamed(name):!!g.feats[key]; }
+function gearCardHTML(st){
+  var f=gearState(st);
+  var lvl=char.level||1, pb=pbFor(lvl), top=gearTopFor(lvl), die=gearDieFor(lvl), step=gearStepFt(lvl), limit=gearHeatLimit(lvl);
+  var rev=lvl>=18 && grantsRCT();
+  var fEB=gearFeat(f,'eb','Engine Braking'), fSS=gearFeat(f,'ss','Slipstream'), fNe=gearFeat(f,'ne','Neutral'), fRL=gearFeat(f,'rl','Reverse Lights');
+  var h='<div class="tracker-title">Gear Shift · Gearbox</div>';
+  if(!f.running){
+    h+='<div class="bank-num">Off</div><div class="small">Gearbox not running · Drive Die '+die+' · Gears up to '+GEAR_NAMES[top]+' · Heat limit '+limit+' (PB + Constitution modifier)</div>';
+    h+='<div style="margin-top:8px"><button id="gear-ignite">Ignition (bonus action, 1 CE)</button>';
+    if(lvl>=18) h+=' <button id="gear-domain">Grand Prix: Final Lap — Domain (full-turn, 20 CE)</button>';
+    h+='</div>';
+    h+='<div class="small">Ignition: the gearbox runs for 1 minute; you start in 1st gear. It ends if you\'re incapacitated, or when you dismiss it (no action); your gear and Heat drop to 0.</div>';
+  } else {
+    var dice=gearDiceFor(f);
+    var name=f.overdrive?'Overdrive':GEAR_NAMES[f.gear];
+    h+='<div class="bank-num">'+name+' <span class="small">· Heat '+f.heat+' / '+limit+'</span></div>';
+    var spd=f.overdrive?'speed tripled':(f.gear>0?'speed +'+(f.gear*step)+' ft':'normal speed');
+    var hit=dice>0?'first hit each turn +'+dice+die+' force':'no extra damage';
+    var also=f.overdrive?'no Heat; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE':GEAR_ALSO[f.gear];
+    h+='<div class="small">'+spd+' · '+hit+(also?' · '+also:'')+' · No inertia: you stop, turn and start instantly, and never need a run-up.</div>';
+    if(f.domain){
+      h+='<div class="small">On your own track: no Heat, and gears shift freely.</div>';
+    } else if(f.coolTop){
+      h+='<div class="small">Victory lap: Top Gear with no Heat for 1 minute.</div>';
+    } else {
+      var proj=f.overdrive?f.heat:Math.max(0,f.heat+gearHeatDelta(f.gear));
+      var dl=f.overdrive?'Overdrive: you gain no Heat':(gearHeatDelta(f.gear)>0?'+'+gearHeatDelta(f.gear)+' Heat':(gearHeatDelta(f.gear)<0?'sheds 2 Heat':'no Heat change'));
+      h+='<div class="small">End of turn: '+dl+(proj>0?', then Heat burns for '+proj+' fire damage (ignores resistance)':'; no Heat to burn')+(proj>limit?' — <b>OVERHEAT</b>: past the limit of '+limit+', the engine seizes: '+proj+die+' fire damage (ignores resistance), drop to Neutral, Heat 0, +1 exhaustion.':'.')+'</div>';
+    }
+    h+='<div class="small">Upkeep: '+((f.gear>=2||f.overdrive)?'1 CE at the start of your turn (2nd gear or higher).':'none in Neutral or 1st.')+'</div>';
+    if(!f.overdrive){
+      var free=f.domain||f.steps===0;
+      var opts='';
+      for(var gi=0;gi<=top;gi++){
+        if(gi===f.gear) continue;
+        var n=Math.abs(gi-f.gear), c=f.domain?0:Math.max(0,n-(f.steps===0?1:0));
+        opts+='<option value="'+gi+'">'+GEAR_NAMES[gi]+' ('+(c?c+' CE':'free')+')</option>';
+      }
+      h+='<div style="margin-top:8px"><button id="gear-down"'+(f.gear<=0?' disabled':'')+'>Shift down ('+(free?'free':'1 CE')+')</button> <button id="gear-up"'+(f.gear>=top?' disabled':'')+'>Shift up ('+(free?'free':'1 CE')+')</button>';
+      h+=' Jump to <select id="gear-to">'+opts+'</select> <button id="gear-jump">Shift</button></div>';
+      h+='<div class="small">'+(f.domain?'In the race, gears shift freely.':'Once on each of your turns, shift one gear up or down, no action needed; each further step that turn costs 1 CE.'+(f.steps>0?' Steps this turn: '+f.steps+'.':''))+'</div>';
+    }
+    h+='<div style="margin-top:8px"><button id="gear-start">Start of turn</button> <button id="gear-end">End of turn</button> <button id="gear-heat-dn">Heat −1</button> <button id="gear-heat-up">Heat +1</button> <button id="gear-dismiss">Dismiss gearbox</button>';
+    if(lvl>=6 && !f.overdrive && !f.domain) h+=' <button id="gear-brake"'+(f.gear<=0?' disabled':'')+'>Brake (reaction, drop one gear)</button>';
+    h+='</div>';
+    if(lvl>=6 && !f.domain) h+='<div class="small">Brake: when you\'d be pushed, pulled or fall, drop one gear to cancel it.</div>';
+    if(lvl>=11 && !f.domain){
+      if(!f.overdrive){
+        h+='<div style="margin-top:8px"><button id="gear-od">Overdrive — Maximum (bonus action, 10 CE, '+pb+' rounds)</button></div>';
+      } else {
+        h+='<div class="fifty-panel"><b>Overdrive — '+f.odLeft+' of '+pb+' rounds left (ran '+f.odRan+')</b><div class="small">Speed tripled; first hit each turn +5'+die+' force; no Heat; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE. When it ends: take 2'+die+' force damage per round it ran (ignores resistance and reduction), gain 1 level of exhaustion, drop to Neutral; normal Technique Burnout follows.</div><div style="margin-top:6px"><button id="gear-od-end">End Overdrive (recoil)</button></div></div>';
+      }
+    }
+    if(f.domain){
+      h+='<div class="fifty-panel"><b>Grand Prix: Final Lap — race round '+f.domainRounds+'</b><div class="small">Closed, large rules Domain; its sure-hit is the race itself. Three laps on the GM\'s track; the first racer across the finish line wins. You start in Top Gear, every foe in 1st; a foe shifts up one gear at the end of any turn in which it moved its full speed along the track. A racer overtaken drops one gear (you can\'t drop below 3rd). No racer can damage another while the race runs. If no one finishes within 1 minute, whoever leads wins.</div>';
+      h+='<div style="margin-top:6px"><button id="gear-overtaken">Overtaken (drop one gear)</button> <button id="gear-win">You win</button> <button id="gear-lose">A foe wins</button></div></div>';
+    }
+    if(f.coolTop) h+='<div style="margin-top:6px"><button id="gear-cool-end">Victory lap over (1 minute)</button></div>';
+    if(fEB && !f.overdrive && !f.domain){
+      h+='<div style="margin-top:8px">Engine Braking: drop <input id="gear-eb-n" type="number" min="1" max="'+Math.max(1,f.gear)+'" value="1" style="width:56px"> gears on a hit <button id="gear-eb"'+(f.gear<=0?' disabled':'')+'>Brake into the blow</button></div>';
+      h+='<div class="small">When you hit, drop any number of gears to add that many Drive Dice of force damage to the hit.</div>';
+    }
+  }
+  if(lvl>=3){
+    var tsCost=f.overdrive?'free':'2 CE';
+    var own=f.overdrive?top:(f.running?f.gear:0);
+    var gopts='';
+    for(var k=1;k<=Math.max(1,own);k++) gopts+='<option value="'+k+'">'+GEAR_NAMES[k]+'</option>';
+    h+='<div class="fifty-panel"><b>Touch Shift · Geared '+f.geared.length+' / '+pb+'</b>';
+    f.geared.forEach(function(x, idx){
+      h+='<div class="adapt-slot">'+esc(x.name)+' — '+(x.mode==='down'?'down-shifted '+x.gear+' gear'+(x.gear>1?'s':'')+' (speed −'+(10*x.gear)+' ft; Constitution save at the end of each of its turns)':'in '+GEAR_NAMES[x.gear]+' (runs its own engine and Heat)')+' <button data-gear-rm="'+idx+'">Ends</button></div>';
+    });
+    h+='<div style="margin-top:6px"><input id="gear-ts-name" placeholder="Creature" size="14"> <select id="gear-ts-mode"><option value="up">Up-shift (to gear)</option><option value="down">Down-shift (gears, Con save)</option></select> <select id="gear-ts-gear">'+gopts+'</select> <button id="gear-ts">Touch Shift ('+tsCost+')</button></div>';
+    h+='<div class="small">When you hit a creature, or touch a creature or an object: put it in a gear, at most your own, for 1 minute. A shifted creature gets that gear\'s full benefits and builds its own Heat, Heat burns and Overheat. A creature can\'t refuse an up-shift; it can spend its action to drop to Neutral and end it. Down-shift a hostile creature: Constitution save; failure: its speed drops by 10 ft per gear you choose, and its Heat sheds as Neutral and 1st do; at 0 speed it can\'t take reactions. A thrown or launched object you touch carries your gear: its next hit adds the same Drive Dice your own first hit would.</div>';
+    if(lvl>=6) h+='<div style="margin-top:6px">Shifted projectiles: <input id="gear-proj-n" type="number" min="1" max="'+pb+'" value="1" style="width:56px"> objects (up to '+pb+') <button id="gear-proj">Shift and throw (one action, '+(f.overdrive?'free':'2 CE each')+')</button></div>';
+    if(fSS) h+='<div class="small">Slipstream: an ally who ends its move within 10 feet behind you takes your gear\'s speed until its next turn, with no Touch Shift and no Heat.</div>';
+    if(fNe && lvl>=6){
+      h+='<div style="margin-top:6px">Neutral: <input id="gear-ne-name" placeholder="Creature or projectile" size="18"> <button id="gear-ne">Neutral (reaction, 3 CE)</button></div>';
+      h+='<div class="small">The projectile stops dead in the air; a creature makes a Constitution save, or its movement ends where it stands and it can\'t move until the end of its next turn. Once each Short Rest per creature.'+(f.neutralUsed.length?' Used this rest on: '+f.neutralUsed.map(esc).join(', ')+'.':'')+'</div>';
+    }
+    h+='</div>';
+  }
+  if(lvl>=18){
+    if(rev){
+      var s=f.snap;
+      h+='<div class="fifty-panel"><b>Reverse Gear</b><div class="small">Start of your last turn: '+(s?'HP '+s.hp+' · '+(s.overdrive?'Overdrive':GEAR_NAMES[s.gear])+' · Heat '+s.heat:'not recorded yet (press Start of turn)')+'</div>';
+      h+='<div style="margin-top:4px">Where you stood: <input id="gear-where" value="'+esc(f.where)+'" placeholder="square or landmark" size="20"></div>';
+      h+='<div style="margin-top:6px"><button id="gear-rw-self"'+(f.rewindUsed||!s?' disabled':'')+'>Rewind yourself (reaction or bonus action, 4 CE)</button> <button id="gear-rw-foe">Rewind a Geared foe (5 CE + 20 Healing Reserve)</button>';
+      if(fRL) h+=' <button id="gear-rl">Reverse Lights (2 CE + 10 Healing Reserve)</button>';
+      h+='</div><div class="small">Rewind yourself, once a round: snap back to where you stood at the start of your last turn; regain the hit points lost since, paid point for point from your Healing Reserve; your gear and Heat go back with you. Rewind a Geared foe within 120 ft (a reaction when it ends its turn, or a bonus action): Constitution save; on a failure it snaps back to where it stood at the start of its last turn and loses any healing and temporary hit points gained since; on a success, only the temporary hit points. A rewind can\'t undo a death, a resolved Domain or a spent action.</div></div>';
+    } else {
+      h+='<div class="small" style="margin-top:6px">Reverse Gear needs Reverse Cursed Technique.</div>';
+    }
+  }
+  h+='<div class="small" style="margin-top:8px">Feats: <label><input type="checkbox" id="gear-feat-eb"'+(fEB?' checked':'')+'> Engine Braking</label> <label><input type="checkbox" id="gear-feat-ss"'+(fSS?' checked':'')+'> Slipstream</label> <label><input type="checkbox" id="gear-feat-ne"'+(fNe?' checked':'')+'> Neutral</label> <label><input type="checkbox" id="gear-feat-rl"'+(fRL?' checked':'')+'> Reverse Lights</label></div>';
+  return h;
+}
 var TEN_SHIKIGAMI=[
   {key:'dogW', name:'Divine Dog (White)', cost:1, hp:function(l,pb){ return 11+4*l; }, ac:'13 + PB', note:'Tracking · Bite 2d4 + CE mod piercing, Str save or prone. Paired with Black: one manifestation, shared action/reaction.'},
   {key:'dogB', name:'Divine Dog (Black)', cost:1, hp:function(l,pb){ return 11+4*l; }, ac:'13 + PB', note:'Tracking · Bite 2d4 + CE mod piercing, Str save or prone. Paired with White: one manifestation, shared action/reaction.'},
@@ -6940,7 +7068,8 @@ function bindTrackers(hpMaxV, ceMaxV){
   /* rests */
   $('trkShortRest').addEventListener('click',function(){
     (char.trackers||[]).forEach(function(t){ if(t.rest==='short') st.uses[t.id]=0; });
-    save(); refreshUses(); toast('Short rest — short-rest uses restored.');
+    if(st.gear) gearRestReset(st.gear);
+    save(); refreshUses(); renderGear(); toast('Short rest — short-rest uses restored.');
   });
   $('trkLongRest').addEventListener('click',function(){
     (char.trackers||[]).forEach(function(t){ if(t.rest!=='manual') st.uses[t.id]=0; });
@@ -6966,8 +7095,9 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(st.overdue){ st.overdue.books=[]; st.overdue.deniedUsed=false; st.overdue.specialUsed=false; }
     if(st.hunter) st.hunter.invoked=0;
     if(st.game){ var gm=st.game; gm.blocked=[]; gm.moves=0; gm.tempoUsed=false; gm.domain=false; }
+    if(st.gear) gearRestReset(st.gear);
     if(st.ten){ var tn=st.ten; tn.worn=null; tn.wheel.active=false; tn.wheel.used=false; tn.wheel.tracks=[]; tn.wheel.advanceUsed=false; tn.wheel.edgeUsed=false; tn.wheel.quickUsed=0; tn.domain.active=false; tn.domain.clones=0; tn.domain.copyUsed=false; tn.manifested=tn.manifested.filter(function(e){ return !e.duringDomain && !e.copy; }); tn.mahoragaLR=0; tn.rabbitFreeUsed=false; }
-    save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderTen();
+    save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderGear(); renderTen();
     var _ri=$('trkRct'); if(_ri&&_rm!=null) _ri.value=_rm;
     toast('Long rest — HP, CE, RCT pool, and uses restored; \u22121 exhaustion.');
   });
@@ -6988,7 +7118,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     st=trackerState(); st.hp=hpMaxV; if(ceMaxV!=null) st.ce=ceMaxV;
     $('trkHp').value=hpMaxV; $('trkTemp').value=0;
     if(ceMaxV!=null) $('trkCe').value=ceMaxV;
-    save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderInj(); renderSus(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderTen(); toast('Trackers reset.');
+    save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderInj(); renderSus(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderGear(); renderTen(); toast('Trackers reset.');
   });
 
   /* ── shared mini-helpers for the new cards ── */
@@ -8846,6 +8976,191 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
   }
   bindGame();
+  /* ── Gear Shift gearbox (e561) ── */
+  function renderGear(){ var b=$('trkGearBody'); if(!b) return; b.innerHTML=gearCardHTML(st); bindGear(); }
+  function bindGear(){
+    var b=$('trkGearBody'); if(!b) return;
+    var f=gearState(st);
+    var lvl=char.level||1, pb=pbFor(lvl), top=gearTopFor(lvl), die=gearDieFor(lvl), limit=gearHeatLimit(lvl);
+    function refresh(){ save(); renderGear(); }
+    function spendOrToast(cost){
+      if(cost<=0) return true;
+      if(ceMaxV==null){ toast('No CE pool.'); return false; }
+      var cur=st.ce==null?ceMaxV:st.ce;
+      if(cur<cost){ toast('Not enough CE.'); return false; }
+      spendCe(cost); return true;
+    }
+    function reserveOrToast(cost){
+      var m=rctMax(); if(m==null){ toast('No Healing Reserve.'); return false; }
+      var pool=st.rct==null?m:st.rct;
+      if(pool<cost){ toast('Not enough in the Healing Reserve.'); return false; }
+      st.rct=pool-cost; var i=$('trkRct'); if(i) i.value=st.rct; renderRct(); return true;
+    }
+    function on(id, fn){ var el=$(id); if(el) el.addEventListener('click', fn); }
+    /* shift by n steps: one free step a turn, 1 CE for each further step; free in the race */
+    function shiftTo(target, why){
+      target=Math.max(0,Math.min(top,target));
+      var n=Math.abs(target-f.gear); if(!n) return;
+      var cost=f.domain?0:Math.max(0,n-(f.steps===0?1:0));
+      if(!spendOrToast(cost)) return;
+      f.steps+=n; f.gear=target;
+      refresh(); toast((why||'Shifted')+' to '+GEAR_NAMES[f.gear]+(cost?' ('+cost+' CE).':' (free).'));
+    }
+    function endOverdrive(prefix){
+      var ran=f.odRan;
+      f.overdrive=false; f.odLeft=0; f.odRan=0; f.gear=0;
+      st.exhaustion=(st.exhaustion||0)+1;
+      save(); renderGear(); renderExh();
+      toast((prefix?prefix+' ':'')+'Overdrive ends: take '+(2*ran)+die+' force damage (ignores resistance and reduction; mark it), +1 exhaustion, drop to Neutral. Normal Technique Burnout follows.');
+    }
+    on('gear-ignite', function(){
+      if(!spendOrToast(1)) return;
+      f.running=true; f.gear=1; f.heat=0; f.steps=0; f.coolTop=false;
+      refresh(); toast('Ignition: the gearbox runs for 1 minute, in 1st gear.');
+    });
+    on('gear-dismiss', function(){
+      if(f.overdrive) endOverdrive();
+      f.running=false; f.gear=0; f.heat=0; f.steps=0; f.domain=false; f.domainRounds=0; f.coolTop=false;
+      refresh(); toast('Gearbox off: gear and Heat drop to 0.');
+    });
+    on('gear-up', function(){ shiftTo(f.gear+1); });
+    on('gear-down', function(){ shiftTo(f.gear-1); });
+    on('gear-jump', function(){ var s=$('gear-to'); if(s) shiftTo(parseInt(s.value,10)); });
+    on('gear-brake', function(){
+      if(f.gear<=0) return;
+      f.gear-=1; refresh(); toast('Brake: dropped to '+GEAR_NAMES[f.gear]+'; the push, pull or fall is cancelled.');
+    });
+    on('gear-eb', function(){
+      var el=$('gear-eb-n'); var n=el?parseInt(el.value,10):NaN;
+      if(isNaN(n)||n<1){ toast('Choose how many gears to drop.'); return; }
+      n=Math.min(n,f.gear); if(n<1) return;
+      f.gear-=n; refresh(); toast('Engine Braking: +'+n+die+' force damage on the hit; now in '+GEAR_NAMES[f.gear]+'.');
+    });
+    on('gear-heat-up', function(){ f.heat+=1; refresh(); });
+    on('gear-heat-dn', function(){ f.heat=Math.max(0,f.heat-1); refresh(); });
+    on('gear-start', function(){
+      var msg=[];
+      if(f.gear>=2||f.overdrive){
+        if(spendOrToast(1)) msg.push('Upkeep: 1 CE.'); else msg.push('Upkeep unpaid (1 CE).');
+      }
+      var cur=st.hp==null?hpMaxV:st.hp;
+      f.snap={hp:cur, gear:f.gear, heat:f.heat, overdrive:f.overdrive};
+      f.steps=0; f.rewindUsed=false;
+      refresh(); toast('Start of turn. '+msg.join(' ')+' One free shift ready.');
+    });
+    on('gear-end', function(){
+      var msg=[], exh=false;
+      if(f.domain){
+        f.domainRounds+=1; f.heat=0; msg.push('Race round '+f.domainRounds+' run; no Heat on your own track.');
+      } else if(f.coolTop){
+        f.heat=0; msg.push('Victory lap: no Heat.');
+      } else {
+        if(!f.overdrive){
+          var d=gearHeatDelta(f.gear);
+          f.heat=Math.max(0,f.heat+d);
+          if(d>0) msg.push('+'+d+' Heat.'); else if(d<0) msg.push('Shed 2 Heat.');
+        }
+        if(f.heat>0) msg.push('Heat burns: take '+f.heat+' fire damage (ignores resistance; mark it).');
+        if(f.heat>limit){
+          msg.push('OVERHEAT: take '+f.heat+die+' fire damage (ignores resistance; mark it), drop to Neutral, Heat 0, +1 exhaustion.');
+          f.gear=0; f.heat=0; st.exhaustion=(st.exhaustion||0)+1; exh=true;
+        }
+      }
+      f.steps=0;
+      if(f.overdrive){
+        f.odRan+=1; f.odLeft-=1;
+        if(f.odLeft<=0){ if(exh) renderExh(); endOverdrive(msg.join(' ')); return; }
+      }
+      save(); renderGear(); if(exh) renderExh();
+      toast(msg.length?msg.join(' '):'End of turn: no Heat change.');
+    });
+    on('gear-od', function(){
+      if(!spendOrToast(10)) return;
+      f.overdrive=true; f.odLeft=pb; f.odRan=0;
+      refresh(); toast('Overdrive for '+pb+' rounds: speed tripled, first hit +5'+die+', no Heat, one extra action, free Touch Shift.');
+    });
+    on('gear-od-end', function(){ endOverdrive(); });
+    on('gear-domain', function(){
+      if(!spendOrToast(20)) return;
+      f.domain=true; f.domainRounds=0; f.running=true; f.gear=5; f.heat=0; f.steps=0; f.coolTop=false;
+      refresh(); toast('Grand Prix: Final Lap. You hold pole position in Top Gear; every foe starts in 1st.');
+    });
+    on('gear-overtaken', function(){ f.gear=Math.max(3,f.gear-1); refresh(); toast('Overtaken: now in '+GEAR_NAMES[f.gear]+'.'); });
+    on('gear-win', function(){
+      f.domain=false; f.gear=5; f.heat=0; f.coolTop=true;
+      refresh(); toast('You win: the Domain ends, and you keep Top Gear with no Heat for 1 minute.');
+    });
+    on('gear-lose', function(){
+      var r=f.domainRounds;
+      f.domain=false; f.domainRounds=0;
+      refresh(); toast('A foe wins: the Domain ends; usual Domain Burnout, plus recoil of '+r+die+' force damage (1 Drive Die per round the race ran; mark it).');
+    });
+    on('gear-cool-end', function(){ f.coolTop=false; refresh(); });
+    on('gear-ts', function(){
+      if(!f.running){ toast('Start the gearbox first.'); return; }
+      var nm=$('gear-ts-name'), md=$('gear-ts-mode'), gr=$('gear-ts-gear');
+      var name=nm?nm.value.trim():'';
+      if(!name){ toast('Name the creature.'); return; }
+      if(f.geared.length>=pb){ toast('You already hold '+pb+' Geared creatures (PB).'); return; }
+      if(!spendOrToast(f.overdrive?0:2)) return;
+      var g=gr?parseInt(gr.value,10):1, mode=md?md.value:'up';
+      f.geared.push({name:name, gear:g, mode:mode});
+      refresh(); toast(mode==='down'?name+' down-shifted '+g+' gear'+(g>1?'s':'')+' if it fails a Constitution save.':name+' up-shifted to '+GEAR_NAMES[g]+' for 1 minute.');
+    });
+    b.querySelectorAll('[data-gear-rm]').forEach(function(el){
+      el.addEventListener('click', function(){ f.geared.splice(+el.getAttribute('data-gear-rm'),1); refresh(); });
+    });
+    on('gear-proj', function(){
+      if(!f.running){ toast('Start the gearbox first.'); return; }
+      var el=$('gear-proj-n'); var n=el?parseInt(el.value,10):NaN;
+      if(isNaN(n)||n<1){ toast('How many objects?'); return; }
+      n=Math.min(n,pb);
+      if(!spendOrToast(f.overdrive?0:2*n)) return;
+      var dice=gearDiceFor(f);
+      refresh(); toast(n+' shifted object'+(n>1?'s':'')+' thrown as one action; each makes its own CE attack'+(dice?' and adds '+dice+die+' force on its next hit':'')+'.');
+    });
+    on('gear-ne', function(){
+      var el=$('gear-ne-name'); var name=el?el.value.trim():'';
+      if(!name){ toast('Name the creature or projectile.'); return; }
+      if(f.neutralUsed.indexOf(name)>=0){ toast('Neutral already used on '+name+' this Short Rest.'); return; }
+      if(!spendOrToast(3)) return;
+      f.neutralUsed.push(name);
+      refresh(); toast('Neutral: '+name+' — a projectile stops dead; a creature makes a Constitution save or stops where it stands.');
+    });
+    var wh=$('gear-where');
+    if(wh) wh.addEventListener('change', function(){ f.where=wh.value; save(); });
+    on('gear-rw-self', function(){
+      var s=f.snap; if(!s||f.rewindUsed) return;
+      if(!spendOrToast(4)) return;
+      var cur=st.hp==null?hpMaxV:st.hp;
+      var lost=Math.max(0,s.hp-cur);
+      var m=rctMax(), pool=m==null?0:(st.rct==null?m:st.rct);
+      var paid=Math.min(lost,pool);
+      if(paid>0){ st.rct=pool-paid; var ri=$('trkRct'); if(ri) ri.value=st.rct; renderRct(); }
+      st.hp=Math.min(hpMaxV,cur+paid); var hi=$('trkHp'); if(hi) hi.value=st.hp;
+      f.gear=s.gear; f.heat=s.heat; f.rewindUsed=true;
+      refresh(); toast('Rewound to '+(f.where||'where you stood at the start of your last turn')+': regained '+paid+' HP from the Healing Reserve'+(paid<lost?' (Reserve ran short of '+lost+')':'')+'; gear and Heat back with you.');
+    });
+    on('gear-rw-foe', function(){
+      var m=rctMax(), pool=m==null?0:(st.rct==null?m:st.rct);
+      if(pool<20){ toast('Not enough in the Healing Reserve.'); return; }
+      if(!spendOrToast(5)) return;
+      reserveOrToast(20);
+      refresh(); toast('Rewind a Geared foe: Constitution save. Failure: back to the start of its last turn, losing healing and temporary HP gained since. Success: loses only the temporary HP.');
+    });
+    on('gear-rl', function(){
+      var m=rctMax(), pool=m==null?0:(st.rct==null?m:st.rct);
+      if(pool<10){ toast('Not enough in the Healing Reserve.'); return; }
+      if(!spendOrToast(2)) return;
+      reserveOrToast(10);
+      refresh(); toast('Reverse Lights: the object is back as it was at the start of your last turn.');
+    });
+    [['eb','gear-feat-eb'],['ss','gear-feat-ss'],['ne','gear-feat-ne'],['rl','gear-feat-rl']].forEach(function(pair){
+      var el=$(pair[1]);
+      if(el) el.addEventListener('change', function(){ f.feats[pair[0]]=el.checked; refresh(); });
+    });
+  }
+  bindGear();
   /* ── Ten Shadows roster + Wheel (e035) ── */
   function renderTen(){ var b=$('trkTenBody'); if(!b) return; b.innerHTML=tenCardHTML(st); bindTen(); }
   function bindTen(){
