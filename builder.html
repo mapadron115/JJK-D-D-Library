@@ -586,7 +586,7 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=20260911h"></script>
 <script src="data/library.js?v=20261201a"></script>
-<script src="data/dossier_levels.js?v=20261201b"></script>
+<script src="data/dossier_levels.js?v=20261201c"></script>
 <script src="data/technique_feats.js?v=20261201a"></script>
 <script src="data/codex_feats.js?v=20261021a"></script>
 <script src="data/class_features.js?v=20260926a"></script>
@@ -6592,7 +6592,7 @@ function gearCardHTML(st){
     h+='<div class="bank-num">'+name+' <span class="small">· Heat '+f.heat+' / '+limit+'</span></div>';
     var spd=f.overdrive?'speed tripled':(f.gear>0?'speed +'+(f.gear*step)+' ft':'normal speed');
     var hit=dice>0?'first hit each turn +'+dice+die+' force':'no extra damage';
-    var also=f.overdrive?'no Heat, and your Heat is frozen; no gear upkeep; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE':gearAlsoFor(f.gear);
+    var also=f.overdrive?'no Heat, and your Heat is frozen; no gear upkeep; '+gearAlsoFor(5)+'; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE':gearAlsoFor(f.gear);
     h+='<div class="small">'+spd+' · '+hit+(also?' · '+also:'')+' · No inertia: you stop, turn and start instantly, and never need a run-up.</div>';
     if(f.domain){
       h+='<div class="small">On your own track: no Heat, and gears shift freely.</div>';
@@ -6626,7 +6626,7 @@ function gearCardHTML(st){
       if(!f.overdrive){
         h+='<div style="margin-top:8px"><button id="gear-od"'+(f.gear<5?' disabled':'')+'>Overdrive — Maximum (bonus action, 10 CE, '+pb+' rounds)</button>'+(f.gear<5?' <span class="small">only from Top Gear</span>':'')+'</div>';
       } else {
-        h+='<div class="fifty-panel"><b>Overdrive — '+f.odLeft+' of '+pb+' rounds left (ran '+f.odRan+')</b><div class="small">Speed tripled; first hit each turn +5'+die+' force; no Heat; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE. When it ends: take 2'+die+' force damage per round it ran (ignores resistance and reduction), gain 1 level of exhaustion, drop to Neutral; normal Technique Burnout follows.</div><div style="margin-top:6px"><button id="gear-od-end">End Overdrive (recoil)</button></div></div>';
+        h+='<div class="fifty-panel"><b>Overdrive — '+f.odLeft+' of '+pb+' rounds left (ran '+f.odRan+')</b><div class="small">Speed tripled; first hit each turn +5'+die+' force; no Heat (your Heat is frozen) and no gear upkeep; Top Gear\'s extras and every lower gear\'s; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE. When it ends: take 2'+die+' force damage per round it ran (ignores resistance and reduction), gain 1 level of exhaustion, drop to Neutral; normal Technique Burnout follows.</div><div style="margin-top:6px"><button id="gear-od-end">End Overdrive (recoil)</button></div></div>';
       }
     }
     if(f.domain){
