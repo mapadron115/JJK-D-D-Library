@@ -586,7 +586,7 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=20260911h"></script>
 <script src="data/library.js?v=20261201a"></script>
-<script src="data/dossier_levels.js?v=20261201a"></script>
+<script src="data/dossier_levels.js?v=20261201b"></script>
 <script src="data/technique_feats.js?v=20261201a"></script>
 <script src="data/codex_feats.js?v=20261021a"></script>
 <script src="data/class_features.js?v=20260926a"></script>
@@ -6542,6 +6542,14 @@ function gameCardHTML(st){
 /* ── Gear Shift gearbox (e561) ── */
 var GEAR_NAMES=['Neutral','1st','2nd','3rd','4th','Top Gear'];
 var GEAR_ALSO=['no Heat; you cool fastest','','','difficult terrain costs you no extra movement','you can take the Dash action as a bonus action','your movement doesn\'t provoke opportunity attacks'];
+/* a higher gear keeps the extras of every gear below it (the owner's ruling): 4th keeps 3rd's, Top Gear keeps 3rd's and 4th's */
+function gearAlsoFor(gear){
+  if(gear<3) return GEAR_ALSO[gear]||'';
+  var out=[]; for(var i=3;i<=gear;i++) if(GEAR_ALSO[i]) out.push(GEAR_ALSO[i]);
+  return out.join('; ');
+}
+/* upkeep: 1 CE a turn in 2nd gear or higher, none during Overdrive or the Domain race */
+function gearUpkeepDue(g){ return g.gear>=2 && !g.overdrive && !g.domain; }
 function hasGear(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e561'; });
 }
@@ -6584,18 +6592,20 @@ function gearCardHTML(st){
     h+='<div class="bank-num">'+name+' <span class="small">· Heat '+f.heat+' / '+limit+'</span></div>';
     var spd=f.overdrive?'speed tripled':(f.gear>0?'speed +'+(f.gear*step)+' ft':'normal speed');
     var hit=dice>0?'first hit each turn +'+dice+die+' force':'no extra damage';
-    var also=f.overdrive?'no Heat; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE':GEAR_ALSO[f.gear];
+    var also=f.overdrive?'no Heat, and your Heat is frozen; no gear upkeep; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE':gearAlsoFor(f.gear);
     h+='<div class="small">'+spd+' · '+hit+(also?' · '+also:'')+' · No inertia: you stop, turn and start instantly, and never need a run-up.</div>';
     if(f.domain){
       h+='<div class="small">On your own track: no Heat, and gears shift freely.</div>';
     } else if(f.coolTop){
       h+='<div class="small">Victory lap: Top Gear with no Heat for 1 minute.</div>';
+    } else if(f.overdrive){
+      h+='<div class="small">End of turn: Heat frozen at '+f.heat+' while Overdrive runs: it neither burns nor cools. It comes back when Overdrive ends.</div>';
     } else {
-      var proj=f.overdrive?f.heat:Math.max(0,f.heat+gearHeatDelta(f.gear));
+      var proj=Math.max(0,f.heat+gearHeatDelta(f.gear));
       var dl=f.overdrive?'Overdrive: you gain no Heat':(gearHeatDelta(f.gear)>0?'+'+gearHeatDelta(f.gear)+' Heat':(gearHeatDelta(f.gear)<0?'sheds 2 Heat':'no Heat change'));
       h+='<div class="small">End of turn: '+dl+(proj>0?', then Heat burns for '+proj+' fire damage (ignores resistance)':'; no Heat to burn')+(proj>limit?' — <b>OVERHEAT</b>: past the limit of '+limit+', the engine seizes: '+proj+die+' fire damage (ignores resistance), drop to Neutral, Heat 0, +1 exhaustion.':'.')+'</div>';
     }
-    h+='<div class="small">Upkeep: '+((f.gear>=2||f.overdrive)?'1 CE at the start of your turn (2nd gear or higher).':'none in Neutral or 1st.')+'</div>';
+    h+='<div class="small">Upkeep: '+(gearUpkeepDue(f)?'1 CE at the start of your turn (2nd gear or higher).':(f.overdrive?'none during Overdrive.':(f.domain?'none during the race.':'none in Neutral or 1st.')))+'</div>';
     if(!f.overdrive){
       var free=f.domain||f.steps===0;
       var opts='';
@@ -6614,7 +6624,7 @@ function gearCardHTML(st){
     if(lvl>=6 && !f.domain) h+='<div class="small">Brake: when you\'d be pushed, pulled or fall, drop one gear to cancel it.</div>';
     if(lvl>=11 && !f.domain){
       if(!f.overdrive){
-        h+='<div style="margin-top:8px"><button id="gear-od">Overdrive — Maximum (bonus action, 10 CE, '+pb+' rounds)</button></div>';
+        h+='<div style="margin-top:8px"><button id="gear-od"'+(f.gear<5?' disabled':'')+'>Overdrive — Maximum (bonus action, 10 CE, '+pb+' rounds)</button>'+(f.gear<5?' <span class="small">only from Top Gear</span>':'')+'</div>';
       } else {
         h+='<div class="fifty-panel"><b>Overdrive — '+f.odLeft+' of '+pb+' rounds left (ran '+f.odRan+')</b><div class="small">Speed tripled; first hit each turn +5'+die+' force; no Heat; one extra action each turn, for one attack, Dash or Use an Object; Touch Shift costs no CE. When it ends: take 2'+die+' force damage per round it ran (ignores resistance and reduction), gain 1 level of exhaustion, drop to Neutral; normal Technique Burnout follows.</div><div style="margin-top:6px"><button id="gear-od-end">End Overdrive (recoil)</button></div></div>';
       }
@@ -9040,7 +9050,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     on('gear-heat-dn', function(){ f.heat=Math.max(0,f.heat-1); refresh(); });
     on('gear-start', function(){
       var msg=[];
-      if(f.gear>=2||f.overdrive){
+      if(gearUpkeepDue(f)){
         if(spendOrToast(1)) msg.push('Upkeep: 1 CE.'); else msg.push('Upkeep unpaid (1 CE).');
       }
       var cur=st.hp==null?hpMaxV:st.hp;
@@ -9054,12 +9064,12 @@ function bindTrackers(hpMaxV, ceMaxV){
         f.domainRounds+=1; f.heat=0; msg.push('Race round '+f.domainRounds+' run; no Heat on your own track.');
       } else if(f.coolTop){
         f.heat=0; msg.push('Victory lap: no Heat.');
+      } else if(f.overdrive){
+        msg.push('Overdrive: Heat frozen at '+f.heat+'; it neither burns nor cools.');
       } else {
-        if(!f.overdrive){
-          var d=gearHeatDelta(f.gear);
-          f.heat=Math.max(0,f.heat+d);
-          if(d>0) msg.push('+'+d+' Heat.'); else if(d<0) msg.push('Shed 2 Heat.');
-        }
+        var d=gearHeatDelta(f.gear);
+        f.heat=Math.max(0,f.heat+d);
+        if(d>0) msg.push('+'+d+' Heat.'); else if(d<0) msg.push('Shed 2 Heat.');
         if(f.heat>0) msg.push('Heat burns: take '+f.heat+' fire damage (ignores resistance; mark it).');
         if(f.heat>limit){
           msg.push('OVERHEAT: take '+f.heat+die+' fire damage (ignores resistance; mark it), drop to Neutral, Heat 0, +1 exhaustion.');
@@ -9075,6 +9085,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       toast(msg.length?msg.join(' '):'End of turn: no Heat change.');
     });
     on('gear-od', function(){
+      if(f.gear<5){ toast('Overdrive can be engaged only from Top Gear.'); return; }
       if(!spendOrToast(10)) return;
       f.overdrive=true; f.odLeft=pb; f.odRan=0;
       refresh(); toast('Overdrive for '+pb+' rounds: speed tripled, first hit +5'+die+', no Heat, one extra action, free Touch Shift.');
@@ -9093,7 +9104,8 @@ function bindTrackers(hpMaxV, ceMaxV){
     on('gear-lose', function(){
       var r=f.domainRounds;
       f.domain=false; f.domainRounds=0;
-      refresh(); toast('A foe wins: the Domain ends; usual Domain Burnout, plus recoil of '+r+die+' force damage (1 Drive Die per round the race ran; mark it).');
+      f.running=false; f.gear=0; f.heat=0; f.steps=0; f.coolTop=false;
+      refresh(); toast('A foe wins: the Domain ends; usual Domain Burnout, plus recoil of '+r+die+' force damage (1 Drive Die per round the race ran; mark it). The gearbox shuts off: Neutral, Heat cleared.');
     });
     on('gear-cool-end', function(){ f.coolTop=false; refresh(); });
     on('gear-ts', function(){
