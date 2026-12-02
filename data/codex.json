@@ -6578,14 +6578,14 @@
      "name": "The Whistle",
      "cost_line": "Action, 2 CE",
      "kind": "feature",
-     "text": "Each creature of your choice within 60 ft. that can hear you makes a Wisdom save or is frightened of you for 1 minute (repeat at the end of each of its turns). A creature already frightened of you takes 2d6 psychic (3d6 at 11th)."
+     "text": "Each creature of your choice within 90 ft. that can hear you makes a Wisdom save or is frightened of you for 1 minute, its speed halved while frightened this way (repeat at the end of each of its turns). A creature already frightened of you takes 4d6 psychic (6d6 at 11th)."
     },
     {
      "level": 6,
      "name": "\"Why Did You Run?\"",
      "cost_line": "Reaction (pursuit) · Bonus action, 1 CE (teleport)",
      "kind": "feature",
-     "text": "When your marked target moves, use your reaction to move up to your speed toward it without provoking opportunity attacks. As a bonus action for 1 CE, teleport up to 120 ft. to an unoccupied space you can see within 15 ft. of your marked target."
+     "text": "When your marked target moves, use your reaction to move up to your speed toward it without provoking opportunity attacks. As a bonus action for 1 CE, teleport up to 120 ft. to an unoccupied space you can see within 15 ft. of your marked target. When Your Due Falls: when your marked target drops to 0 HP, each creature of your choice within 60 ft. of you that could see it makes a Wisdom save or is frightened of you for 1 minute (repeat at the end of each of its turns), and you mark a new creature you can see within 120 ft. at once, no action required."
     },
     {
      "level": 11,
@@ -6599,10 +6599,16 @@
      "name": "The Circle Closes",
      "cost_line": "Action, 5 CE",
      "kind": "feature",
-     "text": "In the final duel Death slams his sickles into the earth and the world narrows to a ring of black-red flame — no audience, no escape, no interruption. As an action for 5 cursed energy, you raise a 30-foot-radius ring of flame centered on yourself, 10 feet high, lasting 1 minute (no concentration required). The flames do not block sight. When a creature other than you tries to cross the ring's edge, it takes 4d10 fire damage and its movement ends — it does not cross. Your marked target cannot cross at all; the flames deny it utterly, and the duel is joined. You may dismiss the ring as a free action."
+     "text": "In the final duel Death slams his sickles into the earth and the world narrows to a ring of black-red flame — no audience, no escape, no interruption. Then the ring begins to close. As an action for 5 cursed energy, with Death's own move, you raise a 60-foot-radius ring of flame centered on yourself, 10 feet high, lasting 1 minute (no concentration required). At the start of each of your turns its radius shrinks by 10 feet, to a minimum of 15 feet. The flames do not block sight. When a creature other than you tries to cross the ring's edge, or the closing edge passes over it, it takes 4d10 fire damage and is pushed to the nearest unoccupied space inside the ring, and its movement ends. Your marked target cannot cross at all; the flames deny it utterly, and the duel is joined. You may dismiss the ring as a free action."
     }
    ],
-   "maximum": null,
+   "maximum": {
+    "level": 14,
+    "name": "The Reaping",
+    "cost_line": "Action, 8 CE",
+    "kind": "maximum",
+    "text": "Your sickles join into the greatsickle and sweep a 60-ft. cone in front of you. Each creature of your choice in it makes a Dexterity save: 8d10 slashing on a failure, half on a success. A creature frightened of you that fails is knocked prone."
+   },
    "domain": {
     "level": 18,
     "name": "The Last Whistle",
