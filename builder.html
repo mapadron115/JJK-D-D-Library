@@ -1276,7 +1276,7 @@ function ceMax(){
   return base;
 }
 function isHR(){ return clsAt(1)==='Heavenly Restriction'; }
-/* ── Heavenly Restriction variant packages (Creeps & Curses) ──
+/* ── Heavenly Restriction variant packages (Creeps and Curses) ──
    'pure-body' is the legacy Toji path: every existing isHR() behavior is
    preserved exactly when it (or no variant) is selected. All other variants
    key off hrV() so Pure Body paths stay untouched. */
@@ -1350,7 +1350,7 @@ function hrFlatHP(){
   if(v==='evo'){ var E=o['evo']||{}; if(E.weakCon) n+=(L<8?-1:1)*E.weakCon*L; /* Weak Constitution → Strongest Constitution at 8th */ }
   return n;
 }
-/* ── Special Traits (Creeps & Curses): Dormant 1\u20135, Stirring 6\u201313, Awakened 14+ ── */
+/* ── Special Traits (Creeps and Curses): Dormant 1\u20135, Stirring 6\u201313, Awakened 14+ ── */
 var SPECIAL_TRAITS = {
   'perfect-form':{ name:'Perfect Form', tag:'The perfect body for jujutsu. High-power games only \u2014 requires GM approval. Not available to Cursed Corpses.',
     stages:{
@@ -1395,7 +1395,7 @@ var SPECIAL_TRAITS = {
                'Infinity Optimization: if you have RCT, once per month during a long rest make a DC 20 Arcana check to gain 1 success toward optimizing Infinity. At 12 successes, you no longer spend reactions or CE to nullify attacks with Infinity.'] } }
 };
 var TRAIT_ORDER = ['perfect-form','cursed-lover','living-prison','six-eyes'];
-/* ── Special Grade Boons (Creeps & Curses §1.2) ──
+/* ── Special Grade Boons (Creeps and Curses §1.2) ──
    Level 20, GM-granted rewards for battling Special Grades. */
 var BOONS = {
   'ultimate-trait':{ name:'Ultimate Cursed Energy Trait', prereq:'Level 20, Cursed Energy Trait Mastery',
@@ -1503,7 +1503,7 @@ function abilityCeilingAt(ability, level){
   /* Juggernaut Unstoppable (20th): STR/CON maximum 24 (V6 3.1) */
   if((a==='STR'||a==='CON') && classLevelCount('Juggernaut', level) >= 20)
     base = Math.max(base, 24);
-  /* Special Trait raised maxima (Creeps & Curses) — additive to the character's ceiling */
+  /* Special Trait raised maxima (Creeps and Curses) — additive to the character's ceiling */
   var t = char.specialTrait, s = traitStageAt(level);
   if(t==='perfect-form' && (a==='STR'||a==='DEX'||a==='CON')){
     if(s==='awakened') base += 8;
@@ -2740,7 +2740,7 @@ function techniquelessSheetGrantsHTML(){
 /* ── Heavenly Restriction variant picker (Step 3) ── */
 function hrVariantPickerHTML(){
   var v=char.hrVariant||'pure-body';
-  var html='<h3>Restriction package</h3><p class="small">Creeps &amp; Curses variants. <b>Pure Body</b> is the classic Toji path and the default \u2014 selecting it keeps every existing behavior unchanged. Packages replace one another: a creature can only ever hold one Heavenly Pact.</p>';
+  var html='<h3>Restriction package</h3><p class="small">Creeps and Curses variants. <b>Pure Body</b> is the classic Toji path and the default \u2014 selecting it keeps every existing behavior unchanged. Packages replace one another: a creature can only ever hold one Heavenly Pact.</p>';
   html+='<div class="opt-grid">'+HR_VARIANT_ORDER.map(function(k){
     var d=HR_VARIANTS[k];
     var gated=k==='evo'&&!(char.ancestry==='cursed-spirit'&&char.heritage==='womb');
@@ -4398,7 +4398,7 @@ function stepDetails(body){
     '<input id="ceBonus" type="number" min="0" max="999" value="'+(parseInt(char.ceBonus,10)||0)+'"></div>';
   /* Special Grade Boons (C&C) — level 20, GM-granted */
   if(char.level>=20){
-    html+='<h3>Special Grade Boons <span class="small">(Creeps &amp; Curses — GM-granted, level 20)</span></h3>'+
+    html+='<h3>Special Grade Boons <span class="small">(Creeps and Curses — GM-granted, level 20)</span></h3>'+
       '<p class="small">Rewards for sorcerers capable of battling Special Grades. Your GM chooses which boons you receive.</p><div class="opt-grid">';
     BOON_ORDER.forEach(function(k){
       var b=BOONS[k], sel=hasBoon(k);
