@@ -27,7 +27,7 @@ var N_TOOLS = LIBS.length - N_TECH_LIBS;
 var BEASTS = (typeof window !== 'undefined' && Array.isArray(window.BESTIARY))
   ? window.BESTIARY.slice() : [];
 
-var TIER_ORDER = { 'I': 0, 'II': 1, 'III': 2, 'IV': 3, 'V': 4 };
+var TIER_ORDER = { 'I': 0, 'II': 1, 'III': 2, 'IV': 3, 'V': 4, 'X': 5 };
 var DETAIL_LABEL = { full: 'FULL PROGRESSION', summary: 'DOSSIER SUMMARY', bespoke: 'BESPOKE RECORD' };
 
 /* Edition-aware dossier base: dossiers/ lives beside assets/ at the site root.
