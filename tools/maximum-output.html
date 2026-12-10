@@ -66,7 +66,7 @@
     </div>
     <div class="grid3">
       <div class="field" id="baseWrap"><span><label for="base" id="baseLabel">Printed base CE cost</label></span><input type="number" id="base" min="0" value="4" inputmode="numeric"></div>
-      <div class="field"><span><label for="addon">Optional / add-on CE (extra dice, targets&hellip;)</label></span><input type="number" id="addon" min="0" value="3" inputmode="numeric"></div>
+      <div class="field"><span><label for="addon">Optional / add-on CE (extra dice, targets&hellip;)</label></span><input type="number" id="addon" min="0" value="0" inputmode="numeric"></div>
       <div class="field"><span><label for="reduction">Your cost reduction (CE)</label></span><input type="number" id="reduction" min="0" value="0" inputmode="numeric"></div>
     </div>
     <p class="note">&ldquo;Optional overcharge, extra targets, or other add-on CE is paid once and is <b>not</b> doubled.&rdquo; &ldquo;Cost reduction applies to the base activation only, not the surcharge.&rdquo;</p>
@@ -190,7 +190,7 @@
       var n = Math.max(0, Math.floor(i.dice || 0)), s = i.die, flat = i.flat || 0, opt = Math.max(0, Math.floor(i.optDice || 0));
       var add = Math.ceil(n / 2);
       r.added = add;
-      if (n === 0) { r.blocked.push('Power needs original damage dice: the technique prints none.'); }
+      if (n === 0) { r.silent.push('The technique prints no damage dice, so Power has nothing to add. The rule doesn&rsquo;t say whether Power may be picked for such a technique.'); }
       var before = (n + opt) * avgDie(s) + flat, after = (n + opt + add) * avgDie(s) + flat;
       r.avgBefore = before; r.avgAfter = after;
       r.mode.push('Power: half of ' + n + 'd' + s + ' = ' + fmt(n / 2) + ', rounded up = <b>+' + add + 'd' + s + '</b>.');
