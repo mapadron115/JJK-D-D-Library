@@ -44,7 +44,7 @@
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow">GM Tool · Deterministic Clashes · REL003 · V6 §7.7</p>
+    <p class="eyebrow">GM Tool · Deterministic Clashes</p>
     <h1>Clash Resolver</h1>
     <p class="lede">Two kinds of clash, one page. Domain clashes are decided by refinement points — deterministic, no countdown. The weapon-clash reaction answers a single attack with a melee weapon damage roll. Pick the clash you're resolving.</p>
   </section>
@@ -105,7 +105,7 @@
 
   <details class="ref">
     <summary>Superseded V6 table (reference only)</summary>
-    <p class="note">This is V6 §7.3's <strong>original</strong> clash table. It is <strong>superseded</strong> by the Ritual Archive deterministic-clash ruling (REL003): clashes no longer use a round countdown or a clash roll — a lead of 100+ points collapses the weaker Domain immediately.</p>
+    <p class="note">This is V6 §7.3's <strong>original</strong> clash table. It is <strong>superseded</strong> by the Ritual Archive deterministic-clash ruling: clashes no longer use a round countdown or a clash roll — a lead of 100+ points collapses the weaker Domain immediately.</p>
     <table>
       <thead><tr><th>Refinement lead</th><th>Rounds until the weaker Domain collapses</th></tr></thead>
       <tbody>
@@ -241,7 +241,7 @@
     var pairs = [[0, 1]];
     if (fighters.length === 3) pairs.push([0, 2], [1, 2]);
 
-    var out = '<div class="big">Clash results</div><div class="sub">Deterministic clash (REL003) — refinement points decide every pair.</div>';
+    var out = '<div class="big">Clash results</div><div class="sub">Deterministic clash — refinement points decide every pair.</div>';
     pairs.forEach(function (p) { out += pairVerdict(fighters[p[0]], fighters[p[1]]); });
 
     var el = document.getElementById('output');
