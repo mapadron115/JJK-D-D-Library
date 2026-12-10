@@ -197,7 +197,10 @@ function matchesBeast(b, st) {
 var GRADE_TIER_FALLBACK = {
   'Special Grade': 'IV', 'Calamity': 'V',
   'Grade 1': 'III', 'Grade 2': 'II', 'Grade 3': 'I', 'Grade 4': 'I',
-  'Rank S': 'IV', 'Rank A': 'III', 'Rank B': 'II'
+  'Rank S': 'IV', 'Rank A': 'III', 'Rank B': 'II',
+  /* Cursed tools carry tool-scale labels ("Tool Grade 1" ...): same numerals. */
+  'Tool Special Grade': 'IV', 'Tool Grade 1': 'III', 'Tool Grade 2': 'II',
+  'Tool Grade 3': 'I', 'Tool Grade 4': 'I'
 };
 function tierNumeral(e) {
   var m = /Tier ([IVX]+)/.exec((e && e.tier) || '');
