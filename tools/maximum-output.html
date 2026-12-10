@@ -1,291 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maximum Output Calculator — Ritual Archive Tools</title>
 <link rel="stylesheet" href="../assets/tools.css">
+<style>
+  .out h4{margin:1rem 0 .3rem;font-family:var(--serif);font-weight:400;color:var(--ink);font-size:1.1rem}
+  .out .big.bad{color:var(--red-deep)}
+  .out ul li{margin:.2rem 0}
+  .out .silent{color:var(--ink3);font-style:italic}
+  .mode-box{border:1px dashed var(--line2);border-radius:4px;padding:10px 14px;margin:8px 0 4px}
+  .mode-box[hidden]{display:none}
+  .rule-quote{border-left:3px solid var(--gold);padding:.2rem 0 .2rem .8rem;margin:.6rem 0;color:var(--ink2)}
+</style>
 </head>
 <body>
 
-<header class="topbar">
-  <nav class="nav">
-    <a class="brand" href="index.html"><span class="brand-mark">&#21610;</span> Ritual Archive <span class="doc-tag">Tools</span></a>
-    <div class="navlinks">
-      <a href="../rules.html">Rules</a>
-      <a href="../builder.html">Builder</a>
-      <a href="../codex.html">Codex</a>
-      
-      <a href="index.html" class="is-current">Tools</a>
-    </div>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">&#9776;</button>
-  </nav>
-</header>
+<header class="topbar"><div class="nav"><a class="brand" href="../index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a><nav class="navlinks"><a href="../rules.html">Field Guide</a><a href="../builder.html">Character Builder</a><a href="../codex.html">Codex</a><a href="index.html" class="is-current">Tools</a></nav><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#x2630;</button><span class="doc-tag">GM &amp; table tools</span></div></header>
 
 <main class="wrap">
-
-  <div class="legacy-notice" role="note" style="margin:0 0 1.25rem;padding:.85rem 1rem;border:2px solid #b5452f;border-radius:8px;background:#fbeee9;color:#3a1d14;font-size:.95rem;line-height:1.5"><strong>Older rule.</strong> This calculator uses the superseded V6 Maximum Output rule (Cursed Energy score 20, a half-cost surcharge, an attack-bonus option). The current rule is in the Field Guide, <a href="../rules.html#blackflash">Section VI, Black Flash &amp; Output</a>: surcharge equal to the base cost (minimum 2), four modes. Use this page only as a record of the old rule until it is rebuilt.</div><section class="hero">
-    <p class="eyebrow">Tools &middot; Technique Math</p>
+  <section class="hero">
+    <p class="eyebrow">Field Tool · Technique Math</p>
     <h1>Maximum Output Calculator</h1>
-    <p class="lede">Spend more of yourself than your technique was ever meant to hold — and choose exactly how the excess takes shape.</p>
+    <p class="lede">Force one ordinary technique above its safe operating level and overcharge one dimension of it. Built on the <a href="../rules.html#blackflash">Field Guide, Section VI, Black Flash &amp; Output</a>: a surcharge equal to the base cost (minimum 2 CE) and one of four modes.</p>
   </section>
 
-  <!-- STEP 1 — prerequisite gate -->
-  <section class="panel" id="prereq-panel">
-    <h3>Step 1 &mdash; Prerequisite</h3>
-    <p class="note">Rule: <b>&ldquo;After reaching 20 Cursed Energy score, you have learned to use Maximum Output.&rdquo;</b></p>
-    <div class="field">
-      <span><label for="ce-score">Your Cursed Energy score</label></span>
-      <input type="number" id="ce-score" min="1" max="40" value="20" inputmode="numeric">
+  <!-- 1. Can you use it? -->
+  <section class="panel">
+    <h3>1 &mdash; Can you use Maximum Output?</h3>
+    <p class="rule-quote">&ldquo;<b>Prerequisite:</b> CE ability score of 20, and a feature or breakthrough unlocking Maximum Output; normally level 11+.&rdquo;</p>
+    <div class="grid3">
+      <div class="field"><span><label for="ceScore">CE ability score</label></span><input type="number" id="ceScore" min="1" max="40" value="20" inputmode="numeric"></div>
+      <div class="field"><span><label for="level">Character level</label></span><input type="number" id="level" min="1" max="20" value="11" inputmode="numeric"></div>
+      <div class="field"><span><label for="curCE">Current CE (optional)</label></span><input type="number" id="curCE" min="0" placeholder="leave blank to skip" inputmode="numeric"></div>
     </div>
-    <div class="btn-row">
-      <button class="btn btn-gold" id="gate-btn" type="button">Check Eligibility</button>
-    </div>
-    <div class="out" id="gate-out" hidden>
-      <div class="big" id="gate-msg"></div>
-      <p class="sub" id="gate-sub"></p>
-    </div>
+    <label class="check"><input type="checkbox" id="unlocked" checked> A feature or breakthrough unlocks Maximum Output for me</label>
+    <label class="check"><input type="checkbox" id="burnout"> I am in Technique Burnout</label>
   </section>
 
-  <!-- calculator (revealed after gate) -->
-  <div id="calc" hidden>
+  <!-- 2. The technique -->
+  <section class="panel">
+    <h3>2 &mdash; The technique</h3>
+    <div class="field"><span><label for="kind">What are you overcharging?</label></span>
+      <select id="kind">
+        <option value="ok">An ordinary technique (eligible)</option>
+        <option value="Domain Expansion">Domain Expansion</option>
+        <option value="RCT">Reverse Cursed Technique (RCT)</option>
+        <option value="an anti-domain technique">An anti-domain technique</option>
+        <option value="a Binding Vow">A Binding Vow</option>
+        <option value="a named Maximum Technique">A named Maximum Technique</option>
+        <option value="Black Flash">Black Flash</option>
+        <option value="a manifestation's stat block">A manifestation's stat block (a shikigami, summon, or construct)</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="chanted"> This activation is chanted</label>
+    <label class="check"><input type="checkbox" id="already"> This activation already has a Maximum Output</label>
 
-    <section class="panel">
-      <h3>Cursed Energy Cost</h3>
+    <div class="field"><span><label for="costType">Cost type</label></span>
+      <select id="costType">
+        <option value="fixed">Fixed base CE cost</option>
+        <option value="variable">Variable cost (X)</option>
+        <option value="free">Normally free (0 CE)</option>
+      </select>
+    </div>
+    <div class="grid3">
+      <div class="field" id="baseWrap"><span><label for="base" id="baseLabel">Printed base CE cost</label></span><input type="number" id="base" min="0" value="4" inputmode="numeric"></div>
+      <div class="field"><span><label for="addon">Optional / add-on CE (extra dice, targets&hellip;)</label></span><input type="number" id="addon" min="0" value="3" inputmode="numeric"></div>
+      <div class="field"><span><label for="reduction">Your cost reduction (CE)</label></span><input type="number" id="reduction" min="0" value="0" inputmode="numeric"></div>
+    </div>
+    <p class="note">&ldquo;Optional overcharge, extra targets, or other add-on CE is paid once and is <b>not</b> doubled.&rdquo; &ldquo;Cost reduction applies to the base activation only, not the surcharge.&rdquo;</p>
+  </section>
+
+  <!-- 3. Mode -->
+  <section class="panel">
+    <h3>3 &mdash; Choose one mode</h3>
+    <label class="check"><input type="radio" name="mode" value="power" checked> <b>Power</b> &mdash; add half the original damage dice</label>
+    <div class="mode-box" id="box-power">
+      <div class="grid3">
+        <div class="field"><span><label for="dice">Original printed dice (count)</label></span><input type="number" id="dice" min="0" value="4" inputmode="numeric"></div>
+        <div class="field"><span><label for="die">Die size</label></span>
+          <select id="die"><option>4</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div class="field"><span><label for="flat">Flat damage (optional)</label></span><input type="number" id="flat" value="0" inputmode="numeric"></div>
+      </div>
+      <div class="field"><span><label for="optDice">Dice bought with optional CE (not copied)</label></span><input type="number" id="optDice" min="0" value="0" inputmode="numeric"></div>
+    </div>
+
+    <label class="check"><input type="radio" name="mode" value="reach"> <b>Reach</b> &mdash; one measurement +50%</label>
+    <div class="mode-box" id="box-reach" hidden>
       <div class="grid2">
-        <div class="field">
-          <span><label for="base-cost">Technique CE cost (before any reductions)</label></span>
-          <input type="number" id="base-cost" min="1" value="5" inputmode="numeric">
-        </div>
-        <div class="field">
-          <span><label class="check"><input type="checkbox" id="shiki-toggle"> Shikigami summoning technique</label></span>
-          <p class="note" style="margin-top:6px">If using Maximum Output on a shikigami summoning technique (minimum 3 CE before any reductions), you instead choose one of the shikigami benefits below.</p>
-        </div>
+        <div class="field"><span><label for="measure">Measurement (choose one)</label></span>
+          <select id="measure"><option>Range</option><option>Radius</option><option>Cone length</option><option>Line length</option><option value="touch">Touch range</option></select></div>
+        <div class="field"><span><label for="feet">Original value (ft)</label></span><input type="number" id="feet" min="0" value="30" inputmode="numeric"></div>
       </div>
-      <p class="note" id="min-note"></p>
-    </section>
-
-    <!-- standard amplifications -->
-    <section class="panel" id="standard-panel">
-      <h3>Step 2 &mdash; Choose One Amplification</h3>
-      <p class="note">Mechanic: <b>&ldquo;When spending the most possible CE (minimum 5 before any reductions), you can spend half the cursed energy cost an additional time to amplify&rdquo;</b> — pick <b>one</b> benefit (rounded up):</p>
-
-      <div class="field">
-        <span><label class="check"><input type="radio" name="benefit" value="range" checked> 1. Range — +half the original range, rounded up to the highest 5</label></span>
-        <div class="grid2" id="range-inputs">
-          <div class="field"><span><label for="range-ft">Original range (ft)</label></span><input type="number" id="range-ft" min="0" value="10" inputmode="numeric"></div>
-          <div class="field"><span><label class="check"><input type="checkbox" id="touch-box"> Touch-based technique (Range amplification unavailable)</label></span></div>
-        </div>
-      </div>
-
-      <div class="field">
-        <span><label class="check"><input type="radio" name="benefit" value="damage"> 2. Damage — one damage roll&rsquo;s dice increased by half its original dice</label></span>
-        <div class="grid2" id="damage-inputs">
-          <div class="field"><span><label for="dmg-count">Damage dice count</label></span><input type="number" id="dmg-count" min="1" value="10" inputmode="numeric"></div>
-          <div class="field"><span><label for="dmg-size">Die size (e.g. 10 for d10)</label></span><input type="number" id="dmg-size" min="2" value="10" inputmode="numeric"></div>
-        </div>
-      </div>
-
-      <div class="field">
-        <span><label class="check"><input type="radio" name="benefit" value="atkdc"> 3. Attack bonus <em>or</em> save DC</label></span>
-        <div class="grid2" id="atkdc-inputs">
-          <div class="field">
-            <span>Amplify:</span>
-            <label class="check"><input type="radio" name="atkdc-mode" value="atk" checked> Attack bonus (+half original, rounded up)</label>
-            <label class="check"><input type="radio" name="atkdc-mode" value="dc"> Save DCs (+half your proficiency bonus, rounded up)</label>
-          </div>
-          <div class="field"><span><label for="atk-val">Current attack bonus</label></span><input type="number" id="atk-val" value="7" inputmode="numeric"></div>
-          <div class="field"><span><label for="pb-val">Proficiency bonus</label></span><input type="number" id="pb-val" min="2" max="9" value="4" inputmode="numeric"></div>
-        </div>
-      </div>
-
-      <div class="field">
-        <span><label class="check"><input type="radio" name="benefit" value="duration"> 4. Duration — +half the original duration</label></span>
-        <div class="grid2" id="duration-inputs">
-          <div class="field"><span><label for="dur-val">Duration value</label></span><input type="number" id="dur-val" min="1" value="1" inputmode="numeric"></div>
-          <div class="field"><span><label for="dur-unit">Unit</label></span>
-            <select id="dur-unit"><option value="rounds">Rounds</option><option value="minutes">Minutes</option></select>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <span><label class="check"><input type="radio" name="benefit" value="other"> 5. Another value of your technique — GM ruling</label></span>
-        <div class="field" id="gm-inputs">
-          <span><label for="gm-text">GM ruling — describe the amplified value</label></span>
-          <textarea id="gm-text" placeholder="e.g. Number of targets affected: doubled from 2 to 4."></textarea>
-          <p class="note">This field is never auto-computed. Record what the GM allows here.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- shikigami amplifications -->
-    <section class="panel" id="shiki-panel" hidden>
-      <h3>Step 2 &mdash; Shikigami Amplification</h3>
-      <p class="note">Rule: <b>&ldquo;If using Maximum Output on a shikigami summoning technique (minimum 3 before any reductions), you instead choose one of the following:&rdquo;</b></p>
-      <div class="field">
-        <span><label class="check"><input type="radio" name="shiki" value="a" checked> Size category +1, and the shikigami deals an additional damage die in necrotic on a hit</label></span>
-      </div>
-      <div class="field">
-        <span><label class="check"><input type="radio" name="shiki" value="b"> Shikigami&rsquo;s HP +half original</label></span>
-        <div class="field" id="shiki-hp-inputs"><span><label for="shiki-hp">Shikigami&rsquo;s original HP</label></span><input type="number" id="shiki-hp" min="1" value="30" inputmode="numeric"></div>
-      </div>
-      <div class="field">
-        <span><label class="check"><input type="radio" name="shiki" value="c"> Shikigami&rsquo;s attack bonus +half your proficiency bonus (rounded up)</label></span>
-        <div class="field" id="shiki-pb-inputs"><span><label for="shiki-pb">Your proficiency bonus</label></span><input type="number" id="shiki-pb" min="2" max="9" value="4" inputmode="numeric"></div>
-      </div>
-    </section>
-
-    <div class="btn-row">
-      <button class="btn btn-gold" id="calc-btn" type="button">Calculate Maximum Output</button>
     </div>
 
-    <section class="out" id="result-out" hidden>
-      <div class="big" id="result-total"></div>
-      <ul id="result-lines"></ul>
-      <p class="sub" id="result-note"></p>
-    </section>
+    <label class="check"><input type="radio" name="mode" value="duration"> <b>Duration</b> &mdash; a non-instant duration +50%</label>
+    <div class="mode-box" id="box-duration" hidden>
+      <div class="grid2">
+        <div class="field"><span><label for="dur">Original duration</label></span><input type="number" id="dur" min="0" value="1" inputmode="decimal"></div>
+        <div class="field"><span><label for="unit">Unit</label></span>
+          <select id="unit"><option value="instant">Instantaneous</option><option>rounds</option><option selected>minutes</option><option>hours</option></select></div>
+      </div>
+    </div>
 
-  </div><!-- /#calc -->
+    <label class="check"><input type="radio" name="mode" value="pressure"> <b>Pressure</b> &mdash; +2 to the attack roll <em>or</em> +1 to the save DC</label>
+    <div class="mode-box" id="box-pressure" hidden>
+      <div class="grid2">
+        <div class="field"><span><label for="pick">Choose one</label></span>
+          <select id="pick"><option value="atk">+2 to its attack roll</option><option value="dc">+1 to its save DC</option></select></div>
+        <div class="field"><span><label for="pval">Current attack bonus or save DC (optional)</label></span><input type="number" id="pval" placeholder="leave blank to skip" inputmode="numeric"></div>
+      </div>
+    </div>
+  </section>
 
-  <p class="src">Source: V6 &sect;7.5 Maximum Output. Rounding: all &ldquo;rounded up&rdquo; per the section header. Touch-based techniques cannot amplify Range. The fifth amplification is a GM ruling, never computed by this tool.</p>
+  <section class="out" id="out" aria-live="polite">
+    <div class="sub">Total CE for this activation</div>
+    <div class="big" id="total"></div>
+    <div id="detail"></div>
+  </section>
 
+  <details class="ref">
+    <summary>The rule, as printed (Field Guide &sect;VI)</summary>
+    <ul>
+      <li><b>Activation:</b> as a bonus action, declare one eligible technique you will activate before the end of the current turn and pay its Output surcharge, then pay and activate the technique normally afterward. If you do not activate it before the turn ends, the surcharge is lost.</li>
+      <li><b>Surcharge:</b> an amount equal to the technique's printed fixed base CE cost (minimum 2 CE). A variable-cost technique uses the chosen X as its surcharge. Optional overcharge, extra targets, or other add-on CE is paid once and is not doubled. A normally free technique has a 2 CE surcharge. Cost reduction applies to the base activation only, not the surcharge.</li>
+      <li><b>Power:</b> add damage dice equal to half the technique's original damage dice, rounded up, same die size. Counts as the attack's one damage amplifier; does not copy flat damage or riders.</li>
+      <li><b>Reach:</b> increase range, radius, cone length, or line length by 50%, rounded up to the nearest 5 feet. Choose one measurement. Does not change touch range or increase every dimension independently.</li>
+      <li><b>Duration:</b> increase a non-instant duration by 50%. Focus remains required; does not extend a condition beyond hard-control limits.</li>
+      <li><b>Pressure:</b> +2 to its attack roll or +1 to its save DC. Choose one. Never imposes disadvantage as well.</li>
+      <li><b>Exclusions:</b> Maximum Output cannot enhance Domain Expansion, RCT, anti-domain techniques, Binding Vows, a named Maximum Technique, Black Flash, or a manifestation's stat block unless a specific feature says otherwise. It cannot combine with Chanting or another Maximum Output on the same activation.</li>
+      <li><b>Burnout</b> (<a href="../rules.html#domains">Section IV</a>): during Technique Burnout you cannot activate Maximum Output.</li>
+    </ul>
+  </details>
+
+  <p class="src">Source: Ritual Archive Field Guide &sect;VI, Maximum Output (replaces the V6 &sect;7.5 rule this page used before: half-cost surcharge, minimum 5 CE, attack bonus +half, shikigami options and a GM-ruled fifth benefit). Averages use (die size + 1) &divide; 2 per die. Where the rule is silent, this page says so instead of guessing.</p>
 </main>
 
 <script>
 (function(){
-  var gateBtn = document.getElementById('gate-btn'),
-      gateOut = document.getElementById('gate-out'),
-      gateMsg = document.getElementById('gate-msg'),
-      gateSub = document.getElementById('gate-sub'),
-      calc = document.getElementById('calc');
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function avgDie(s){ return (s + 1) / 2; }
+  function fmt(n){ return (Math.round(n * 100) / 100).toString(); }
 
-  gateBtn.addEventListener('click', function(){
-    var score = parseInt(document.getElementById('ce-score').value, 10);
-    gateOut.hidden = false;
-    if (isNaN(score) || score < 20) {
-      gateMsg.textContent = '\u274C Maximum Output unavailable';
-      gateSub.textContent = 'Your Cursed Energy score is ' + (isNaN(score) ? '\u2014' : score) + '. Maximum Output requires a Cursed Energy score of 20 or higher. The calculator stays locked until you reach it.';
-      calc.hidden = true;
+  // Pure rule engine: no DOM. Exposed as window.MaxOutput for testing.
+  function compute(i){
+    var r = { blocked: [], warn: [], silent: [], lines: [], mode: [] };
+    // Prerequisite
+    if (i.ceScore === null || i.ceScore < 20) r.blocked.push('CE ability score ' + (i.ceScore === null ? '(blank)' : i.ceScore) + ' is below the required 20.');
+    if (!i.unlocked) r.blocked.push('No feature or breakthrough unlocks Maximum Output for you yet.');
+    if (i.burnout) r.blocked.push('Technique Burnout: you cannot activate Maximum Output during Burnout.');
+    if (i.level !== null && i.level < 11) r.warn.push('Level ' + i.level + ': the rule says Maximum Output is &ldquo;normally level 11+&rdquo;. It is not a hard gate; it depends on the feature or breakthrough that unlocks it.');
+    // Exclusions
+    if (i.kind !== 'ok') r.blocked.push('Maximum Output cannot enhance ' + i.kind + ' unless a specific feature says otherwise.');
+    if (i.chanted) r.blocked.push('Maximum Output cannot combine with Chanting on the same activation.');
+    if (i.already) r.blocked.push('Maximum Output cannot combine with another Maximum Output on the same activation.');
+
+    // Cost
+    var base = i.costType === 'free' ? 0 : Math.max(0, i.base || 0);
+    var addon = Math.max(0, i.addon || 0);
+    var red = Math.max(0, i.reduction || 0);
+    var sur;
+    if (i.costType === 'free') {
+      sur = 2;
+      r.lines.push('Surcharge: <b>2 CE</b> (&ldquo;A normally free technique has a 2 CE surcharge.&rdquo;)');
+    } else if (i.costType === 'variable') {
+      sur = base;
+      r.lines.push('Surcharge: <b>' + sur + ' CE</b> (&ldquo;A variable-cost technique uses the chosen X as its surcharge&rdquo;; X = ' + base + ').');
+      if (base < 2) r.silent.push('X = ' + base + ': the rule gives a 2 CE minimum for a fixed base cost but does not say whether it applies to X. If it does, the surcharge is 2 CE.');
     } else {
-      gateMsg.textContent = '\u2705 Maximum Output unlocked';
-      gateSub.textContent = 'Cursed Energy score ' + score + ' — you have learned to use Maximum Output. The calculator is ready below.';
-      calc.hidden = false;
+      sur = Math.max(2, base);
+      r.lines.push('Surcharge: <b>' + sur + ' CE</b> (equal to the printed base cost ' + base + (base < 2 ? ', raised to the minimum of 2 CE' : '') + ').');
     }
-  });
+    var normal = base + addon;
+    var normalPaid = Math.max(0, normal - red);
+    r.lines.push('Technique, paid normally afterward: ' + base + ' base + ' + addon + ' add-on = ' + (red ? normal + ' CE &minus; ' + red + ' reduction = ' : '') + '<b>' + normalPaid + ' CE</b>. Add-on CE is paid once and not doubled.');
+    if (red) r.silent.push('The rule says a cost reduction applies &ldquo;to the base activation only, not the surcharge&rdquo;. Whether a given reduction also reaches add-on CE is up to that reduction\'s own text; this page takes it off the whole normal activation and never off the surcharge.');
+    r.surcharge = sur; r.techniqueCost = normalPaid; r.total = sur + normalPaid;
+    r.lines.push('Total: ' + sur + ' surcharge + ' + normalPaid + ' technique = <b>' + r.total + ' CE</b>.');
+    r.lines.push('Order: bonus action &rarr; declare the technique and pay the surcharge &rarr; pay and activate the technique before the turn ends, or the surcharge is lost.');
+    if (i.curCE !== null) {
+      if (i.curCE < sur) r.warn.push('Current CE ' + i.curCE + ' cannot pay the ' + sur + ' CE surcharge.');
+      else if (i.curCE < r.total) r.warn.push('Current CE ' + i.curCE + ' pays the surcharge but not the technique (' + r.total + ' CE in all). If you cannot activate it before the turn ends, the ' + sur + ' CE surcharge is lost.');
+      else r.lines.push('After paying: ' + i.curCE + ' &minus; ' + r.total + ' = ' + (i.curCE - r.total) + ' CE left.');
+    }
 
-  var shikiToggle = document.getElementById('shiki-toggle'),
-      standardPanel = document.getElementById('standard-panel'),
-      shikiPanel = document.getElementById('shiki-panel'),
-      minNote = document.getElementById('min-note'),
-      baseCostEl = document.getElementById('base-cost'),
-      touchBox = document.getElementById('touch-box'),
-      rangeRadio = document.querySelector('input[name="benefit"][value="range"]'),
-      rangeFt = document.getElementById('range-ft');
-
-  function refreshMode(){
-    var shiki = shikiToggle.checked;
-    standardPanel.hidden = shiki;
-    shikiPanel.hidden = !shiki;
-    var min = shiki ? 3 : 5;
-    minNote.innerHTML = 'Minimum CE before any reductions: <b>' + min + '</b>. Additional CE cost is always half the base cost, rounded up.';
+    // Mode
+    if (i.mode === 'power') {
+      var n = Math.max(0, Math.floor(i.dice || 0)), s = i.die, flat = i.flat || 0, opt = Math.max(0, Math.floor(i.optDice || 0));
+      var add = Math.ceil(n / 2);
+      r.added = add;
+      if (n === 0) { r.blocked.push('Power needs original damage dice: the technique prints none.'); }
+      var before = (n + opt) * avgDie(s) + flat, after = (n + opt + add) * avgDie(s) + flat;
+      r.avgBefore = before; r.avgAfter = after;
+      r.mode.push('Power: half of ' + n + 'd' + s + ' = ' + fmt(n / 2) + ', rounded up = <b>+' + add + 'd' + s + '</b>.');
+      r.mode.push('Damage: ' + (n + opt) + 'd' + s + (flat ? (flat > 0 ? ' + ' : ' &minus; ') + Math.abs(flat) : '') + ' &rarr; <b>' + (n + opt + add) + 'd' + s + (flat ? (flat > 0 ? ' + ' : ' &minus; ') + Math.abs(flat) : '') + '</b>.');
+      r.mode.push('Average: ' + fmt(before) + ' &rarr; <b>' + fmt(after) + '</b> (+' + fmt(add * avgDie(s)) + '; ' + avgDie(s) + ' per d' + s + ').');
+      if (opt) r.mode.push('The ' + opt + 'd' + s + ' bought with optional CE are not copied: &ldquo;Power adds half of the original printed dice; the optional dice are not copied.&rdquo;');
+      r.mode.push('Counts as the attack\'s one damage amplifier; flat damage' + (flat ? ' (' + flat + ')' : '') + ' and riders are not copied.');
+      r.silent.push('The Field Guide does not list what else counts as a &ldquo;damage amplifier&rdquo;; the GM decides what Power cannot stack with.');
+    } else if (i.mode === 'reach') {
+      var ft = Math.max(0, i.feet || 0);
+      if (i.measure === 'touch') { r.blocked.push('Reach does not change touch range.'); }
+      else {
+        var up = Math.ceil(ft * 1.5 / 5) * 5;
+        r.reachAfter = up;
+        r.mode.push(i.measure + ': ' + ft + ' ft &times; 1.5 = ' + fmt(ft * 1.5) + ' ft, rounded up to the nearest 5 feet = <b>' + up + ' ft</b>.');
+        r.mode.push('One measurement only: the other dimensions stay as printed.');
+        if (ft % 5 !== 0) {
+          var alt = ft + Math.ceil(ft * 0.5 / 5) * 5;
+          if (alt !== up) r.silent.push(ft + ' ft is not a multiple of 5. The rule does not say whether the total (' + up + ' ft) or the 50% increase (' + alt + ' ft) is rounded.');
+        }
+      }
+    } else if (i.mode === 'duration') {
+      if (i.unit === 'instant') { r.blocked.push('Duration needs a non-instant duration.'); }
+      else {
+        var d = Math.max(0, i.dur || 0);
+        r.durAfter = d * 1.5;
+        r.mode.push('Duration: ' + fmt(d) + ' ' + i.unit + ' &times; 1.5 = <b>' + fmt(d * 1.5) + ' ' + i.unit + '</b>.');
+        r.mode.push('Focus remains required, and no condition is extended beyond hard-control limits.');
+        if ((d * 1.5) % 1 !== 0) r.silent.push('The rule states no rounding for Duration; ' + fmt(d * 1.5) + ' ' + i.unit + ' is shown as is.');
+        r.silent.push('The Field Guide does not define &ldquo;hard-control limits&rdquo; in this section; ask the GM how long a condition may last.');
+      }
+    } else if (i.mode === 'pressure') {
+      var bonus = i.pick === 'atk' ? 2 : 1, what = i.pick === 'atk' ? 'attack roll' : 'save DC';
+      r.pressure = bonus;
+      r.mode.push('Pressure: <b>+' + bonus + '</b> to its ' + what + (i.pval !== null ? ': ' + (i.pick === 'atk' ? (i.pval >= 0 ? '+' : '') : '') + i.pval + ' &rarr; <b>' + (i.pick === 'atk' ? (i.pval + bonus >= 0 ? '+' : '') : '') + (i.pval + bonus) + '</b>' : '') + '.');
+      r.mode.push('Fixed, whatever your level or proficiency bonus. Never imposes disadvantage as well.');
+    }
+    return r;
   }
-  shikiToggle.addEventListener('change', refreshMode);
-  refreshMode();
+  window.MaxOutput = { compute: compute };
 
-  touchBox.addEventListener('change', function(){
-    rangeRadio.disabled = touchBox.checked;
-    rangeFt.disabled = touchBox.checked;
-    if (touchBox.checked && rangeRadio.checked) {
-      var dmg = document.querySelector('input[name="benefit"][value="damage"]');
-      dmg.checked = true;
+  var $ = function(id){ return document.getElementById(id); };
+  function read(){
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    return {
+      ceScore: num($('ceScore').value), level: num($('level').value), curCE: num($('curCE').value),
+      unlocked: $('unlocked').checked, burnout: $('burnout').checked,
+      kind: $('kind').value, chanted: $('chanted').checked, already: $('already').checked,
+      costType: $('costType').value, base: num($('base').value), addon: num($('addon').value), reduction: num($('reduction').value),
+      mode: mode, dice: num($('dice').value), die: parseInt($('die').value, 10), flat: num($('flat').value), optDice: num($('optDice').value),
+      measure: $('measure').value, feet: num($('feet').value),
+      dur: num($('dur').value), unit: $('unit').value,
+      pick: $('pick').value, pval: num($('pval').value)
+    };
+  }
+  function list(items, cls){ return '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
+  function render(){
+    var i = read();
+    $('baseWrap').hidden = i.costType === 'free';
+    $('baseLabel').textContent = i.costType === 'variable' ? 'Chosen X (CE)' : 'Printed base CE cost';
+    ['power','reach','duration','pressure'].forEach(function(m){ $('box-' + m).hidden = m !== i.mode; });
+    var r = compute(i), t = $('total'), h = '';
+    if (r.blocked.length) {
+      t.textContent = 'Not allowed';
+      t.className = 'big bad';
+      h += '<h4>Why not</h4>' + list(r.blocked);
+    } else {
+      t.textContent = r.total + ' CE';
+      t.className = 'big';
     }
-  });
-
-  function ceil(x){ return Math.ceil(x); }
-
-  document.getElementById('calc-btn').addEventListener('click', function(){
-    var base = parseInt(baseCostEl.value, 10);
-    var shiki = shikiToggle.checked;
-    var min = shiki ? 3 : 5;
-    var out = document.getElementById('result-out'),
-        total = document.getElementById('result-total'),
-        lines = document.getElementById('result-lines'),
-        note = document.getElementById('result-note');
-    lines.innerHTML = '';
-    out.hidden = false;
-
-    if (isNaN(base) || base < 1) {
-      total.textContent = 'Enter a valid CE cost first.';
-      note.textContent = '';
-      return;
-    }
-    if (base < min) {
-      total.textContent = 'Below the minimum: base cost ' + base + ' is under the ' + min + ' CE minimum before any reductions.';
-      note.textContent = 'Maximum Output cannot be applied to this technique.';
-      return;
-    }
-
-    var additional = ceil(base / 2);
-    var spent = base + additional;
-    total.textContent = 'Total CE spent: ' + spent + ' (' + base + ' base + ' + additional + ' Maximum Output)';
-
-    function li(t){
-      var e = document.createElement('li');
-      e.textContent = t;
-      lines.appendChild(e);
-    }
-
-    if (shiki) {
-      var smode = document.querySelector('input[name="shiki"]:checked').value;
-      if (smode === 'a') {
-        li('Amplification: size category +1; the shikigami deals an additional damage die in necrotic on a hit.');
-      } else if (smode === 'b') {
-        var hp = parseInt(document.getElementById('shiki-hp').value, 10) || 0;
-        li('Amplification: shikigami HP ' + hp + ' \u2192 ' + (hp + ceil(hp / 2)) + ' (+' + ceil(hp / 2) + ').');
-      } else {
-        var pb = parseInt(document.getElementById('shiki-pb').value, 10) || 0;
-        li('Amplification: shikigami attack bonus +' + ceil(pb / 2) + ' (half your proficiency bonus ' + pb + ', rounded up).');
-      }
-      note.textContent = 'Additional CE cost: ' + additional + ' (half of ' + base + ', rounded up). Shikigami mode replaces the five standard amplifications.';
-      return;
-    }
-
-    var benefit = document.querySelector('input[name="benefit"]:checked').value;
-    if (benefit === 'range') {
-      var r = parseInt(rangeFt.value, 10) || 0;
-      var add = ceil(r / 2 / 5) * 5; // round UP to the highest 5
-      li('Range: ' + r + ' ft \u2192 ' + (r + add) + ' ft (+' + add + ' ft, half rounded up to the highest 5).');
-    } else if (benefit === 'damage') {
-      var c = parseInt(document.getElementById('dmg-count').value, 10) || 0;
-      var s = parseInt(document.getElementById('dmg-size').value, 10) || 6;
-      li('Damage: add ' + ceil(c / 2) + 'd' + s + ' to one damage roll (half of ' + c + 'd' + s + ', rounded up).');
-    } else if (benefit === 'atkdc') {
-      var mode = document.querySelector('input[name="atkdc-mode"]:checked').value;
-      if (mode === 'atk') {
-        var a = parseInt(document.getElementById('atk-val').value, 10) || 0;
-        li('Attack bonus: +' + a + ' \u2192 +' + (a + ceil(a / 2)) + ' (+' + ceil(a / 2) + ', half rounded up).');
-      } else {
-        var p = parseInt(document.getElementById('pb-val').value, 10) || 0;
-        li('Save DCs: increase by ' + ceil(p / 2) + ' (half your proficiency bonus ' + p + ', rounded up).');
-      }
-    } else if (benefit === 'duration') {
-      var d = parseInt(document.getElementById('dur-val').value, 10) || 0;
-      var unit = document.getElementById('dur-unit').value;
-      if (unit === 'minutes') {
-        var rounds = ceil(d * 10 / 2); // half a minute = 5 rounds, rounded up
-        li('Duration: ' + d + ' minute' + (d === 1 ? '' : 's') + ' \u2192 ' + d + ' minute' + (d === 1 ? '' : 's') + ' + ' + rounds + ' rounds (+half, expressed in rounds).');
-      } else {
-        li('Duration: ' + d + ' rounds \u2192 ' + (d + ceil(d / 2)) + ' rounds (+' + ceil(d / 2) + ').');
-      }
-    } else if (benefit === 'other') {
-      var gm = document.getElementById('gm-text').value.trim();
-      li('GM ruling: ' + (gm ? gm : '(describe the amplified value in the field above)'));
-    }
-    note.textContent = 'Additional CE cost: ' + additional + ' (half of base cost ' + base + ', rounded up). Only one amplification applies per Maximum Output use.';
-  });
+    h += '<h4>Cost</h4>' + list(r.lines);
+    if (r.mode.length) h += '<h4>Mode</h4>' + list(r.mode);
+    if (r.warn.length) h += '<h4>Check</h4>' + list(r.warn);
+    if (r.silent.length) h += '<h4>The rule is silent</h4>' + list(r.silent, 'silent');
+    $('detail').innerHTML = h;
+  }
+  document.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', render); el.addEventListener('change', render); });
+  render();
 })();
 </script>
-<script>(function(){var t=document.querySelector('.topbar');var b=document.querySelector('.nav-toggle');if(!t||!b)return;function set(o){t.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';}b.addEventListener('click',function(){set(!t.classList.contains('nav-open'));});})();</script>
+<script>(function(){var t=document.querySelector('.topbar');var b=document.querySelector('.nav-toggle');if(!t||!b)return;function set(o){t.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'✕':'☰';}b.addEventListener('click',function(){set(!t.classList.contains('nav-open'));});})();</script>
 </body>
 </html>
