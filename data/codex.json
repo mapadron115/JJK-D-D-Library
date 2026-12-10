@@ -1042,7 +1042,7 @@
    "img": "c-fig-nero.jpg"
   },
   {
-   "id": "elizabeth-b-thory",
+   "id": "elizabeth-b-thory", "dossier": "fig-elizabeth-bathory.html",
    "module": "12",
    "figure": "Elizabeth Báthory",
    "title": "ELIZABETH BÁTHORY",
@@ -3397,7 +3397,7 @@
    "img": "c-fig-tesla-ror.jpg"
   },
   {
-   "id": "simo-h-yh",
+   "id": "simo-h-yh", "dossier": "fig-simo-hayha.html",
    "module": "40",
    "figure": "Simo Häyhä",
    "title": "SIMO HÄYHÄ",
@@ -3571,7 +3571,7 @@
    "img": "c-fig-raiden-ror.jpg"
   },
   {
-   "id": "okita-s-ji",
+   "id": "okita-s-ji", "dossier": "fig-okita-soji.html",
    "module": "42",
    "figure": "Okita Sōji",
    "title": "OKITA SŌJI",
@@ -4081,7 +4081,7 @@
    "img": "c-fig-el-dorado.jpg"
   },
   {
-   "id": "m-ui",
+   "id": "m-ui", "dossier": "fig-maui.html",
    "module": "54",
    "figure": "Māui",
    "title": "MĀUI",
@@ -4277,7 +4277,7 @@
    "img": "c-fig-tecumseh.jpg"
   },
   {
-   "id": "tr-ng-tr-c",
+   "id": "tr-ng-tr-c", "dossier": "fig-trung-trac.html",
    "module": "56",
    "figure": "Trưng Trắc",
    "title": "TRƯNG TRẮC",
@@ -5320,7 +5320,7 @@
    "img": "c-fig-gesar.jpg"
   },
   {
-   "id": "k-inich-janaab-pakal",
+   "id": "k-inich-janaab-pakal", "dossier": "fig-kinich-janaab-pakal.html",
    "module": "69",
    "figure": "K'inich Janaab Pakal",
    "title": "K'INICH JANAAB PAKAL",
@@ -5698,7 +5698,7 @@
    "img": "c-fig-cobra-norato.jpg"
   },
   {
-   "id": "hotu-matu-a",
+   "id": "hotu-matu-a", "dossier": "fig-hotu-matua.html",
    "module": "73",
    "figure": "Hotu Matu'a",
    "title": "HOTU MATU'A",
