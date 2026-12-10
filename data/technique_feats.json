@@ -3870,7 +3870,7 @@
    {
     "name": "Philosopher's Stone",
     "prereq": "Prerequisite: Must have Elemental Manipulation",
-    "text": "You have created a Philosopher’s Stone, a powerful alchemical artifact. It grants you two masterworks. Chrysopoeia: once per long rest, you may transmute up to 1 cubic foot of base metal into gold worth up to 100 gp. Panacea: you may crush a fragment of the Stone, which reforms at dawn, to end one poison, disease, or curse afflicting a creature you touch."
+    "text": "You have created a Philosopher’s Stone, a powerful alchemical artifact. It grants you two masterworks. Chrysopoeia: once per long rest, you may transmute up to 1 cubic foot of base metal into gold worth up to $10,000. Panacea: you may crush a fragment of the Stone, which reforms at dawn, to end one poison, disease, or curse afflicting a creature you touch."
    },
    {
     "name": "Soul Alchemy",
