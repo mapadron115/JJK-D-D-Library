@@ -43,17 +43,17 @@
   "ce": [
    {
     "name": "Bottomless Cursed Energy",
-    "prereq": "20+ Cursed Energy Score and a Breakthrough",
+    "prereq": "20+ Cursed Energy score and a Breakthrough",
     "text": "You have touched both the core of Cursed Energy and the hidden Cursed\nEnergy within you. Your Cursed Energy maximum increases by an amount\nequal to twice your level when you gain this feat. Whenever you gain\na level, your Cursed Energy maximum increases by 2 Cursed Energy."
    },
    {
     "name": "Immense Cursed Energy",
-    "prereq": "15+ Cursed Energy Score",
+    "prereq": "15+ Cursed Energy score",
     "text": "Your Cursed Energy has massive reserves, making you become a cursed\nenergy powerhouse. You gain the following benefits:\n● You gain a +1 to your Cursed Energy score (maximum of 20).\n● Your CE maximum increases by your Cursed Energy modifier."
    },
    {
     "name": "Malevolent Cursed Energy",
-    "prereq": "Cursed Energy Score 20+",
+    "prereq": "20+ Cursed Energy score",
     "text": "Your soul is rotten, and your cursed energy shows that. As an action,\nyou release your cursed energy and creatures within 100 ft must make\na Wisdom saving throw against your cursed energy DC. On a success,\nthey can feel your cruelty but are not shaken by it. On failure, they\nare frightened and receive one of the following detriments for 1\nminute:\n● They hesitate to act due to your suffocating presence, their\nability checks, saving throws, and attack rolls are reduced by\nyour Cursed Energy modifier.\n● Your power makes them become paralyzed in fear, they have a\ndisadvantage on your saving throws.\n● If the creature's CR or level is equal to or higher than your\nlevel, they make this saving throw with advantage. If the\ncreature's CR or level is 3 or more below your level, they make\nthis saving throw with disadvantage.\nA creature can repeat this saving throw at the end of their turn.\nOnce a creature passes this saving throw, it becomes immune to this\neffect for 24 hours."
    },
    {
@@ -113,7 +113,7 @@
    },
    {
     "name": "Chanting",
-    "prereq": "12th level+",
+    "prereq": "12th level",
     "text": "You can set a recitation of chanting for one of your innate technique\nfeatures. You recite your chant as a full turn action and must\nconcentrate until the technique is released. If you lose\nconcentration, the cursed energy spent on the technique is wasted.\nWhen you use the technique on your next turn after reciting your\nchant, it will be given the following boost:\n● Your technique will ignore resistances and treat immunities as\nresistance.\n● If your Innate Technique feature is an attack, it gains\nadvantage on the attack roll. If it instead requires a saving\nthrow, the target(s) make their saves at disadvantage.\n● Your Technique feature deals double the damage dice.\nIf your Innate Technique does not directly deal damage, you can\nchoose the following options:\n● The technique's range doubles.\n● The technique can target an additional number of creatures\nequal to your Cursed Energy modifier.\n● You can double the duration of the Innate Technique feature.\nIf your Innate Technique feature that benefits from Chanting requires\nmore than one attack roll or save to be made, only the first gains\nthe benefits of Chanting. You cannot use Maximum Output or Domain\nExpansion while Chanting."
    },
    {
@@ -140,7 +140,7 @@
    },
    {
     "name": "Defensive Duelist",
-    "prereq": "13+ Dex",
+    "prereq": "13+ Dexterity",
     "text": "When you are wielding a finesse weapon with which you are proficient\nand another creature hits you with a melee attack, you can use your\nreaction to add your proficiency bonus to your AC for that attack,\npotentially causing the attack to miss you."
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "name": "Grappler",
-    "prereq": "13+ Str",
+    "prereq": "13+ Strength",
     "text": "You've developed the skills necessary to hold your own in\nclose-quarters grappling. You gain the following benefits:\n● You have advantage on attack rolls against a creature you are\ngrappling.\n● You can use your action to try to pin a creature grappled by\nyou. To do so, make another grapple check. If you succeed, you\nand the creature are both restrained until the grapple ends."
    },
    {
@@ -332,7 +332,7 @@
    },
    {
     "name": "Skulker",
-    "prereq": "13+ Dex",
+    "prereq": "13+ Dexterity",
     "text": "You are an expert at slinking through shadows. You gain the following\nbenefits:\n● You can try to hide when you are lightly obscured from the\ncreature from which you are hiding.\n● When you are hidden from a creature and miss it with a ranged\nweapon attack, making the attack doesn't reveal your position.\n● Dim light doesn't impose disadvantage on your Wisdom\n(Perception) checks relying on sight."
    },
    {

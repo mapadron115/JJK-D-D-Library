@@ -4802,7 +4802,7 @@
      "name": "The Mint's Hand",
      "cost_line": "Action · 2 CE.",
      "kind": "feature",
-     "text": "Al-Hasan carries the Kilwa Mint's circulating stock (nineteen coins in the strongbox; eleven in circulation, per the Module 58 catalog). As an action (2 CE), he may present one coin against a named Heaven-witnessed debt within 60 ft: if the coin's standard (~1,000 gp of obligation) covers it, the debt *closes*, Heaven-witnessed; if it exceeds the coin, the exact remainder becomes legible to him. Either party may refuse *before* presentation — after, there is no refusal. Spent coins vanish into circulation. (Pays what it says.)"
+     "text": "Al-Hasan carries the Kilwa Mint's circulating stock (nineteen coins in the strongbox; eleven in circulation). As an action (2 CE), he may present one coin against a named Heaven-witnessed debt within 60 ft: if the coin's standard (~1,000 gp of obligation) covers it, the debt *closes*, Heaven-witnessed; if it exceeds the coin, the exact remainder becomes legible to him. Either party may refuse *before* presentation — after, there is no refusal. Spent coins vanish into circulation. (Pays what it says.)"
     },
     {
      "level": 6,
