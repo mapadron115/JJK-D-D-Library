@@ -303,7 +303,7 @@
    {
     "name": "Poisoner",
     "prereq": "N/A",
-    "text": "You can prepare and deliver deadly poisons, gaining the following\nbenefits:\n● When you use poison, you ignore resistance to poison damage.\n● You can coat a weapon in poison as a bonus action, instead of\nan action.\n● You gain proficiency with the poisoner's kit if you don't\nalready have it. With one hour of work using a poisoner's kit\nand expending 50 gp worth of materials, you can create a number\nof doses of potent poison equal to your proficiency bonus. Once\napplied to a weapon or piece of ammunition, the poison retains\nits potency for 1 minute or until you hit with the weapon or\nammunition. When a creature takes damage from the coated weapon\nor ammunition, that creature must succeed on a DC 14\nConstitution saving throw or take 2d8 poison damage and become\npoisoned until the end of your next turn."
+    "text": "You can prepare and deliver deadly poisons, gaining the following\nbenefits:\n● When you use poison, you ignore resistance to poison damage.\n● You can coat a weapon in poison as a bonus action, instead of\nan action.\n● You gain proficiency with the poisoner's kit if you don't\nalready have it. With one hour of work using a poisoner's kit\nand expending $5,000 worth of materials, you can create a number\nof doses of potent poison equal to your proficiency bonus. Once\napplied to a weapon or piece of ammunition, the poison retains\nits potency for 1 minute or until you hit with the weapon or\nammunition. When a creature takes damage from the coated weapon\nor ammunition, that creature must succeed on a DC 14\nConstitution saving throw or take 2d8 poison damage and become\npoisoned until the end of your next turn."
    },
    {
     "name": "Sharpshooter",

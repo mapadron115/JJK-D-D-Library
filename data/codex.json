@@ -4074,7 +4074,7 @@
     "name": "The Mint",
     "cost_line": "Once per long rest.",
     "kind": "l20",
-    "text": "You *spend* four centuries of compounded greed at once: choose one — (a) every hostile creature you can see within 120 ft becomes Gilded at Stage I (Charisma save negates); or (b) you mint **coin**: create up to 5,000 gp worth of cursed gold coins that are *yours* — you always know their location, and anyone carrying them counts as carrying a Gilded object for your Raft and Appraisal. The coins are real gold and spend normally. (The treasury was never the point. The *circulation* is the point.)"
+    "text": "You *spend* four centuries of compounded greed at once: choose one — (a) every hostile creature you can see within 120 ft becomes Gilded at Stage I (Charisma save negates); or (b) you mint **coin**: create up to $500,000 worth of cursed gold coins that are *yours* — you always know their location, and anyone carrying them counts as carrying a Gilded object for your Raft and Appraisal. The coins are real gold and spend normally. (The treasury was never the point. The *circulation* is the point.)"
    },
    "summary_text": null,
    "source_file": "53-el-dorado.md",
@@ -4802,7 +4802,7 @@
      "name": "The Mint's Hand",
      "cost_line": "Action · 2 CE.",
      "kind": "feature",
-     "text": "Al-Hasan carries the Kilwa Mint's circulating stock (nineteen coins in the strongbox; eleven in circulation). As an action (2 CE), he may present one coin against a named Heaven-witnessed debt within 60 ft: if the coin's standard (~1,000 gp of obligation) covers it, the debt *closes*, Heaven-witnessed; if it exceeds the coin, the exact remainder becomes legible to him. Either party may refuse *before* presentation — after, there is no refusal. Spent coins vanish into circulation. (Pays what it says.)"
+     "text": "Al-Hasan carries the Kilwa Mint's circulating stock (nineteen coins in the strongbox; eleven in circulation). As an action (2 CE), he may present one coin against a named Heaven-witnessed debt within 60 ft: if the coin's standard (~$100,000 of obligation) covers it, the debt *closes*, Heaven-witnessed; if it exceeds the coin, the exact remainder becomes legible to him. Either party may refuse *before* presentation — after, there is no refusal. Spent coins vanish into circulation. (Pays what it says.)"
     },
     {
      "level": 6,
@@ -8086,7 +8086,7 @@
      "name": "Rico's Arsenal",
      "cost_line": "Action · 3 CE.",
      "kind": "feature",
-     "text": "Rico hacks up exactly what the moment needs. Produce one nonmagical, mundane item worth no more than 50 gp — it appears in your space and vanishes after 1 hour. Alternatively, Rico produces an improvised explosive: make a ranged attack (range 20/60) against one creature; on a hit it takes 3d6 bludgeoning damage. 'Kaboom' is a complete sentence."
+     "text": "Rico hacks up exactly what the moment needs. Produce one nonmagical, mundane item worth no more than $5,000 — it appears in your space and vanishes after 1 hour. Alternatively, Rico produces an improvised explosive: make a ranged attack (range 20/60) against one creature; on a hit it takes 3d6 bludgeoning damage. 'Kaboom' is a complete sentence."
     },
     {
      "level": 15,
@@ -8100,7 +8100,7 @@
      "name": "Black-Ops Coordination",
      "cost_line": "Passive.",
      "kind": "feature",
-     "text": "The squad operates at full synchronization. Your Plans maximum becomes 3 × PB. Skipper's Orders costs no Plan when it targets a single ally. Rico's Arsenal may now produce items worth up to 250 gp, and produced items last 8 hours instead of 1."
+     "text": "The squad operates at full synchronization. Your Plans maximum becomes 3 × PB. Skipper's Orders costs no Plan when it targets a single ally. Rico's Arsenal may now produce items worth up to $25,000, and produced items last 8 hours instead of 1."
     }
    ],
    "maximum": {
