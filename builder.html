@@ -1457,6 +1457,25 @@ function grantToggleHTML(id, kind){
   var on=techGrant(id, kind);
   return '<label class="grant-toggle no-print"><input type="checkbox" data-grant="'+esc(id)+'|'+kind+'"'+(on?' checked':'')+'> '+(on?'✓ Granted by GM':'GM grants')+'</label>';
 }
+/* Library Domains and Maximums: the standard unlock is the level in the dossier
+   (18th unless it says otherwise), and a GM can unlock one earlier through the
+   story. The grant is stored per entry under char.grants[id]['early:'+title]. */
+function libPinKind(l){
+  if(!l) return '';
+  if(l.pinnacle) return l.pinnacle;
+  var t=String(l.title||''), r=String(l.rules||'');
+  if(/maximum output/i.test(t)) return '';
+  if(/^domain expansion\b|^domain,/i.test(t) || /^(domain expansion\b|domain\s*\u00b7|domain \()/i.test(r)) return 'domain';
+  if(/^maximum\b/i.test(t) || /^(maximum technique|maximum-style|maximum:)/i.test(r)) return 'maximum';
+  return '';
+}
+function libEarlyKey(l){ return 'early:'+(l.title||('level '+l.level)); }
+function libEarlyUnlocked(id, l){ return !!libPinKind(l) && techGrant(id, libEarlyKey(l)); }
+function libLevelActive(id, l, lvl){ return l.level<=lvl || libEarlyUnlocked(id, l); }
+function earlyToggleHTML(id, l){
+  var on=libEarlyUnlocked(id, l);
+  return '<label class="grant-toggle no-print"><input type="checkbox" data-grant="'+esc(id)+'|'+esc(libEarlyKey(l))+'"'+(on?' checked':'')+'> '+(on?'\u2713 Unlocked early by the GM':'GM unlocks early (story)')+'</label>';
+}
 function findTechEntry(id){
   var pools=[['figures',FIGURES],['originals',ORIGINALS]];
   for(var p=0;p<pools.length;p++){ var arr=pools[p][1]||[]; for(var i=0;i<arr.length;i++) if(arr[i].id===id) return {e:arr[i],catalog:pools[p][0]}; }
@@ -4246,7 +4265,7 @@ function techCard(e,catalog){
 /* Inline level progression for Original Library techniques, extracted from the
    dossier pages into data/dossier_levels.js and rendered in the Ritual Archive
    aesthetic (mirrors the figure inspector's active/roadmap split). */
-function libLevelHTML(l, full){
+function libLevelHTML(l, full, extra){
   var rules=l.rules||'';
   var body;
   if(rules.length>600 && !full){
@@ -4261,22 +4280,22 @@ function libLevelHTML(l, full){
     body='<div class="feat-text"><p>'+esc(rules)+'</p></div>';
   }
   return '<div class="lvl"><span class="lvl-chip">'+(l.level>0?'Level '+l.level:'Feature')+'</span></div>'+
-    '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+'</div>';
+    '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+(extra||'')+'</div>';
 }
 function libProgressionHTML(id, level, full){
   var levels=((window.DOSSIER_LEVELS||{})[id])||[];
   if(!levels.length) return '';
   var lvl=(level==null?1:level);
-  var active=levels.filter(function(l){ return l.level<=lvl; });
-  var locked=levels.filter(function(l){ return l.level>lvl; });
+  var active=levels.filter(function(l){ return libLevelActive(id, l, lvl); });
+  var locked=levels.filter(function(l){ return !libLevelActive(id, l, lvl); });
   var html='';
   if(active.length){
     html+='<span class="gate-label active">✓ Active at your level ('+lvl+') — ('+active.length+' feature'+(active.length===1?'':'s')+')</span>';
-    html+=active.map(function(l){ return libLevelHTML(l, full); }).join('');
+    html+=active.map(function(l){ return libLevelHTML(l, full, l.level>lvl?earlyToggleHTML(id, l):''); }).join('');
   }
   if(locked.length){
     html+='<span class="gate-label locked">🔒 Unlocks as you level — your roadmap</span><ul class="locked-list">';
-    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+'</span></li>'; });
+    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+'</span>'+(libPinKind(l)?' '+earlyToggleHTML(id, l):'')+'</li>'; });
     html+='</ul>';
   }
   return html;
@@ -5100,7 +5119,7 @@ function qrCollect(){
       var levels=((window.DOSSIER_LEVELS||{})[entry.id])||[];
       var tn=tName(entry), added=false;
       levels.forEach(function(l){
-        if(l.level>char.level) return;
+        if(!libLevelActive(entry.id, l, char.level)) return;
         added=true;
         var ce=qrFixedCE(l.rules); if(ce!=null) ce=qrEffCE({ce:ce, tech:1});
         add(qrBucket(l.rules),l.title||'Feature',tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
