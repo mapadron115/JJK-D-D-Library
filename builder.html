@@ -4292,7 +4292,7 @@ function roadmapHTML(entry, level){
   var tid=entry.id||'';
   var maxOpen=techGrant(tid,'maximum'), domOpen=techGrant(tid,'domain'), l20Open=lvl>=20||techGrant(tid,'l20');
   if(entry.maximum) html+='<div class="callout callout-maximum'+(maxOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(maxOpen?'✓ Maximum Technique — granted by your GM':'🔒 Maximum Technique — unlocks with CE ability 20 + a Maximum Output breakthrough (confirm with GM)')+'</span><h4>'+esc(entry.maximum.name||'Maximum')+'</h4></div>'+(entry.maximum.cost_line?'<div class="cost">'+esc(entry.maximum.cost_line)+'</div>':'')+(maxOpen&&entry.maximum.text?'<div class="body"><div class="feat-text">'+md(entry.maximum.text)+'</div></div>':'')+grantToggleHTML(tid,'maximum')+'</div>';
-  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+(entry.domain.activation?'<div class="cost">'+esc(entry.domain.activation)+(entry.domain.ce_cost!=null?' · '+entry.domain.ce_cost+' CE':'')+'</div>':'')+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+grantToggleHTML(tid,'domain')+'</div>';
+  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">Activation and CE cost from your refinement points'+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+grantToggleHTML(tid,'domain')+'</div>';
   if(entry.l20){
     html+='<div class="callout'+(l20Open?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(l20Open?(lvl>=20?'✓ Level 20 capstone — unlocked':'✓ Level 20 capstone — granted early by your GM'):'🔒 Level 20 capstone')+'</span><h4>'+esc(entry.l20.name||'L20 Capstone')+'</h4></div>'+(entry.l20.cost_line?'<div class="cost">'+esc(entry.l20.cost_line)+'</div>':'')+(l20Open&&entry.l20.text?'<div class="body"><div class="feat-text">'+md(entry.l20.text)+'</div></div>':'')+grantToggleHTML(tid,'l20')+'</div>';
   }
@@ -5051,7 +5051,7 @@ function qrCollect(){
       }
       if(entry.domain){
         if(techGrant(gtid,'domain')){
-          var dc=(entry.domain.activation||'')+(entry.domain.ce_cost!=null?' · '+entry.domain.ce_cost+' CE':'');
+          var dc='Activation and CE cost from your refinement points';
           var df=qrFixedCE(dc);
           add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),df!=null?{ce:df,tech:1}:null);
         }else locked.push('🔒 Domain: '+(entry.domain.name||'Domain')+' — GM-granted');

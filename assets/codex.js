@@ -361,20 +361,12 @@ function renderCallout(kind, kicker, rec) {
 
 function renderDomain(d) {
   d = d || {};
-  function cell(label, val) {
-    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(val == null || val === '' ? '—' : val) + '</dd></div>';
-  }
-  var data = '<dl class="domain-data">' +
-    cell('Activation ✦', d.activation) +
-    cell('CE cost ✦', d.ce_cost) +
-    '</dl>';
-  var prov = (d.activation != null || d.ce_cost != null)
-    ? '<p class="prov-note">✦ Canon: figure Domains are Specific Domains — their stated activation and CE cost govern, not the player point-unlock table; size, clash points, duration and Burnout come from refinement.</p>' : '';
+  var prov = '<p class="prov-note">Canon: figure Domains are Specific Domains — their sure-hits and effects are their own, while activation, CE cost, size, clash points, duration and Burnout come from refinement (Field Guide §IV).</p>';
   var head = '<div class="callout-head"><span class="callout-kicker">Domain Expansion</span>' +
     '<h4>' + esc(d.name || 'Domain Expansion') + '</h4></div>';
   var body = (d.cost_line ? '<div class="cost">' + esc(d.cost_line) + '</div>' : '') +
     '<div class="body">' + md(d.text) + '</div>';
-  return '<section class="callout callout-domain">' + head + data + prov + body + '</section>';
+  return '<section class="callout callout-domain">' + head + prov + body + '</section>';
 }
 
 function renderBody(t) {

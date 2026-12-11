@@ -10,9 +10,7 @@
    "culture": "Chinese",
    "detail": "full",
    "domain": {
-    "activation": "full-turn action",
-    "ce_cost": 20,
-    "cost_line": "Full-turn action · 20 CE · open · disclosed.",
+    "cost_line": "Open · disclosed.",
     "kind": "domain",
     "level": 18,
     "name": "Victory Already Decided — The War Room Beneath Heaven",
@@ -191,11 +189,9 @@
    "domain": {
     "level": null,
     "name": "Ganryū Island: Where the Oar Fell",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The island at dawn. The tide. The carved oar. Inside this domain, the three binding rules of your Refined Simple Domain hold across the full radius — and the **sure-hit** is *The Cut Cannot Miss*: your Answering Cuts inside the domain always hit. Additionally, inside the domain your Answering Cut may trigger up to twice per round. (Sixty-one duels. Sixty-one conclusions. This is the sixty-second.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The island at dawn. The tide. The carved oar. Inside this domain, the three binding rules of your Refined Simple Domain hold across the full radius — and the **sure-hit** is *The Cut Cannot Miss*: your Answering Cuts inside the domain always hit. Additionally, inside the domain your Answering Cut may trigger up to twice per round. (Sixty-one duels. Sixty-one conclusions. This is the sixty-second.)"
    },
    "l20": {
     "level": 20,
@@ -466,7 +462,7 @@
     {
      "level": 18,
      "name": "The Empty City: Where the Army Refused to Enter",
-     "cost_line": "Full-turn action · 20 CE · enclosed · disclosed.",
+     "cost_line": "Enclosed · disclosed.",
      "kind": "feature",
      "text": "This is his personal Domain expression — the empty fort itself, raised around one city and one open gate; the war Domain he carries onto open ground is **The Empty Battlefield**. The Xicheng wall. The guqin. The open gate. This is a **rule-domain**, and its **sure-hit** is *Nothing to Strike*: every hostile inside perceives an empty fort — they cannot target you or your allies with attacks or techniques requiring sight (area effects still function). A hostile may make an INT save at the start of each of its turns; on a success, it sees through the emptiness for that turn only. The domain's binding rule — **The Weaker He Appears** — holds throughout: whenever an attack misses you inside the domain, the attacker takes 2d8 psychic damage and you gain 2 Borrowed Arrows. (The army came. The army looked at the open gate, listened to the music — and turned back.)"
     }
@@ -481,11 +477,9 @@
    "domain": {
     "level": 18,
     "name": "The Empty Battlefield: The Unwritten Formation",
-    "cost_line": "Full-turn action · 20 CE · open · disclosed",
+    "cost_line": "Open · disclosed",
     "kind": "domain",
-    "text": "The Empty Battlefield: The Unwritten Formation. No wall. No gate. No city to hold — an open field where the formation itself is the lie. The Empty City makes one man nothing to strike; the open Battlefield makes the ground itself nothing to hold. Zhuge does not hide soldiers here — he redrafts the formation the way a scholar redrafts a memorial: your vanguard becomes your rearguard, your archers stand where your cavalry was, and the plan you walked in with no longer describes the field you stand on. This is a **rule-domain**, and its **sure-hit** is *The Board Redrafted*: at initiative 20, Zhuge teleports every creature he chooses within the radius to an unoccupied space within the radius — willing creatures go where he wishes, and a hostile may make an INT save to anchor itself and hold its position, and is moved on a failure. No creature is placed in midair, inside a solid object, or in a space that would damage it immediately — the cruelty here is positional, not lethal. The domain's continuous law — **Borrowed Ground** — holds throughout: whenever Zhuge repositions a hostile against its will, he gains 2 Borrowed Arrows. (Two armies came to this field to decide a war. One of them was never there. The other one lost.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The Empty Battlefield: The Unwritten Formation. No wall. No gate. No city to hold — an open field where the formation itself is the lie. The Empty City makes one man nothing to strike; the open Battlefield makes the ground itself nothing to hold. Zhuge does not hide soldiers here — he redrafts the formation the way a scholar redrafts a memorial: your vanguard becomes your rearguard, your archers stand where your cavalry was, and the plan you walked in with no longer describes the field you stand on. This is a **rule-domain**, and its **sure-hit** is *The Board Redrafted*: at initiative 20, Zhuge teleports every creature he chooses within the radius to an unoccupied space within the radius — willing creatures go where he wishes, and a hostile may make an INT save to anchor itself and hold its position, and is moved on a failure. No creature is placed in midair, inside a solid object, or in a space that would damage it immediately — the cruelty here is positional, not lethal. The domain's continuous law — **Borrowed Ground** — holds throughout: whenever Zhuge repositions a hostile against its will, he gains 2 Borrowed Arrows. (Two armies came to this field to decide a war. One of them was never there. The other one lost.)"
    },
    "l20": {
     "level": 20,
@@ -576,11 +570,9 @@
    "domain": {
     "level": null,
     "name": "Tenka Fubu: The Realm Under Heaven",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The black-and-gold castle on the horizon. Azuchi, eternal. The **sure-hit** is *No Land Beyond*: when the domain is cast, every hostile inside must make a WIS save — on a failure, it cannot willingly leave the domain's radius for the duration (the realm has borders). The entire domain counts as your claimed ground — all Tenka Fubu benefits apply domain-wide — and your Nagashino's Thunder ignores cover inside it. (The realm under heaven. Spread by force. There is no outside.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The black-and-gold castle on the horizon. Azuchi, eternal. The **sure-hit** is *No Land Beyond*: when the domain is cast, every hostile inside must make a WIS save — on a failure, it cannot willingly leave the domain's radius for the duration (the realm has borders). The entire domain counts as your claimed ground — all Tenka Fubu benefits apply domain-wide — and your Nagashino's Thunder ignores cover inside it. (The realm under heaven. Spread by force. There is no outside.)"
    },
    "l20": {
     "level": 20,
@@ -792,11 +784,9 @@
    "domain": {
     "level": 18,
     "name": "Domain Expansion: Church–Turing Thesis",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "- **Domain Expansion** (Full-turn Action, 20 CE): *\"Domain Expansion: Church–Turing Thesis.\"* A **disclosed rule-Domain**. **Sure-hit — \"The Observed Cipher\":** every hostile inside is **automatically Observed** — no check, no reaction — whenever it activates a technique feature, spell, or named ability. Turing may **Imitate any stored model as a reaction** (instead of an action) while inside, at **−1 CE** cost. - Barrier per standard formula. *Inside his domain, everyone's technique becomes his. The sure-hit doesn't wound you. It* ***reads*** *you.* - **Thesis Defense** (passive): while the Domain persists, Turing's own technique features cannot be Observed or imitated by others — *the thesis is not subject to itself.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "- **Domain Expansion**: *\"Domain Expansion: Church–Turing Thesis.\"* A **disclosed rule-Domain**. **Sure-hit — \"The Observed Cipher\":** every hostile inside is **automatically Observed** — no check, no reaction — whenever it activates a technique feature, spell, or named ability. Turing may **Imitate any stored model as a reaction** (instead of an action) while inside, at **−1 CE** cost. - Barrier per standard formula. *Inside his domain, everyone's technique becomes his. The sure-hit doesn't wound you. It* ***reads*** *you.* - **Thesis Defense** (passive): while the Domain persists, Turing's own technique features cannot be Observed or imitated by others — *the thesis is not subject to itself.*"
    },
    "l20": {
     "level": 20,
@@ -934,11 +924,9 @@
    "domain": {
     "level": 18,
     "name": "The Wedding at Corinth",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "- **Domain Expansion** (Full-turn Action, 20 CE): *\"Domain Expansion: The Wedding at Corinth.\"* A **disclosed rule-Domain** — the wedding hall where everyone present was complicit. **Sure-hit — \"All Present Are Sworn\":** every hostile inside is **automatically marked** (no save; the Domain is the oath-chamber, and attendance is consent). Inside the Domain, the trigger list expands to its final form: **any** hostile action other than directly engaging Medea triggers the curse — casting, fleeing, aiding another, hiding, *anything but facing her*. - Trigger damage inside the Domain: **6d8** psychic, Heaven-enforced. - Barrier per standard formula. *At the wedding, everyone watched and no one intervened. Inside her domain, watching is complicity, and complicity is marked.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "- **Domain Expansion**: *\"Domain Expansion: The Wedding at Corinth.\"* A **disclosed rule-Domain** — the wedding hall where everyone present was complicit. **Sure-hit — \"All Present Are Sworn\":** every hostile inside is **automatically marked** (no save; the Domain is the oath-chamber, and attendance is consent). Inside the Domain, the trigger list expands to its final form: **any** hostile action other than directly engaging Medea triggers the curse — casting, fleeing, aiding another, hiding, *anything but facing her*. - Trigger damage inside the Domain: **6d8** psychic, Heaven-enforced. - Barrier per standard formula. *At the wedding, everyone watched and no one intervened. Inside her domain, watching is complicity, and complicity is marked.*"
    },
    "l20": {
     "level": 20,
@@ -1206,11 +1194,9 @@
    "domain": {
     "level": null,
     "name": "\"The Hut Walks at Night\"",
-    "cost_line": "Full-turn action · 20 CE · Undisclosed.",
+    "cost_line": "Undisclosed.",
     "kind": "domain",
-    "text": "The forest stops pretending to be a forest. A domain of bone, root, and hunger manifests. The sure-hit is the grasp itself: every hostile creature in the domain is **restrained** by roots that do not miss (no attack roll; the restraint is the sure-hit). A restrained creature takes **3d6 piercing damage** at the start of each of its turns (the bone fence leans in) and may attempt to escape as normal (STR or DEX vs. your technique save DC) at the end of its turns. While the domain stands, your hut may move **60 ft** per turn instead of 30, and you regain **1d8 hit points** whenever a hostile fails a save inside. *The hut walks at night. Pray it walks past you.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The forest stops pretending to be a forest. A domain of bone, root, and hunger manifests. The sure-hit is the grasp itself: every hostile creature in the domain is **restrained** by roots that do not miss (no attack roll; the restraint is the sure-hit). A restrained creature takes **3d6 piercing damage** at the start of each of its turns (the bone fence leans in) and may attempt to escape as normal (STR or DEX vs. your technique save DC) at the end of its turns. While the domain stands, your hut may move **60 ft** per turn instead of 30, and you regain **1d8 hit points** whenever a hostile fails a save inside. *The hut walks at night. Pray it walks past you.*"
    },
    "l20": {
     "level": 20,
@@ -1477,11 +1463,9 @@
    "domain": {
     "level": null,
     "name": "\"THE GILDED CAGE OF NINE TAILS\" (disclosed rule-domain)",
-    "cost_line": "20 CE, full-turn action.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "A Heian court at midnight — lanterns, silk screens, the scent of plum wine, nine shadows moving behind every screen. The sure-hit is **etiquette**: every hostile within perceives Tamamo as their **most trusted beloved**, and the court's first law is spoken by Heaven itself — ***none raise a hand against the lady.*** Mechanically: a hostile that wishes to attack Tamamo (or include her in an area effect) must first succeed on a **WIS save vs technique DC at the start of its turn**; on failure, it **cannot target her** that turn (it may act otherwise freely — the cage is gilded, not locked). Creatures that fail by 5 or more are **charmed until the start of their next turn** as well. This is a rule-domain compulsion — nonlethal, save-gated, Heaven-witnessed. It does not make her invincible. It makes *hitting* her cost the one thing no warrior wants to spend: certainty.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "A Heian court at midnight — lanterns, silk screens, the scent of plum wine, nine shadows moving behind every screen. The sure-hit is **etiquette**: every hostile within perceives Tamamo as their **most trusted beloved**, and the court's first law is spoken by Heaven itself — ***none raise a hand against the lady.*** Mechanically: a hostile that wishes to attack Tamamo (or include her in an area effect) must first succeed on a **WIS save vs technique DC at the start of its turn**; on failure, it **cannot target her** that turn (it may act otherwise freely — the cage is gilded, not locked). Creatures that fail by 5 or more are **charmed until the start of their next turn** as well. This is a rule-domain compulsion — nonlethal, save-gated, Heaven-witnessed. It does not make her invincible. It makes *hitting* her cost the one thing no warrior wants to spend: certainty."
    },
    "l20": {
     "level": 20,
@@ -1580,11 +1564,9 @@
    "domain": {
     "level": null,
     "name": "\"THE ALEXANDRIA THAT BURNED\" (disclosed)",
-    "cost_line": "20 CE, full-turn action.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The reading room as it was, the night of the fire — shelves infinite, smoke sweet with burning vellum, the dome open to a sky of falling stars. The sure-hit is **cataloguing**: every hostile within is *perfectly known* — Hypatia automatically learns their full defensive profile (no Marginalia check needed), gains **truesight 120 ft** (illusions, disguises, and shapechanging fail automatically within), and **lies spoken within deal 4d8 psychic damage to the liar** as Heaven marks the falsehood.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The reading room as it was, the night of the fire — shelves infinite, smoke sweet with burning vellum, the dome open to a sky of falling stars. The sure-hit is **cataloguing**: every hostile within is *perfectly known* — Hypatia automatically learns their full defensive profile (no Marginalia check needed), gains **truesight 120 ft** (illusions, disguises, and shapechanging fail automatically within), and **lies spoken within deal 4d8 psychic damage to the liar** as Heaven marks the falsehood."
    },
    "l20": {
     "level": 20,
@@ -1771,11 +1753,9 @@
    "domain": {
     "level": null,
     "name": "\"THE COURTROOM AT NANTES\"",
-    "cost_line": "Full-turn action · 20 CE · enclosed.",
+    "cost_line": "Enclosed.",
     "kind": "domain",
-    "text": "The courtroom as it was in 1440 — high windows, the ecclesiastical bench, the smell of iron-gall ink and old smoke. The sure-hit is **procedure**: every hostile within is *the accused* — - **they cannot speak except to answer questions put to them** (the rule of the court; deliberate speech beyond answers deals **3d8 psychic** as Heaven marks the contempt); - **deliberate lies** spoken within deal **3d8 psychic** to the liar as Heaven marks the falsehood; - his **fear aura extends to the entire domain** (no 30-ft limit while it stands).",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The courtroom as it was in 1440 — high windows, the ecclesiastical bench, the smell of iron-gall ink and old smoke. The sure-hit is **procedure**: every hostile within is *the accused* — - **they cannot speak except to answer questions put to them** (the rule of the court; deliberate speech beyond answers deals **3d8 psychic** as Heaven marks the contempt); - **deliberate lies** spoken within deal **3d8 psychic** to the liar as Heaven marks the falsehood; - his **fear aura extends to the entire domain** (no 30-ft limit while it stands)."
    },
    "l20": {
     "level": 20,
@@ -1794,9 +1774,7 @@
    "culture": "Mongol",
    "detail": "full",
    "domain": {
-    "activation": "full-turn action",
-    "ce_cost": 20,
-    "cost_line": "Full-turn action · 20 CE · open.",
+    "cost_line": "Open.",
     "kind": "domain",
     "level": 18,
     "name": "Under the Eternal Blue Sky: One World, One Tumen",
@@ -2399,10 +2377,8 @@
     "name": "Court of the Demon Sovereign: The World Turned Upside Down",
     "kind": "domain",
     "level": null,
-    "cost_line": "Full-turn action · 20 CE · enclosed.",
-    "text": "At initiative 20, you announce one Axis (as the Maximum), rank every creature in the Domain publicly, and the highest and lowest swap values until the next initiative 20. The sure-hit *is* the ranking and transposition; ordinary attacks stay ordinary. Counterplay is printed: creatures may deliberately lower their Axis position before the count.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "cost_line": "Enclosed.",
+    "text": "At initiative 20, you announce one Axis (as the Maximum), rank every creature in the Domain publicly, and the highest and lowest swap values until the next initiative 20. The sure-hit *is* the ranking and transposition; ordinary attacks stay ordinary. Counterplay is printed: creatures may deliberately lower their Axis position before the count."
    },
    "l20": {
     "name": "The Seating Chart, Rewritten",
@@ -3094,10 +3070,8 @@
     "name": "London Bridge Is Falling Down",
     "kind": "domain",
     "level": null,
-    "cost_line": "Full-turn action · 20 CE · enclosed.",
-    "text": "At initiative 20, the sure-hit auto-assigns one temporary Murder Property **plus** one autonomous hostile action to your enemies (save halves). The **autonomous hostile action** is one blessed-weapon attack — +PB + DEX to hit, 1 Murder Die + DEX damage — made against the nearest creature. The save is a **Wisdom save vs your technique DC**: on a success, the enemy takes half the autonomous action's damage, and the assigned Murder Property lasts 1 round instead of the Domain's duration. Inside the Domain, the nursery rhyme is not a song. It is a procedure.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "cost_line": "Enclosed.",
+    "text": "At initiative 20, the sure-hit auto-assigns one temporary Murder Property **plus** one autonomous hostile action to your enemies (save halves). The **autonomous hostile action** is one blessed-weapon attack — +PB + DEX to hit, 1 Murder Die + DEX damage — made against the nearest creature. The save is a **Wisdom save vs your technique DC**: on a success, the enemy takes half the autonomous action's damage, and the assigned Murder Property lasts 1 round instead of the Domain's duration. Inside the Domain, the nursery rhyme is not a song. It is a procedure."
    },
    "l20": {
     "name": "The World Will Not Name Him",
@@ -3245,10 +3219,8 @@
     "name": "All Under Heaven — Throne of the First Emperor",
     "kind": "domain",
     "level": 18,
-    "cost_line": "Full-turn action · 20 CE · open.",
-    "text": "At initiative 20, the sure-hit **Imperial Meridian** automatically Flow-Breaks one hostile. **Tribute of Heaven** removes your Tribute cap while you are inside the Domain — each gain condition still pays only once per round, as normal. **Five Forms One Emperor:** once per round, at initiative 20, chain 3 different Chi You forms, paying their CE costs without spending actions or reactions.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "cost_line": "Open.",
+    "text": "At initiative 20, the sure-hit **Imperial Meridian** automatically Flow-Breaks one hostile. **Tribute of Heaven** removes your Tribute cap while you are inside the Domain — each gain condition still pays only once per round, as normal. **Five Forms One Emperor:** once per round, at initiative 20, chain 3 different Chi You forms, paying their CE costs without spending actions or reactions."
    },
    "l20": {
     "name": "Tianxia, Complete",
@@ -3297,7 +3269,7 @@
      "name": "Domain: Gematria Zone — Prison of the Gods",
      "level": 6,
      "kind": "feature",
-     "cost_line": "Action · 10 CE (8 CE at 18th) · ~32-ft cube.",
+     "cost_line": null,
      "text": "Unlocks at 6th. A nonlethal rule-Domain with no lethal sure-hit: at initiative 20 it generates an **Experiment** from a d6 table; success advances your **Acceleration Stage** (0→II at 6–10; begins at II, cap IV at 11–17; begins at II with direct experiment choice, cap V at 18). Each Stage: +10 ft speed. **Stage II — Tesla Step:** preserve your Vector through one 90° turn (segments still ≥10 ft). **Stage III:** Vectors may run along walls, ceilings, and air-grids. Enemies may contest, body-block lanes, grapple, or trigger your Broken Equation — the counterplay is the point.\n\n**The d6 Experiment Table.** The Protocol speaks: *measure, isolate, discharge.* Roll at initiative 20. Each trial is resolved by the single test named; success advances your Acceleration Stage by one. Enemies may contest however they can — body-block the lane, grapple, or force your Broken Equation — the counterplay is the point.\n- **1 — Distance, “The Long Wire.”** *Measure the current’s patience.* Two terminals ignite at opposite corners of the Zone. Complete a single unbroken Vector of 30+ ft ending within 5 ft of the far terminal, then make one DC 15 Constitution check to carry the charge the whole way. Success: the circuit closes.\n- **2 — Angle, “The True Bend.”** *Isolate the corner.* A spark must turn exactly. Make one Tesla Step — a single 90° turn, both segments ≥10 ft — then one DC 15 Dexterity (Acrobatics) check to keep the angle true. Success: the angle holds.\n- **3 — Impact, “The Hammer Blow.”** *Discharge it.* End a 20+ ft Vector with a strike: make one unarmed strike or Vector-collision attack against a creature or object at the Vector’s end. On a hit, the trial succeeds — the discharge lands.\n- **4 — Circuit, “The Closed Loop.”** *Measure, isolate, discharge — in that order.* Trace a full loop within one turn: four Vectors returning to your starting point, ending within 5 ft of where you began; then one DC 15 Intelligence check to keep the loop closed. Success: the current flows on.\n- **5 — Boundary, “The Skin Effect.”** *Isolate the edge.* Run the charge along the Zone’s skin: spend the turn with every Vector segment touching the Domain’s boundary (or a wall or ceiling once Stage III is reached), then one DC 15 Wisdom check to keep the charge off the interior. Success: the edge holds the current.\n- **6 — Reversal, “The Alternating Current.”** *Discharge — then take it back.* Complete one Vector, then immediately reverse along the same line back to your starting point, ending within 5 ft of it; one DC 15 Dexterity check to mirror the path exactly. Success: the current alternates.\n(All six trial definitions and tests invented.)"
     },
     {
@@ -3312,7 +3284,7 @@
      "level": 18,
      "kind": "feature",
      "cost_line": "Passive.",
-     "text": "Your Acceleration Stage cap becomes V: PB Tesla Steps per turn with 90° turns in 3D. Your Domain costs 8 CE."
+     "text": "Your Acceleration Stage cap becomes V: PB Tesla Steps per turn with 90° turns in 3D."
     }
    ],
    "maximum": null,
@@ -3320,10 +3292,8 @@
     "name": "Gematria Zone — Prison of the Gods",
     "kind": "domain",
     "level": null,
-    "cost_line": "Action · 10 CE (8 CE at 18th).",
-    "text": "A nonlethal rule-Domain: movement laws and the Experimental Protocol, no damage sure-hit. At initiative 20, an Experiment is generated; success advances Acceleration Stage. Tesla's priced exception: action-speed deployment at 10 CE.\n\n**The d6 Experiment Table.** The Protocol speaks: *measure, isolate, discharge.* Roll at initiative 20. Each trial is resolved by the single test named; success advances your Acceleration Stage by one. Enemies may contest however they can — body-block the lane, grapple, or force your Broken Equation — the counterplay is the point.\n- **1 — Distance, “The Long Wire.”** *Measure the current’s patience.* Two terminals ignite at opposite corners of the Zone. Complete a single unbroken Vector of 30+ ft ending within 5 ft of the far terminal, then make one DC 15 Constitution check to carry the charge the whole way. Success: the circuit closes.\n- **2 — Angle, “The True Bend.”** *Isolate the corner.* A spark must turn exactly. Make one Tesla Step — a single 90° turn, both segments ≥10 ft — then one DC 15 Dexterity (Acrobatics) check to keep the angle true. Success: the angle holds.\n- **3 — Impact, “The Hammer Blow.”** *Discharge it.* End a 20+ ft Vector with a strike: make one unarmed strike or Vector-collision attack against a creature or object at the Vector’s end. On a hit, the trial succeeds — the discharge lands.\n- **4 — Circuit, “The Closed Loop.”** *Measure, isolate, discharge — in that order.* Trace a full loop within one turn: four Vectors returning to your starting point, ending within 5 ft of where you began; then one DC 15 Intelligence check to keep the loop closed. Success: the current flows on.\n- **5 — Boundary, “The Skin Effect.”** *Isolate the edge.* Run the charge along the Zone’s skin: spend the turn with every Vector segment touching the Domain’s boundary (or a wall or ceiling once Stage III is reached), then one DC 15 Wisdom check to keep the charge off the interior. Success: the edge holds the current.\n- **6 — Reversal, “The Alternating Current.”** *Discharge — then take it back.* Complete one Vector, then immediately reverse along the same line back to your starting point, ending within 5 ft of it; one DC 15 Dexterity check to mirror the path exactly. Success: the current alternates.\n(All six trial definitions and tests invented.)",
-    "activation": "action",
-    "ce_cost": 10
+    "cost_line": null,
+    "text": "A nonlethal rule-Domain: movement laws and the Experimental Protocol, no damage sure-hit. At initiative 20, an Experiment is generated; success advances Acceleration Stage.\n\n**The d6 Experiment Table.** The Protocol speaks: *measure, isolate, discharge.* Roll at initiative 20. Each trial is resolved by the single test named; success advances your Acceleration Stage by one. Enemies may contest however they can — body-block the lane, grapple, or force your Broken Equation — the counterplay is the point.\n- **1 — Distance, “The Long Wire.”** *Measure the current’s patience.* Two terminals ignite at opposite corners of the Zone. Complete a single unbroken Vector of 30+ ft ending within 5 ft of the far terminal, then make one DC 15 Constitution check to carry the charge the whole way. Success: the circuit closes.\n- **2 — Angle, “The True Bend.”** *Isolate the corner.* A spark must turn exactly. Make one Tesla Step — a single 90° turn, both segments ≥10 ft — then one DC 15 Dexterity (Acrobatics) check to keep the angle true. Success: the angle holds.\n- **3 — Impact, “The Hammer Blow.”** *Discharge it.* End a 20+ ft Vector with a strike: make one unarmed strike or Vector-collision attack against a creature or object at the Vector’s end. On a hit, the trial succeeds — the discharge lands.\n- **4 — Circuit, “The Closed Loop.”** *Measure, isolate, discharge — in that order.* Trace a full loop within one turn: four Vectors returning to your starting point, ending within 5 ft of where you began; then one DC 15 Intelligence check to keep the loop closed. Success: the current flows on.\n- **5 — Boundary, “The Skin Effect.”** *Isolate the edge.* Run the charge along the Zone’s skin: spend the turn with every Vector segment touching the Domain’s boundary (or a wall or ceiling once Stage III is reached), then one DC 15 Wisdom check to keep the charge off the interior. Success: the edge holds the current.\n- **6 — Reversal, “The Alternating Current.”** *Discharge — then take it back.* Complete one Vector, then immediately reverse along the same line back to your starting point, ending within 5 ft of it; one DC 15 Dexterity check to mirror the path exactly. Success: the current alternates.\n(All six trial definitions and tests invented.)"
    },
    "l20": {
     "name": "The Current Decides",
@@ -3647,11 +3617,9 @@
    "domain": {
     "level": null,
     "name": "\"SAQQARA, THE FIRST STONE\"",
-    "cost_line": "Cost: Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The barrier is a necropolis at noon — white stone, impossible shadows, the smell of dust and myrrh. **Sure-hit:** the ground is his. At initiative 20, the necropolis reshapes itself at his word: open shafts beneath up to PB hostile creatures (DEX save vs technique save DC or fall 20 ft, 2d6 bludgeoning) and/or raise wall sections (up to PB) to split the battlefield — wall sections cannot be raised in a space occupied by a creature; the stone rises around them. The sure-hit guarantees the *terrain changes at his chosen points* — the only save is against falling, not against the ground moving. Structures raised inside the Domain cost no CE. *The first stone was laid here. All stone since has been commentary.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The barrier is a necropolis at noon — white stone, impossible shadows, the smell of dust and myrrh. **Sure-hit:** the ground is his. At initiative 20, the necropolis reshapes itself at his word: open shafts beneath up to PB hostile creatures (DEX save vs technique save DC or fall 20 ft, 2d6 bludgeoning) and/or raise wall sections (up to PB) to split the battlefield — wall sections cannot be raised in a space occupied by a creature; the stone rises around them. The sure-hit guarantees the *terrain changes at his chosen points* — the only save is against falling, not against the ground moving. Structures raised inside the Domain cost no CE. *The first stone was laid here. All stone since has been commentary.*"
    },
    "l20": {
     "level": 20,
@@ -3721,11 +3689,9 @@
    "domain": {
     "level": null,
     "name": "\"URUK, THE FIRST CITY\"",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The barrier is Uruk at its height — the great walls on the horizon, the Eanna precinct blazing, the air thick with four thousand years of being *the* city. **Sure-hit:** every prototype he has ever owned strikes at once. At initiative 20, the volley falls: each hostile creature in the Domain is attacked by a spectral prototype (+PB + CHA to hit vs AC; 2d8 + PB radiant damage, ignores resistance). The walls of Uruk ring the barrier: hostile creatures treat the Domain as difficult terrain — the city resists invaders. *The first city. All cities since have been suburbs.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The barrier is Uruk at its height — the great walls on the horizon, the Eanna precinct blazing, the air thick with four thousand years of being *the* city. **Sure-hit:** every prototype he has ever owned strikes at once. At initiative 20, the volley falls: each hostile creature in the Domain is attacked by a spectral prototype (+PB + CHA to hit vs AC; 2d8 + PB radiant damage, ignores resistance). The walls of Uruk ring the barrier: hostile creatures treat the Domain as difficult terrain — the city resists invaders. *The first city. All cities since have been suburbs.*"
    },
    "l20": {
     "level": 20,
@@ -3795,11 +3761,9 @@
    "domain": {
     "level": null,
     "name": "\"BABYLON OPENED\"",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The barrier is Babylon in 539 BCE — the Ishtar Gate blazing blue and gold, the streets orderly, the great doors *open* (Cyrus took the city without a siege; the priests opened the gates). **Sure-hit:** the gates open for everyone. Every hostile creature in the Domain is **offered the edict**, witnessed by Heaven, and must choose: - **Submit:** bound — cannot attack Cyrus or his allies while within the Domain, but gains **resistance to all damage** (the protected captive; the Cylinder's mercy is real). - **Defy:** marked — at initiative 20, Heaven collects from the defiant: **4d10 force damage**, no save (they chose; Heaven collects). The choice is the whole Domain. Leaving the Domain ends both conditions. A creature that submits may later choose to defy (and be marked) — the door swings both ways, but Heaven remembers which way you walked. *The priests opened the gates. The king did not have to knock. He is still not knocking.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The barrier is Babylon in 539 BCE — the Ishtar Gate blazing blue and gold, the streets orderly, the great doors *open* (Cyrus took the city without a siege; the priests opened the gates). **Sure-hit:** the gates open for everyone. Every hostile creature in the Domain is **offered the edict**, witnessed by Heaven, and must choose: - **Submit:** bound — cannot attack Cyrus or his allies while within the Domain, but gains **resistance to all damage** (the protected captive; the Cylinder's mercy is real). - **Defy:** marked — at initiative 20, Heaven collects from the defiant: **4d10 force damage**, no save (they chose; Heaven collects). The choice is the whole Domain. Leaving the Domain ends both conditions. A creature that submits may later choose to defy (and be marked) — the door swings both ways, but Heaven remembers which way you walked. *The priests opened the gates. The king did not have to knock. He is still not knocking.*"
    },
    "l20": {
     "level": 20,
@@ -3889,11 +3853,9 @@
    "domain": {
     "level": null,
     "name": "Meroë: The Palace of Taken Things",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The throne room at Meroë: walls hung with taken standards, the threshold set with the bronze head. Inside this domain, the **sure-hit** is *Everything Breaks Into Her Hands* — whenever a weapon, standard, focus, or similar object held by a hostile creature inside the domain is destroyed, dropped, disarmed, or surrendered, you immediately claim it as a Trophy (ignoring your normal range, and exceeding your Trophy cap by up to 3 while the domain stands). Additionally, while the domain stands, your Spoils Fight bonus is doubled (maximum +12). (Fight her in her Palace, and you arm her with every swing.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The throne room at Meroë: walls hung with taken standards, the threshold set with the bronze head. Inside this domain, the **sure-hit** is *Everything Breaks Into Her Hands* — whenever a weapon, standard, focus, or similar object held by a hostile creature inside the domain is destroyed, dropped, disarmed, or surrendered, you immediately claim it as a Trophy (ignoring your normal range, and exceeding your Trophy cap by up to 3 while the domain stands). Additionally, while the domain stands, your Spoils Fight bonus is doubled (maximum +12). (Fight her in her Palace, and you arm her with every swing.)"
    },
    "l20": {
     "level": 20,
@@ -3983,11 +3945,9 @@
    "domain": {
     "level": null,
     "name": "Guatavita: The Raft at the Center",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The lake at dawn. The raft at its center. Inside this domain, the **sure-hit** is *Everything Shines* — at initiative 20, every hostile creature inside becomes Gilded (no save; the sure-hit lands — though a creature may instead take 3d10 force damage to *tarnish* itself and refuse the coat until the next initiative 20, a willing-decline valve Heaven honors). Additionally, while the domain stands, your one-word commands under The Highest Bidder may be issued as a free action once per round, and Stage III commands may be two words. (Inside Guatavita, the market is the only law — and the highest bidder is always him.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The lake at dawn. The raft at its center. Inside this domain, the **sure-hit** is *Everything Shines* — at initiative 20, every hostile creature inside becomes Gilded (no save; the sure-hit lands — though a creature may instead take 3d10 force damage to *tarnish* itself and refuse the coat until the next initiative 20, a willing-decline valve Heaven honors). Additionally, while the domain stands, your one-word commands under The Highest Bidder may be issued as a free action once per round, and Stage III commands may be two words. (Inside Guatavita, the market is the only law — and the highest bidder is always him.)"
    },
    "l20": {
     "level": 20,
@@ -4077,11 +4037,9 @@
    "domain": {
     "level": null,
     "name": "Te Ika-a-Māui: The Fish of Māui",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The ocean floor at the moment of the great catch. Inside this domain, the **sure-hit** is *Everything Is on the Line* — at initiative 20, you may pull each hostile creature inside up to 15 ft in any direction. The pull lands (the sure-hit) — but a creature may *anchor* itself instead, taking 3d10 force damage to refuse the movement until the next initiative 20, a willing-decline valve Heaven honors. Additionally, your Snare Remembers hooks may be set at any point inside the domain as a free action once per round. (Inside the Fish, distance is his to haul.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The ocean floor at the moment of the great catch. Inside this domain, the **sure-hit** is *Everything Is on the Line* — at initiative 20, you may pull each hostile creature inside up to 15 ft in any direction. The pull lands (the sure-hit) — but a creature may *anchor* itself instead, taking 3d10 force damage to refuse the movement until the next initiative 20, a willing-decline valve Heaven honors. Additionally, your Snare Remembers hooks may be set at any point inside the domain as a free action once per round. (Inside the Fish, distance is his to haul.)"
    },
    "l20": {
     "level": 20,
@@ -4170,12 +4128,10 @@
    },
    "domain": {
     "level": 18,
-    "name": "Domain Expansion: THE CONFEDERACY ASSEMBLED (full-turn action, 20 CE)",
-    "cost_line": "full-turn action, 20 CE",
+    "name": "Domain Expansion: THE CONFEDERACY ASSEMBLED",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain gains the Confederacy at its strongest — **+2 to attacks, +2 to saves**, temporary HP equal to **CHA modifier + PB** when the Domain opens, and Shared Strikes is **free once per round**. - **Sure-hit (enemies):** no enemy in the Domain can be **hidden or invisible** to the Confederacy. The formation sees as one. (Information, freely given — nothing unmade.) The muster, perfected: everyone who ever stood in the line, standing in it again.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain gains the Confederacy at its strongest — **+2 to attacks, +2 to saves**, temporary HP equal to **CHA modifier + PB** when the Domain opens, and Shared Strikes is **free once per round**. - **Sure-hit (enemies):** no enemy in the Domain can be **hidden or invisible** to the Confederacy. The formation sees as one. (Information, freely given — nothing unmade.) The muster, perfected: everyone who ever stood in the line, standing in it again."
    },
    "l20": {
     "level": 20,
@@ -4264,12 +4220,10 @@
    },
    "domain": {
     "level": 18,
-    "name": "Domain Expansion: HÁT MÔN — WHERE THE SISTERS RULED (full-turn action, 20 CE)",
-    "cost_line": "full-turn action, 20 CE",
+    "name": "Domain Expansion: HÁT MÔN — WHERE THE SISTERS RULED",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit:** the rebellion is *everywhere* — she and the echo each make **two attacks** when they take the Attack action (the echo strikes twice on her bonus action), and enemies within have **disadvantage on Wisdom saving throws**. - The Domain does not compel, confine the mind, or unmake. It simply declares: *here, the sisters ruled, and here, they rule again.*",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit:** the rebellion is *everywhere* — she and the echo each make **two attacks** when they take the Attack action (the echo strikes twice on her bonus action), and enemies within have **disadvantage on Wisdom saving throws**. - The Domain does not compel, confine the mind, or unmake. It simply declares: *here, the sisters ruled, and here, they rule again.*"
    },
    "l20": {
     "level": 20,
@@ -4358,12 +4312,10 @@
    },
    "domain": {
     "level": 18,
-    "name": "Domain Expansion: THE WAR OF THE GOLDEN STOOL (full-turn action, 20 CE)",
-    "cost_line": "full-turn action, 20 CE",
+    "name": "Domain Expansion: THE WAR OF THE GOLDEN STOOL",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain joins the Host — immune to charm, frighten, and compulsion while inside; when a hostile effect would compel them, it fails and the originator takes **4d8 psychic damage** (WIS save vs her DC halves). - **Sure-hit (enemies):** every enemy in the Domain that controls, summons, or compels other creatures **loses that control** for the Domain's duration — minions stand down and will not attack except in self-defense; command-type technique features cost **double CE** while the Domain stands. When the Domain ends, suppressed control **resumes** for minions still present whose control effects have remaining duration; control effects that expired while suppressed do not resume. The muster, perfected: no one in the Domain fights a war they did not choose.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain joins the Host — immune to charm, frighten, and compulsion while inside; when a hostile effect would compel them, it fails and the originator takes **4d8 psychic damage** (WIS save vs her DC halves). - **Sure-hit (enemies):** every enemy in the Domain that controls, summons, or compels other creatures **loses that control** for the Domain's duration — minions stand down and will not attack except in self-defense; command-type technique features cost **double CE** while the Domain stands. When the Domain ends, suppressed control **resumes** for minions still present whose control effects have remaining duration; control effects that expired while suppressed do not resume. The muster, perfected: no one in the Domain fights a war they did not choose."
    },
    "l20": {
     "level": 20,
@@ -4452,12 +4404,10 @@
    },
    "domain": {
     "level": 18,
-    "name": "Domain Expansion: THE EMPIRE ADMINISTERED (full-turn action, 20 CE)",
-    "cost_line": "full-turn action, 20 CE",
+    "name": "Domain Expansion: THE EMPIRE ADMINISTERED",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain is **Enrolled**; all four Viceroy districts apply across the whole Domain simultaneously; enrolled allies regain **1d8 + INT temporary HP** at the start of each of Askia's turns. - **Sure-hit (enemies):** Held in Committee, perfected — enemies in the Domain have **halved speed**, **cannot take reactions**, and the first attack each enemy makes each round has **disadvantage** — their orders arrive late, in triplicate. The empire, administered: his side scheduled, yours delayed.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain is **Enrolled**; all four Viceroy districts apply across the whole Domain simultaneously; enrolled allies regain **1d8 + INT temporary HP** at the start of each of Askia's turns. - **Sure-hit (enemies):** Held in Committee, perfected — enemies in the Domain have **halved speed**, **cannot take reactions**, and the first attack each enemy makes each round has **disadvantage** — their orders arrive late, in triplicate. The empire, administered: his side scheduled, yours delayed."
    },
    "l20": {
     "level": 20,
@@ -4547,11 +4497,9 @@
    "domain": {
     "level": 18,
     "name": "THE CONGRESS OF MATAMBA",
-    "cost_line": "full-turn action, 20 CE",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain becomes a signatory of the Congress Truce — no signatory may attack another; each regains **2d8 + CHA HP** when the Domain opens (the consideration, freely accepted). - **Sure-hit (enemies):** every enemy hears the Terms and may **accept or decline freely** — the valve, Domain-wide. Those who accept become signatories, bound and considered. Those who decline suffer no penalty for declining. For the Domain's duration, attacks against signatories have **disadvantage** — the table's consensus holds against the holdouts. The table, set at eye level: no one in the Domain fights without having been offered the alternative.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain becomes a signatory of the Congress Truce — no signatory may attack another; each regains **2d8 + CHA HP** when the Domain opens (the consideration, freely accepted). - **Sure-hit (enemies):** every enemy hears the Terms and may **accept or decline freely** — the valve, Domain-wide. Those who accept become signatories, bound and considered. Those who decline suffer no penalty for declining. For the Domain's duration, attacks against signatories have **disadvantage** — the table's consensus holds against the holdouts. The table, set at eye level: no one in the Domain fights without having been offered the alternative."
    },
    "l20": {
     "level": 20,
@@ -4634,11 +4582,9 @@
    "domain": {
     "level": 18,
     "name": "THE SAINT'S POSSESSION",
-    "cost_line": "full-turn action, 20 CE",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain is **released from all bindings** (willing only; prices fall where the vows say); for the Domain's duration, willing creatures **cannot gain the charmed condition** and cannot be compelled. - **Sure-hit (enemies):** the door stands open — each enemy may, as a free action on its turn, **choose to be released** from one binding affecting it (the valve, Domain-wide; enemies may decline freely and suffer no penalty). No **new** charm or compulsion effects can be imposed on anyone inside the Domain — the Domain refuses new chains. The possession, perfected: every chain in the Domain, openable — by choice, and only by choice.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain is **released from all bindings** (willing only; prices fall where the vows say); for the Domain's duration, willing creatures **cannot gain the charmed condition** and cannot be compelled. - **Sure-hit (enemies):** the door stands open — each enemy may, as a free action on its turn, **choose to be released** from one binding affecting it (the valve, Domain-wide; enemies may decline freely and suffer no penalty). No **new** charm or compulsion effects can be imposed on anyone inside the Domain — the Domain refuses new chains. The possession, perfected: every chain in the Domain, openable — by choice, and only by choice."
    },
    "l20": {
     "level": 20,
@@ -4721,11 +4667,9 @@
    "domain": {
     "level": null,
     "name": "Husuni Kubwa: The Counting-House",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The palace at dusk: the audience hall, the customs tables, the harbor below. The **sure-hit** is *Everything Is Priced* — at initiative 20, the ledgers are balanced: each hostile inside becomes Assessed (no save; though a creature may take 3d10 force damage to *seal its ledgers* and refuse assessment until the next initiative 20 — a willing-decline Heaven honors). Hostiles activating technique features inside pay +2 CE per activation, on the spot. (No hidden costs. Only the invoice.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The palace at dusk: the audience hall, the customs tables, the harbor below. The **sure-hit** is *Everything Is Priced* — at initiative 20, the ledgers are balanced: each hostile inside becomes Assessed (no save; though a creature may take 3d10 force damage to *seal its ledgers* and refuse assessment until the next initiative 20 — a willing-decline Heaven honors). Hostiles activating technique features inside pay +2 CE per activation, on the spot. (No hidden costs. Only the invoice.)"
    },
    "l20": {
     "level": 20,
@@ -4808,11 +4752,9 @@
    "domain": {
     "level": null,
     "name": "The Trail With No End",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "Ice to the horizon, the kayak's wake closing behind him. Inside this domain, the **sure-hit** is *No Fixed Point* — no creature inside can be tracked, scried, or magically located, and hostile creatures inside cannot take reactions (no one ever knows where he is). Additionally, Kiviuq may teleport up to 15 ft as a free action once per round. (Inside the Trail, there are no fixed points. Only the story, still being told.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Ice to the horizon, the kayak's wake closing behind him. Inside this domain, the **sure-hit** is *No Fixed Point* — no creature inside can be tracked, scried, or magically located, and hostile creatures inside cannot take reactions (no one ever knows where he is). Additionally, Kiviuq may teleport up to 15 ft as a free action once per round. (Inside the Trail, there are no fixed points. Only the story, still being told.)"
    },
    "l20": {
     "level": 20,
@@ -4895,11 +4837,9 @@
    "domain": {
     "level": null,
     "name": "The Northwest Passage",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "Three winters of ice, the *Gjøa* frozen in, trail-markers to the horizon. Inside this domain, the **sure-hit** is *The Trail Holds* — each ally inside may move up to their speed along Amundsen's trail as a free action once per round, passing through hostile spaces without provoking opportunity attacks. Hostile creatures inside treat all terrain as difficult and cannot make opportunity attacks against creatures moving along the trail. (Inside the Passage, his people *move*. Everyone else *wades*.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "Three winters of ice, the *Gjøa* frozen in, trail-markers to the horizon. Inside this domain, the **sure-hit** is *The Trail Holds* — each ally inside may move up to their speed along Amundsen's trail as a free action once per round, passing through hostile spaces without provoking opportunity attacks. Hostile creatures inside treat all terrain as difficult and cannot make opportunity attacks against creatures moving along the trail. (Inside the Passage, his people *move*. Everyone else *wades*.)"
    },
    "l20": {
     "level": 20,
@@ -4982,11 +4922,9 @@
    "domain": {
     "level": null,
     "name": "The Field of Runes",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The carved field: every oath ever sworn within it, hanging as burning script. The **sure-hit** is *No Secret Terms* — every oath spoken inside is automatically Carved (no save; though a creature may take 3d10 force damage to *swallow the words* that turn, a willing-decline Heaven honors). Hostile oathbreakers take **2d10 psychic damage** at initiative 20, Heaven collecting arrears. (No secret terms. Only the text.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The carved field: every oath ever sworn within it, hanging as burning script. The **sure-hit** is *No Secret Terms* — every oath spoken inside is automatically Carved (no save; though a creature may take 3d10 force damage to *swallow the words* that turn, a willing-decline Heaven honors). Hostile oathbreakers take **2d10 psychic damage** at initiative 20, Heaven collecting arrears. (No secret terms. Only the text.)"
    },
    "l20": {
     "level": 20,
@@ -5076,11 +5014,9 @@
    "domain": {
     "level": null,
     "name": "The Hundred Thousand Songs: Drakar Taso",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The white-rock cave at the moment of realization. Inside, the **sure-hit** is *The Song Unravels* — at initiative 20, the song peaks: each hostile creature inside must succeed on a Wisdom saving throw against his technique DC or lose all temporary HP and have one beneficial magical effect of its choice end. A creature may instead willingly take 4d10 psychic damage to keep everything until the next initiative 20 — a willing-decline valve Heaven honors. While the domain stands, his Empty Hands DC bonus becomes +2. (The less he holds, the more certain the song.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The white-rock cave at the moment of realization. Inside, the **sure-hit** is *The Song Unravels* — at initiative 20, the song peaks: each hostile creature inside must succeed on a Wisdom saving throw against his technique DC or lose all temporary HP and have one beneficial magical effect of its choice end. A creature may instead willingly take 4d10 psychic damage to keep everything until the next initiative 20 — a willing-decline valve Heaven honors. While the domain stands, his Empty Hands DC bonus becomes +2. (The less he holds, the more certain the song.)"
    },
    "l20": {
     "level": 20,
@@ -5170,11 +5106,9 @@
    "domain": {
     "level": null,
     "name": "Ling Assembled: The Epic Sung Aloud",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The muster-field at dawn, thirty banners, the bard's voice over all of it. Inside, the **sure-hit** is *All Are Named* — every hostile creature inside is treated as Named. Additionally, at initiative 20, the epic names them: each hostile creature inside must succeed on a Charisma saving throw against his technique DC or have its current hit points spoken aloud to all present and be unable to become hidden or invisible until the next initiative 20. His spectral warriors may be commanded without spending a bonus action while the domain stands. (The epic names things. Named things cannot hide.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The muster-field at dawn, thirty banners, the bard's voice over all of it. Inside, the **sure-hit** is *All Are Named* — every hostile creature inside is treated as Named. Additionally, at initiative 20, the epic names them: each hostile creature inside must succeed on a Charisma saving throw against his technique DC or have its current hit points spoken aloud to all present and be unable to become hidden or invisible until the next initiative 20. His spectral warriors may be commanded without spending a bonus action while the domain stands. (The epic names things. Named things cannot hide.)"
    },
    "l20": {
     "level": 20,
@@ -5264,11 +5198,9 @@
    "domain": {
     "level": null,
     "name": "The Inscription Beneath: Xibalba Road",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The vaulted chamber under the Temple of the Inscriptions, the road running through it. Inside, the **sure-hit** is *The Dead Are Present* — every Witness he has raised in this battle returns at once (up to his maximum), and creatures reduced to 0 hit points inside the Domain raise Witnesses as with The Road Beneath (up to his maximum). At initiative 20, the dead recount: each hostile creature inside must succeed on an Intelligence saving throw against his technique DC or take 4d8 psychic damage as the dead recount its deeds — or it may *confess*, speaking aloud one true thing it did in this battle as a free action, and be immune to the recounting until the next initiative 20. (Heaven accepts the confession. The dead stand down.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The vaulted chamber under the Temple of the Inscriptions, the road running through it. Inside, the **sure-hit** is *The Dead Are Present* — every Witness he has raised in this battle returns at once (up to his maximum), and creatures reduced to 0 hit points inside the Domain raise Witnesses as with The Road Beneath (up to his maximum). At initiative 20, the dead recount: each hostile creature inside must succeed on an Intelligence saving throw against his technique DC or take 4d8 psychic damage as the dead recount its deeds — or it may *confess*, speaking aloud one true thing it did in this battle as a free action, and be immune to the recounting until the next initiative 20. (Heaven accepts the confession. The dead stand down.)"
    },
    "l20": {
     "level": 20,
@@ -5358,11 +5290,9 @@
    "domain": {
     "level": null,
     "name": "Where Every Word Is Weighed",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "A parley chamber with no shadows in the language. Inside, the **sure-hit** is *One Text* — every spoken statement is heard in its true meaning by all present: Deception is impossible inside (checks automatically fail). Hostile creatures casting spells with verbal components inside must speak the spell's true effect aloud as they cast it, and allies have advantage on saving throws against all spells cast inside the domain. A creature may choose silence instead — say nothing, and the text cannot render you. (The willing-decline valve: Heaven does not compel speech.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "A parley chamber with no shadows in the language. Inside, the **sure-hit** is *One Text* — every spoken statement is heard in its true meaning by all present: Deception is impossible inside (checks automatically fail). Hostile creatures casting spells with verbal components inside must speak the spell's true effect aloud as they cast it, and allies have advantage on saving throws against all spells cast inside the domain. A creature may choose silence instead — say nothing, and the text cannot render you. (The willing-decline valve: Heaven does not compel speech.)"
    },
    "l20": {
     "level": 20,
@@ -5445,11 +5375,9 @@
    "domain": {
     "level": null,
     "name": "THE CONFEDERATION ASSEMBLED",
-    "cost_line": "Full-turn action · 20 CE · Enclosed Domain.",
+    "cost_line": "Enclosed Domain.",
     "kind": "domain",
-    "text": "The muster of the thirty peoples, standing in one line. **Sure-hit (allies):** redistribution through No One Bleeds Alone costs 0 CE once per round (still requiring his reaction), shares may not exceed one-third per creature, and Take the Blow costs 1 CE. **Sure-hit (enemies):** hostile creatures cannot move willing creatures out of the Domain against their will, and damage dealt to Confederation members inside is **redistributed, never reduced** — half of each attack's damage (round down) is divided among the other willing Confederation members in the Domain, no share exceeding one-third of the redistributed amount. Any portion that cannot be assigned — because members decline or the one-third cap leaves a remainder — is borne by the original target. The river carries the blow before it lands; it does not lighten it. (Members may still decline freely; the Domain honors every decline.)",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The muster of the thirty peoples, standing in one line. **Sure-hit (allies):** redistribution through No One Bleeds Alone costs 0 CE once per round (still requiring his reaction), shares may not exceed one-third per creature, and Take the Blow costs 1 CE. **Sure-hit (enemies):** hostile creatures cannot move willing creatures out of the Domain against their will, and damage dealt to Confederation members inside is **redistributed, never reduced** — half of each attack's damage (round down) is divided among the other willing Confederation members in the Domain, no share exceeding one-third of the redistributed amount. Any portion that cannot be assigned — because members decline or the one-third cap leaves a remainder — is borne by the original target. The river carries the blow before it lands; it does not lighten it. (Members may still decline freely; the Domain honors every decline.)"
    },
    "l20": {
     "level": 20,
@@ -5532,11 +5460,9 @@
    "domain": {
     "level": null,
     "name": "THE RIVER REMEMBERS",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The ground becomes riverbed; the air smells of deep water. The whole Domain counts as **water** for his features. **Sure-hit:** at initiative 20, the current takes them: each hostile creature is dragged **15 ft toward the Domain's center** — no save; the current is the sure-hit. *Willing-decline:* a creature may instead **drop prone and hold fast**, taking no pull until the next initiative 20 — Heaven honors the choice to cling. The drowned rise unbidden: at initiative 20, one spectral shade attacks as in The Drowned Rise, no CE cost.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The ground becomes riverbed; the air smells of deep water. The whole Domain counts as **water** for his features. **Sure-hit:** at initiative 20, the current takes them: each hostile creature is dragged **15 ft toward the Domain's center** — no save; the current is the sure-hit. *Willing-decline:* a creature may instead **drop prone and hold fast**, taking no pull until the next initiative 20 — Heaven honors the choice to cling. The drowned rise unbidden: at initiative 20, one spectral shade attacks as in The Drowned Rise, no CE cost."
    },
    "l20": {
     "level": 20,
@@ -5619,11 +5545,9 @@
    "domain": {
     "level": null,
     "name": "THE FLEET AT ANCHOR",
-    "cost_line": "Action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The sea goes glass-still; the stars come out at noon. **Sure-hit (enemies):** hostile creatures cannot take the **Dash** action, their speed is **halved**, and Hotu Matu'a knows the **current heading, speed, and declared course** of every vessel inside — what the water shows, not what the master intends. **Sure-hit (allies):** willing creatures' movement cannot be reduced or denied by any effect while inside. (The stillness, perfected: nothing hostile moves but by his leave.)",
-    "activation": "action",
-    "ce_cost": 20
+    "text": "The sea goes glass-still; the stars come out at noon. **Sure-hit (enemies):** hostile creatures cannot take the **Dash** action, their speed is **halved**, and Hotu Matu'a knows the **current heading, speed, and declared course** of every vessel inside — what the water shows, not what the master intends. **Sure-hit (allies):** willing creatures' movement cannot be reduced or denied by any effect while inside. (The stillness, perfected: nothing hostile moves but by his leave.)"
    },
    "l20": {
     "level": 20,
@@ -5706,11 +5630,9 @@
    "domain": {
     "level": null,
     "name": "THE HOUSE OF GIFTS",
-    "cost_line": "Full-turn action · 20 CE.",
+    "cost_line": null,
     "kind": "domain",
-    "text": "The potlatch house, perfected — every gift named, every wound accounted. **Sure-hit (allies):** whenever a willing creature in the Domain takes damage, **half** of it (round down) flows to Maquinna as a gift instead — he takes it, in full; the gift is received before it is given. He may immediately give it onward as healing to another willing creature in the Domain (1:1, no action): healing given this way can never exceed the damage he actually took that round, and the taken damage is not reduced by the giving. (Transfer and conversion, accounted — never both at full value.) **Sure-hit (enemies):** a hostile creature that deals damage to a willing creature inside is **priced** — it takes **psychic damage equal to half the damage it dealt before any redirection (round down)**. *Willing-decline:* on its turn, it may instead **stop** — taking no hostile action against the Domain's guests for 1 round — and owe nothing while stopped.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The potlatch house, perfected — every gift named, every wound accounted. **Sure-hit (allies):** whenever a willing creature in the Domain takes damage, **half** of it (round down) flows to Maquinna as a gift instead — he takes it, in full; the gift is received before it is given. He may immediately give it onward as healing to another willing creature in the Domain (1:1, no action): healing given this way can never exceed the damage he actually took that round, and the taken damage is not reduced by the giving. (Transfer and conversion, accounted — never both at full value.) **Sure-hit (enemies):** a hostile creature that deals damage to a willing creature inside is **priced** — it takes **psychic damage equal to half the damage it dealt before any redirection (round down)**. *Willing-decline:* on its turn, it may instead **stop** — taking no hostile action against the Domain's guests for 1 round — and owe nothing while stopped."
    },
    "l20": {
     "level": 20,
@@ -5800,11 +5722,9 @@
    "domain": {
     "level": null,
     "name": "HU-HU-HU — THE BASKET OF THE WILD WOMAN",
-    "cost_line": "Full-turn action · 20 CE · Enclosed Domain.",
+    "cost_line": "Enclosed Domain.",
     "kind": "domain",
-    "text": "Enclosed Domain. The deep woods close over everything. Daylight thins to green dusk. Everywhere: *hu-hu-hu.* - **Sure-hit (enemies):** at initiative 20, the forest takes one step closer — each hostile creature inside takes **3d10 bludgeoning damage** (branches, roots, the ground itself closing) and is pulled **15 ft toward her** (the basket calls). This movement provokes no opportunity attacks — nothing in the forest interferes with the basket's dinner. - **Sure-hit (allies of the forest):** at the start of her turn, she regains **10 HP per hostile creature** inside the Domain (maximum 50) — the woods feeding their hunger back to her. - Inside the Domain, her Snatch reach becomes 30 ft. The Domain ends early if she is reduced to 0 HP — the forest opens its hand. (It has never happened. The tuition file remains open.)",
-    "activation": "action",
-    "ce_cost": 20
+    "text": "Enclosed Domain. The deep woods close over everything. Daylight thins to green dusk. Everywhere: *hu-hu-hu.* - **Sure-hit (enemies):** at initiative 20, the forest takes one step closer — each hostile creature inside takes **3d10 bludgeoning damage** (branches, roots, the ground itself closing) and is pulled **15 ft toward her** (the basket calls). This movement provokes no opportunity attacks — nothing in the forest interferes with the basket's dinner. - **Sure-hit (allies of the forest):** at the start of her turn, she regains **10 HP per hostile creature** inside the Domain (maximum 50) — the woods feeding their hunger back to her. - Inside the Domain, her Snatch reach becomes 30 ft. The Domain ends early if she is reduced to 0 HP — the forest opens its hand. (It has never happened. The tuition file remains open.)"
    },
    "l20": {
     "level": 20,
@@ -5887,11 +5807,9 @@
    "domain": {
     "level": null,
     "name": "THE UNINVADABLE ISLAND",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The high city. The Rova on the hill. The edicts posted at every road. Inside this domain, the **sure-hit** is *the campaign of attrition* — at initiative 20, the island collects its toll: each Trespasser inside must succeed on a CON save vs her technique DC or gain **1 level of exhaustion** (Heaven permits the defense; the sea permits the march out). A Trespasser that spent its turns **marching out** — moving toward the boundary, taking no hostile action — is spared at the count. (The willing-decline is the oldest one in warfare: *leave*.) **Sure-hit (allies):** allies inside cannot be moved against their will, have advantage on saving throws, and difficult terrain costs them nothing — the island carries its own.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The high city. The Rova on the hill. The edicts posted at every road. Inside this domain, the **sure-hit** is *the campaign of attrition* — at initiative 20, the island collects its toll: each Trespasser inside must succeed on a CON save vs her technique DC or gain **1 level of exhaustion** (Heaven permits the defense; the sea permits the march out). A Trespasser that spent its turns **marching out** — moving toward the boundary, taking no hostile action — is spared at the count. (The willing-decline is the oldest one in warfare: *leave*.) **Sure-hit (allies):** allies inside cannot be moved against their will, have advantage on saving throws, and difficult terrain costs them nothing — the island carries its own."
    },
    "l20": {
     "level": 20,
@@ -5967,11 +5885,9 @@
    "domain": {
     "level": null,
     "name": "RETOKA — THE FEAST THAT NEVER ENDS",
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
-    "text": "The forbidden island, at feast: firelight, singing, fifty-three figures standing in formation around the walled enclosure. Inside this domain, the **sure-hit** is *the witnessing* — at initiative 20, the retinue strikes as one: each hostile creature inside takes **2d8 force damage** (the sure-hit lands — no save; the fifty-three do not miss), and each struck creature becomes **Witnessed**. (The sure-hit is not the wound. The sure-hit is the *fifty-three pairs of eyes*. The wound is just the receipt.) **Sure-hit (allies):** when the Domain opens, allies inside gain **temporary HP equal to his STR modifier + PB** and cannot be **frightened** while it stands — the feast steadies them.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "text": "The forbidden island, at feast: firelight, singing, fifty-three figures standing in formation around the walled enclosure. Inside this domain, the **sure-hit** is *the witnessing* — at initiative 20, the retinue strikes as one: each hostile creature inside takes **2d8 force damage** (the sure-hit lands — no save; the fifty-three do not miss), and each struck creature becomes **Witnessed**. (The sure-hit is not the wound. The sure-hit is the *fifty-three pairs of eyes*. The wound is just the receipt.) **Sure-hit (allies):** when the Domain opens, allies inside gain **temporary HP equal to his STR modifier + PB** and cannot be **frightened** while it stands — the feast steadies them."
    },
    "l20": {
     "level": 20,
@@ -6089,11 +6005,9 @@
    "domain": {
     "level": 18,
     "name": "Thriller — Night of the Living Dead",
-    "cost_line": "20 CE · full-turn activation · enclosed.",
+    "cost_line": "Enclosed.",
     "kind": "domain",
-    "text": "A moonlit cemetery and abandoned city block swallow the battlefield. Fog hugs the floor. Graves split open. Rows of dead figures take formation. The beat starts.\n\n**Sure-Hit — Everybody Dance.** The sure-hit deals no damage. Every chosen creature receives the complete Domain procedure directly into its mind: the choreography, timing, what constitutes a Misstep, and what happens at three Missteps. No shared language is required. Ordinary attacks and technique rolls inside Thriller remain ordinary; the rules implant is the guaranteed event.\n\n**The Five-Step Routine.** When Thriller stabilizes, roll five choreography results (d8): **1** Moonwalk — spend at least 15 feet of movement on a backward glide. **2** Side Slide — spend at least 10 feet moving laterally before ending your turn. **3** Spin — spend 10 feet of movement executing a full stationary spin. **4** Toe Stand — spend your bonus action striking and maintaining the pose. **5** Kick & Snap — replace one attack with an unarmed strike (or use your bonus action to make one if you would not attack). **6** The Lean — spend your reaction maintaining the pose; forced movement against you is reduced by 10 feet until your next turn. **7** Freeze — after completing your action, spend 10 feet of remaining movement and voluntarily make no further movement that turn. **8** Full Combination — roll twice, rerolling further 8s; both steps must be completed.\n\nMichael and every implanted creature instantly know the full sequence. At the next initiative count 20, the first step becomes active. A creature has until the following initiative count 20 to comply — failure gives 1 Misstep, then the next step begins.\n\n**Improvisation.** A creature unwilling or unable to follow a step literally may improvise: at the end of its turn it makes Dexterity (Acrobatics) or Charisma (Performance) against Michael's CE save DC. Success counts as completing the step; failure is a Misstep.\n\n**Missteps.** **1 Misstep** — the dead are watching; no additional numerical penalty, the Domain makes the failure visible. **2 Missteps** — the formation opens; still no stacking stat penalty. **3 Missteps** — **Living Dead**: the creature is assimilated into the backup troupe until Thriller ends. A Living Dead Backup Dancer retains HP, AC, saves, walking speed, ability scores, and basic weapon/unarmed attacks; cannot take reactions; cannot activate Innate Techniques, Maximum Techniques, Domain Expansion, RCT, or active cursed-tool abilities; Michael determines its movement; it uses its action to make one basic attack against a legal non-Dancer target Michael chooses (or Dodges if none exists); it automatically succeeds on Thriller choreography and counts as both its original creature type and Undead until the Domain ends.\n\n**Finale or Encore.** After the fifth choreography step resolves, Michael chooses one. **Encore** — run it again: generate another five-step sequence; existing Missteps and Living Dead remain. **Finale** — every Living Dead dancer may immediately move up to half its speed without provoking opportunity attacks and make one basic attack against a legal non-Dancer target Michael chooses; Michael rises to maximum Performance, moves up to his walking speed without provoking opportunity attacks, makes one weapon or unarmed attack, and may add a 6-POP-Die Beat It to that attack without spending Performance. The Domain then ends and normal Technique Burnout applies.\n\n**Rule-Domain counterplay:** successful anti-domain protection suppresses Everybody Dance for the protected creature while the sure-hit remains suppressed. Ordinary attacks inside Thriller are never converted into automatic hits.",
-    "activation": "Full turn",
-    "ce_cost": "20 CE"
+    "text": "A moonlit cemetery and abandoned city block swallow the battlefield. Fog hugs the floor. Graves split open. Rows of dead figures take formation. The beat starts.\n\n**Sure-Hit — Everybody Dance.** The sure-hit deals no damage. Every chosen creature receives the complete Domain procedure directly into its mind: the choreography, timing, what constitutes a Misstep, and what happens at three Missteps. No shared language is required. Ordinary attacks and technique rolls inside Thriller remain ordinary; the rules implant is the guaranteed event.\n\n**The Five-Step Routine.** When Thriller stabilizes, roll five choreography results (d8): **1** Moonwalk — spend at least 15 feet of movement on a backward glide. **2** Side Slide — spend at least 10 feet moving laterally before ending your turn. **3** Spin — spend 10 feet of movement executing a full stationary spin. **4** Toe Stand — spend your bonus action striking and maintaining the pose. **5** Kick & Snap — replace one attack with an unarmed strike (or use your bonus action to make one if you would not attack). **6** The Lean — spend your reaction maintaining the pose; forced movement against you is reduced by 10 feet until your next turn. **7** Freeze — after completing your action, spend 10 feet of remaining movement and voluntarily make no further movement that turn. **8** Full Combination — roll twice, rerolling further 8s; both steps must be completed.\n\nMichael and every implanted creature instantly know the full sequence. At the next initiative count 20, the first step becomes active. A creature has until the following initiative count 20 to comply — failure gives 1 Misstep, then the next step begins.\n\n**Improvisation.** A creature unwilling or unable to follow a step literally may improvise: at the end of its turn it makes Dexterity (Acrobatics) or Charisma (Performance) against Michael's CE save DC. Success counts as completing the step; failure is a Misstep.\n\n**Missteps.** **1 Misstep** — the dead are watching; no additional numerical penalty, the Domain makes the failure visible. **2 Missteps** — the formation opens; still no stacking stat penalty. **3 Missteps** — **Living Dead**: the creature is assimilated into the backup troupe until Thriller ends. A Living Dead Backup Dancer retains HP, AC, saves, walking speed, ability scores, and basic weapon/unarmed attacks; cannot take reactions; cannot activate Innate Techniques, Maximum Techniques, Domain Expansion, RCT, or active cursed-tool abilities; Michael determines its movement; it uses its action to make one basic attack against a legal non-Dancer target Michael chooses (or Dodges if none exists); it automatically succeeds on Thriller choreography and counts as both its original creature type and Undead until the Domain ends.\n\n**Finale or Encore.** After the fifth choreography step resolves, Michael chooses one. **Encore** — run it again: generate another five-step sequence; existing Missteps and Living Dead remain. **Finale** — every Living Dead dancer may immediately move up to half its speed without provoking opportunity attacks and make one basic attack against a legal non-Dancer target Michael chooses; Michael rises to maximum Performance, moves up to his walking speed without provoking opportunity attacks, makes one weapon or unarmed attack, and may add a 6-POP-Die Beat It to that attack without spending Performance. The Domain then ends and normal Technique Burnout applies.\n\n**Rule-Domain counterplay:** successful anti-domain protection suppresses Everybody Dance for the protected creature while the sure-hit remains suppressed. Ordinary attacks inside Thriller are never converted into automatic hits."
    },
    "l20": null,
    "summary_text": null,
@@ -6181,10 +6095,8 @@
    "domain": {
     "level": 18,
     "name": "Domain Expansion: Mandala of Mutual Paradox",
-    "cost_line": "Full turn, 20 CE · enclosed",
+    "cost_line": "Enclosed",
     "kind": "domain",
-    "activation": "full-turn",
-    "ce_cost": 20,
     "text": "At initiative count 20, choose a Chaos Table effect of 90 or below as your guaranteed hit, affecting all creatures of your choice within the domain depending on the effect. While within the domain, every use of Chaos functions as the guaranteed hit — the effect's range encompasses the entirety of the domain and you pick specific targets."
    },
    "l20": null,
@@ -6258,11 +6170,9 @@
    "domain": {
     "level": 18,
     "name": "Domain Expansion: Reverse Transcendence",
-    "cost_line": "Full-turn, 20 CE",
+    "cost_line": null,
     "kind": "domain",
-    "text": "At initiative **20**, all creatures in your domain take **6d12** radiant damage. While within your domain, your movement speed doubles and all movement on your turn is considered an instantaneous teleport and cannot be reacted to, as your every move is at light speed. As an action on your turn, you can teleport anywhere within your domain; choose one creature within **5** ft of the point you start from or end up at, and that creature takes **4d12** radiant damage.",
-    "activation": "full-turn",
-    "ce_cost": 20
+    "text": "At initiative **20**, all creatures in your domain take **6d12** radiant damage. While within your domain, your movement speed doubles and all movement on your turn is considered an instantaneous teleport and cannot be reacted to, as your every move is at light speed. As an action on your turn, you can teleport anywhere within your domain; choose one creature within **5** ft of the point you start from or end up at, and that creature takes **4d12** radiant damage."
    },
    "l20": null,
    "summary_text": null,
@@ -6432,11 +6342,9 @@
    "domain": {
     "level": 18,
     "name": "The Last Whistle",
-    "cost_line": "Full turn, 20 CE",
+    "cost_line": null,
     "kind": "domain",
-    "text": "A rules domain — no sure-hit; the rules are the weapon. Darkness: a forest road under a white moon, the whistle looping endlessly. No Running: no creature inside except you can willingly end its move farther from you than where it began; teleportation fails. The Whistle Counts: at initiative 20, each creature of your choice inside makes a Wisdom save or gains one Due counter (max 3) — one: frightened while inside; two: speed halved and no reactions; three: Constitution save at the start of each of its turns or drop to 0 HP. Face Him: hitting you with an attack removes one Due counter. Counters vanish when the domain ends or a creature leaves its radius.",
-    "activation": "full-turn",
-    "ce_cost": 20
+    "text": "A rules domain — no sure-hit; the rules are the weapon. Darkness: a forest road under a white moon, the whistle looping endlessly. No Running: no creature inside except you can willingly end its move farther from you than where it began; teleportation fails. The Whistle Counts: at initiative 20, each creature of your choice inside makes a Wisdom save or gains one Due counter (max 3) — one: frightened while inside; two: speed halved and no reactions; three: Constitution save at the start of each of its turns or drop to 0 HP. Face Him: hitting you with an attack removes one Due counter. Counters vanish when the domain ends or a creature leaves its radius."
    },
    "l20": {
     "level": 20,
@@ -6503,11 +6411,9 @@
    "domain": {
     "level": 18,
     "name": "Hall of Broken Mirrors",
-    "cost_line": "Full turn, 20 CE",
+    "cost_line": null,
     "kind": "domain",
-    "text": "Sure-hit domain — the sure-hit is the reflection. Every surface is cracked glass showing each viewer their own flaws. While it stands, every attack or damaging effect that targets you rebounds onto its source automatically (no reaction, no CE): same roll vs. the attacker's AC, or their own save vs. their own DC. Every rebound carries The Worst of You (see Face the Shards). Reflected effects cannot be reflected again.",
-    "activation": "full-turn",
-    "ce_cost": 20
+    "text": "Sure-hit domain — the sure-hit is the reflection. Every surface is cracked glass showing each viewer their own flaws. While it stands, every attack or damaging effect that targets you rebounds onto its source automatically (no reaction, no CE): same roll vs. the attacker's AC, or their own save vs. their own DC. Every rebound carries The Worst of You (see Face the Shards). Reflected effects cannot be reflected again."
    },
    "l20": {
     "level": 20,
@@ -6674,10 +6580,8 @@
     "name": "The Jade Court — Every Master Kneels",
     "kind": "domain",
     "level": null,
-    "cost_line": "Full-turn action · 20 CE · enclosed.",
-    "text": "Jade creeps across the floor, up the walls, over every weapon raised against you — the court of every master you have ever taken, and every master you have yet to take. At initiative 20, the sure-hit **Kneel** strips 3 CE from every hostile (no save) and converts it into Stolen Chi, filling your pool first (maximum 3 × PB) and then your worn amulets. A hostile with no CE left to give is instead restrained until the end of its next turn as jade encases its limbs. Inside the Court, your Chi Rip costs 0 CE.",
-    "activation": "full-turn action",
-    "ce_cost": 20
+    "cost_line": "Enclosed.",
+    "text": "Jade creeps across the floor, up the walls, over every weapon raised against you — the court of every master you have ever taken, and every master you have yet to take. At initiative 20, the sure-hit **Kneel** strips 3 CE from every hostile (no save) and converts it into Stolen Chi, filling your pool first (maximum 3 × PB) and then your worn amulets. A hostile with no CE left to give is instead restrained until the end of its next turn as jade encases its limbs. Inside the Court, your Chi Rip costs 0 CE."
    },
    "l20": {
     "name": "Jade Army",
@@ -6932,9 +6836,7 @@
    "concept": "Fear made manifest — he does not chase you. He lets the dark do it, and the dark is very good at its job.",
    "detail": "full",
    "domain": {
-    "activation": "full-turn action",
-    "ce_cost": 20,
-    "cost_line": "Full-turn action · 20 CE · disclosed.",
+    "cost_line": "Disclosed.",
     "kind": "domain",
     "level": null,
     "name": "The Long Dark: Every Dream Ends Here",
