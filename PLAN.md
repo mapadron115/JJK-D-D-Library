@@ -32,6 +32,8 @@ cast rituals); 78 Michael's Domain cost is intentionally unstated. The codex dat
 reflects all of this (34 × full-turn/20 CE, 73 & 75 action/20 CE, 78 null/null).
 The codex page reads `domain.activation`/`domain.ce_cost` generically — a future data re-sync
 needs no page changes.
+**Superseded 2026-12-11:** figure Domain activation and CE cost now come from refinement like any
+other Domain; the per-figure `activation`/`ce_cost` fields and the three exceptions above were removed.
 
 ## Phase 2 — Rulebook migration (Design B)
 Port the rules canon (player guide, advanced sorcery, canon-repair ledger) into Field Manual
@@ -50,7 +52,7 @@ only what has happened at the table.
 ## Integration points (for later phases)
 - `data/codex.json` is the technique data contract. The builder reads it directly:
   `techniques[].features[].level` gates choices by character level; `ce_ability` feeds the CE
-  Reserve math; `domain.clash_points` / `domain.burnout_rounds` feed clash bookkeeping.
+  Reserve math; clash bookkeeping comes from refinement points, not per-Domain fields.
 - Feature `kind` values: `feature` | `maximum` | `domain` | `l20` | `special` | `simple_domain`.
   (Simple Domains appear as L6 features with kind `simple_domain` where the module names them so.)
 - Page contract: `codex.html` renders purely from `window.CODEX`; no build step, no framework.

@@ -70,22 +70,15 @@ the whole deploy: regenerate, verify counts, commit.
 
 ## Domain record
 
-Feature record plus:
+Same fields as a feature record. A Domain's `cost_line` keeps only its own notes (open, enclosed, disclosed) and may be null.
 
-| Field | Type | Notes |
-|---|---|---|
-| `clash_points` | number\|null | 800 (Tier IV) / 1000 (Tier V) per canon |
-| `burnout_rounds` | number\|null | 5 (Tier IV) / 3 (Tier V) per canon |
-| `duration_min` | number\|null | D008 tier mapping: 2 min at 800 pts, 3 min at 1000 pts (approved 2026-09-11); explicit module statement wins |
-| `radius` | string\|null | e.g. `60-ft radius` |
-| `activation` | string\|null | verbatim-ish, e.g. `action`, `full-turn`; audited 2026-09-11 (Specific Domains canon) |
-| `ce_cost` | number\|null | audited 2026-09-11 |
+Activation, CE cost, size, clash points, duration and Burnout are not stored per Domain: they come from the user's refinement points (Field Guide §IV), for figure Domains as for any other. The former `activation`, `ce_cost`, `clash_points`, `burnout_rounds`, `duration_min` and `radius` fields were removed; `data/extract_codex.py` and `data/fix_king_of_pop.py` still write some of them and need the same change before they are rerun.
 
 ## Conventions for consumers
 
 - **Render markdown lightly:** `**bold**`, `*italic*`, `- ` bullets, blank-line paragraphs. No tables in text fields.
 - **`serves` may be null** (01–42). Don't filter on it; show "—" or hide.
-- **`domain.activation` / `domain.ce_cost`** reflect the 2026-09-11 Domain audit (Specific Domains canon). They are data, not guesses — the page renders them generically.
+- **Domain activation and CE cost** are not data: the 2026-09-11 per-figure audit values were removed on 2026-12-11, and the page states that refinement governs them.
 - **`detail=summary` entries** render `summary_text` as a single block, not the progression UI.
 - **Search index convention** follows `data/library.js` (`window.LIBRARY_ENTRIES`); a future unified search can merge both arrays.
-- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; `domain.clash_points`/`burnout_rounds` feed clash bookkeeping; `tier` gates Domain access.
+- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; refinement points feed clash bookkeeping; `tier` gates Domain access.

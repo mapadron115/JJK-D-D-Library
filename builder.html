@@ -1106,7 +1106,7 @@ function blankChar(){
     tlFeat:{}, // Techniqueless feat picks: {L:'Feat Name'}
     background:'', backgroundFeat:'', backgroundTool:'', backgroundEquipment:[],
     mindset:'',
-    feats:[], tools:[], notes:'', ceBonus:0,
+    feats:[], tools:[], notes:'', ceBonus:0, refinement:1, // Domain refinement points (1–1,000), set by the GM's tally
     manuscripts:[], // CE Applications studied: ['manuscript-spinjitzu', ...] — learned, not techniques
     classSkills:{}, // class skill proficiencies: {ClassName:[skill, skill]} — picked in Step 7
     expertise:[],   // skills with expertise (double PB): Tailored Appearance, Skill Expert
@@ -1433,10 +1433,48 @@ function allFeatNames(){
 }
 function hasFeatNamed(n){ return allFeatNames().indexOf(n)>=0; }
 /* GM-granted technique features (Maximum / Domain / early L20 capstone) */
+/* Domain refinement (Field Guide §IV): activation, CE cost and radius come from
+   refinement points. Technique adjustments (e.g. Luck of the Draw's 2d20) apply on top. */
+function refinementPts(){ var r=parseInt(char.refinement,10); if(!(r>=1)) r=1; return Math.min(1000,r); }
+function domainBaseCost(){
+  var r=refinementPts(), c=20;
+  if(r>=700) c-=Math.max(0,ceModNow());
+  if(r>=1000) c-=pb(char.level);
+  return Math.max(1,c);
+}
+function domainCost(adj){ return Math.max(1, domainBaseCost()+(adj||0)); }
+function domainAction(){ var r=refinementPts(); return r>=1000?'bonus action':r>=200?'action':'full-turn action'; }
+function domainRadius(){ var r=refinementPts(); return r>=900?120:r>=600?90:r>=300?60:30; }
+function domainCostText(){
+  var a=domainAction();
+  return a.charAt(0).toUpperCase()+a.slice(1)+' · '+domainBaseCost()+' CE · '+domainRadius()+'-ft radius (at '+refinementPts()+' refinement point'+(refinementPts()===1?'':'s')+')';
+}
+function refinementInputHTML(){
+  return '<label class="grant-toggle no-print">Refinement points <input type="number" min="1" max="1000" step="1" data-refinement="1" value="'+refinementPts()+'" style="width:80px"></label>';
+}
 function techGrant(id, kind){ var g=char.grants||{}; return !!((g[id]||{})[kind]); }
 function grantToggleHTML(id, kind){
   var on=techGrant(id, kind);
   return '<label class="grant-toggle no-print"><input type="checkbox" data-grant="'+esc(id)+'|'+kind+'"'+(on?' checked':'')+'> '+(on?'✓ Granted by GM':'GM grants')+'</label>';
+}
+/* Library Domains and Maximums: the standard unlock is the level in the dossier
+   (18th unless it says otherwise), and a GM can unlock one earlier through the
+   story. The grant is stored per entry under char.grants[id]['early:'+title]. */
+function libPinKind(l){
+  if(!l) return '';
+  if(l.pinnacle) return l.pinnacle;
+  var t=String(l.title||''), r=String(l.rules||'');
+  if(/maximum output/i.test(t)) return '';
+  if(/^domain expansion\b|^domain,/i.test(t) || /^(domain expansion\b|domain\s*\u00b7|domain \()/i.test(r)) return 'domain';
+  if(/^maximum\b/i.test(t) || /^(maximum technique|maximum-style|maximum:)/i.test(r)) return 'maximum';
+  return '';
+}
+function libEarlyKey(l){ return 'early:'+(l.title||('level '+l.level)); }
+function libEarlyUnlocked(id, l){ return !!libPinKind(l) && techGrant(id, libEarlyKey(l)); }
+function libLevelActive(id, l, lvl){ return l.level<=lvl || libEarlyUnlocked(id, l); }
+function earlyToggleHTML(id, l){
+  var on=libEarlyUnlocked(id, l);
+  return '<label class="grant-toggle no-print"><input type="checkbox" data-grant="'+esc(id)+'|'+esc(libEarlyKey(l))+'"'+(on?' checked':'')+'> '+(on?'\u2713 Unlocked early by the GM':'GM unlocks early (story)')+'</label>';
 }
 function findTechEntry(id){
   var pools=[['figures',FIGURES],['originals',ORIGINALS]];
@@ -1464,12 +1502,19 @@ document.addEventListener('click', function(ev){
 document.addEventListener('change', function(ev){
   var t=ev.target;
   if(!t||!t.getAttribute) return;
-  var g=t.getAttribute('data-grant');
-  if(!g) return;
-  var ix=g.lastIndexOf('|'), id=g.slice(0,ix), kind=g.slice(ix+1);
-  char.grants=char.grants||{};
-  var rec=char.grants[id]=char.grants[id]||{};
-  if(t.checked) rec[kind]=true; else delete rec[kind];
+  var g=t.getAttribute('data-grant'), rf=t.getAttribute('data-refinement');
+  if(!g&&!rf) return;
+  var id;
+  if(rf){
+    var v=parseInt(t.value,10); char.refinement=Math.max(1,Math.min(1000,v>=1?v:1));
+    var hostCard=t.closest?t.closest('.tech-card'):null, dcard=hostCard?(hostCard.getAttribute('data-card')||''):'';
+    id=dcard.slice(dcard.indexOf('|')+1);
+  }else{
+    var ix=g.lastIndexOf('|'), kind=g.slice(ix+1); id=g.slice(0,ix);
+    char.grants=char.grants||{};
+    var rec=char.grants[id]=char.grants[id]||{};
+    if(t.checked) rec[kind]=true; else delete rec[kind];
+  }
   var card=t.closest?t.closest('.tech-card'):null;
   if(card){
     var info=findTechEntry(id), bodyEl=card.querySelector('.tech-body');
@@ -4220,7 +4265,7 @@ function techCard(e,catalog){
 /* Inline level progression for Original Library techniques, extracted from the
    dossier pages into data/dossier_levels.js and rendered in the Ritual Archive
    aesthetic (mirrors the figure inspector's active/roadmap split). */
-function libLevelHTML(l, full){
+function libLevelHTML(l, full, extra){
   var rules=l.rules||'';
   var body;
   if(rules.length>600 && !full){
@@ -4235,22 +4280,22 @@ function libLevelHTML(l, full){
     body='<div class="feat-text"><p>'+esc(rules)+'</p></div>';
   }
   return '<div class="lvl"><span class="lvl-chip">'+(l.level>0?'Level '+l.level:'Feature')+'</span></div>'+
-    '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+'</div>';
+    '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+(extra||'')+'</div>';
 }
 function libProgressionHTML(id, level, full){
   var levels=((window.DOSSIER_LEVELS||{})[id])||[];
   if(!levels.length) return '';
   var lvl=(level==null?1:level);
-  var active=levels.filter(function(l){ return l.level<=lvl; });
-  var locked=levels.filter(function(l){ return l.level>lvl; });
+  var active=levels.filter(function(l){ return libLevelActive(id, l, lvl); });
+  var locked=levels.filter(function(l){ return !libLevelActive(id, l, lvl); });
   var html='';
   if(active.length){
     html+='<span class="gate-label active">✓ Active at your level ('+lvl+') — ('+active.length+' feature'+(active.length===1?'':'s')+')</span>';
-    html+=active.map(function(l){ return libLevelHTML(l, full); }).join('');
+    html+=active.map(function(l){ return libLevelHTML(l, full, l.level>lvl?earlyToggleHTML(id, l):''); }).join('');
   }
   if(locked.length){
     html+='<span class="gate-label locked">🔒 Unlocks as you level — your roadmap</span><ul class="locked-list">';
-    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+'</span></li>'; });
+    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+'</span>'+(libPinKind(l)?' '+earlyToggleHTML(id, l):'')+'</li>'; });
     html+='</ul>';
   }
   return html;
@@ -4292,7 +4337,7 @@ function roadmapHTML(entry, level){
   var tid=entry.id||'';
   var maxOpen=techGrant(tid,'maximum'), domOpen=techGrant(tid,'domain'), l20Open=lvl>=20||techGrant(tid,'l20');
   if(entry.maximum) html+='<div class="callout callout-maximum'+(maxOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(maxOpen?'✓ Maximum Technique — granted by your GM':'🔒 Maximum Technique — unlocks with CE ability 20 + a Maximum Output breakthrough (confirm with GM)')+'</span><h4>'+esc(entry.maximum.name||'Maximum')+'</h4></div>'+(entry.maximum.cost_line?'<div class="cost">'+esc(entry.maximum.cost_line)+'</div>':'')+(maxOpen&&entry.maximum.text?'<div class="body"><div class="feat-text">'+md(entry.maximum.text)+'</div></div>':'')+grantToggleHTML(tid,'maximum')+'</div>';
-  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+(entry.domain.activation?'<div class="cost">'+esc(entry.domain.activation)+(entry.domain.ce_cost!=null?' · '+entry.domain.ce_cost+' CE':'')+'</div>':'')+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+grantToggleHTML(tid,'domain')+'</div>';
+  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">'+(domOpen?esc(domainCostText()):'Activation and CE cost from your refinement points')+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+grantToggleHTML(tid,'domain')+(domOpen?' '+refinementInputHTML():'')+'</div>';
   if(entry.l20){
     html+='<div class="callout'+(l20Open?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(l20Open?(lvl>=20?'✓ Level 20 capstone — unlocked':'✓ Level 20 capstone — granted early by your GM'):'🔒 Level 20 capstone')+'</span><h4>'+esc(entry.l20.name||'L20 Capstone')+'</h4></div>'+(entry.l20.cost_line?'<div class="cost">'+esc(entry.l20.cost_line)+'</div>':'')+(l20Open&&entry.l20.text?'<div class="body"><div class="feat-text">'+md(entry.l20.text)+'</div></div>':'')+grantToggleHTML(tid,'l20')+'</div>';
   }
@@ -4396,6 +4441,8 @@ function stepDetails(body){
   var html='<h2>Step 8 — Details</h2><p class="sub">The odds and ends that make the character yours. A permanent CE bonus here feeds straight into your Max CE (primer: bonuses are added <b>after</b> the reserve).</p>';
   if(hasCEPool()) html+='<div class="field" style="max-width:280px"><label for="ceBonus">Permanent CE bonus (feats, vows, items)</label>'+
     '<input id="ceBonus" type="number" min="0" max="999" value="'+(parseInt(char.ceBonus,10)||0)+'"></div>';
+  if(hasCEPool()) html+='<div class="field" style="max-width:280px"><label for="refinementPts">Domain refinement points (1–1,000, from your GM\'s tally)</label>'+
+    '<input id="refinementPts" type="number" min="1" max="1000" step="1" data-refinement="1" value="'+refinementPts()+'"></div>';
   /* Special Grade Boons (C&C) — level 20, GM-granted */
   if(char.level>=20){
     html+='<h3>Special Grade Boons <span class="small">(Creeps and Curses — GM-granted, level 20)</span></h3>'+
@@ -5051,7 +5098,7 @@ function qrCollect(){
       }
       if(entry.domain){
         if(techGrant(gtid,'domain')){
-          var dc=(entry.domain.activation||'')+(entry.domain.ce_cost!=null?' · '+entry.domain.ce_cost+' CE':'');
+          var dc=domainCostText();
           var df=qrFixedCE(dc);
           add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),df!=null?{ce:df,tech:1}:null);
         }else locked.push('🔒 Domain: '+(entry.domain.name||'Domain')+' — GM-granted');
@@ -5072,7 +5119,7 @@ function qrCollect(){
       var levels=((window.DOSSIER_LEVELS||{})[entry.id])||[];
       var tn=tName(entry), added=false;
       levels.forEach(function(l){
-        if(l.level>char.level) return;
+        if(!libLevelActive(entry.id, l, char.level)) return;
         added=true;
         var ce=qrFixedCE(l.rules); if(ce!=null) ce=qrEffCE({ce:ce, tech:1});
         add(qrBucket(l.rules),l.title||'Feature',tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
@@ -5620,7 +5667,7 @@ function guanyinNamedHTML(){
   '<li><b>Ninety-Ninth Hand: Endless Litany</b> — action, CE = PB: 2×PB ranged CE attacks in Reach, distributable; each hit 2 Prayer Dice + move target 5 ft along any vector.</li>'+
   '<li><b>Hundred-and-First Hand: Lotus Prison</b> (feat) — action, 4 CE: three ranged CE attacks vs one creature; each hit 2 Prayer Dice; CE mod to one hit only; ≥2 hits: restrained until end of your next turn (prison AC = CE save DC, HP = 10×PB).</li>'+
   '<li><b>Zero Hand: Final Gratitude</b> (Maximum) — full-turn, spend all CE (min 15): one perceived creature within 600 ft, Dex save vs CE save DC: (CE spent + 2×PB)d12 + CE mod force/radiant, half on success; ignores resistance/immunity; 20-ft sphere of unattended objects/structures/barriers takes max damage. Afterwards: CE 0, 2 exhaustion. Can\'t crit or Black Flash.</li>'+
-  '<li><b>Domain: Temple of Ten Thousand Gratitudes</b> — full turn, 20 CE, 120 ft, 3 min, 1000 clash, 3-round burnout: sure-hit at initiative 20, each chosen hostile, no roll: 2×PB Prayer Dice + CE mod, grasped (restrained until next initiative 20; grasping hand AC = CE save DC, HP = 5×PB; destroying it ends that restraint); once per turn one ordinary Palm for 1 CE, no action; Palm Reach covers the whole domain, origins ignore cover, no hand or audible prayer needed.</li>'+
+  '<li><b>Domain: Temple of Ten Thousand Gratitudes</b> — full turn, 20 CE: sure-hit at initiative 20, each chosen hostile, no roll: 2×PB Prayer Dice + CE mod, grasped (restrained until next initiative 20; grasping hand AC = CE save DC, HP = 5×PB; destroying it ends that restraint); once per turn one ordinary Palm for 1 CE, no action; Palm Reach covers the whole domain, origins ignore cover, no hand or audible prayer needed.</li>'+
   '</ul><h4>Feats</h4><ul class="small" style="line-height:1.5">'+
   '<li><b>Unbroken Mudra</b> — when a Palm misses, make a second Palm vs a different creature within 15 ft of the original target as part of the same Palm, 1 CE for the echo; if the echo misses, the gesture ends.</li>'+
   '<li><b>Great Compassion</b> — when Merciful Palm moves a willing creature, spend 1 CE to move a second willing creature within 15 ft of the first the same distance along the same vector; when Guarding Palm shields a willing creature, spend 1 CE to extend its reduction to a second willing creature adjacent to the first.</li>'+
@@ -5957,9 +6004,9 @@ function fiftyCardHTML(st){
       // Domain (L18)
       if(lvl>=18){
         if(!f.domain){
-          h+='<div style="margin-top:8px"><button id="fifty-domain">The House Always Wins — Domain (20 CE)</button></div>';
+          h+='<div style="margin-top:8px"><button id="fifty-domain">The House Always Wins — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
         } else {
-          h+='<div class="fifty-panel"><b>Domain active — The House Always Wins (1 min, 90 ft)</b><div class="small">Rigged Deck: shuffled draws +4, stacked draws unpenalized, Spade bonuses doubled. At the start of each hostile turn inside: they draw (2–14), you reveal your house card; higher wins, ties go to the House.</div><div style="margin-top:6px"><button id="fifty-hostile-draw">Hostile draws</button> <button id="fifty-domain-end">End Domain</button></div></div>';
+          h+='<div class="fifty-panel"><b>Domain active — The House Always Wins</b><div class="small">Rigged Deck: shuffled draws +4, stacked draws unpenalized, Spade bonuses doubled. At the start of each hostile turn inside: they draw (2–14), you reveal your house card; higher wins, ties go to the House.</div><div style="margin-top:6px"><button id="fifty-hostile-draw">Hostile draws</button> <button id="fifty-domain-end">End Domain</button></div></div>';
         }
       }
       // Feats row
@@ -6194,7 +6241,7 @@ function jinCardHTML(st){
     h+='<div style="margin-top:8px">Give <input id="jin-give-amt" type="number" min="1" value="1" style="width:60px"> charges to a touched creature (up to CE mod '+ceModEff()+') <button id="jin-give">Give charges</button></div>';
     h+='<div class="small">Keep up to CE mod charges when you miss an enhanced attack. CE spent for a charge now grants 2 charges.</div>';
   }
-  if(lvl>=18) h+='<div style="margin-top:8px"><button id="jin-domain">Hall of Divine Bagua — Domain (18th level)</button></div>';
+  if(lvl>=18) h+='<div style="margin-top:8px"><button id="jin-domain">Hall of Divine Bagua — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
   return h;
 }
 /* ── Miracle pool (e274) ── */
@@ -6228,7 +6275,7 @@ function miracleCardHTML(st){
   h+='<div class="small">When you or a creature you can see fails a death saving throw: the roll is now considered a natural 20. No breakthrough, no Miracle gained this way.</div>';
   if(lvl>=18){
     if(!f.domain){
-      h+='<div style="margin-top:8px"><button id="mir-domain">Luck of the Draw — Domain (2d20 CE)</button> <button id="mir-domain-react">Expand, reaction (20 CE)</button></div>';
+      h+='<div style="margin-top:8px"><button id="mir-domain">Luck of the Draw — Domain ('+domainAction()+', '+(domainBaseCost()>=20?'2d20':'2d20 − '+(20-domainBaseCost()))+' CE)</button> <button id="mir-domain-react">Expand, reaction ('+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
       h+='<div class="small">Lasts 1d4 minutes. Initiative 20: gain 3 Miracles with no maximum. Inside: spend a Miracle on yourself or another creature attacking/using a technique to grant the guaranteed hit.</div>';
     } else {
       h+='<div class="fifty-panel"><b>Luck of the Draw active</b><div class="small">Initiative 20: gain 3 Miracles with no maximum. Inside: spend a Miracle to grant a guaranteed hit.</div><div style="margin-top:6px"><button id="mir-init20">Initiative 20 (+3 Miracles)</button> <button id="mir-hit"'+(f.pool>=1?'':' disabled')+'>Guaranteed hit (1 Miracle)</button> <button id="mir-domain-end">End Domain</button></div></div>';
@@ -6530,10 +6577,10 @@ function gameCardHTML(st){
   h+='<div style="margin-top:8px"><button id="game-turn">New turn</button>';
   if(lvl>=6) h+=' <button id="game-tempo"'+(f.tempoUsed?' disabled':'')+'>Tempo Move ('+(f.domain?'free':'2 CE')+', once/turn)</button>';
   if(lvl>=3) h+=' <button id="game-castle">Castling (reaction, 2 CE)</button>';
-  if(lvl>=18 && !f.domain) h+=' <button id="game-domain">Checkmate — Domain (full-turn, 20 CE)</button>';
+  if(lvl>=18 && !f.domain) h+=' <button id="game-domain">Checkmate — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'';
   h+='</div>';
   if(f.domain){
-    h+='<div class="fifty-panel"><b>Checkmate Domain active (1 min, 60-ft radius, chessboard floor)</b><div class="small">Two Moves per turn; additional Moves bought with Tempo cost no CE. Sure-hit Checkmate: a creature that starts its turn in check and is still in check at the end of its turn takes 5d10 + CE modifier force damage, no attack roll, no saving throw.</div><div style="margin-top:6px"><button id="game-domain-end">End Domain</button></div></div>';
+    h+='<div class="fifty-panel"><b>Checkmate Domain active (chessboard floor)</b><div class="small">Two Moves per turn; additional Moves bought with Tempo cost no CE. Sure-hit Checkmate: a creature that starts its turn in check and is still in check at the end of its turn takes 5d10 + CE modifier force damage, no attack roll, no saving throw.</div><div style="margin-top:6px"><button id="game-domain-end">End Domain</button></div></div>';
   }
   h+='<div class="small" style="margin-top:6px">The Move (bonus action or action): command one piece to move along its pattern and strike; one Move per turn. Check (L6): a creature that starts its turn on a square one of your pieces could capture to is in check — disadvantage on attack rolls against any creature other than a piece giving it check. Promotion (L6): when your pawn reduces a creature to 0 HP with its strike, or ends its Move at least 60 ft from where it was summoned, pay the CE difference to transform it (it regains HP equal to the difference between the two pieces\' maximum HP). Combination (L11): when you summon the queen, each other piece may immediately move along its pattern without striking. A destroyed piece\'s type cannot be summoned again until a long rest; dismissed pieces are exempt.</div>';
   return h;
@@ -6583,7 +6630,7 @@ function gearCardHTML(st){
   if(!f.running){
     h+='<div class="bank-num">Off</div><div class="small">Gearbox not running · Drive Die '+die+' · Gears up to '+GEAR_NAMES[top]+' · Heat limit '+limit+' (PB + Constitution modifier)</div>';
     h+='<div style="margin-top:8px"><button id="gear-ignite">Ignition (bonus action, 1 CE)</button>';
-    if(lvl>=18) h+=' <button id="gear-domain">Grand Prix: Final Lap — Domain (full-turn, 20 CE)</button>';
+    if(lvl>=18) h+=' <button id="gear-domain">Grand Prix: Final Lap — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'';
     h+='</div>';
     h+='<div class="small">Ignition: the gearbox runs for 1 minute; you start in 1st gear. It ends if you\'re incapacitated, or when you dismiss it (no action); your gear and Heat drop to 0.</div>';
   } else {
@@ -6814,7 +6861,7 @@ function tenCardHTML(st){
   }
   if(lvl>=18){
     if(!f.domain.active){
-      h+='<div style="margin-top:8px"><button id="ten-domain">Chimera Shadow Garden — Domain</button></div>';
+      h+='<div style="margin-top:8px"><button id="ten-domain">Chimera Shadow Garden — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
       h+='<div class="small">Interior becomes a fluid-shadow garden: difficult terrain for creatures of your choice; you gain freedom of movement benefits. Sure-hit: at initiative 20, chosen hostile creatures touching the Domain\'s surfaces are automatically restrained until the next initiative 20 (protected creature: Strength save; restrained creature may use its action for a Strength check vs your CE save DC to end early).</div>';
     } else {
       h+='<div class="fifty-panel"><b>Chimera Shadow Garden active</b><div class="small">Shikigami manifest for 0 CE; once per round when manifesting a non-Mahoraga shikigami, create one perfect temporary copy free. Free manifestations and copies vanish when the Domain ends. Shadow Clones: bonus action, spend up to CE modifier ('+cem+') CE for that many clones (your AC, 1 HP, your speed, no attacks or class features). Reaction before damage: swap with a clone within 60 ft, making it the target.</div>';
@@ -7766,7 +7813,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(ch) ch.addEventListener('click',function(){ f.decl='shuffled'; f.coldDeck=true; refresh(); toast('Cold Deck — re-declared Shuffled.'); });
     var dm=$('fifty-domain');
     if(dm) dm.addEventListener('click',function(){
-      if(!spendOrToast(20)) return;
+      if(!spendOrToast(domainCost())) return;
       f.domain=true; refresh(); toast('The House Always Wins — the casino floor is yours.');
     });
     var de=$('fifty-domain-end');
@@ -8197,7 +8244,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       f.charges-=n; refresh(); toast('Gave '+n+' Jin charges to a touched creature.');
     });
     var dm=$('jin-domain');
-    if(dm) dm.addEventListener('click',function(){ if(!spendOrToast(20)) return; f.domain=true; refresh(); toast('Hall of Divine Bagua — unlimited Jin charges inside (20 CE).'); });
+    if(dm) dm.addEventListener('click',function(){ var cost=domainCost(); if(!spendOrToast(cost)) return; f.domain=true; refresh(); toast('Hall of Divine Bagua — unlimited Jin charges inside ('+cost+' CE).'); });
     var de=$('jin-domain-end');
     if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
   }
@@ -8275,7 +8322,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     var dm=$('mir-domain');
     if(dm) dm.addEventListener('click',function(){
-      var cost=rollDice(2, 20);
+      var cost=Math.max(1, domainBaseCost()+rollDice(2, 20)-20); /* refinement cost + 2d20 − 20 */
       if(!spendOrToast(cost)) return;
       var dur=Math.floor(Math.random()*4)+1;
       f.domain=true;
@@ -8283,10 +8330,11 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     var dr=$('mir-domain-react');
     if(dr) dr.addEventListener('click',function(){
-      if(!spendOrToast(20)) return;
+      var cost=domainCost();
+      if(!spendOrToast(cost)) return;
       var dur=Math.floor(Math.random()*4)+1;
       f.domain=true;
-      refresh(); toast('Luck of the Draw expands (reaction) for 20 CE, lasts '+dur+' minutes.');
+      refresh(); toast('Luck of the Draw expands (reaction) for '+cost+' CE, lasts '+dur+' minutes.');
     });
     var i20=$('mir-init20');
     if(i20) i20.addEventListener('click',function(){
@@ -8978,9 +9026,9 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     var dm=$('game-domain');
     if(dm) dm.addEventListener('click',function(){
-      if(!spendOrToast(20)) return;
+      if(!spendOrToast(domainCost())) return;
       f.domain=true;
-      refresh(); toast('Checkmate Domain (1 min, 60-ft radius).');
+      refresh(); toast('Checkmate Domain active.');
     });
     var de=$('game-domain-end');
     if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
@@ -9092,7 +9140,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     on('gear-od-end', function(){ endOverdrive(); });
     on('gear-domain', function(){
-      if(!spendOrToast(20)) return;
+      if(!spendOrToast(domainCost())) return;
       f.domain=true; f.domainRounds=0; f.running=true; f.gear=5; f.heat=0; f.steps=0; f.coolTop=false;
       refresh(); toast('Grand Prix: Final Lap. You hold pole position in Top Gear; every foe starts in 1st.');
     });
@@ -9449,9 +9497,10 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(lc) lc.addEventListener('click',function(){ f.wheelLockout=false; refresh(); toast('Wheel-end lockout lifted.'); });
     var dm=$('ten-domain');
     if(dm) dm.addEventListener('click',function(){
-      if(!spendOrToast(20)) return;
+      var cost=domainCost();
+      if(!spendOrToast(cost)) return;
       f.domain.active=true;
-      refresh(); toast('Chimera Shadow Garden expanded (20 CE).');
+      refresh(); toast('Chimera Shadow Garden expanded ('+cost+' CE).');
     });
     var cl=$('ten-clone');
     if(cl) cl.addEventListener('click',function(){
