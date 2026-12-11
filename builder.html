@@ -5620,7 +5620,7 @@ function guanyinNamedHTML(){
   '<li><b>Ninety-Ninth Hand: Endless Litany</b> — action, CE = PB: 2×PB ranged CE attacks in Reach, distributable; each hit 2 Prayer Dice + move target 5 ft along any vector.</li>'+
   '<li><b>Hundred-and-First Hand: Lotus Prison</b> (feat) — action, 4 CE: three ranged CE attacks vs one creature; each hit 2 Prayer Dice; CE mod to one hit only; ≥2 hits: restrained until end of your next turn (prison AC = CE save DC, HP = 10×PB).</li>'+
   '<li><b>Zero Hand: Final Gratitude</b> (Maximum) — full-turn, spend all CE (min 15): one perceived creature within 600 ft, Dex save vs CE save DC: (CE spent + 2×PB)d12 + CE mod force/radiant, half on success; ignores resistance/immunity; 20-ft sphere of unattended objects/structures/barriers takes max damage. Afterwards: CE 0, 2 exhaustion. Can\'t crit or Black Flash.</li>'+
-  '<li><b>Domain: Temple of Ten Thousand Gratitudes</b> — full turn, 20 CE, 120 ft, 3 min, 1000 clash, 3-round burnout: sure-hit at initiative 20, each chosen hostile, no roll: 2×PB Prayer Dice + CE mod, grasped (restrained until next initiative 20; grasping hand AC = CE save DC, HP = 5×PB; destroying it ends that restraint); once per turn one ordinary Palm for 1 CE, no action; Palm Reach covers the whole domain, origins ignore cover, no hand or audible prayer needed.</li>'+
+  '<li><b>Domain: Temple of Ten Thousand Gratitudes</b> — full turn, 20 CE: sure-hit at initiative 20, each chosen hostile, no roll: 2×PB Prayer Dice + CE mod, grasped (restrained until next initiative 20; grasping hand AC = CE save DC, HP = 5×PB; destroying it ends that restraint); once per turn one ordinary Palm for 1 CE, no action; Palm Reach covers the whole domain, origins ignore cover, no hand or audible prayer needed.</li>'+
   '</ul><h4>Feats</h4><ul class="small" style="line-height:1.5">'+
   '<li><b>Unbroken Mudra</b> — when a Palm misses, make a second Palm vs a different creature within 15 ft of the original target as part of the same Palm, 1 CE for the echo; if the echo misses, the gesture ends.</li>'+
   '<li><b>Great Compassion</b> — when Merciful Palm moves a willing creature, spend 1 CE to move a second willing creature within 15 ft of the first the same distance along the same vector; when Guarding Palm shields a willing creature, spend 1 CE to extend its reduction to a second willing creature adjacent to the first.</li>'+
@@ -5959,7 +5959,7 @@ function fiftyCardHTML(st){
         if(!f.domain){
           h+='<div style="margin-top:8px"><button id="fifty-domain">The House Always Wins — Domain (20 CE)</button></div>';
         } else {
-          h+='<div class="fifty-panel"><b>Domain active — The House Always Wins (1 min, 90 ft)</b><div class="small">Rigged Deck: shuffled draws +4, stacked draws unpenalized, Spade bonuses doubled. At the start of each hostile turn inside: they draw (2–14), you reveal your house card; higher wins, ties go to the House.</div><div style="margin-top:6px"><button id="fifty-hostile-draw">Hostile draws</button> <button id="fifty-domain-end">End Domain</button></div></div>';
+          h+='<div class="fifty-panel"><b>Domain active — The House Always Wins</b><div class="small">Rigged Deck: shuffled draws +4, stacked draws unpenalized, Spade bonuses doubled. At the start of each hostile turn inside: they draw (2–14), you reveal your house card; higher wins, ties go to the House.</div><div style="margin-top:6px"><button id="fifty-hostile-draw">Hostile draws</button> <button id="fifty-domain-end">End Domain</button></div></div>';
         }
       }
       // Feats row
@@ -6533,7 +6533,7 @@ function gameCardHTML(st){
   if(lvl>=18 && !f.domain) h+=' <button id="game-domain">Checkmate — Domain (full-turn, 20 CE)</button>';
   h+='</div>';
   if(f.domain){
-    h+='<div class="fifty-panel"><b>Checkmate Domain active (1 min, 60-ft radius, chessboard floor)</b><div class="small">Two Moves per turn; additional Moves bought with Tempo cost no CE. Sure-hit Checkmate: a creature that starts its turn in check and is still in check at the end of its turn takes 5d10 + CE modifier force damage, no attack roll, no saving throw.</div><div style="margin-top:6px"><button id="game-domain-end">End Domain</button></div></div>';
+    h+='<div class="fifty-panel"><b>Checkmate Domain active (chessboard floor)</b><div class="small">Two Moves per turn; additional Moves bought with Tempo cost no CE. Sure-hit Checkmate: a creature that starts its turn in check and is still in check at the end of its turn takes 5d10 + CE modifier force damage, no attack roll, no saving throw.</div><div style="margin-top:6px"><button id="game-domain-end">End Domain</button></div></div>';
   }
   h+='<div class="small" style="margin-top:6px">The Move (bonus action or action): command one piece to move along its pattern and strike; one Move per turn. Check (L6): a creature that starts its turn on a square one of your pieces could capture to is in check — disadvantage on attack rolls against any creature other than a piece giving it check. Promotion (L6): when your pawn reduces a creature to 0 HP with its strike, or ends its Move at least 60 ft from where it was summoned, pay the CE difference to transform it (it regains HP equal to the difference between the two pieces\' maximum HP). Combination (L11): when you summon the queen, each other piece may immediately move along its pattern without striking. A destroyed piece\'s type cannot be summoned again until a long rest; dismissed pieces are exempt.</div>';
   return h;
@@ -8980,7 +8980,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(dm) dm.addEventListener('click',function(){
       if(!spendOrToast(20)) return;
       f.domain=true;
-      refresh(); toast('Checkmate Domain (1 min, 60-ft radius).');
+      refresh(); toast('Checkmate Domain active.');
     });
     var de=$('game-domain-end');
     if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });

@@ -50,7 +50,7 @@ only what has happened at the table.
 ## Integration points (for later phases)
 - `data/codex.json` is the technique data contract. The builder reads it directly:
   `techniques[].features[].level` gates choices by character level; `ce_ability` feeds the CE
-  Reserve math; `domain.clash_points` / `domain.burnout_rounds` feed clash bookkeeping.
+  Reserve math; clash bookkeeping comes from refinement points, not per-Domain fields.
 - Feature `kind` values: `feature` | `maximum` | `domain` | `l20` | `special` | `simple_domain`.
   (Simple Domains appear as L6 features with kind `simple_domain` where the module names them so.)
 - Page contract: `codex.html` renders purely from `window.CODEX`; no build step, no framework.

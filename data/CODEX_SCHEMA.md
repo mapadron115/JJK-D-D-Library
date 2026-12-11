@@ -74,12 +74,10 @@ Feature record plus:
 
 | Field | Type | Notes |
 |---|---|---|
-| `clash_points` | number\|null | 800 (Tier IV) / 1000 (Tier V) per canon |
-| `burnout_rounds` | number\|null | 5 (Tier IV) / 3 (Tier V) per canon |
-| `duration_min` | number\|null | D008 tier mapping: 2 min at 800 pts, 3 min at 1000 pts (approved 2026-09-11); explicit module statement wins |
-| `radius` | string\|null | e.g. `60-ft radius` |
 | `activation` | string\|null | verbatim-ish, e.g. `action`, `full-turn`; audited 2026-09-11 (Specific Domains canon) |
 | `ce_cost` | number\|null | audited 2026-09-11 |
+
+Size, clash points, duration and Burnout are not stored per Domain: they come from the user's refinement points (Field Guide §IV). The former `clash_points`, `burnout_rounds`, `duration_min` and `radius` fields were removed; `data/extract_codex.py` and `data/fix_king_of_pop.py` still write them and need the same change before they are rerun.
 
 ## Conventions for consumers
 
@@ -88,4 +86,4 @@ Feature record plus:
 - **`domain.activation` / `domain.ce_cost`** reflect the 2026-09-11 Domain audit (Specific Domains canon). They are data, not guesses — the page renders them generically.
 - **`detail=summary` entries** render `summary_text` as a single block, not the progression UI.
 - **Search index convention** follows `data/library.js` (`window.LIBRARY_ENTRIES`); a future unified search can merge both arrays.
-- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; `domain.clash_points`/`burnout_rounds` feed clash bookkeeping; `tier` gates Domain access.
+- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; refinement points feed clash bookkeeping; `tier` gates Domain access.

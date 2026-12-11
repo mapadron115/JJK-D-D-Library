@@ -365,15 +365,11 @@ function renderDomain(d) {
     return '<div><dt>' + esc(label) + '</dt><dd>' + esc(val == null || val === '' ? '—' : val) + '</dd></div>';
   }
   var data = '<dl class="domain-data">' +
-    cell('Clash points', d.clash_points) +
-    cell('Burnout', d.burnout_rounds == null ? null : d.burnout_rounds + ' rounds') +
-    cell('Duration', d.duration_min == null ? null : d.duration_min + (d.duration_min === 1 ? ' minute' : ' minutes')) +
-    cell('Radius', d.radius) +
     cell('Activation ✦', d.activation) +
     cell('CE cost ✦', d.ce_cost) +
     '</dl>';
   var prov = (d.activation != null || d.ce_cost != null)
-    ? '<p class="prov-note">✦ Canon: figure Domains are Specific Domains — the stated profile governs, not the player point-unlock table.</p>' : '';
+    ? '<p class="prov-note">✦ Canon: figure Domains are Specific Domains — their stated activation and CE cost govern, not the player point-unlock table; size, clash points, duration and Burnout come from refinement.</p>' : '';
   var head = '<div class="callout-head"><span class="callout-kicker">Domain Expansion</span>' +
     '<h4>' + esc(d.name || 'Domain Expansion') + '</h4></div>';
   var body = (d.cost_line ? '<div class="cost">' + esc(d.cost_line) + '</div>' : '') +
