@@ -395,7 +395,7 @@ b.k{font-family:var(--serif)}
 <tr><th>Statistic</th><th>Value</th></tr>
 <tr><td><b class="k">Activation</b></td><td>Full-turn action (your action, bonus action, object interaction, and all movement for the turn) plus the required hands or signs.</td></tr>
 <tr><td><b class="k">Cost</b></td><td>20 CE.</td></tr>
-<tr><td><b class="k">Area</b></td><td>90-foot-radius enclosed space centered on you.</td></tr>
+<tr><td><b class="k">Area</b></td><td>Enclosed space centered on you. Its radius grows with refinement: <b>30 feet</b> to start, 60 feet at 300 points, 90 feet at 600 and 120 feet at 900.</td></tr>
 <tr><td><b class="k">Targets</b></td><td>Choose perceived creatures in the area when it opens. Every other creature is moved harmlessly to the nearest space outside.</td></tr>
 <tr><td><b class="k">Duration</b></td><td>1 minute base — see refinement, below.</td></tr>
 </table></div>
@@ -421,13 +421,13 @@ b.k{font-family:var(--serif)}
 <tr><td class="num"><b class="k">1+</b></td><td><b>Domain durability.</b> Your domain's hit points increase by 1 per refinement point.</td></tr>
 <tr><td class="num"><b class="k">100</b></td><td><b>Barrier resistance.</b> When you expand, choose: vulnerability inside / resistance outside, or the reverse. Spend +5 CE for a balanced barrier (neither).</td></tr>
 <tr><td class="num"><b class="k">200</b></td><td><b>Quicker expansion.</b> Your domain costs an action instead of a full-turn action.</td></tr>
-<tr><td class="num"><b class="k">300</b></td><td><b>Increased potency.</b> Your cursed techniques and domain damage inside the domain gain bonus dice equal to your CE modifier.</td></tr>
+<tr><td class="num"><b class="k">300</b></td><td><b>Increased potency.</b> Your cursed techniques and domain damage inside the domain gain bonus dice equal to your CE modifier. Your domain's radius also grows to <b>60 feet</b>.</td></tr>
 <tr><td class="num"><b class="k">400</b></td><td><b>0.2-second expansion.</b> Expand for only the current turn and resolve the Sure-Hit Event at once against every eligible creature, allies included; reactions can answer only its announced activation. See <i>0.2-second expansion</i> below.</td></tr>
 <tr><td class="num"><b class="k">500</b></td><td><b>Lasting domain.</b> Duration becomes 2 minutes. Burnout reduces to 5 rounds.</td></tr>
-<tr><td class="num"><b class="k">600</b></td><td><b>Domain amplification.</b> As an action for half the domain's CE cost, you may "wear" your domain for 1 minute: you automatically negate any technique or spell affecting you, bypass barriers like Infinity with melee attacks, and suppress sure-hits inside enemy domains. You cannot use your innate technique while worn (dismiss as a bonus action; reactivate as a bonus action without cost for the minute).</td></tr>
+<tr><td class="num"><b class="k">600</b></td><td><b>Domain amplification.</b> As an action for half the domain's CE cost, you may "wear" your domain for 1 minute: you automatically negate any technique or spell affecting you, bypass barriers like Infinity with melee attacks, and suppress sure-hits inside enemy domains. You cannot use your innate technique while worn (dismiss as a bonus action; reactivate as a bonus action without cost for the minute). Your domain's radius also grows to <b>90 feet</b>.</td></tr>
 <tr><td class="num"><b class="k">700</b></td><td><b>Efficient expansions.</b> Domain cost reduced by your CE modifier.</td></tr>
 <tr><td class="num"><b class="k">800</b></td><td><b>Durable barrier.</b> Immunity to non-magical damage from both sides; resistance inside, vulnerability outside. Refinement points count double for barrier HP.</td></tr>
-<tr><td class="num"><b class="k">900</b></td><td><b>Compression.</b> As a bonus action inside your domain, spend 5 CE to compress the outside to a 5-foot circle (inside unchanged). Attacks from outside have disadvantage; lasts until the domain ends.</td></tr>
+<tr><td class="num"><b class="k">900</b></td><td><b>Compression.</b> As a bonus action inside your domain, spend 5 CE to compress the outside to a 5-foot circle (inside unchanged). Attacks from outside have disadvantage; lasts until the domain ends. Your domain's radius also grows to <b>120 feet</b>.</td></tr>
 <tr><td class="num"><b class="k">1,000</b></td><td><b>Total mastery.</b> Expand as a bonus action. Cost reduced by your proficiency bonus. Inside the domain, your action-cost techniques become bonus actions, and bonus-action techniques become free actions. Duration becomes 3 minutes. Burnout reduces to 3 rounds.</td></tr>
 </table></div>
 <p>If you know Reverse Cursed Technique and have 750+ refinement, you gain <b>Burnout Recovery</b>: while suffering Technique Burnout, spend 4 CE as a reaction to regain your technique and remove the exhaustion (see <b>Burnout Recovery</b> under Technique Burnout below).</p>
@@ -460,7 +460,7 @@ b.k{font-family:var(--serif)}
 <li><b>Forming a Weak Spot</b>: forcing entry from outside works through the normal barrier rules — the barrier has its stated AC and HP, automatically fails saves, and is vulnerable to damage from outside; a breach that destroys the barrier collapses the Domain.</li>
 </ul>
 <h3>Open-barrier Domains — 1,000 refinement</h3>
-<p>A divine technique with an escape route. Omit the outer barrier and choose a visible point on the ground as the anchor: <b>120-foot radius, 1 minute</b>. Creatures can enter or leave normally, but eligible creatures inside remain subject to its effect. The anchor has AC equal to your CE save DC, HP equal to 5 × your character level, immunity to psychic and poison damage, and no vulnerability. Destroying it collapses the Domain.</p>
+<p>A divine technique with an escape route. Omit the outer barrier and choose a visible point on the ground as the anchor: <b>your domain's radius (120 feet at 1,000 refinement), 1 minute</b>. Creatures can enter or leave normally, but eligible creatures inside remain subject to its effect. The anchor has AC equal to your CE save DC, HP equal to 5 × your character level, immunity to psychic and poison damage, and no vulnerability. Destroying it collapses the Domain.</p>
 <h3>0.2-second expansion — 400 refinement</h3>
 <p>As an action, spend 10 CE to expand until the end of the current turn and immediately resolve your Domain's Sure-Hit Event once against every eligible creature in its area, <b>including allies</b>. Reactions cannot be used after the expansion begins, though they may still be used against its announced activation if their trigger permits. When it ends, suffer your normal Burnout. It cannot be extended or made open-barrier.</p>
 <h3>Technique Burnout</h3>
@@ -1027,7 +1027,7 @@ b.k{font-family:var(--serif)}
 <li>No precognition; temp CE can't pay permanent vow costs</li>
 </ul></div>
 <div class="cheat-card"><h4>Domains</h4><ul>
-<li>Full-turn action · 20 CE · 90-ft enclosed · 1 min (2 min at 500+ refinement pts, 3 min at 1,000+)</li>
+<li>Full-turn action · 20 CE · 30-ft enclosed radius (60 / 90 / 120 ft at 300 / 600 / 900 pts) · 1 min (2 min at 500+ refinement pts, 3 min at 1,000+)</li>
 <li>Sure-hit: one event at <b>initiative 20</b> (or continuous law, per the Domain)</li>
 <li>Simple Domain / Hollow Wicker Basket suppress sure-hit locally</li>
 <li>Any end → Technique Burnout (technique dark; weapons, CE reinforcement, RCT still work)</li>
