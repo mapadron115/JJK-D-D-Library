@@ -6163,9 +6163,9 @@
    "maximum": {
     "level": 11,
     "name": "Maximum: Light Speed",
-    "cost_line": "Action, 8 CE",
+    "cost_line": "Action, 8 CE, three times per long rest",
     "kind": "maximum",
-    "text": "You instantaneously move in a **5** ft wide, **120** feet long line. All creatures in that line must make a Constitution saving throw or take **18d10** radiant damage and be knocked prone on a failed save, or take half as much damage and not be knocked prone on a successful save. For every creature, object, or structure you move through, you must make a Constitution saving throw against your Cursed Energy save DC; on a failed save, you take **20** bludgeoning damage. If used at Maximum Output, objects and structures take maximum damage and creatures with a Constitution score lower than your CE score automatically fail the saving throw. **Maximum Output (defined):** when you activate this Maximum, you may spend additional CE, up to your CE modifier, to push it to Maximum Output; the printed Maximum Output effects then apply (invented definition — the C&C source uses the term but never defines it). At 18th level the line increases to **200** ft, and at 20th level to **300** ft."
+    "text": "You instantaneously move in a **5** ft wide, **120** feet long line. All creatures in that line must make a Constitution saving throw or take **18d10** radiant damage and be knocked prone on a failed save, or take half as much damage and not be knocked prone on a successful save. For every creature, object, or structure you move through, you must make a Constitution saving throw against your Cursed Energy save DC; on a failed save, you take **20** bludgeoning damage. If used at Maximum Output, objects and structures take maximum damage and creatures with a Constitution score lower than your CE score automatically fail the saving throw. **Maximum Output (defined):** when you activate this Maximum, you may spend additional CE, up to your CE modifier, to push it to Maximum Output; the printed Maximum Output effects then apply (invented definition — the C&C source uses the term but never defines it). At 18th level the line increases to **200** ft, and at 20th level to **300** ft. You can use this Maximum three times per long rest; the Light Speed Versatility bonus-action version counts as a use."
    },
    "domain": {
     "level": 18,
