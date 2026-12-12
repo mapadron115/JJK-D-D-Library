@@ -10,14 +10,14 @@ technique codex" — it didn't). This rebuilds the entry from the guide:
 
 - features: the leveled L1-L18 technique (Slave to the Rhythm ... HIStory)
 - maximum: Blue Gangsta (L11)
-- domain: Thriller - Night of the Living Dead (L18; 20 CE per the guide;
-  800 clash / 5-round burnout / 2-min figure-Domain bookkeeping retained from
-  the domain audit; Michael stays exempt from the initiative-20 sure-hit
-  standardization - "King of POP locked")
+- domain: Thriller - Night of the Living Dead (L18; Michael stays exempt from
+  the initiative-20 sure-hit standardization - "King of POP locked"). Since
+  2026-12 its activation, CE cost, size, duration, clash points and Burnout come
+  from refinement points, so the entry records only the enclosed cost line.
 - the 12 antagonist-specific features are preserved verbatim as the
   unlevelled layer, with the stale pointer feature rewritten.
-- tier IV -> V (guide: "Tier V - Special Grade ceiling"; Tier V exists in codex)
-- role / ce_ability filled from the guide
+- tier and role / ce_ability filled from the guide (labels now follow
+  data/labels.py; the codex lists the entry at Tier IV)
 - detail bespoke -> full, so future extract_codex.py regens carry this entry
   over intact (regen carve-out) instead of rebuilding it from the draft.
 
@@ -241,7 +241,7 @@ MAXIMUM = {
 DOMAIN = {
     "level": 18,
     "name": "Thriller \u2014 Night of the Living Dead",
-    "cost_line": "20 CE \u00b7 full-turn activation \u00b7 enclosed 60-foot radius \u00b7 up to 1 minute",
+    "cost_line": "Enclosed.",
     "kind": "domain",
     "text": (
         "A moonlit cemetery and abandoned city block swallow the battlefield. Fog hugs the floor. Graves split "
@@ -286,12 +286,6 @@ DOMAIN = {
         "protected creature while the sure-hit remains suppressed. Ordinary attacks inside Thriller are never "
         "converted into automatic hits."
     ),
-    "clash_points": 800,
-    "duration_min": 2,
-    "burnout_rounds": 5,
-    "radius": "60-foot enclosed",
-    "activation": "Full turn",
-    "ce_cost": "20 CE",
 }
 
 FRAMING = {
@@ -356,15 +350,22 @@ def main():
     techniques = payload["techniques"]
     entry = next(t for t in techniques if t.get("id") == "michael-jackson")
 
+    # One-time migration, applied 2026-09-11. The codex entry has been reviewed
+    # since (Domain cost from refinement, labels from data/labels.py), so a
+    # rerun would undo that work. Stop if it has already been applied.
+    if entry.get("detail") == "full" and (entry.get("maximum") or {}).get("name") == MAXIMUM["name"]:
+        print("King of POP fix already applied; codex.json is left as it is.")
+        return
+
     # Preserve the 12 antagonist-specific features, replacing the stale pointer.
     old = entry["features"]
     assert len(old) == 13, f"expected 13 antagonist features, found {len(old)}"
     assert old[0]["name"] == "THRILLER", f"unexpected first feature: {old[0]['name']}"
     antagonist = [FRAMING] + old[1:]
 
-    entry["tier"] = "V"
-    entry["role"] = "mobile striker / evasive duelist / rule-Domain controller"
-    entry["ce_ability"] = "CHA or WIS"
+    entry["tier"] = "IV"
+    entry["role"] = "Striker / Controller"
+    entry["ce_ability"] = "CHA or WIS (player's choice, locked at creation)"
     entry["detail"] = "full"
     entry["features"] = FEATURES + antagonist
     entry["maximum"] = MAXIMUM

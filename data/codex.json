@@ -6015,13 +6015,14 @@
    "img": "c-fig-mj.jpg"
   },
   {
+   "grade": "Special Grade",
    "id": "vairocana",
    "module": "C&C",
    "figure": "Marulu Val Vol Yelvori (Maru)",
    "title": "Vairocana",
    "detail": "full",
    "technique": "Vairocana",
-   "tier": "V",
+   "tier": "X",
    "role": "Blaster / Controller",
    "ce_ability": "CHA or WIS (player's choice, locked at creation)",
    "concept": "Harmony and chaos — the infinite universe that makes up all of creation.",
@@ -6105,13 +6106,14 @@
    "img": "fig-vairocana.jpg"
   },
   {
+   "grade": "Special Grade",
    "id": "redacted-light",
    "module": "C&C",
    "figure": "Dabura Karaba",
    "title": "████ and Light",
    "detail": "full",
    "technique": "████ and Light",
-   "tier": "III",
+   "tier": "IV",
    "role": "Blaster / Striker",
    "ce_ability": "WIS or CHA (player's choice, locked at creation)",
    "concept": "Form killing intent into bars of light — a conjured radiant blade, burst barrages, dawn-fire, and hyperspeed movement.",
@@ -6181,13 +6183,14 @@
    "img": "fig-redacted-light.jpg"
   },
   {
+   "grade": "Grade 3",
    "id": "e482",
    "module": "C&C",
    "figure": "—",
    "title": "Stone Cutting Style",
    "detail": "summary",
    "technique": "Stone Cutting Style",
-   "tier": "II",
+   "tier": "I",
    "role": "Striker",
    "ce_ability": "STR",
    "concept": "A martial technique that turns the body into a chisel: 1d8 unarmed strikes, doubled damage and maximum damage against objects and structures, with two CE-fueled forms.",
@@ -6222,6 +6225,7 @@
    "img": "fig-e482-stone-cutting.jpg"
   },
   {
+   "grade": "Grade 4",
    "id": "e483",
    "module": "C&C",
    "figure": "—",
@@ -6249,6 +6253,7 @@
    "img": "fig-e483-cursed-lotus.jpg"
   },
   {
+   "grade": "Grade 3",
    "id": "e484",
    "module": "C&C",
    "figure": "—",
@@ -6276,13 +6281,14 @@
    "img": "fig-e484-flow.jpg"
   },
   {
+   "grade": "Special Grade",
    "id": "deaths-due",
    "module": "",
    "figure": "—",
    "title": "Death's Due",
    "detail": "full",
    "technique": "Death's Due",
-   "tier": "V",
+   "tier": "IV",
    "role": "Striker",
    "ce_ability": "CHA or WIS (player's choice, locked at creation)",
    "concept": "Death himself, come to collect — twin sickles, an endless whistle, and nowhere left to run.",
@@ -6358,13 +6364,14 @@
    "img": "fig-deaths-due.jpg"
   },
   {
+   "grade": "Special Grade",
    "id": "shattered-mirror",
    "module": "Original",
    "figure": "—",
    "title": "Shattered Mirror",
    "detail": "full",
    "technique": "Shattered Mirror",
-   "tier": "V",
+   "tier": "IV",
    "role": "Striker",
    "ce_ability": "CHA or WIS (player's choice, locked at creation)",
    "concept": "A cursed technique born from embedded insecurity — broken mirror shards that return every attack to its source, the worst part of the attacker reflected first.",

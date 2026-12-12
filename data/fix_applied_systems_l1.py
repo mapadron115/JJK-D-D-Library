@@ -36,6 +36,13 @@ def main():
         path = os.path.join(DOSSIERS, eid + ".html")
         with open(path, encoding="utf-8") as f:
             raw = f.read()
+        # One-time fix, applied 2026-09-11; rerunning must not touch filled cards.
+        if not re.search(
+            r'<span class="lv">1</span>.*?<div class="grid">(?:<article class="card"><p></p></article>)?</div></div></details>',
+            raw, re.S,
+        ):
+            print(f"{eid}: Level 1 is not empty, left as it is")
+            continue
 
         # Core Gameplay Loop feature cards.
         m = re.search(r"Core Gameplay Loop</h2><div class=\"grid\">(.*?)</div>\s*</section>", raw, re.S)
