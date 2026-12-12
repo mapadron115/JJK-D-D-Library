@@ -7,6 +7,20 @@ Handles three dossier structures (all inside the dsec-1 'Full progression' secti
   3. <article class="card"> grids with <span class="tag">L#</span> (skips untagged cards)
 
 Output: window.DOSSIER_LEVELS = { "e024": [{level, title, rules}, ...], ... }
+
+data/dossier_levels.js is hand-maintained now (2026-12): most entries carry
+reviewed rules text, and Domain/Maximum pinnacle entries ({..., pinnacle:
+'domain'|'maximum'}) that no dossier section produces. So this script never
+overwrites what is already there:
+
+  python3 tools/extract_dossier_levels.py            # add only techniques missing from the file
+  python3 tools/extract_dossier_levels.py --dry-run  # report what would be added, write nothing
+  python3 tools/extract_dossier_levels.py --refresh e024 e031
+      # re-extract the named techniques from their dossiers; their pinnacle
+      # entries are kept. Check the diff: this replaces reviewed rules text.
+
+The file is edited in place (new ids appended, refreshed ids swapped), so the
+existing formatting of every other entry is left alone.
 """
 import re, glob, json, html as ihtml, sys
 
@@ -35,7 +49,7 @@ def extract_one(path):
             break
     if sec is None:
         # fallback: any section whose stitle mentions progression / feature map
-        m = re.search(r'<section[^>]*>.*?<h2 class="stitle">(?:Full progression|Feature map)</h2>(.*?)(?=<section[^>]*>|$)', h, re.S)
+        m = re.search(r'<section[^>]*>.*?<h2 class="stitle">(?:Full progression|Feature map|Level progression)</h2>(.*?)(?=<section[^>]*>|$)', h, re.S)
         if m:
             sec = m.group(1)
     if sec is None:
@@ -100,7 +114,48 @@ def extract_one(path):
         return None, 'no levels found'
     return levels, None
 
+PATH = 'data/dossier_levels.js'
+PREFIX = 'window.DOSSIER_LEVELS = '
+
+def load_existing():
+    """Return (source text, {id: (value_start, value_end, parsed list)})."""
+    src = open(PATH, encoding='utf-8').read()
+    i = src.index('{', src.index(PREFIX))
+    dec = json.JSONDecoder()
+    spans, pos = {}, i + 1
+    while True:
+        m = re.compile(r'\s*(,\s*)?"([^"]+)"\s*:\s*').match(src, pos)
+        if not m:
+            break
+        key, vstart = m.group(2), m.end()
+        val, vend = dec.raw_decode(src, vstart)
+        spans[key] = (vstart, vend, val)
+        pos = vend
+    end = src.index('}', pos)
+    return src, spans, end
+
+def extract_ids(ids):
+    out, problems = {}, []
+    for did in ids:
+        levels, err = extract_one('dossiers/%s.html' % did)
+        if err:
+            problems.append((did, err))
+            continue
+        seen, uniq = set(), []
+        for l in sorted(levels, key=lambda x: x['level']):
+            key = (l['level'], l['title'])
+            if key not in seen:
+                seen.add(key)
+                uniq.append(l)
+        out[did] = uniq
+    return out, problems
+
 def main():
+    args = sys.argv[1:]
+    dry = '--dry-run' in args
+    refresh = []
+    if '--refresh' in args:
+        refresh = [a for a in args[args.index('--refresh') + 1:] if not a.startswith('--')]
     files = sorted(glob.glob('dossiers/e*.html'))
     # only actual techniques get progression data (tools/spirits/djinn/primers don't have it)
     tech_ids = set()
@@ -111,33 +166,33 @@ def main():
                 tech_ids.add(m.group(1))
     except OSError:
         pass
-    out, problems = {}, []
-    for f in files:
-        did = f.split('/')[-1][:-5]
-        if tech_ids and did not in tech_ids:
-            continue
-        levels, err = extract_one(f)
-        if err:
-            problems.append((did, err))
-        else:
-            # de-dupe by (level, title) + sort by level — multiple features can
-            # share a level (e.g. unleveled card grids where everything is L0)
-            seen = set()
-            uniq = []
-            for l in sorted(levels, key=lambda x: x['level']):
-                key = (l['level'], l['title'])
-                if key not in seen:
-                    seen.add(key)
-                    uniq.append(l)
-            out[did] = uniq
+    src, spans, end = load_existing()
+    all_ids = [f.split('/')[-1][:-5] for f in files]
+    missing = [d for d in all_ids if d not in spans and (not tech_ids or d in tech_ids)]
+    new, problems = extract_ids(missing)
+    upd, p2 = extract_ids([d for d in refresh if d in spans])
+    problems += p2
+    for did, levels in upd.items():
+        # keep the pinnacle entries this id already has
+        have = {(l['level'], l['title']) for l in levels}
+        keep = [l for l in spans[did][2] if l.get('pinnacle') and (l['level'], l['title']) not in have]
+        upd[did] = sorted(levels + keep, key=lambda x: x['level'])
     if problems:
         print('PROBLEMS:', len(problems))
         for did, err in problems[:20]:
             print(' ', did, '-', err)
-    js = 'window.DOSSIER_LEVELS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'
-    open('data/dossier_levels.js', 'w', encoding='utf-8').write(js)
-    print('wrote data/dossier_levels.js:', len(out), 'techniques,',
-          sum(len(v) for v in out.values()), 'levels')
+    print('add:', sorted(new) or 'nothing', '| refresh:', sorted(upd) or 'nothing')
+    if dry or not (new or upd):
+        return
+    dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    # swap refreshed values from the end backwards so earlier offsets stay valid
+    tail = ''.join(',%s:%s' % (json.dumps(k), dump(v)) for k, v in new.items())
+    out = src[:end] + tail + src[end:]
+    for did in sorted(upd, key=lambda d: spans[d][0], reverse=True):
+        a, b, _ = spans[did]
+        out = out[:a] + dump(upd[did]) + out[b:]
+    open(PATH, 'w', encoding='utf-8').write(out)
+    print('updated', PATH)
 
 if __name__ == '__main__':
     main()

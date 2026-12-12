@@ -1,20 +1,23 @@
 # Codex Schema v1
 
-## Regen pipeline (one command)
+## Adding figures (regen is add-only)
 
-From the repo root (`~/workspace/jjk-site/JJK-D-D-Library`):
+From the repo root:
 
 ```sh
-python3 data/extract_codex.py
+cd data && python3 extract_codex.py --dry-run   # list what would be added
+cd data && python3 extract_codex.py             # add figures missing from codex.json
 ```
 
 Reads every `*.md` draft in `~/workspace/goals/ritual-archive-campaign-lore-bible/hidden_files/drafts/`
-(figure modules 01–78; infra docs and module 00 skipped by design), uses
-`data/figure_atlas.json` for region/era/culture, and rewrites both
-`data/codex.json` and `data/codex.js` (`window.CODEX`). No other build step —
-`codex.html` renders purely from `window.CODEX` (+ `window.LIBRARY_ENTRIES`
-from `data/library.js` for the original-techniques catalogue), so a re-run is
-the whole deploy: regenerate, verify counts, commit.
+(figure modules 01–78; infra docs and module 00 skipped by design) and uses
+`data/figure_atlas.json` for region/era/culture. `codex.json` is hand-maintained
+now, so the script keeps every existing entry as it is and only appends figures
+it doesn't have, writing both `data/codex.json` and `data/codex.js`.
+`--rebuild <id> ...` rebuilds named entries from their drafts; check the diff,
+because that replaces reviewed text with draft text. Hand-built modules
+(21–42, 78) are never rebuilt. `codex.html` renders purely from `window.CODEX`
+(+ `window.LIBRARY_ENTRIES` from `data/library.js`).
 
 **File:** `data/codex.json` (pure JSON — the data contract).
 **Twin:** `data/codex.js` (`window.CODEX = <same payload>;`) for the static page.
@@ -29,8 +32,8 @@ the whole deploy: regenerate, verify counts, commit.
 | `codex_version` | string | semver |
 | `generated` | string | ISO date of extraction |
 | `source` | string | provenance note |
-| `count` | number | techniques array length (70) |
-| `techniques` | array | entries below, sorted by module number |
+| `count` | number | techniques array length (97) |
+| `techniques` | array | entries below; new figures are appended |
 
 ## Technique entry
 
@@ -42,9 +45,10 @@ the whole deploy: regenerate, verify counts, commit.
 | `title` | string | full module title |
 | `detail` | enum | `full` (L1→L20 progression) · `summary` (dossier-faithful, modules 21–42) · `bespoke` (78, zack-authored King of POP) |
 | `technique` | string\|null | technique name |
-| `tier` | string\|null | `III` / `IV` / `V` |
-| `role` | string\|null | combat role, free text (e.g. `striker`, `Controller (Anti-Compulsion)`) |
-| `ce_ability` | string\|null | e.g. `DEX` |
+| `tier` | string\|null | `I` to `V`, or `X` (Reality Warping); matches the library entry when `dossier` is set |
+| `grade` | string\|null | `Grade 3` … `Special Grade`, `Calamity`; matches the library entry when `dossier` is set |
+| `role` | string\|null | one of Striker, Tank, Controller, Blaster, Support, Utility, alone or as `Primary / Secondary` (see `data/labels.py`) |
+| `ce_ability` | string\|null | `DEX`, or `CHA or WIS (player's choice, locked at creation)` |
 | `primary_verb` | string\|null | e.g. `Conclude` |
 | `region` | string\|null | from figure_atlas |
 | `era` | string\|null | free text, e.g. `1584–1645 · early Edo` |
@@ -57,6 +61,7 @@ the whole deploy: regenerate, verify counts, commit.
 | `l20` | object\|null | level-20 capstone record |
 | `summary_text` | string\|null | raw markdown, only when `detail=summary` |
 | `source_file` | string | draft filename, e.g. `01-musashi.md` |
+| `dossier` | string | optional; the library dossier this figure points to, e.g. `e481.html` |
 
 ## Feature record (`features[]`, `maximum`, `l20`)
 
@@ -70,22 +75,15 @@ the whole deploy: regenerate, verify counts, commit.
 
 ## Domain record
 
-Feature record plus:
+Same fields as a feature record. A Domain's `cost_line` keeps only its own notes (open, enclosed, disclosed) and may be null.
 
-| Field | Type | Notes |
-|---|---|---|
-| `clash_points` | number\|null | 800 (Tier IV) / 1000 (Tier V) per canon |
-| `burnout_rounds` | number\|null | 5 (Tier IV) / 3 (Tier V) per canon |
-| `duration_min` | number\|null | D008 tier mapping: 2 min at 800 pts, 3 min at 1000 pts (approved 2026-09-11); explicit module statement wins |
-| `radius` | string\|null | e.g. `60-ft radius` |
-| `activation` | string\|null | verbatim-ish, e.g. `action`, `full-turn`; audited 2026-09-11 (Specific Domains canon) |
-| `ce_cost` | number\|null | audited 2026-09-11 |
+Activation, CE cost, size, clash points, duration and Burnout are not stored per Domain: they come from the user's refinement points (Field Guide §IV), for figure Domains as for any other. The former `activation`, `ce_cost`, `clash_points`, `burnout_rounds`, `duration_min` and `radius` fields were removed `data/extract_codex.py` no longer writes them, and `data/fix_king_of_pop.py` stops without changes because it has already been applied.
 
 ## Conventions for consumers
 
 - **Render markdown lightly:** `**bold**`, `*italic*`, `- ` bullets, blank-line paragraphs. No tables in text fields.
 - **`serves` may be null** (01–42). Don't filter on it; show "—" or hide.
-- **`domain.activation` / `domain.ce_cost`** reflect the 2026-09-11 Domain audit (Specific Domains canon). They are data, not guesses — the page renders them generically.
+- **Domain activation and CE cost** are not data: the 2026-09-11 per-figure audit values were removed on 2026-12-11, and the page states that refinement governs them.
 - **`detail=summary` entries** render `summary_text` as a single block, not the progression UI.
 - **Search index convention** follows `data/library.js` (`window.LIBRARY_ENTRIES`); a future unified search can merge both arrays.
-- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; `domain.clash_points`/`burnout_rounds` feed clash bookkeeping; `tier` gates Domain access.
+- **Builder integration (Phase 3):** `techniques[].features[].level` gates choices by character level; `ce_ability` feeds CE Reserve math; refinement points feed clash bookkeeping; `tier` gates Domain access.

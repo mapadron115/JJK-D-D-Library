@@ -52,6 +52,13 @@ codex_src = open('data/codex.js', encoding='utf-8').read()
 m = re.search(r'window\.CODEX\s*=\s*(\{.*\});', codex_src, re.S)
 codex = json.loads(m.group(1))
 
+# One-time fix, applied 2026-09. Rerunning would rewrite codex.js without
+# codex.json and undo later reviews, so stop if every link is already in place.
+if all(any(t['id'] == f and t.get('dossier') == l + '.html' for t in codex['techniques'])
+       for f, l in DUPLICATES.items()):
+    print('Duplicate fix already applied; nothing changed.')
+    raise SystemExit(0)
+
 for fig_id, lib_id in DUPLICATES.items():
     tech = next((t for t in codex['techniques'] if t['id'] == fig_id), None)
     assert tech, f'figure {fig_id} not found in codex.js'

@@ -12,10 +12,24 @@ Figure modules: 01-20 (full), 21-42 (dossier-faithful summaries), 49-56 (full),
 59-77 (full), 78 (Michael Jackson: hand-built full entry, preserved on regen). Skips infra docs.
 Module 00 (sun-tzu) has no technique and is skipped.
 
-Known pending: a Domain activation-cost audit may re-sync domain.activation /
-domain.ce_cost fields afterwards; the extractor records them verbatim.
+codex.json is hand-maintained now (2026-12). Its entries carry reviewed
+text the drafts don't have: Domain activation, CE cost, size, duration, clash
+points and Burnout all come from refinement points, and labels follow
+data/labels.py. So this script never overwrites an entry that already exists:
+
+  python3 extract_codex.py            # add only figures missing from codex.json
+  python3 extract_codex.py --dry-run  # report what would be added, write nothing
+  python3 extract_codex.py --rebuild sun-tzu genghis-khan
+      # rebuild the named entries from their drafts. Check the diff: this
+      # replaces reviewed text with draft text.
+
+Entries not built from a draft (e482-e484, vairocana, deaths-due, ...) are
+always kept. New and rebuilt entries get canonical role and CE ability labels,
+and their Domains record only name, level, cost_line and text (no
+activation, ce_cost, radius, duration_min, clash_points or burnout_rounds).
 """
-import json, re, os, datetime
+import json, re, os, sys, datetime
+from labels import canon_role, canon_ce
 
 DRAFTS = os.path.expanduser("~/workspace/goals/ritual-archive-campaign-lore-bible/hidden_files/drafts")
 
@@ -23,7 +37,8 @@ DRAFTS = os.path.expanduser("~/workspace/goals/ritual-archive-campaign-lore-bibl
 # (2026-09-11 RoR rebuild: Shaka/36, Jack/37, Qin/38, Tesla/39, Simo/40,
 # Raiden/41, Okita/42; 2026-09-11 King of POP/78: hand-built full technique
 # from zack's technique guide + the antagonist layer).
-# A regen must preserve the existing full entry, never downgrade it to a summary.
+# A regen must preserve the existing full entry, never downgrade it to a summary;
+# --rebuild skips these too.
 FULL_OVERRIDE_MODULES = {"21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "78"}
 OUTDIR = os.path.dirname(os.path.abspath(__file__))  # repo/data
 SKIP_FILES = {
@@ -144,57 +159,6 @@ def classify(header_level, header_name):
     return "feature"
 
 
-def parse_domain_fields(cost_line, text):
-    blob = (cost_line or "") + " " + (text or "")
-    d = {}
-    m = re.search(r"clash:?\s*\**([\d,]+)\s*points?", blob, re.I)
-    if not m:
-        m = re.search(r"\**([\d,]+)\s*clash\s+points?", blob, re.I)
-    if not m:
-        m = re.search(r"\bclash\s+points?:?\s*\**(\d[\d,]*)\b", blob, re.I)
-    if not m:
-        m = re.search(r"\bclash\s+(\d[\d,]*)\b(?!\s*points)", blob, re.I)
-    d["clash_points"] = int(m.group(1).replace(",", "")) if m else None
-    # Domain duration: explicit statement wins; otherwise the approved D008
-    # tier mapping for figure Domains (800 -> 2 min, 1000 -> 3 min).
-    m = re.search(r"duration:?\s*\**(\d+)\s*minutes?", blob, re.I)
-    if not m:
-        m = re.search(r"(\d+)-minute duration", blob, re.I)
-    if m:
-        d["duration_min"] = int(m.group(1))
-    elif d["clash_points"] == 800:
-        d["duration_min"] = 2
-    elif d["clash_points"] == 1000:
-        d["duration_min"] = 3
-    else:
-        d["duration_min"] = None
-    m = re.search(r"burnout:?\s*\**(\d+)\s*rounds?", blob, re.I)
-    if not m:
-        m = re.search(r"\**(\d+)-round\s+burnout", blob, re.I)
-    if not m:
-        m = re.search(r"\bburnout\s+(\d+)\b", blob, re.I)
-    d["burnout_rounds"] = int(m.group(1)) if m else None
-    m = re.search(r"(\d+)-ft(?:\s+\w+)*\s*(?:radius|enclosed Domain)", blob, re.I)
-    if m:
-        d["radius"] = m.group(0)
-    else:
-        m2 = re.search(r"radius:?\s*\**(\d+)\s*ft\b", blob, re.I)
-        d["radius"] = (m2.group(1) + " ft") if m2 else None
-    act = re.search(r"(bonus action|full-turn(?: action)?|action|reaction)\s*[·,]?\s*(\d+)\s*CE", blob, re.I)
-    if not act:
-        act = re.search(r"(\d+)\s*CE\s*[·,]?\s*(bonus action|full-turn(?: action)?|action|reaction)", blob, re.I)
-        if act:
-            d["activation"] = act.group(2).lower()
-            d["ce_cost"] = int(act.group(1))
-        else:
-            d["activation"] = None
-            d["ce_cost"] = None
-    else:
-        d["activation"] = act.group(1).lower()
-        d["ce_cost"] = int(act.group(2))
-    return d
-
-
 def section_end(md, start):
     m2 = FOOTER_RE.search(md[start:])
     return start + m2.start() if m2 else len(md)
@@ -285,28 +249,21 @@ def parse_header_meta(header_line):
 
 
 def main():
+    args = sys.argv[1:]
+    dry = "--dry-run" in args
+    rebuild = set()
+    if "--rebuild" in args:
+        rebuild = {a for a in args[args.index("--rebuild") + 1:] if not a.startswith("--")}
     atlas = json.load(open(os.path.join(OUTDIR, "figure_atlas.json"), encoding="utf-8"))
-    # Existing entries, so FULL_OVERRIDE_MODULES can be carried over intact.
-    existing_by_mod = {}
-    try:
-        with open(os.path.join(OUTDIR, "codex.json"), encoding="utf-8") as f:
-            payload = json.load(f)
-        items = payload if isinstance(payload, list) else payload.get("techniques", [])
-        for e in items:
-            m = str(e.get("module", "")).lstrip("0") or "0"
-            if e.get("detail") == "full":
-                existing_by_mod[m] = e
-    except (OSError, ValueError):
-        pass
+    with open(os.path.join(OUTDIR, "codex.json"), encoding="utf-8") as f:
+        payload = json.load(f)
+    existing = payload["techniques"]
+    existing_ids = {e.get("id") for e in existing}
     techniques = []
     files = sorted(f for f in os.listdir(DRAFTS) if f.endswith(".md") and f not in SKIP_FILES)
     for fn in files:
         mod = fn.split("-")[0]
         mod_key = mod.lstrip("0") or "0"
-        if mod_key in FULL_OVERRIDE_MODULES and mod_key in existing_by_mod:
-            techniques.append(existing_by_mod[mod_key])
-            print(f"{mod} {existing_by_mod[mod_key].get('figure')}: preserved hand-built full entry (regen carve-out)")
-            continue
         path = os.path.join(DRAFTS, fn)
         md = open(path, encoding="utf-8").read()
         title_m = re.search(r"^#\s+(.+)$", md, re.M)
@@ -316,6 +273,12 @@ def main():
         title = re.split(r"\s+-\s+", title, maxsplit=1)[0]  # strip trailing - Subtitle (unquoted)
         fig = re.split(r"\s+[\u2014\u2013]\s+", title, maxsplit=1)[0].strip()
         fig = normalize_fig(fig)
+        fid = re.sub(r"[^a-z0-9]+", "-", fig.lower()).strip("-")
+        if fid in existing_ids and fid not in rebuild:
+            continue  # keep the reviewed entry
+        if fid in existing_ids and mod_key in FULL_OVERRIDE_MODULES:
+            print(f"{mod} {fig}: hand-built entry, not rebuilt from its draft")
+            continue
         concept_m = CONCEPT_RE.search(md)
         concept = clean(concept_m.group(1)) if concept_m else None
         serves_m = SERVES_RE.search(md)
@@ -378,7 +341,6 @@ def main():
                 if s["kind"] == "maximum" and entry["maximum"] is None:
                     entry["maximum"] = rec
                 elif s["kind"] == "domain" and entry["domain"] is None:
-                    rec.update(parse_domain_fields(rec["cost_line"], rec["text"]))
                     entry["domain"] = rec
                     if entry["detail"] == "bespoke":
                         entry["features"].append(rec)  # keep all 12 sections ordered
@@ -397,20 +359,32 @@ def main():
         for s in sections:
             kinds[s["kind"]] = kinds.get(s["kind"], 0) + 1
         print(f"{mod} {fig}: detail={entry['detail']} sections={len(sections)} kinds={kinds}")
-    payload = {
-        "codex_version": "1.0.0",
-        "generated": datetime.date.today().isoformat(),
-        "source": "Ritual Archive campaign lore bible drafts",
-        "count": len(techniques),
-        "techniques": techniques,
-    }
+    out, added, rebuilt = merge(existing, techniques)
+    print(f"\nadd: {added or 'nothing'} | rebuild: {rebuilt or 'nothing'}")
+    if dry or not (added or rebuilt):
+        return
+    payload["generated"] = datetime.date.today().isoformat()
+    payload["count"] = len(out)
+    payload["techniques"] = out
     with open(os.path.join(OUTDIR, "codex.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     with open(os.path.join(OUTDIR, "codex.js"), "w", encoding="utf-8") as f:
         f.write("window.CODEX = ")
         json.dump(payload, f, ensure_ascii=False)
         f.write(";\n")
-    print(f"\nWrote {len(techniques)} techniques.")
+    print(f"Wrote {len(out)} techniques.")
+
+
+def merge(existing, techniques):
+    """Keep every existing entry in place; swap in rebuilt ones; append new ones."""
+    existing_ids = {e.get("id") for e in existing}
+    built = {t["id"]: t for t in techniques}
+    rebuilt = [i for i in built if i in existing_ids]
+    added = [i for i in built if i not in existing_ids]
+    out = [built.pop(e.get("id"), e) for e in existing]
+    out += list(built.values())
+    return out, added, rebuilt
 
 
 def base_entry(fn, mod, fig, title, am, hm, concept, serves, byline_tier=None):
@@ -422,8 +396,8 @@ def base_entry(fn, mod, fig, title, am, hm, concept, serves, byline_tier=None):
         "detail": None,
         "technique": None,
         "tier": hm.get("tier") or byline_tier,
-        "role": hm.get("role"),
-        "ce_ability": hm.get("ce_ability"),
+        "role": canon_role(hm.get("role")),
+        "ce_ability": canon_ce(hm.get("ce_ability")),
         "primary_verb": hm.get("primary_verb"),
         "region": am.get("region"),
         "era": am.get("era"),
