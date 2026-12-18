@@ -109,8 +109,14 @@ function md(src) {
 }
 
 /* ── search / filter ──────────────────────────── */
+/* DreamWorks figures have stable IDs but no named module, and some lack culture. */
+function figureCollection(t) {
+  if (/^dreamworks-/.test(t.id || '')) return 'DreamWorks';
+  return t.module && isNaN(+t.module) ? t.module : '';
+}
+
 function haystack(t) {
-  var bits = [t.figure, t.technique, t.title, t.role, t.region, t.era, t.culture,
+  var bits = [t.figure, t.technique, t.title, t.role, t.region, t.era, t.culture, figureCollection(t),
     t.concept, t.ce_ability, t.primary_verb];
   (t.features || []).forEach(function (f) { bits.push(f.name, f.cost_line, f.text); });
   ['maximum', 'domain', 'l20'].forEach(function (k) {
@@ -124,8 +130,7 @@ function haystack(t) {
 function matches(t, st) {
   if (st.tab !== 'tech') return false;
   if (st.origin === 'originals') return false;
-  /* Figures match a collection filter through their named module (e.g. DreamWorks). */
-  if (st.collection && (t.module || '') !== st.collection) return false;
+  if (st.collection && figureCollection(t) !== st.collection) return false;
   if (st.tier && (t.tier || '') !== st.tier) return false;
   if (st.role && roleBuckets(t.role).indexOf(st.role) < 0) return false;
   if (st.region && (t.region || '') !== st.region) return false;
@@ -488,7 +493,7 @@ if (typeof document !== 'undefined') {
     // stat strip — tools are gear, not techniques (see the page lede), so the
     // "original techniques" stat counts technique entries only, not tools.
     var collections = uniqSorted(LIBS.map(function (e) { return e.collection; }).concat(
-      TECHS.map(function (t) { return t.module; }).filter(function (m) {
+      TECHS.map(figureCollection).filter(function (m) {
         /* figure modules: only named collections (e.g. DreamWorks), not lore-module numbers */
         return m && isNaN(+m);
       })
