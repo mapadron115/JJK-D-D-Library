@@ -32,20 +32,15 @@ function inlineFeats(e) {
         '</div><div class="feat-text">'+esc(f.text)+'</div></div>';
     }).join('') + '</section>';
 }
-function sourceThumb(e) {
-  var file=String(e.img || '');
-  return /^source-[\w-]+\.(?:jpe?g|png|webp)$/i.test(file) ?
-    '<img class="source-thumb" alt="" loading="lazy" src="'+esc(IMG_BASE+file)+'">' : '';
-}
 function revisionLinks(e,href) {
   var file=String(e.img || '');
   var art=/^source-[\w-]+\.(jpg|jpeg|png|webp)$/i.test(file) ?
     '<a class="clean-art" href="image-credits.html#art-'+esc(e.id)+'" aria-label="Artwork credit for '+esc(e.title || e.technique)+'">'+
     '<img loading="lazy" alt="" src="'+esc(IMG_BASE+file)+'"></a>' : '';
-  if (e.revision !== 21 && !art) return '';
+  if(e.revision!==21 && !art && !playerOption(e))return '';
   var tools = e.revision === 21 ? '<a href="'+esc(href)+'#play">Table tools</a>' : '';
   return '<div class="revised-links">' +art+'<div><a href="'+esc(href)+'">'+(e.revision === 21 ? 'Full rules &amp; examples' : 'Full rules')+'</a>'+
-    tools+'<a href="builder.html?technique='+encodeURIComponent(e.id)+'">Open in builder →</a>'+
+    tools+(playerOption(e)?'<a href="builder.html?technique='+encodeURIComponent(e.id)+'">Open in builder →</a>':'')+
     (e.id === 'e035' ? '<a href="dossiers/e290.html">Convert an older character</a>' : '') +
     '</div></div>';
 }
@@ -286,87 +281,44 @@ function libDossierHref(e) {
   var raw = e.href || ((e.id || '') + '.html');
   return (/^dossiers\//.test(raw) && typeof DOSSIER_BASE === 'string') ? DOSSIER_BASE + raw.slice(9) : raw;
 }
-function renderLibEntry(e) {
-  e = e || {};
-  var id = 'entry-' + (e.id || 'unknown');
-  var open = openIds.has(id) ? ' open' : '';
-  var ci = cardImg(e);
-  var numeral = tierNumeral(e);
-  var tierStamp = numeral ? '<span class="tier-stamp">' + esc(numeral) + '</span>' : '';
-  var roleTag = e.role ? '<span class="role-tag">' + esc(e.role) + '</span>' : '';
-  return '<article class="entry lib-entry' + open + '" id="' + esc(id) + '"' + ci.attr +
-    ' style="--accent:' + esc(e.accent || '#b33a2b') + ';' + ci.css + '">' +
-    '<button class="entry-head" type="button" data-toggle="' + esc(id) + '" aria-expanded="' + openIds.has(id) + '">' +
-    '<span class="head-main">' +
-    '<span class="entry-no">Original · ' + esc(e.collection || 'Library') + '</span>' +
-    '<span class="lib-title">' + esc(e.title || 'Untitled technique') + '</span>' +
-    (e.kind ? '<span class="meta-line">' + esc(e.kind) + '</span>' : '') +
-    (e.summary ? '<span class="concept">' + esc(e.summary) + '</span>' : '') +
-    '</span>' +
-    '<span class="head-side">' + sourceThumb(e) + tierStamp + roleTag +
-    '<span class="detail-tag">Full progression</span>' +
-    '<span class="chev">' + (openIds.has(id) ? '−' : '＋') + '</span>' +
-    '</span></button>' +
-    '<div class="entry-body"' + (openIds.has(id) ? '' : ' hidden') + '>' +
-    itemBody(e, libraryBody) +
-    '</div></article>';
+/* A consistent closed row for every kind of record. The full rules are built
+   only for open rows. Existing dossier and #entry- links remain valid. */
+const keyOf=e=>e.technique||e.title||e.name||e.id;
+const playerOption=e=>e.visibility!=='npc' && e.id!=='e116' && !isToolEntry(e) && !e.name;
+const destination=e=>e.technique?DOSSIER_BASE+(e.dossier||'fig-'+e.id+'.html'):e.name?e.href:libDossierHref(e);
+function thumb(e){
+  const name=(e.img||'').replace(/^assets\/img\//,'');
+  return /^[\w-]+\.(?:jpe?g|png|webp)$/i.test(name)?'<img loading="lazy" class="cx-thumb" width="132" height="96" decoding="async" alt="" src="'+esc(IMG_BASE+name)+'">':'';
 }
-function renderLibCard(e) {
-  e = e || {};
-  var accent = e.accent || '#b33a2b';
-  var href = libDossierHref(e);
-  var ci = cardImg(e);
-  var numeral = tierNumeral(e);
-  var tierStamp = numeral ? '<span class="tier-stamp">' + esc(numeral) + '</span>' : '';
-  var roleTag = e.role ? '<span class="role-tag">' + esc(e.role) + '</span>' : '';
-  return '<article class="entry lib-card"' + ci.attr + ' style="--accent:' + esc(accent) + ';' + ci.css + '">' +
-    '<a class="lib-link" href="' + esc(href) + '">' +
-    '<span class="lib-headrow">' +
-    '<span class="head-main">' +
-    '<span class="entry-no">Original · ' + esc(e.collection || 'Library') + '</span>' +
-    '<span class="lib-title">' + esc(e.title || 'Untitled technique') + '</span>' +
-    '<span class="lib-chips">' +
-    (e.kind ? '<span class="kind-chip">' + esc(e.kind) + '</span>' : '') +
-    (!numeral && (e.grade || e.tier) ? '<span class="tier-chip">' + esc(e.grade || e.tier) + '</span>' : '') +
-    '</span>' +
-    '</span>' +
-    '<span class="head-side">' + tierStamp + roleTag +
-    '<span class="detail-tag">Full dossier</span>' +
-    '</span></span>' +
-    (e.summary ? '<span class="concept">' + esc(e.summary) + '</span>' : '') +
-    '<span class="dossier-cta">Open full dossier →</span>' +
-    '</a></article>';
+function renderItem(e,kind,expandable) {
+  const ra=typeof window!=='undefined'?window.RitualArchive:null;
+  const id='entry-'+e.id,open=openIds.has(id),title=keyOf(e);
+  const badge=kind==='spirit'?[e.grade,e.cr!=null?'CR '+e.cr:'']:[tierNumeral(e)?'Tier '+tierNumeral(e):e.grade,e.role];
+  if(e.visibility==='npc')badge.push('NPC only');
+  if(e.id==='e116')badge.push('Primer');
+  const byline=kind==='figure'?[e.figure,e.region]:kind==='spirit'?['Cursed spirit',e.type]:[e.franchise||e.collection,e.franchise&&e.franchise!==e.collection?e.collection:''];
+  const url=esc(destination(e));
+  const sub=kind==='figure'?e.concept:e.summary;
+  const key=esc(e.id);
+  const art=thumb(e);
+  const start=expandable?'<button class="cx-head" type="button" data-toggle="'+esc(id)+'" aria-expanded="'+open+'" aria-controls="body-'+key+'">':'<a class="cx-head" href="'+url+'">';
+  const end=expandable?'<span class="chev" aria-hidden="true">'+(open?'−':'＋')+'</span></button>':'<span class="chev" aria-hidden="true">↗</span></a>';
+  const inside=expandable?'<div id="body-'+key+'" class="entry-body"'+(open?'':' hidden')+'>'+itemBody(e,kind==='figure'?renderBody:libraryBody)+'</div>':'';
+  return '<article class="entry cx-entry'+(open?' open':'')+(art?' has-thumb':'')+'" id="'+esc(id)+'">'+start+art+
+    '<span class="cx-summary"><span class="cx-by">'+esc(byline.filter(Boolean).join(' · '))+'</span>'+
+    '<span class="cx-name">'+esc(title)+'</span>'+
+    '<span class="cx-chips">'+badge.filter(Boolean).map(b=>'<span>'+esc(b)+'</span>').join('')+
+    (e.revision===21?'<span class="cx-current">Updated</span>':'')+'</span></span>'+end+
+    (sub?'<p class="cx-text">'+esc(sub)+'</p>':'')+
+    '<div class="cx-actions">'+(ra?ra.saveButton(e.id):'')+
+    (kind!=='spirit'&&playerOption(e)?'<button type="button" data-cmp="'+key+'" aria-pressed="false">'+(ra?ra.icon('columns-2',16):'')+'Compare</button>':'')+
+    '<a href="'+url+'">'+(kind==='spirit'?'Stat block':'Dossier')+' ↗</a></div>'+inside+'</article>';
 }
+function renderLibEntry(e){return renderItem(e,'library',true)}
+function renderLibCard(e){return renderItem(e,'library',false)}
+function renderEntry(t){return renderItem(t,'figure',true)}
+function renderBeastCard(b){return renderItem(b,'spirit',false)}
 
-/* ── bestiary spirit cards: link cards mirroring renderLibCard, pointing at
-   the full monster stat block on the bestiary page. ── */
-function renderBeastCard(b) {
-  b = b || {};
-  /* Data img paths are site-root-relative (assets/img/…) from codex.html;
-     validated to plain image paths so data can never inject markup. */
-  var imgOk = typeof b.img === 'string' &&
-    /^[A-Za-z0-9][\w\-./]*\.(jpg|jpeg|png|webp)$/i.test(b.img);
-  var ci = imgOk ? { attr: ' data-img="1"', css: "--card-img:url('" + b.img + "')" }
-    : { attr: '', css: '' };
-  return '<article class="entry lib-card"' + ci.attr + ' style="--accent:#8b1e2d;' + ci.css + '">' +
-    '<a class="lib-link" href="' + esc(b.href || 'bestiary/index.html') + '">' +
-    '<span class="lib-headrow">' +
-    '<span class="head-main">' +
-    '<span class="entry-no">Cursed Spirit · Bestiary № ' + esc(b.id || '') + '</span>' +
-    '<span class="lib-title">' + esc(b.name || 'Unnamed spirit') + '</span>' +
-    '<span class="lib-chips">' +
-    (b.cr != null ? '<span class="kind-chip">CR ' + esc(b.cr) + '</span>' : '') +
-    (b.grade ? '<span class="tier-chip">' + esc(b.grade) + '</span>' : '') +
-    '</span></span>' +
-    '<span class="head-side">' +
-    '<span class="detail-tag">Full stat block</span>' +
-    '</span></span>' +
-    (b.type ? '<span class="meta-line">' + esc(b.type) + '</span>' : '') +
-    (b.summary ? '<span class="concept">' + esc(b.summary) + '</span>' : '') +
-    (b.traits ? '<span class="plays-line">' + esc(b.traits) + '</span>' : '') +
-    '<span class="dossier-cta">Open full stat block →</span>' +
-    '</a></article>';
-}
 
 /* ── progression grouping ────────────────────── */
 function groupByLevel(features) {
@@ -435,6 +387,7 @@ function renderBody(t) {
   if (stats.length) out += '<div class="entry-statline"><span>' + stats.join('</span><span>') + '</span></div>';
 
 
+  if (t.revision !== 21 && playerOption(t)) out+=revisionLinks(t,destination(t));
   if (t.revision === 21) {
     out += revisionLinks(t, DOSSIER_BASE+(t.dossier || 'fig-'+t.id+'.html'));
     out += renderLibLevels(t.id)+inlineFeats(t);
@@ -461,32 +414,6 @@ function renderBody(t) {
       dossierFile + '">Full dossier record →</a>';
   }
   return out;
-}
-
-function renderEntry(t) {
-  t = t || {};
-  var id = 'entry-' + (t.id || 'unknown');
-  var module = t.module ? String(t.module).padStart(2, '0') : '—';
-  var tierBadge = t.tier ? '<span class="tier-stamp">' + esc(t.tier) + '</span>' : '';
-  var roleTag = t.role ? '<span class="role-tag">' + esc(t.role) + '</span>' : '';
-  var regionEra = [t.region, t.era].filter(Boolean).join(' · ');
-  var open = openIds.has(id) ? ' open' : '';
-  var ci = cardImg(t);
-  return '<article class="entry' + open + '" id="' + esc(id) + '"' + ci.attr + ' style="' + ci.css + '">' +
-    '<button class="entry-head" type="button" data-toggle="' + esc(id) + '" aria-expanded="' + openIds.has(id) + '">' +
-    '<span class="head-main">' +
-    '<span class="entry-no">Entry ' + esc(module) + '</span>' +
-    '<span class="figure">' + esc(t.technique || t.figure || 'Unknown technique') + '</span>' + // headline = technique name
-    (t.technique ? '<span class="techname">' + esc(t.figure || 'Unknown figure') + '</span>' : '') + // byline = figure name
-    (regionEra ? '<span class="meta-line">' + esc(regionEra) + '</span>' : '') +
-    (t.concept ? '<span class="concept">“' + esc(t.concept) + '”</span>' : '') +
-    '</span>' +
-    '<span class="head-side">' + sourceThumb(t) + tierBadge + roleTag +
-    '<span class="detail-tag">' + esc(DETAIL_LABEL[t.detail] || t.detail || '') + '</span>' +
-    '<span class="chev">' + (openIds.has(id) ? '−' : '＋') + '</span>' +
-    '</span></button>' +
-    '<div class="entry-body"' + (openIds.has(id) ? '' : ' hidden') + '>' + itemBody(t, renderBody) + '</div>' +
-    '</article>';
 }
 
 /* ── state + filter dropdowns ─────────────────── */
@@ -537,203 +464,262 @@ if (typeof module !== 'undefined' && module.exports) {
     TECHS: TECHS, LIBS: LIBS, BEASTS: BEASTS };
 }
 
-/* ── DOM wiring (browser only) ────────────────── */
-if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', init);
+/* Catalogue navigation keeps the filter state in a shareable URL. */
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded',init);
+function init(){
+  const ra=window.RitualArchive;
+  const $=id=>document.getElementById(id);
+  const grid=$('entries'),q=$('q'),filters=$('filterBox');
+  const defaults={q:'',tier:'',role:'',region:'',culture:'',detail:'',origin:'all',collection:'',tab:'tech',view:'',sort:'',saved:'',grade:'',cr:''};
+  const fields={origin:'fOrigin',tier:'fTier',role:'fRole',region:'fRegion',culture:'fCulture',detail:'fDetail',collection:'fCollection',view:'fView',grade:'fGrade',cr:'fCr'};
+  const names={origin:'Origin',tier:'Tier',role:'Role',region:'Region',culture:'Culture',detail:'Record',collection:'Collection',view:'View',grade:'Grade',cr:'CR',saved:'Saved'};
+  const all=[...TECHS,...LIBS,...BEASTS],byId=new Map(all.map(e=>[e.id,e]));
+  const beasts=new Set(BEASTS),figures=new Set(TECHS);
+  const tabs=Array.from(document.querySelectorAll('.cx-tabs [data-tab]'));
+  const startingTab=e=>beasts.has(e)?'bestiary':isToolEntry(e)?'tools':'tech';
+  const media=window.matchMedia('(max-width: 820px)');
 
-  function init() {
-    var grid = document.getElementById('entries');
-    var emptyState = document.getElementById('emptyState');
-    var resultCount = document.getElementById('resultCount');
-    var q = document.getElementById('q');
-
-    // stat strip — tools are gear, not techniques (see the page lede), so the
-    // "original techniques" stat counts technique entries only, not tools.
-    var collections = uniqSorted(LIBS.map(function (e) { return e.collection; }).concat(
-      TECHS.map(figureCollection).filter(function (m) {
-        /* figure modules: only named collections (e.g. DreamWorks), not lore-module numbers */
-        return m && isNaN(+m);
-      })
-    ));
-    document.getElementById('statTotal').textContent = TECHS.length + N_TECH_LIBS;
-    document.getElementById('statFigures').textContent = TECHS.length;
-    document.getElementById('statOriginals').textContent = N_TECH_LIBS;
-    document.getElementById('statCollections').textContent = collections.length;
-    document.getElementById('statSpirits').textContent = BEASTS.length;
-
-    // filter dropdowns built from live data
-    // Tier options: figure tiers plus any extra numerals the original library
-    // uses (e.g. Tier X), so every stamped card is filterable.
-    var tierOpts = TECHS.map(function (t) { return t.tier; });
-    LIBS.forEach(function (e) {
-      var n = tierNumeral(e);
-      if (n && tierOpts.indexOf(n) < 0) tierOpts.push(n);
-    });
-    fillSelect(document.getElementById('fTier'),
-      uniqSorted(tierOpts, function (a, b) {
-        return (TIER_ORDER[a] == null ? 99 : TIER_ORDER[a]) - (TIER_ORDER[b] == null ? 99 : TIER_ORDER[b]);
-      }), 'All tiers');
-    fillSelect(document.getElementById('fRole'), ROLE_ORDER.slice(), 'All roles');
-    fillSelect(document.getElementById('fRegion'),
-      uniqSorted(TECHS.map(function (t) { return t.region; })), 'All regions');
-    fillSelect(document.getElementById('fCulture'),
-      uniqSorted(TECHS.map(function (t) { return t.culture; })), 'All cultures');
-    fillSelect(document.getElementById('fCollection'), collections, 'All collections');
-
-    // origin filter: historical figures vs. original techniques (one unified list)
-    var originSel = document.getElementById('fOrigin');
-    function syncFilterVisibility() {
-      document.querySelectorAll('[data-for]').forEach(function (el) {
-        var f = el.getAttribute('data-for');
-        el.style.display = (state.origin === 'all' || state.origin === f) ? '' : 'none';
-      });
-      /* Techniques-only filters (Origin, figure fields) hide on the Cursed Tools tab. */
-      document.querySelectorAll('[data-tabonly]').forEach(function (el) {
-        el.style.display = (state.tab === el.getAttribute('data-tabonly')) ? '' : 'none';
-      });
+  const order=(a,b)=>(TIER_ORDER[a]??99)-(TIER_ORDER[b]??99);
+  let picked=[],knownTab='',filterOpen=false;
+  const extraNames={e018:'Satoru Gojo',e014:'Yuji Itadori',e031:'Nobara Kugisaki',e027:'Ryomen Sukuna',e035:'Megumi Fushiguro e290',e026:'Kento Nanami'};
+  // Full text is folded once per record, then reused on each keypress.
+  const words=new Map();
+  function textOf(e){
+    if(!words.has(e)){
+      const raw=figures.has(e)?haystack(e):beasts.has(e)?beastHaystack(e):libHaystack(e);
+      words.set(e,fold([raw,e.franchise,extraNames[e.id]].join(' ')));
     }
-    originSel.addEventListener('change', function (ev) {
-      state.origin = ev.target.value;
-      syncFilterVisibility();
-      render();
-    });
-    syncFilterVisibility();
-
-    /* Techniques / Cursed Tools / Bestiary tabs */
-    var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
-    function setTab(t) {
-      state.tab = t;
-      /* Figure-only filters are meaningless on the tools tab and their
-         controls are hidden there — a stale filter would dead-end the tab
-         with no visible cause. Clear them (and origin) on every tab switch. */
-      state.tier = ''; state.role = ''; state.region = ''; state.culture = ''; state.detail = '';
-      state.origin = 'all';
-      ['fTier', 'fRole', 'fRegion', 'fCulture', 'fDetail'].forEach(function (fid) {
-        var el = document.getElementById(fid); if (el) el.value = '';
-      });
-      var oel = document.getElementById('fOrigin'); if (oel) oel.value = 'all';
-      tabBtns.forEach(function (b) {
-        var on = b.getAttribute('data-tab') === t;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      syncFilterVisibility();
-      render();
+    return words.get(e);
+  }
+  const ids=(items,field)=>uniqSorted(items.map(e=>e[field]));
+  $('statTotal').textContent=TECHS.length+N_TECH_LIBS;
+  $('statTools').textContent=N_TOOLS;
+  $('statSpirits').textContent=BEASTS.length;
+  fillSelect($('fRole'),ROLE_ORDER.slice(),'All roles');
+  fillSelect($('fRegion'),ids(TECHS,'region'),'All regions');
+  fillSelect($('fCulture'),ids(TECHS,'culture'),'All cultures');
+  fillSelect($('fGrade'),ids(BEASTS,'grade'),'All grades');
+  fillSelect($('fCr'),[...new Set(BEASTS.map(e=>e.cr).filter(v=>v!=null))].sort((a,b)=>a-b),'Any CR');
+  $('fCr').add(new Option('Unlisted','none'));
+  function setOptions(){
+    if(knownTab!==state.tab){
+      const entries=all.filter(e=>startingTab(e)===state.tab);
+      fillSelect($('fTier'),uniqSorted(entries.map(tierNumeral),order),'All tiers');
+      fillSelect($('fCollection'),uniqSorted(entries.map(e=>figures.has(e)?figureCollection(e):e.collection)),'All collections');
+      $('sortOrder').options[2].textContent=state.tab==='bestiary'?'CR ↓':'Tier ↓';
+      $('sortOrder').options[3].textContent=state.tab==='bestiary'?'CR ↑':'Tier ↑';
+      knownTab=state.tab;
     }
-    tabBtns.forEach(function (b) {
-      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    tabs.forEach(t=>{
+      const on=t.dataset.tab===state.tab;
+      t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;
     });
-
-    // deep link: #entry-<id>
-    var m = (location.hash || '').match(/^#entry-([\w-]+)$/);
-    if (m) {
-      var originalId=m[1];
-      if (rules21) m[1]=rules21.resolve(originalId);
-      var want='entry-'+m[1];
-      if(originalId!==m[1]) {try {history.replaceState(null,'','#'+want);} catch(e){}}
-
-      if (TECHS.some(function (t) { return 'entry-' + t.id === want; })) openIds.add(want);
-      else {
-        var le = LIBS.filter(function (e) { return 'entry-' + e.id === want; })[0];
-        if (le) { setTab(isToolEntry(le) ? 'tools' : 'tech'); openIds.add(want); }
-        else if (BEASTS.some(function (b) { return b.id === m[1]; })) setTab('bestiary');
-      }
+    grid.setAttribute('aria-labelledby','tab-'+state.tab);
+    filters.querySelectorAll('[data-tabs]').forEach(el=>{
+      el.hidden=!el.dataset.tabs.split(' ').includes(state.tab);
+    });
+    const fig=$('figureMore');
+    if(state.origin==='originals')fig.hidden=true;
+    if(state.region||state.detail||state.culture)fig.open=true;
+    for(const [k,id]of Object.entries(fields)){
+      const el=$(id);
+      if(el.closest('[hidden][data-tabs]')||!Array.from(el.options).some(o=>o.value===state[k]))state[k]=defaults[k];
+      el.value=state[k];
     }
-
-    function render() {
-      var figs = TECHS.filter(function (t) { return matches(t, state); });
-      var libs = LIBS.filter(function (e) { return matchesLib(e, state); });
-      var beasts = BEASTS.filter(function (b) { return matchesBeast(b, state); });
-      /* Bestiary tab: spirit cards only, search-filtered. */
-      if (state.tab === 'bestiary') {
-        grid.innerHTML = beasts.map(renderBeastCard).join('');
-        emptyState.classList.toggle('show', !beasts.length);
-        resultCount.textContent = 'Showing ' + beasts.length + ' of ' + BEASTS.length + ' cursed spirits';
-        return;
-      }
-      /* one unified list: figures first, then originals — each card labels its own origin.
-         Original techniques with extracted progression render as inline expandable
-         entries (Ritual Archive aesthetic); other library entries keep link cards. */
-      grid.innerHTML = figs.map(renderEntry).join('') + libs.map(function (e) {
-        var lv = (typeof window !== 'undefined' && window.DOSSIER_LEVELS && window.DOSSIER_LEVELS[e.id]) || [];
-        return lv.length ? renderLibEntry(e) : renderLibCard(e);
-      }).join('');
-      emptyState.classList.toggle('show', !figs.length && !libs.length);
-      var total = state.tab === 'tools' ? N_TOOLS
-        : state.origin === 'all' ? TECHS.length + N_TECH_LIBS
-        : state.origin === 'figures' ? TECHS.length : N_TECH_LIBS;
-      resultCount.textContent = 'Showing ' + (figs.length + libs.length) + ' of ' + total +
-        (state.tab === 'tools' ? ' cursed tools' : ' entries');
+    $('sortOrder').value=state.sort;
+    $('savedOnly').setAttribute('aria-pressed',String(!!state.saved));
+    q.placeholder=state.tab==='bestiary'?'Search spirits and traits…':state.tab==='tools'?'Search cursed tools and gear…':'Search by name, feature, feat or rule…';
+    visibility();
+  }
+  function visibility(){
+    filters.hidden=media.matches&&!filterOpen;
+    $('showFilters').setAttribute('aria-expanded',String(!filters.hidden));
+  }
+  media.addEventListener('change',visibility);
+  function urlFor(hash=''){
+    const url=new URL(location.href);
+    url.hash=hash;
+    for(const [key,def]of Object.entries(defaults)){
+      if(state[key]===def)url.searchParams.delete(key);
+      else url.searchParams.set(key,state[key]);
     }
-
-    grid.addEventListener('click', function (ev) {
-      var btn = ev.target.closest('[data-toggle]');
-      if (!btn) return;
-      var id = btn.getAttribute('data-toggle');
-      var article = document.getElementById(id);
-      if (!article) return;
-      var body = article.querySelector('.entry-body');
-      var isOpen = openIds.has(id);
-      if (isOpen) { openIds.delete(id); } else { openIds.add(id); }
-      if (!isOpen && !body.firstChild) {
-        var key = id.slice(6);
-        var entry = TECHS.find(function(t){return t.id===key;});
-        if (entry) body.innerHTML = renderBody(entry);
-        else {
-          entry=LIBS.find(function(e){return e.id===key;});
-          if(entry) body.innerHTML=libraryBody(entry);
-        }
-      }
-      article.classList.toggle('open', !isOpen);
-      body.hidden = isOpen;
-      btn.setAttribute('aria-expanded', String(!isOpen));
-      btn.querySelector('.chev').textContent = isOpen ? '＋' : '−';
-      try {
-        if (!isOpen) { history.replaceState(null, '', '#' + id); }
-        else if (location.hash === '#' + id) { history.replaceState(null, '', location.pathname + location.search); }
-      } catch (e) { /* file:// or sandboxed: ignore */ }
+    return url;
+  }
+  function write(hash=''){
+    try{history.replaceState(history.state,'',urlFor(hash))}catch{}
+  }
+  function tags(){
+    const active=Object.keys(names).filter(k=>state[k]!==defaults[k]);
+    $('filterCount').textContent=active.filter(k=>k!=='saved').length||'';
+    $('cx-tags').innerHTML=active.map(k=>{
+      const value=k==='saved'?'Saved':$(fields[k]).selectedOptions[0]?.textContent||state[k];
+      const word=['cr','tier'].includes(k)?names[k]+' '+value:value;
+      return '<button type="button" data-clear="'+k+'" aria-label="Remove '+esc(word)+'">'+esc(word)+' <span aria-hidden="true">×</span></button>';
+    }).join('');
+  }
+  function compareBar(){
+    const el=$('compareBar');el.hidden=!picked.length;
+    document.body.classList.toggle('cx-picking',!!picked.length);
+    for(const btn of grid.querySelectorAll('[data-cmp]')){
+      const on=picked.includes(btn.dataset.cmp);
+      btn.setAttribute('aria-pressed',String(on));
+      btn.title=on?'Remove from comparison':'Compare up to three techniques';
+    }
+    el.querySelector('.cx-compare-names').textContent=picked.map(id=>keyOf(byId.get(id))).join('  ·  ');
+    el.querySelector('.cx-compare-count').textContent=picked.length+' / 3';
+    $('compareNow').disabled=picked.length<2;
+    $('compareNow').textContent=picked.length<2?'Pick one more':'Compare';
+  }
+  function score(e,term){
+    const title=fold(keyOf(e)),source=fold(e.figure||'');
+    return e.id===term||source===term||title===term?0:title.startsWith(term)||source.startsWith(term)?1:title.includes(term)||source.includes(term)?2:3;
+  }
+  function render(hash='',persist=true){
+    const text=fold(state.q),terms=text?text.split(/\s+/):[];
+    const filtered={...state,q:''};
+    let found=all.filter(e=>{
+      if(startingTab(e)!==state.tab)return false;
+      if(state.saved&&!ra?.pinned(e.id))return false;
+      if(state.view==='playable'&&!playerOption(e))return false;
+      if(state.view==='revised'&&e.revision!==21)return false;
+      if(beasts.has(e)){
+        if(state.grade&&state.grade!==e.grade)return false;
+        if(state.cr&&(state.cr==='none'?e.cr!=null:String(e.cr)!==state.cr))return false;
+      }else if(!(figures.has(e)?matches(e,filtered):matchesLib(e,filtered)))return false;
+      return !terms.length||terms.every(token=>textOf(e).includes(token));
     });
-
-    q.addEventListener('input', function () { state.q = q.value.trim(); render(); });
-    ['fTier', 'fRole', 'fRegion', 'fCulture', 'fDetail', 'fCollection'].forEach(function (fid) {
-      document.getElementById(fid).addEventListener('change', function (ev) {
-        state[fid.slice(1).toLowerCase()] = ev.target.value;
-        render();
+    if(state.sort==='az')found.sort((a,b)=>keyOf(a).localeCompare(keyOf(b)));
+    else if(state.sort){
+      const val=e=>state.tab==='bestiary'?e.cr:TIER_ORDER[tierNumeral(e)];
+      found.sort((a,b)=>{
+        const va=val(a),vb=val(b);
+        if(va==null||vb==null)return Number(va==null)-Number(vb==null);
+        return (va-vb)*(state.sort==='high'?-1:1)||keyOf(a).localeCompare(keyOf(b));
       });
-    });
-    document.getElementById('clearAll').addEventListener('click', function () {
-      state = { q: '', tier: '', role: '', region: '', culture: '', detail: '',
-        origin: 'all', collection: '', tab: state.tab };
-      q.value = '';
-      ['fTier', 'fRole', 'fRegion', 'fCulture', 'fDetail', 'fCollection'].forEach(function (fid) {
-        document.getElementById(fid).value = '';
-      });
-      document.getElementById('fOrigin').value = 'all';
-      syncFilterVisibility();
-      render();
-    });
-
-    render();
-
-    window.addEventListener('hashchange',function(){
-      var found=location.hash.match(/^#entry-([\w-]+)$/);
-      if(!found)return;
-      var key=rules21?rules21.resolve(found[1]):found[1];
-      var item=LIBS.find(function(e){return e.id===key;});
-      var id='entry-'+key;
-      var beast=BEASTS.some(function(e){return e.id===key;});
-      if(!item && !beast && !TECHS.some(function(e){return e.id===key;}))return;
-      if(!beast)openIds.add(id);
-      document.getElementById('clearAll').click();
-      setTab(beast?'bestiary':isToolEntry(item)?'tools':'tech');
-      if(found[1]!==key)try{history.replaceState(null,'','#'+id)}catch(e){}
-      var target=document.getElementById(id);
-      if(target)target.scrollIntoView({block:'start'});
-    });
-    if (m) {
-      var target = document.getElementById('entry-' + m[1]);
-      if (target) setTimeout(function () { target.scrollIntoView({ block: 'start', behavior: 'instant' }); }, 50);
+    }else if(text)found.sort((a,b)=>score(a,text)-score(b,text));
+    const total=state.tab==='bestiary'?BEASTS.length:state.tab==='tools'?N_TOOLS:TECHS.length+N_TECH_LIBS;
+    const type=state.tab==='bestiary'?'cursed spirits':state.tab==='tools'?'cursed tools':'entries';
+    grid.innerHTML=found.map(e=>beasts.has(e)?renderBeastCard(e):figures.has(e)?renderEntry(e):window.DOSSIER_LEVELS?.[e.id]?.length?renderLibEntry(e):renderLibCard(e)).join('');
+    $('emptyState').hidden=!!found.length;
+    $('resultCount').textContent='Showing '+found.length+' of '+total+' '+type;
+    $('applyFilters').textContent='Show '+found.length+(found.length===1?' result':' results');
+    tags();compareBar();if(persist)write(hash);
+  }
+  function change(){
+    openIds.clear();setOptions();render();
+    const y=document.querySelector('.cx-bar').getBoundingClientRect().top;
+    if(y<0)document.querySelector('.cx-bar').scrollIntoView({block:'start'});
+  }
+  function readLocation(){
+    const url=new URL(location.href);state={...defaults};
+    for(const name of Object.keys(defaults)){
+      const v=url.searchParams.get(name);if(v)state[name]=v.slice(0,160);
+    }
+    if(!tabs.some(t=>t.dataset.tab===state.tab))state.tab='tech';
+    if(!['az','high','low'].includes(state.sort))state.sort='';
+    state.saved=state.saved==='1'?'1':'';
+    const m=url.hash.match(/^#entry-([\w-]+)$/);
+    const key=m?(rules21?.resolve(m[1])||m[1]):'';
+    const item=byId.get(key);
+    openIds.clear();
+    if(item){
+      state.tab=startingTab(item);openIds.add('entry-'+key);
+    }
+    q.value=state.q;setOptions();render('',false);
+    if(item){
+      const id='entry-'+key;
+      if(!$(id)){state={...defaults,tab:startingTab(item)};q.value='';setOptions();render('',false)}
+      write(id);
+      requestAnimationFrame(()=>$(id)?.scrollIntoView({block:'start',behavior:'instant'}));
     }
   }
+  function tab(t){
+    if(t===state.tab)return;
+    state={...defaults,tab:t,q:state.q,sort:state.sort,saved:state.saved};
+    filterOpen=false;change();
+  }
+  tabs.forEach((btn,i)=>{
+    btn.onclick=()=>tab(btn.dataset.tab);
+    btn.onkeydown=e=>{
+      const j=['ArrowRight','ArrowLeft','Home','End'].indexOf(e.key);if(j<0)return;
+      e.preventDefault();const to=tabs[[(i+1)%tabs.length,(i+tabs.length-1)%tabs.length,0,tabs.length-1][j]];
+      to.focus();tab(to.dataset.tab);
+    };
+  });
+  $('showFilters').onclick=()=>{filterOpen=!filterOpen;visibility();if(filterOpen)filters.querySelector('label:not([hidden]) select')?.focus({preventScroll:true})};
+  $('applyFilters').onclick=()=>{filterOpen=false;visibility();$('showFilters').focus()};
+  filters.onkeydown=e=>{if(e.key==='Escape'&&media.matches)$('applyFilters').click()};
+  $('savedOnly').onclick=()=>{state.saved=state.saved?'':'1';change()};
+  $('copyFilters').onclick=()=>ra.copy(urlFor(location.hash).href);
+  $('sortOrder').onchange=e=>{state.sort=e.target.value;change()};
+  $('cx-tags').onclick=ev=>{const b=ev.target.closest('[data-clear]');if(!b)return;state[b.dataset.clear]=defaults[b.dataset.clear];change()};
+  q.addEventListener('input',()=>{state.q=q.value.trim();change()});
+  for(const [key,id]of Object.entries(fields))$(id).onchange=ev=>{
+    state[key]=ev.target.value;
+    if(key==='origin'){
+      state.region=state.culture=state.detail=state.collection='';
+    }
+    if(['region','culture','detail'].includes(key)&&state[key]&&state.origin!=='figures'){
+      state.origin='figures';state.collection='';
+    }
+    change();
+  };
+  $('clearAll').onclick=$('resetResult').onclick=()=>{
+    state={...defaults,tab:state.tab};q.value='';change();
+  };
+  document.addEventListener('ra-pins',()=>{if(state.saved)render(location.hash)});
+  grid.addEventListener('click',ev=>{
+    const cb=ev.target.closest('[data-cmp]');
+    if(cb){
+      const id=cb.dataset.cmp;
+      if(picked.includes(id))picked=picked.filter(k=>k!==id);
+      else if(picked.length<3)picked.push(id);
+      else{ra.notify('Remove one of the three techniques to add a different one.');return}
+      compareBar();return;
+    }
+    const btn=ev.target.closest('[data-toggle]');if(!btn)return;
+    const id=btn.dataset.toggle,article=$(id),body=article.querySelector('.entry-body'),was=openIds.has(id);
+    if(was)openIds.delete(id);else openIds.add(id);
+    if(!was&&!body.firstChild){
+      const e=byId.get(id.slice(6));body.innerHTML=figures.has(e)?renderBody(e):libraryBody(e);
+    }
+    article.classList.toggle('open',!was);body.hidden=was;
+    btn.setAttribute('aria-expanded',String(!was));btn.querySelector('.chev').textContent=was?'＋':'−';
+    write(was?'':id);
+  });
+  const dialog=$('compareDialog');
+  function compare(){
+    const level=Number($('compareLevel').value);$('compareLv').textContent=String(level);
+    const columns=picked.map(id=>{
+      const item=byId.get(id);
+      const rows=figures.has(item)&&item.revision!==21?
+        [...(item.features||[]),item.maximum,item.domain,item.l20].filter(Boolean).map(r=>({...r,title:r.name})):
+        window.DOSSIER_LEVELS?.[id]||[];
+      const sorted=rows.slice().sort((a,b)=>a.level-b.level);
+      return {item,ready:sorted.filter(r=>r.level>0&&r.level<=level),next:sorted.find(r=>r.level>level),special:sorted.filter(r=>!r.level),feats:featChoices(id)};
+    });
+    function row(title,fn){return '<div class="cx-line" role="row"><b role="rowheader">'+title+'</b>'+columns.map(c=>'<div role="cell">'+fn(c)+'</div>').join('')+'</div>'}
+    const cost=r=>r.cost_line||((r.rules||'').match(/^.{1,60}?(?:\d+|X|PB) CE\b/i)?.[0])||'';
+    const list=rows=>rows.map(r=>'<li><b>L'+esc(r.level)+' · '+esc(r.title||r.name)+'</b>'+(cost(r)?'<small>'+esc(cost(r))+'</small>':'')+'</li>').join('');
+    const panel=$('comparison');panel.style.setProperty('--cols',String(columns.length));panel.setAttribute('role','table');
+    panel.innerHTML=row('Technique',c=>'<a href="'+esc(destination(c.item))+'">'+esc(keyOf(c.item))+' ↗</a>')+
+      row('Role',c=>esc(c.item.role||'See dossier'))+
+      row('Power',c=>esc([tierNumeral(c.item)&&'Tier '+tierNumeral(c.item),c.item.grade].filter(Boolean).join(' · ')||'See dossier'))+
+      row('CE ability',c=>esc(c.item.ce_ability||'Character choice'))+
+      row('Next level feature',c=>c.next?'L'+esc(c.next.level)+' · '+esc(c.next.title):'No later milestone listed')+
+      row('Features through '+level,c=>c.ready.length?'<ol>'+list(c.ready)+'</ol>':'See dossier')+
+      row('Optional feats',c=>c.feats.length?esc(c.feats.length)+' listed · '+esc(c.feats.filter(f=>Number(f.level||1)<=level).length)+' at or below this level':'See dossier')+
+      row('Character',c=>'<a href="builder.html?technique='+encodeURIComponent(c.item.id)+'">Open in builder ↗</a>');
+  }
+  $('compareLevel').oninput=compare;
+  document.querySelectorAll('[data-to-level]').forEach(b=>b.onclick=()=>{$('compareLevel').value=b.dataset.toLevel;compare()});
+  $('compareNow').onclick=()=>{compare();dialog.showModal();document.documentElement.classList.add('ra-locked')};
+  $('closeCompare').onclick=()=>dialog.close();
+  dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};
+  dialog.onclose=()=>document.documentElement.classList.remove('ra-locked');
+  $('unpickAll').onclick=()=>{picked=[];compareBar()};
+  window.addEventListener('hashchange',readLocation);
+  window.addEventListener('popstate',readLocation);
+  readLocation();
 }
 })();

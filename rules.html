@@ -226,7 +226,7 @@ b.k{font-family:var(--serif)}
 .edition-index{color:#ffe8ad;text-shadow:0 2px 3px #130a05;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin:1.1rem auto 0;font:600 .9rem/1.5 system-ui,sans-serif}
 .edition-index a{text-shadow:none;border-radius:4px;padding:.5rem .9rem;background:#f3d589;color:#241708!important;text-decoration:none;border:1px solid #a5853c}
 .edition-index a:is(:hover,:focus){background:#fff2be;text-decoration:underline}
-</style></head>
+</style><link rel="stylesheet" href="assets/field-guide.css?v=r22"><script defer src="assets/field-guide.js?v=r22"></script><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="guide"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -236,20 +236,21 @@ b.k{font-family:var(--serif)}
 </div></header>
 
 <main>
-<section class="doc-head">
-<div class="hero-art" aria-hidden="true"><img src="assets/img/hero-shibuya-bridge.jpg" alt="" loading="eager"></div><div class="shell">
-  <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-02 · Player Reference <span class="orn">❖</span></div>
-  <h1>Field Guide <span class="amp">·</span> Rules</h1>
-  <p class="lede">You already know Dungeons &amp; Dragons 5th Edition. This manual teaches only the adaptation layer — the sorcery. Cursed energy, innate techniques, binding vows, domains, reverse cursed technique, Black Flash, clashes, and attunement: everything a sorcerer needs at the table, and nothing else.</p>
-  <p class="edition-index"><a href="revisions.html">Browse the 189 updated records →</a> <span>188 playable paths · One Ten Shadows conversion guide</span></p>
-  <div class="statstrip">
-    <div class="stat"><b>7</b><span>reserve dice</span></div>
-    <div class="stat"><b>6</b><span>core advanced systems</span></div>
-    <div class="stat"><b>20 CE</b><span>to open a domain</span></div>
-    <div class="stat"><b>1d20</b><span>decides the sparks</span></div>
+<section class="fg-title shell">
+  <div><span class="fg-label">Jujutsu Kaisen · 5e</span><h1>Field Guide</h1></div>
+  <div class="fg-links"><a href="revisions.html">Technique updates</a><a href="#cheat">Quick reference <span aria-hidden="true">↓</span></a></div>
+</section>
+<div id="fg-tools" hidden>
+  <div class="shell fg-tools">
+    <label class="fg-lookup"><span data-ra-icon="search"></span><input type="search" id="fg-query" autocomplete="off" maxlength="120" aria-label="Search the Field Guide" placeholder="Search rules, tables and feats"></label>
+    <label class="fg-select"><span class="fg-chapter">Chapters</span><select id="fg-jump" aria-label="Jump to a chapter"></select></label>
+    <div id="fg-find" hidden>
+      <div class="fg-find-head"><span role="status" id="fg-status"></span><button type="button" id="fg-close">Close</button></div>
+      <div id="fg-list"></div>
+    </div>
+    <span class="fg-meter" aria-hidden="true"></span>
   </div>
-</div></section>
-
+</div>
 <div class="shell layout">
 <nav class="toc" aria-label="Table of contents">
   <p class="toc-title">❖ Contents</p>
@@ -282,13 +283,13 @@ b.k{font-family:var(--serif)}
   <p class="deck">Cursed energy is the negative emotion you weaponize. It lives in a reserve that behaves like hit points: it grows with every level, it empties as you spend it, and it is the whole character's — not any one class's.</p>
 </div>
 <div class="sec-body">
-<h3>The reserve formula</h3>
+<h3 id="ce-the-reserve-formula">The reserve formula</h3>
 <div class="formula">
 <span class="f-label">Maximum CE</span>
 <em>Starting die maximum</em> + <em>every later level's Reserve gain</em> + <em>CE ability modifier (once)</em> + <em>permanent bonuses</em>
 </div>
 <p>When you first gain cursed energy, choose <b>Wisdom or Charisma</b> as your CE ability, unless your class names another score. The choice applies to every class, technique, feat, and item you use. At character level 1, take the <b>maximum</b> of your starting class's Reserve Die and add your CE ability modifier. At every later level, roll that class's Reserve Die or take its fixed gain. The CE ability modifier is added <b>only once</b> to the whole reserve — never per level. If the modifier changes, adjust maximum and current CE by the same amount. Your maximum CE is always at least 1 if you possess cursed energy.</p>
-<h3>Reserve dice by class</h3>
+<h3 id="ce-reserve-dice-by-class">Reserve dice by class</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Class</th><th>Reserve die</th><th class="num">Fixed gain / level</th><th>Reserve identity</th></tr>
 <tr><td><b class="k">Juggernaut</b></td><td>d4</td><td class="num">+3 CE</td><td>Lowest reserve; relies on durability and efficient technique use.</td></tr>
@@ -300,10 +301,10 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Heavenly Restriction</b></td><td>—</td><td class="num">0 CE</td><td>Possesses no cursed energy and never gains Reserve Dice.</td></tr>
 </table></div>
 <p>Fixed-gain milestones (assuming a +5 CE modifier and no permanent bonuses): a d4 class holds 9 CE at level 1, 39 at level 11, 66 at level 20; d6 holds 11 / 51 / 87; d8 holds 13 / 63 / 108; d10 holds 15 / 75 / 129.</p>
-<h3>One pool, one ability, one modifier</h3>
+<h3 id="ce-one-pool-one-ability-one-modifier">One pool, one ability, one modifier</h3>
 <p>Multiclassing never creates several independent CE pools. Use the <b>maximum Reserve Die of your starting class</b> at character level 1; every later character level adds the Reserve roll or fixed gain of the class taken at that level. Add the CE ability modifier once to the combined reserve — a new class never adds it again, and never grants a second CE ability. Total character level sets your proficiency bonus; each class's features still advance on that class's levels.</p>
 <p><i>Example — Warrior 5 / Support Specialist 3, +4 CE modifier, fixed gains:</i> 6 (starting d6) + 16 (four later Warrior levels × 4) + 15 (three Support levels × 5) + 4 (modifier once) = <b>41 maximum CE</b>.</p>
-<h3>Attack, save DC, and spending</h3>
+<h3 id="ce-attack-save-dc-and-spending">Attack, save DC, and spending</h3>
 <ul>
 <li><b>CE attack modifier</b> = proficiency bonus + CE ability modifier.</li>
 <li><b>CE save DC</b> = 8 + proficiency bonus + CE ability modifier.</li>
@@ -313,7 +314,7 @@ b.k{font-family:var(--serif)}
 <li><b>No universal Output Rank.</b> A large reserve is allowed to create a large moment. There is no level-based fixed-cost gate, proficiency-bonus overcharge cap, or universal accuracy ceiling — the feature's own cost and printed limits are the procedure. Named limits that stop a feature from triggering itself remain binding.</li>
 <li><b>Cost arithmetic:</b> base cost → add optional CE and extra targets → apply cost reduction (to the base activation only) → add any surcharge (e.g. Maximum Output's, which is never reduced and never doubles the add-on CE). Halved costs round up; CE is spent on activation and is not refunded by a miss, a saved-against effect, or a broken Focus. If you cannot pay the full calculated cost, the activation does not begin — you may choose a lower legal X first.</li>
 </ul>
-<h3>Temporary cursed energy</h3>
+<h3 id="ce-temporary-cursed-energy">Temporary cursed energy</h3>
 <p>Borrowed output, not a permanent expansion. Temporary CE can raise current CE above maximum but never changes the maximum; it is spent <b>before</b> normal CE; it cannot be restored and vanishes when its source ends; repeated uses of the same source do not stack. Temporary CE may power techniques but <b>cannot</b> pay a permanent creation cost, a permanent Binding Vow cost, or any cost explicitly requiring your natural CE.</p>
 <div class="canon-note"><div class="cn-head">❖ Canon note</div><div class="cn-body"><p>This formula replaces every older fixed class-table CE total (and old formulas like <i>level + modifier</i> or <i>20 + modifier</i>). The old guide's fixed CE milestones above are recomputed from the same formula — reserve dice now scale like hit points across levels.</p></div></div>
 </div>
@@ -328,9 +329,9 @@ b.k{font-family:var(--serif)}
   <p class="deck">Every sorcerer is born with one innate technique — the shape their cursed energy takes. It arrives at level 1 and deepens across your whole career.</p>
 </div>
 <div class="sec-body">
-<h3>Milestones</h3>
+<h3 id="techniques-milestones">Milestones</h3>
 <p>Every sorcerer class gains its Innate Technique at level 1, with major technique feature slots at class levels <b>3, 6, 11, and 18</b> — each slot uses the selected technique's own feature text. A completed technique framework may also print automatic internal unlocks at other levels; those belong to that technique's progression and do not consume a class feature slot. The <b>Maximum technique</b> comes at 11th level and <b>Domain Expansion</b> at 18th; the <b>level 20 capstone</b> crowns the class. Your GM can unlock a Maximum or Domain earlier through the story.</p>
-<h3>Technique grades — descriptive, not a ban list</h3>
+<h3 id="techniques-technique-grades-descriptive-not-a-ban-list">Technique grades — descriptive, not a ban list</h3>
 <p>Every technique is catalogued on the jujutsu grade scale, from Grade 4 up through Special Grade and beyond. The grade measures the technique's normal encounter influence, narrative reach, rules load, and late-game volatility — it never gates selection or weakens output.</p>
 <ul>
 <li><b>Reality Warping.</b> Reserved for techniques that edit the resolution layer itself (dice faces, turns, dimensions, local physics). Not a promotion for an optimized Calamity.</li>
@@ -342,7 +343,7 @@ b.k{font-family:var(--serif)}
 <li><b>Grade 4.</b> A narrow, dependable combat identity. Strong when used well, easy to prepare around.</li>
 <li><b>Unrated.</b> Frameworks and toolkits rather than finished techniques — unranked by design, not by weakness.</li>
 </ul>
-<h3>Technique Focus</h3>
+<h3 id="techniques-technique-focus">Technique Focus</h3>
 <p>Technique Focus works like spell concentration: you maintain only one Focus effect at a time. Taking damage forces a Constitution save, DC 10 or half the damage taken, whichever is higher. Focus ends if you are incapacitated, die, end it voluntarily, or begin another Focus effect. When old technique text is silent about sustaining, apply this rule of thumb:</p>
 <ul>
 <li>Self-buff or transformation — <b>1 minute</b>; requires Focus if it grants major combat benefits.</li>
@@ -350,7 +351,7 @@ b.k{font-family:var(--serif)}
 <li>Hostile condition with repeat saves — up to 1 minute; repeat at the end of each affected turn.</li>
 <li>Persistent hazard, zone, or movable effect — 1 minute and Focus.</li>
 </ul>
-<h3>Up to two techniques per sorcerer</h3>
+<h3 id="techniques-up-to-two-techniques-per-sorcerer">Up to two techniques per sorcerer</h3>
 <p>Every character may have <b>up to two innate techniques</b> — this is a campaign rule, not a variant, and multiclassing is neither required nor sufficient to gain one: multiclassing alone <b>never</b> grants a second cursed technique. Technique milestones always use <b>total character level</b> (multiclass levels are never summed or split for technique progression). With two techniques, both advance by total character level, but both still share one CE Reserve, one CE ability, one action economy, one Focus slot, one reaction pool, and the normal Domain and Burnout limits. Gaining a second technique never creates duplicate CE, extra turns, a second Focus slot, or simultaneous Domains.</p>
 <p>Full technique records — every grade, the complete progression map, and binding mechanical rulings for each — live in the <a href="codex.html">Codex</a>.</p>
 </div>
@@ -365,20 +366,20 @@ b.k{font-family:var(--serif)}
   <p class="deck">A binding vow is a contract written on your own cursed energy. Heaven — the world itself — enforces it. That enforcement is what makes a vow powerful, and it is also what makes one dangerous to make.</p>
 </div>
 <div class="sec-body">
-<h3>The iron law: every vow has a price</h3>
+<h3 id="vows-the-iron-law-every-vow-has-a-price">The iron law: every vow has a price</h3>
 <p>No vow grants anything for nothing. A vow trades <b>restriction for power</b> (limit yourself, gain something), or <b>power for consequence</b> (declare something, pay if you break it). The price must be real: lost options, lost resources, a permanent cost, a genuine vulnerability. A vow whose "restriction" never actually restricts you grants nothing — Heaven can tell.</p>
-<h3>The structure every vow needs</h3>
+<h3 id="vows-the-structure-every-vow-needs">The structure every vow needs</h3>
 <ul>
 <li><b>The restriction or declaration, stated plainly.</b> What you cannot do, must do, or have declared — in words every creature at the table can understand.</li>
 <li><b>The gain.</b> What the vow returns: more output, a new option, a sharper edge. Sized to the price.</li>
 <li><b>The penalty for breaking.</b> What you lose if you violate it — paid automatically, without appeal. Breaking a vow always costs more than keeping it.</li>
 </ul>
 <p><b>Standing penalty.</b> In addition to any penalty the vow itself states, breaking a binding vow inflicts <b>5 levels of exhaustion for 10 days</b>.</p>
-<h3>Compulsory effects need an out</h3>
+<h3 id="vows-compulsory-effects-need-an-out">Compulsory effects need an out</h3>
 <p>A vow that <b>compels</b> another creature's behavior — forcing them to act, speak, or be bound — must give the target a fair procedure: a saving throw against the vow-maker's CE save DC, or a <b>willing-decline valve</b> (the target may refuse and suffer a stated, bounded consequence instead of being compelled outright). No vow removes another creature's agency without giving them a roll or a choice.</p>
-<h3>No precognition cheese</h3>
+<h3 id="vows-no-precognition-cheese">No precognition cheese</h3>
 <p>Vows cannot be used to extract information the vow-maker could not otherwise know — no vows that reveal the future, read hidden truths, or turn the contract into a divination engine. A vow binds conduct and cost; it is not a window.</p>
-<h3>Working with vows at the table</h3>
+<h3 id="vows-working-with-vows-at-the-table">Working with vows at the table</h3>
 <ul>
 <li>Permanent vow costs must be paid with your <b>natural CE or a real permanent sacrifice</b> — temporary CE can never fund one.</li>
 <li>A vow's restriction and its gain are both active at all times unless the vow names a window.</li>
@@ -398,7 +399,7 @@ b.k{font-family:var(--serif)}
   <p class="deck">Domain Expansion is the pinnacle of jujutsu: your innate domain given form, your technique written onto the world itself. Expanding one is a fight-defining commitment — and ending one leaves a mark.</p>
 </div>
 <div class="sec-body">
-<h3>The complete Domain — baseline</h3>
+<h3 id="domains-the-complete-domain-baseline">The complete Domain — baseline</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Statistic</th><th>Value</th></tr>
 <tr><td><b class="k">Activation</b></td><td>Full-turn action (your action, bonus action, object interaction, and all movement for the turn) plus the required hands or signs.</td></tr>
@@ -408,14 +409,14 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Duration</b></td><td>1 minute base — see refinement, below.</td></tr>
 </table></div>
 <p>A technique-specific Domain may change its action, cost, shape, range, target rule, or duration — its explicit wording wins. Opening a Domain ends your current Technique Focus, and the Domain occupies that Focus slot.</p>
-<h3>Technique amplification — the domain perfects you</h3>
+<h3 id="domains-technique-amplification-the-domain-perfects-you">Technique amplification — the domain perfects you</h3>
 <p>Inside your own domain, your innate technique is amplified: it is the technique as it exists in your soul, unbound by the limits of the outside world. While inside your domain:</p>
 <ul>
 <li>Your technique's damage dice increase by <b>1</b>, plus 1 more for every 250 refinement points (2 dice at 250, 3 at 500, 4 at 750, 5 at 1,000).</li>
 <li>Your technique save DC increases by <b>1</b> at 500 refinement, <b>2</b> at 1,000.</li>
 <li>Durations of your technique's effects are <b>doubled</b>, and the areas and ranges of your technique features increase by <b>half</b>.</li>
 </ul>
-<h3>Refinement — earned, not given</h3>
+<h3 id="domains-refinement-earned-not-given">Refinement — earned, not given</h3>
 <p>Your domain starts with <b>1 refinement point</b> and can reach <b>1,000</b>. Refinement is earned through practice, victory, and survival — not awarded by milestone. The GM tracks your points.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Method</th><th>Reward</th></tr>
@@ -423,7 +424,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Domain casualties</b></td><td>20 points per creature reduced to 0 HP inside your domain, if its CR was at least half your level (rounded up).</td></tr>
 <tr><td><b class="k">Domain superiority</b></td><td>100 points for winning a domain clash. Once per month, and never against the same creature twice.</td></tr>
 </table></div>
-<h3>Refinement benefits</h3>
+<h3 id="domains-refinement-benefits">Refinement benefits</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th class="num">Points</th><th>Benefit</th></tr>
 <tr><td class="num"><b class="k">1+</b></td><td><b>Domain durability.</b> Your domain's hit points increase by 1 per refinement point.</td></tr>
@@ -440,8 +441,8 @@ b.k{font-family:var(--serif)}
 </table></div>
 <p>If you know Reverse Cursed Technique and have 750+ refinement, you gain <b>Burnout Recovery</b>: while suffering Technique Burnout, spend 4 CE as a reaction to regain your technique and remove the exhaustion (see <b>Burnout Recovery</b> under Technique Burnout below).</p>
 <div class="canon-note"><div class="cn-head">❖ Canon note</div><div class="cn-body"><p>Domain tiers (I–V, X) are <b>classification only</b> — a shorthand for the codex, not a progression track. Tiers measure a technique's <b>potential</b>, not its damage or destructive output: a lower-tier technique in the right hands can out-destroy a higher-tier one. Your domain improves through refinement points, earned in play. Figure Domains in the codex are <b>Specific Domains</b>: their sure-hits and effects are their own, while activation, CE cost, size, clash points, duration and Burnout come from refinement like any other Domain.</p></div></div>
-<h3>Sure-hits — two philosophies</h3>
-<div class="callout callout-red"><div class="callout-head"><span class="callout-kicker">Modern philosophy</span><h4>The sure-hit event — initiative count 20</h4></div>
+<h3 id="domains-sure-hits-two-philosophies">Sure-hits — two philosophies</h3>
+<div class="callout callout-red"><div class="callout-head"><span class="callout-kicker">Modern philosophy</span><h4 id="domains-the-sure-hit-event-initiative-count-20">The sure-hit event — initiative count 20</h4></div>
 <div class="body">
 <p>Every complete lethal Domain names <b>one self-contained Sure-Hit Event</b>. At initiative count 20 each round — after any clash comparison — the event resolves once against every eligible chosen target still inside. It is a manifestation of the Domain itself, not an activation of your ordinary attack or technique.</p>
 <ul>
@@ -451,15 +452,15 @@ b.k{font-family:var(--serif)}
 <li>Everything else still rolls: ordinary attacks, summon attacks, and saving-throw features used inside the Domain resolve normally.</li>
 </ul>
 </div></div>
-<div class="callout"><div class="callout-head"><span class="callout-kicker">Heian philosophy</span><h4>The Domain as law — continuous, not an event</h4></div>
+<div class="callout"><div class="callout-head"><span class="callout-kicker">Heian philosophy</span><h4 id="domains-the-domain-as-law-continuous-not-an-event">The Domain as law — continuous, not an event</h4></div>
 <div class="body">
 <p>Some Domains do not fire a discrete pulse. The Domain itself is a <b>place</b> — a truth, a terrain, a law — and the sure-hit is continuous: there is no count because there is no event. Under this philosophy the Domain's rules apply constantly to everyone inside (a court that always judges, a terrain that always punishes, a muster that always answers). These Domains name their continuous rules instead of an initiative-20 event; the rules are understood by every trapped creature when the Domain opens.</p>
 </div></div>
-<h3>Anti-domain defenses</h3>
+<h3 id="domains-anti-domain-defenses">Anti-domain defenses</h3>
 <p><b>Simple Domain</b>, <b>Hollow Wicker Basket</b>, and similar defenses <b>suppress sure-hit</b> against protected creatures. They do not end the Domain, erase its terrain, prevent ordinary attacks, or automatically negate its separate environmental rules. A refined Simple Domain — the New Shadow Style discipline — is achievable around level 6: a 20-foot radius you can raise as a bonus action or as a reaction to a Domain or sure-hit effect, without CE a number of times per long rest equal to your proficiency bonus.</p>
-<h3>Non-lethal Domains</h3>
+<h3 id="domains-non-lethal-domains">Non-lethal Domains</h3>
 <p>A non-lethal Domain replaces sure-hit with a <b>specific rule, trigger, consequence, and completion condition</b>, disclosed to every trapped creature when the Domain opens. A creature that knowingly violates it makes the listed save; success avoids the consequence until the start of its next turn. The procedure must offer meaningful choices — without explicit text it cannot cause instant death, permanent resource loss, or unavoidable violence. It clashes and burns out normally. One such contract is the <b>Peace Treaty</b>: no violence or harmful action inside while the stated condition stands unfulfilled; the Domain ends when the condition is completed.</p>
-<h3>Barriers, stability, and collapse</h3>
+<h3 id="domains-barriers-stability-and-collapse">Barriers, stability, and collapse</h3>
 <ul>
 <li><b>Barrier:</b> AC 12 + PB; HP = 10 × max(1, actual CE modifier) + refinement points (doubled at 800+ points). Immune to psychic and poison damage. By default resists damage from inside and is vulnerable from outside; automatically fails saves; immune to conditions. From inside, a creature must use an action and succeed on Wisdom (Perception) against your CE save DC to expose a weak point until the end of its next turn.</li>
 <li><b>100-point barrier choice:</b> standard (resistance inside, vulnerability outside), inverted (vulnerability inside, resistance outside), or balanced (+5 CE: neither).</li>
@@ -467,11 +468,11 @@ b.k{font-family:var(--serif)}
 <li><b>A closed barrier</b> blocks physical passage and teleportation across it unless an effect expressly crosses planar barriers. Destroying it collapses the Domain.</li>
 <li><b>Forming a Weak Spot</b>: forcing entry from outside works through the normal barrier rules — the barrier has its stated AC and HP, automatically fails saves, and is vulnerable to damage from outside; a breach that destroys the barrier collapses the Domain.</li>
 </ul>
-<h3>Open-barrier Domains — 1,000 refinement</h3>
+<h3 id="domains-open-barrier-domains-1-000-refinement">Open-barrier Domains — 1,000 refinement</h3>
 <p>A divine technique with an escape route. Omit the outer barrier and choose a visible point on the ground as the anchor: <b>your domain's radius (120 feet at 1,000 refinement), 1 minute</b>. Creatures can enter or leave normally, but eligible creatures inside remain subject to its effect. The anchor has AC equal to your CE save DC, HP equal to 5 × your character level, immunity to psychic and poison damage, and no vulnerability. Destroying it collapses the Domain.</p>
-<h3>0.2-second expansion — 400 refinement</h3>
+<h3 id="domains-0-2-second-expansion-400-refinement">0.2-second expansion — 400 refinement</h3>
 <p>As an action, spend 10 CE to expand until the end of the current turn and immediately resolve your Domain's Sure-Hit Event once against every eligible creature in its area, <b>including allies</b>. Reactions cannot be used after the expansion begins, though they may still be used against its announced activation if their trigger permits. When it ends, suffer your normal Burnout. It cannot be extended or made open-barrier.</p>
-<h3>Technique Burnout</h3>
+<h3 id="domains-technique-burnout">Technique Burnout</h3>
 <p>A Domain ending <b>for any reason</b> causes Technique Burnout for <b>10 rounds</b>. During Burnout you cannot activate an Innate Technique feature, Cursed Technique Reversal, Maximum Output, Maximum Technique, or Domain Expansion. You can still move, attack with weapons, use class features independent of your Innate Technique, use anti-domain techniques, and use Cursed Energy or Barrier feats you have actually unlocked (such as Cursed Strike or Cursed Reinforcement from a breakthrough) as well as RCT if you have the RCT feature — there is no universal generic-CE reinforcement or generic RCT; the mechanical benefits require the breakthrough-gated features. Existing manifestations remain and take ordinary commands. Entering Burnout inflicts <b>2 levels of exhaustion</b>. Burnout itself is a technique lock, not the exhaustion condition: it cannot be removed by ordinary condition cleansing, and <b>Black Flash does not end it</b> (entering the Zone does). Exhaustion levels from Burnout are removed normally; a long rest removes 1 level. Higher refinement reduces the duration: 5 rounds at 500–999 points, 3 rounds at 1,000 points.</p>
 <p><b>Burnout Recovery</b> (750+ refinement with RCT): as a reaction, spend 4 CE and make a DC 5 Constitution save. Success ends Burnout and removes its exhaustion; failure deals 8d6 psychic damage, leaves Burnout intact, and prevents actions and bonus actions until the start of your next turn. Each success raises the DC by 5; the increase falls by 5 per minute and resets on a long rest.</p>
 </div>
@@ -486,15 +487,15 @@ b.k{font-family:var(--serif)}
   <p class="deck">Cursed energy is negative; multiply it by itself and it turns positive. Reverse cursed technique converts CE into flesh — powerful emergency healing, with a visible limit.</p>
 </div>
 <div class="sec-body">
-<h3>Unlocking RCT</h3>
+<h3 id="rct-unlocking-rct">Unlocking RCT</h3>
 <p>You gain RCT from a class or technique feature, a feat, or a GM-awarded breakthrough after a near-death experience or exceptional CE insight. Surviving danger can create the opportunity, but never guarantees the ability.</p>
-<h3>The Healing Reserve</h3>
+<h3 id="rct-the-healing-reserve">The Healing Reserve</h3>
 <p>Your <b>Healing Reserve maximum = total character level × (10 + your CE ability modifier)</b>. It is a separate pool from HP and CE. The reserve refills to maximum on a <b>long rest</b>.</p>
-<h3>Self-healing</h3>
+<h3 id="rct-self-healing">Self-healing</h3>
 <p>While conscious, use a <b>bonus action</b> — or a <b>reaction immediately after taking damage</b> — to spend CE. Heal up to <b>10 HP per CE spent</b>, limited by your missing HP and your remaining Healing Reserve. Deduct only the HP actually restored from the reserve. If the triggering damage reduced you to 0 HP, you cannot use the reaction unless a feature expressly permits RCT while unconscious or at 0 HP. Unspent healing from an activation is lost; CE is not refunded. RCT has <b>no per-round cap</b> — if you have both the bonus action and the reaction in the same round, you may activate it twice; each activation spends its own CE and Reserve.</p>
-<h3>Healing others — Positive Energy Output</h3>
+<h3 id="rct-healing-others-positive-energy-output">Healing others — Positive Energy Output</h3>
 <p>Base RCT targets only you. A feature granting RCT Output lets you touch another creature as an action, spending CE at a rate of <b>2 CE per 10 HP restored</b>, deducting the healing from your reserve. A class feature may improve this rate or action.</p>
-<h3>Repairs</h3>
+<h3 id="rct-repairs">Repairs</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Repair</th><th class="num">Reserve</th><th class="num">CE</th><th>Time</th><th>Result</th></tr>
 <tr><td>Physical poison, disease, blindness, deafness</td><td class="num">20</td><td class="num">2</td><td>Action</td><td>Ends one condition from ordinary physical damage or disease.</td></tr>
@@ -505,7 +506,7 @@ b.k{font-family:var(--serif)}
 <tr><td>Regrow severed limb</td><td class="num">80</td><td class="num">8</td><td>10 minutes</td><td>Restores one limb without needing the original.</td></tr>
 </table></div>
 <p>Repair costs do not also heal HP — deduct their Reserve and CE separately. One RCT activation restores HP <b>or</b> performs one listed repair, unless a feature explicitly combines them.</p>
-<h3>What RCT cannot do</h3>
+<h3 id="rct-what-rct-cannot-do">What RCT cannot do</h3>
 <p>RCT cannot restore CE, revive a dead creature, recreate a destroyed brain or torso, remove Technique Burnout, repair soul damage, or end a curse or supernatural condition — unless a feature expressly says it can. You do not automatically weaponize positive energy; if an RCT Output feature lets you harm cursed spirits or undead, use that feature's damage.</p>
 </div>
 </section>
@@ -519,7 +520,7 @@ b.k{font-family:var(--serif)}
   <p class="deck">Within 2.5 microseconds of a physical hit, cursed energy distorts space and strikes black. It cannot be aimed for — only earned — and when it lands, it changes the math of the fight.</p>
 </div>
 <div class="sec-body">
-<h3>Black Flash — the procedure</h3>
+<h3 id="blackflash-black-flash-the-procedure">Black Flash — the procedure</h3>
 <p>Whenever a creature capable of using cursed energy lands a <b>critical hit with an attack</b>, roll a second <b>unmodified d20</b> before damage. On a roll within your <b>Black Flash confirmation range</b> — a natural 20 outside the Zone, wider while you are in it (see The Zone) — the attack becomes a Black Flash.</p>
 <ul>
 <li>There is <b>no universal once-per-turn or once-per-round limit</b> on attempts or successes. Every qualifying critical may attempt the confirmation roll.</li>
@@ -528,7 +529,7 @@ b.k{font-family:var(--serif)}
 <li><b>Damage:</b> roll the qualifying critical normally — critical dice, flat modifiers, eligible declared riders — then <b>triple the completed critical-hit damage</b>. This is multiplication of the final number, not one extra set of dice.</li>
 <li><b>Defense:</b> the complete Black Flash hit ignores resistance to its damage types. Immunity still applies unless another feature separately ignores immunity.</li>
 </ul>
-<h3>The Zone</h3>
+<h3 id="blackflash-the-zone">The Zone</h3>
 <p>A natural Black Flash puts you in the Zone for <b>1 minute</b>. Each further natural Black Flash resets the duration to 1 minute and deepens your chain: your <b>critical range</b> and your <b>Black Flash confirmation range</b> each widen by 1, to a maximum widening of 5 (a floor of 15–20). The confirmation roll itself stays unmodified; only its success range widens.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Chain (natural Black Flashes landed)</th><th>Critical range</th><th>Confirmation range</th></tr>
@@ -542,7 +543,7 @@ b.k{font-family:var(--serif)}
 <p><b>While you are in the Zone:</b> you have <b>advantage</b> on CE attack rolls, CE ability checks, Technique Focus saves, and Domain Stability saves, and you add <b>1d4</b> to every such roll. A Black Flash restores CE equal to your PB.</p>
 <p>Only genuine timing deepens the chain: an automatic or forced Black Flash puts you in the Zone if you are outside it and resets the duration if you are in it, but it never increases your chain (it still restores CE equal to your PB, like any Black Flash). An RCT awakening likewise puts you in the Zone, or resets the duration if you are already in it, without changing your chain. The feat <b>Blessed by Black Sparks</b> confirms on 18–20 after any qualifying critical; while you are in the Zone, use the wider of your feat range and your chain range, to a maximum of 15–20.</p>
 <p><b>What the Zone does:</b> entering the Zone recovers Technique Burnout and restores the Reverse Cursed Energy pool. It never removes exhaustion or injuries by itself, and never creates a second Technique Focus slot. A separate explicit feature may still create its own exception. When the Zone ends — its duration expires, you end it, or you finish a long rest — your chain resets.</p>
-<h3>Maximum Output — overcharge one dimension</h3>
+<h3 id="blackflash-maximum-output-overcharge-one-dimension">Maximum Output — overcharge one dimension</h3>
 <p>Maximum Output is the universal act of forcing an ordinary technique above its safe operating level. It is <b>not</b> a named Maximum Technique, and it no longer turns an attack bonus into an accuracy-breaking number.</p>
 <ul>
 <li><b>Prerequisite:</b> CE ability score of 20, and a feature or breakthrough unlocking Maximum Output; normally level 11+.</li>
@@ -570,9 +571,9 @@ b.k{font-family:var(--serif)}
   <p class="deck">When two Domains meet, there is no contest of dice and no negotiation. The stronger domain stands; the weaker one breaks. This is the table rule.</p>
 </div>
 <div class="sec-body">
-<div class="callout callout-red"><div class="callout-head"><span class="callout-kicker">Table rule · deterministic clashes</span><h4>Points decide. Dice do not.</h4></div>
+<div class="callout callout-red"><div class="callout-head"><span class="callout-kicker">Table rule · deterministic clashes</span><h4 id="clashes-points-decide-dice-do-not">Points decide. Dice do not.</h4></div>
 <div class="body"><p>Every Domain's <b>refinement points are its clash points</b>. Compare the points. A gap of <b>100 or more</b> collapses the weaker Domain <b>immediately</b> — before its sure-hit resolves. Equal points, or a gap under 100, means <b>neither collapses automatically</b>: there is no countdown and no clash roll. That is the entire decision procedure.</p></div></div>
-<h3>The clash procedure</h3>
+<h3 id="clashes-the-clash-procedure">The clash procedure</h3>
 <ul>
 <li><b>Answer the expansion.</b> When a perceived Domain opens within 120 ft., an eligible creature may use its reaction and pay its own Domain cost to expand.</li>
 <li><b>Compare points.</b> Each Domain's clash points are its refinement points.</li>
@@ -584,7 +585,7 @@ b.k{font-family:var(--serif)}
 <li><b>Three or more Domains.</b> Compare every pair. A Domain can outmatch one rival while losing to another. When a Domain collapses, remove it from the comparison; the rest keep clashing.</li>
 <li><b>Non-lethal and open Domains</b> use the same point comparison. An open Domain also makes its barrier attack at initiative 20 during the clash — 4d10 + CE modifier force damage to the closed barrier, before outside vulnerability is applied; two open Domains do not make this attack. An open Domain trailing by 100+ points collapses even if its anchor survives.</li>
 </ul>
-<h3>Weapon clash — the reaction <span class="small">(not a Domain clash)</span></h3>
+<h3 id="clashes-weapon-clash-the-reaction-not-a-domain-clash">Weapon clash — the reaction <span class="small">(not a Domain clash)</span></h3>
 <p>Separate from everything above: the <b>Clash</b> is a defensive reaction anyone can take.</p>
 <ul>
 <li><b>Reaction.</b> When an attack or damaging effect is directed at you, you can use your reaction to clash it: make a <b>damage roll for a melee weapon attack</b> you could make, and <b>reduce the incoming damage by that roll</b>.</li>
@@ -604,7 +605,7 @@ b.k{font-family:var(--serif)}
   <p class="deck">Cursed tools are not ordinary magic items, and they do not share ordinary attunement. A sorcerer can only truly master as many tools as their experience allows.</p>
 </div>
 <div class="sec-body">
-<h3>Cursed-tool attunement slots</h3>
+<h3 id="attunement-cursed-tool-attunement-slots">Cursed-tool attunement slots</h3>
 <p>You have <b>cursed-tool attunement slots equal to your proficiency bonus</b> — 2 at 1st level, up to 6 at 20th. This is a <b>separate pool</b> from ordinary magic-item attunement; the two systems never share slots.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Grade</th><th>Rarity</th><th>Attunement</th></tr>
@@ -614,7 +615,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Grade 1</b></td><td>Very Rare</td><td><b>Yes</b> — one slot, through a one-hour ritual.</td></tr>
 <tr><td><b class="k">Special Grade</b></td><td>Legendary+</td><td><b>Yes</b> — one slot, through a one-hour ritual.</td></tr>
 </table></div>
-<h3>Suppression and repair</h3>
+<h3 id="attunement-suppression-and-repair">Suppression and repair</h3>
 <p>A suppressed cursed tool remains a mundane weapon of its type until repaired during appropriate downtime. A destroyed named Special Grade tool returns only through a campaign event — ordinary crafting cannot reproduce it.</p>
 <p>Technique-bearing tools (including items created by techniques such as Construction) still require their normal attunement before their technique properties function — a tool's text controls.</p>
 </div>
@@ -640,7 +641,7 @@ b.k{font-family:var(--serif)}
 </ul>
 <p><a href="dossiers/e035.html#manual">Field manual</a> · <a href="dossiers/e035.html#wear">Wearing</a> · <a href="dossiers/e035.html#wells">Wells fusions</a> · <a href="dossiers/e035.html#chimera">Chimeras</a> · <a href="builder.html?technique=e035">Open in builder</a></p>
 <div class="canon-note"><div class="cn-head">❖ Earlier characters</div><div class="cn-body"><p>The <a href="dossiers/e290.html">former Ten Shadows entry</a> remains available for conversion. Keep the character’s history, including losses. Use the expanded path for play.</p></div></div>
-<h3>Other special systems</h3>
+<h3 id="special-other-special-systems">Other special systems</h3>
 <ul>
 <li><b>Nine Tails transformation</b> exists as a standalone subsystem — a once-ever transformation with an existential cost. See its technique record in the <a href="codex.html">Codex</a>.</li>
 <li><b>Two innate techniques</b> — a campaign rule, not a variant — both advance by total character level while sharing one CE Reserve, one CE ability, one action economy, one Focus slot, and the normal Domain/Burnout limits (Section II).</li>
@@ -667,7 +668,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Special Grade</b></td><td>Legendary+</td><td>Generic improved items may reach +4 as an explicit campaign exception.</td><td>Top technique; its text controls.</td></tr>
 </table></div>
 <p><b>Tool grades.</b> Cursed tools are graded on a tool scale of their own, which measures what a tool adds to whoever holds it, and their grades carry "Tool" in front: Tool Grade 4, Tool Grade 3, Tool Grade 2, Tool Grade 1 and Tool Special Grade. A tool grade isn't comparable one-to-one with a technique grade: a Tool Grade 1 sword and a Grade 1 technique are measured on different scales. The generic items in the table above keep the table's grade with "Tool" in front: a Grade 4 rung reads Tool Grade 4, a Grade 1 rung Tool Grade 1. A tool's grade is a label, not a rule: its bonus and its attunement stay as its own entry prints them.</p>
-<h3>How tools are graded</h3>
+<h3 id="tools-how-tools-are-graded">How tools are graded</h3>
 <p>A tool's grade weighs what it adds to the person holding it, not how strong that person is. It is judged on an 11th-level wielder, against the same wielder with a plain weapon. The scale counts the extra damage it deals each round, the damage it blocks or heals, its best big moment (a Release, a once-a-day power, a stored charge), the control it gives, and its utility: reach, movement, senses, summons and support. Powers that break the usual rules count heavily: suppressing techniques or CE, ignoring resistance or immunity, lowering maximum HP, stopping healing. Last comes how easy it is to use: a tool that needs no attunement and no CE, so anyone can wield it, grades higher, and a heavy drawback (self-harm, corruption, a tool that goes dead for days) grades lower. These add up to a single score, and the score falls into a band.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Tool grade</th><th>What it adds</th></tr>
@@ -708,15 +709,15 @@ b.k{font-family:var(--serif)}
   <p class="deck">Five campaign-wide conventions from the technique discrepancy audit. Where a dossier is silent, these fill the gap — a dossier's own text always wins.</p>
 </div>
 <div class="sec-body">
-<h3>Opposed technique checks</h3>
+<h3 id="errata-opposed-technique-checks">Opposed technique checks</h3>
 <p>When two techniques directly contest — barriers forcing against each other, two pulls on the same target, two users seizing the same object — each side rolls an opposed check: <b>d20 + proficiency bonus + CE ability modifier</b>. The instigator — the side forcing the contest, usually the attacker — wins ties.</p>
-<h3>Technique stability</h3>
+<h3 id="errata-technique-stability">Technique stability</h3>
 <p>When an active technique effect must hold together under stress — a barrier battered, a held construct shaken, a maintained zone disrupted — the controller makes a <b>Constitution saving throw against their own CE save DC</b>. An unattended barrier or lingering effect cannot save itself: roll <b>d20 + the creator's proficiency bonus</b> against the same DC. On a failure the effect cracks, drops, or unravels as the fiction dictates — not necessarily the same penalty twice.</p>
-<h3>Activation-action default</h3>
+<h3 id="errata-activation-action-default">Activation-action default</h3>
 <p>Some Maximum Techniques and cursed-tool Releases print a CE cost but no activation action. Unless the dossier says otherwise, the default is: an <b>Action</b> if offensive or area-affecting, a <b>Bonus action</b> if a self-buff, a <b>Reaction</b> if it triggers off something else — a hit, a save, an enemy's action.</p>
-<h3>Damage-type chooser</h3>
+<h3 id="errata-damage-type-chooser">Damage-type chooser</h3>
 <p>When an ability lists two damage types — <i>fire/force</i>, <i>slashing/necrotic</i>, and the like — the user <b>chooses which of the two applies at the moment the damage is dealt</b>. The choice is made per damage instance, so resistance, immunity, and vulnerability interact with whichever type was actually delivered.</p>
-<h3>Minor, Major, and True Techniques — design labels</h3>
+<h3 id="errata-minor-major-and-true-techniques-design-labels">Minor, Major, and True Techniques — design labels</h3>
 <p>Creeps and Curses labels a technique by scope, not power. A <b>Minor Technique</b> is a single feature — it can still be impactful, but it is simple to manage — and may take the form of a Cursed Feat. A <b>Major Technique</b> is an encompassing ability set: the sorcerer's main gimmick, several actions and abilities under one name. A <b>True Technique</b> is the entire technique and its progression in full — every feature it can ever offer, like all of New Shadow Style's forms — though not all at once. A Minor can grow into a Major and then a True. For this campaign <a href="dossiers/e483.html">Cursed Lotus</a> and <a href="dossiers/e484.html">Flow</a> are full main paths only. Neither is available as a single secondary move. <i>(Unrelated to the cursed-tool grade table's "minor/par/major technique item" tiers in Section X, which grade tools, not techniques.)</i></p>
 </div>
 </section>
@@ -730,9 +731,9 @@ b.k{font-family:var(--serif)}
   <p class="deck">Rules of thumb, the economy and downtime rules, and the Creeps and Curses player options — the combat options, injury rules, and optional variants that sit alongside the core adaptation layer. Nothing here is core: each rule names who must approve it.</p>
 </div>
 <div class="sec-body">
-<h3>Calling Shots</h3>
+<h3 id="rules-of-thumb-calling-shots">Calling Shots</h3>
 <p>You can aim an attack at a body part instead of taking a clean shot. Take a <b>−5 penalty to the attack roll</b>; if the attack's damage exceeds the creature's <b>maximum hit die + its Constitution modifier</b>, the creature is debilitated — shooting out an eye to blind it, breaking a leg to slow it, or whatever the fiction and the GM agree — or resolve it with the Limb Damage Table below.</p>
-<h3>The Limb Damage Table</h3>
+<h3 id="rules-of-thumb-the-limb-damage-table">The Limb Damage Table</h3>
 <p>Only specific features with limb-removing effects use this table — <b>Calling Shots</b> above, <b>Execution Evasion</b> below, and the Chaos Table's limb results. <b>Removing a limb requires double the required damage.</b></p>
 <div class="table-wrap"><table class="rtable">
 <tr><th class="num">Roll</th><th>Body part</th><th>Required damage</th><th>Broken</th><th>Lost</th></tr>
@@ -744,19 +745,19 @@ b.k{font-family:var(--serif)}
 <tr><td class="num"><b class="k">6</b></td><td>Head</td><td class="num">Con mod × (level × 2)</td><td>The target is unconscious.</td><td>The target dies, unless it can live without a head.</td></tr>
 </table></div>
 <p>Roll a d6 to determine the struck part when a feature demands it. RCT repairs for limbs are in Section V.</p>
-<h3>Fight for your Life</h3>
+<h3 id="rules-of-thumb-fight-for-your-life">Fight for your Life</h3>
 <p>When you are rolling <b>death saving throws</b>, you can choose to fight for your life: gain <b>advantage on the next death saving throw</b> you make, but gain <b>1 level of exhaustion</b>. You can gain up to 5 levels of exhaustion this way.</p>
-<h3>Take the Hit</h3>
+<h3 id="rules-of-thumb-take-the-hit">Take the Hit</h3>
 <p>As a <b>reaction</b>, when another creature within your movement speed is targeted or hit by a harmful or damaging effect, you can move up to your movement speed toward them and <b>take the attack in their place</b>. You take <b>twice as much damage</b>.</p>
-<h3>Flanking</h3>
+<h3 id="rules-of-thumb-flanking">Flanking</h3>
 <p>You are never safe from getting double-teamed. If two creatures (that are not incapacitated) are within <b>5 ft. on opposite sides</b> of another creature, they gain <b>advantage on attacks</b> against that creature.</p>
-<h3>Clash</h3>
+<h3 id="rules-of-thumb-clash">Clash</h3>
 <p>As a <b>reaction</b>, when you are targeted by an attack or damaging effect directed at yourself, you can clash it: roll damage as if making a melee weapon attack and <b>reduce the damage by that amount</b>. If the reduction takes an attack's damage past 0, the attacker takes the remaining damage if they are within range. You cannot clash against psychic damage unless you have a feature that deals psychic damage. You can clash <b>a number of times equal to your proficiency bonus</b>, regaining all expended uses on a long rest.</p>
-<h3>Execution Evasion</h3>
+<h3 id="rules-of-thumb-execution-evasion">Execution Evasion</h3>
 <p>A creature that knows what the Executioner's Sword of <b>e010 Deadly Sentencing</b> does can take desperate action. When hit by the sword, it can use its <b>reaction to sever one of its own limbs</b> at the point of contact and avoid death. It takes damage <b>equal to the required damage to remove that limb</b> from the table above — this damage cannot be reduced in any way — and suffers the penalties of missing that limb as normal.</p>
-<h3>Indefinite Madness</h3>
+<h3 id="rules-of-thumb-indefinite-madness">Indefinite Madness</h3>
 <p>A lasting madness condition. It accumulates in <b>levels</b>; each level is a madness flaw that persists until removed. Whatever imposes it states how it is gained — the Cursed Tanto's <b>Honorable Death</b> (dossier e453), for example, returns its user as a Vengeful Cursed Spirit under its effects — and your GM states what each level does and how it ends. <i>(Player-safe definition only: what causes it and how a sorcerer becomes a curse are GM material.)</i></p>
-<div class="gm-block"><div class="gm-head"><span class="gm-kicker">❖ GM-only — do not read aloud</span><h4>Cursed Upon Death</h4></div>
+<div class="gm-block"><div class="gm-head"><span class="gm-kicker">❖ GM-only — do not read aloud</span><h4 id="rules-of-thumb-cursed-upon-death">Cursed Upon Death</h4></div>
 <div class="body">
 <p>The most important thing when killing a sorcerer is to <b>always kill them with cursed energy</b> — or they could come back as a cursed spirit. If a human sorcerer dies by means <b>lacking cursed energy</b>, they return to life as a cursed spirit <b>one week after death</b>, with the following changes:</p>
 <ul>
@@ -767,19 +768,19 @@ b.k{font-family:var(--serif)}
 </ul>
 <p>On returning, make a <b>DC 25 Wisdom saving throw</b>. On a failure, gain one level of <b>indefinite madness</b> and repeat the save at the end of each week — further failures add further levels. On a success, gain no madness level, lose any previously gained, and stop making the save.</p>
 </div></div>
-<h3>Repetitive Abilities</h3>
+<h3 id="rules-of-thumb-repetitive-abilities">Repetitive Abilities</h3>
 <p>If a feature would grant you an ability you already have, a benevolent GM can let you <b>swap it for a different ability you qualify for</b> — for example, choosing a feat like Incomplete Domain or Reversed Technique Prodigy and later gaining a feature that grants the same or a better version (Domain Expansion, Reverse Technique Understanding) lets you switch the feat out for another feat you qualify for.</p>
-<h3>Techniqueless</h3>
+<h3 id="rules-of-thumb-techniqueless">Techniqueless</h3>
 <p>If you want to play without an Innate Technique — and do not wish to use New Shadow Style or Divergent Fist — you instead gain an <b>Ability Score Increase or a feat you meet the prerequisites for at 1st, 3rd, 6th, 11th, and 18th level</b>. It will generally be weaker than having a technique.</p>
-<h3>Heavenly Restriction — Vessel or Reincarnated</h3>
+<h3 id="rules-of-thumb-heavenly-restriction-vessel-or-reincarnated">Heavenly Restriction — Vessel or Reincarnated</h3>
 <p>Two build options for Heavenly Restriction characters, both GM-mediated. They sit alongside the seven C&amp;C variants below, not instead of them.</p>
 <ul>
 <li><b>You are the Vessel.</b> You took in a cursed object holding an ancient sorcerer or creature and resisted its soul — but it may attempt to seize control at dramatic moments, such as when you are reduced to 0 hit points or when it sees an opening. It forces a <b>Charisma saving throw (DC 15–30, by the soul's strength)</b>. While in control it acts as a GM-controlled NPC with access to both its own Innate Technique and yours, but only one at a time.</li>
 <li><b>You are the Reincarnated.</b> You forced your soul into a cursed object and overwrote your vessel's soul, taking eternal control of the body. You carry knowledge of the era you lived in — secrets and lore other characters cannot reach, or readier access to it through skill checks.</li>
 </ul>
-<h3>Increased Affinity</h3>
+<h3 id="rules-of-thumb-increased-affinity">Increased Affinity</h3>
 <p>At <b>10th level</b>, Cursed Spirit characters gain Increased Affinity — the race's answer to Reverse Cursed Technique's scaling. As a <b>bonus action or a reaction to taking damage</b>, spend CE to regain <b>10 hit points per CE spent</b>. The GM may alternatively offer it as a feat with a level prerequisite for Cursed Spirit characters.</p>
-<h3>Money, work, and equipment</h3>
+<h3 id="rules-of-thumb-money-work-and-equipment">Money, work, and equipment</h3>
 <p>The economy runs on <b>dollars ($)</b>. Weapon tables and starting gear are priced in dollars, all gear matches standard 5e with the addition of <b>cellphones at $400</b>, and your clan or school issues one of the following starting equipment packs — each pack includes a <b>unique cursed tool</b> that provides some benefit.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Pack</th><th class="num">Price</th><th>Contents</th></tr>
@@ -791,21 +792,21 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Priest's Pack</b></td><td class="num">$1,900</td><td>Modern exorcist's satchel, prayer mat, 10 candles, lighter, alms box, two incense blocks, censer, priest robes, two meals, a water bottle, and a cursed lantern.</td></tr>
 <tr><td><b class="k">Scholar's Pack</b></td><td class="num">$4,000</td><td>Sturdy backpack, notebook, tablet or laptop, stylus pen, 10 sheets of blank paper, sandbag eraser, small utility knife, and a curse detector.</td></tr>
 </table></div>
-<h3>Weapon properties — Lance, Fist, Defensive</h3>
+<h3 id="rules-of-thumb-weapon-properties-lance-fist-defensive">Weapon properties — Lance, Fist, Defensive</h3>
 <ul>
 <li><b>Lance.</b> You have disadvantage when you attack a target within 5 ft. of you. A lance requires two hands to wield when you aren't mounted.</li>
 <li><b>Fist.</b> The weapon counts as an unarmed strike <b>and/or</b> a weapon attack for any feature or technique that requires it to be one.</li>
 <li><b>Defensive.</b> While wielding a defensive weapon, you gain a <b>+1 bonus to AC</b>. You can only gain this bonus from one weapon at a time.</li>
 </ul>
-<h3>Ways to make money</h3>
+<h3 id="rules-of-thumb-ways-to-make-money">Ways to make money</h3>
 <ul>
 <li><b>Minimum Wage Employment: 10–40 hrs per week ($80–500).</b> The GM decides what jobs exist where the campaign is. Skill, tool, and even language proficiencies can raise the wage; expertise can raise it further.</li>
 <li><b>Special Employment: CE modifier × d4 × $100 per workweek.</b> Prerequisite: an Innate Technique <b>or</b> RCT. Jobs that use your technique for profit — legality varies by GM, which is where the problems (and opportunities) start. Characters with Reverse Technique Prodigy or Mastered Reverse Technique instead earn <b>$10,000 per week</b> automatically.</li>
 <li><b>Taking Missions.</b> Sorcerers can take on more missions from Jujutsu Tech, the clans, or a government. Reward scales with difficulty: Grade 4 ($500–2,000) · Grade 3 ($3,000–10,000) · Grade 2 ($10,000–25,000) · Grade 1 ($100,000–500,000) · Special ($1,000,000+).</li>
 <li><b>Finding a Cursed Spirit.</b> Spend 1–2 hours searching; make a DC 20 Perception or Investigation check. On a success, roll a d100 for what you find: 1–50 Grade 4, 51–75 Grade 3, 76–90 Semi-Grade 2, 91–99 Grade 2, 100 Semi-Grade 1.</li>
 </ul>
-<h3>Optional rules variants <span class="small">(GM approval only)</span></h3>
-<div class="callout"><div class="callout-head"><span class="callout-kicker">Optional · adopt only if the table wants them</span><h4>Variants live here by name</h4></div>
+<h3 id="rules-of-thumb-optional-rules-variants-gm-approval-only">Optional rules variants <span class="small">(GM approval only)</span></h3>
+<div class="callout"><div class="callout-head"><span class="callout-kicker">Optional · adopt only if the table wants them</span><h4 id="rules-of-thumb-variants-live-here-by-name">Variants live here by name</h4></div>
 <div class="body">
 <ul>
 <li><b>Feat Improvement.</b> Whenever you would gain an Ability Score Improvement, also gain a feat you qualify for.</li>
@@ -819,16 +820,16 @@ b.k{font-family:var(--serif)}
 <li><b>Critical Saves.</b> A natural 1 on a save against a damaging effect takes <b>critical damage</b>; a natural 20 takes <b>no damage</b>.</li>
 </ul>
 </div></div>
-<div class="gm-block"><div class="gm-head"><span class="gm-kicker">❖ GM-only — variant material</span><h4>Six Eyes Dependency · Pure Barrier</h4></div>
+<div class="gm-block"><div class="gm-head"><span class="gm-kicker">❖ GM-only — variant material</span><h4 id="rules-of-thumb-six-eyes-dependency-pure-barrier">Six Eyes Dependency · Pure Barrier</h4></div>
 <div class="body">
 <ul>
 <li><b>Six Eyes Dependency.</b> For a canon-accurate Limitless: sorcerers <b>without</b> the Six Eyes pay <b>3 CE to activate and maintain Infinity</b>; <b>double</b> the cost of Lapse Blue, Reversal Red, Teleportation, and Offensive Infinity; and add <b>+5 CE</b> to Hollow Purple. Apply to NPCs or players at your discretion.</li>
 <li><b>Pure Barrier.</b> If Tengen — or a comparable barrier master, such as a level 20 Support Specialist — exists in your world, you may designate parts of the world as lying within a pure barrier. Those permitted by the barrier's holder spend only <b>1 CE when casting a Curtain</b> within it.</li>
 </ul>
 </div></div>
-<h3>Creeps and Curses player options — builder reference</h3>
+<h3 id="rules-of-thumb-creeps-and-curses-player-options-builder-reference">Creeps and Curses player options — builder reference</h3>
 <p>These exist in the builder with full mechanics; this is the reference so you can talk about them at the table.</p>
-<h4>Seven Heavenly Restriction variants <span class="small">(choose in the builder's class step)</span></h4>
+<h4 id="rules-of-thumb-seven-heavenly-restriction-variants-choose-in-the-builder-s-cla">Seven Heavenly Restriction variants <span class="small">(choose in the builder's class step)</span></h4>
 <ul>
 <li><b>Pure Body.</b> The classic Toji path — absolute physicality, zero cursed energy: no CE ability, no Reserve, no technique, no Domain, no RCT, no Maximum Output, no Black Flash; ability ceiling 25 at 1st level, +1 per level after, maximum 40. The default when you take the Heavenly Restriction class.</li>
 <li><b>Reverse Cursed Energy Generation.</b> Your body produces only positive energy: your CE pool becomes a Reverse Cursed Energy (RCE) pool of equal maximum; you cannot use features requiring CE and are ineligible for Cursed Energy, Barrier, and Innate Technique feats; you auto-gain Reverse Cursed Technique, Cursed Technique Reversal, and RCT Output (1 RCE counts as 2 CE for those); you gain your technique's Reversal instead of its normal features; Cursed Strike becomes <b>Reverse Cursed Strike</b> — spend RCE on a hit for +2d6 radiant per RCE.</li>
@@ -838,7 +839,7 @@ b.k{font-family:var(--serif)}
 <li><b>Overgeneration.</b> You regain 1 CE every hour you aren't incapacitated, and can convert hit dice to CE (CE modifier per die) on a short rest. But every cursed spirit within 120 ft. automatically senses you — and a curse starting its turn within 60 ft. must make a DC 20 Wisdom save or be charmed for 1 minute, attacking only you (failing by 5+ sends it into a frenzy with advantage against you). This applies to allied spirits too.</li>
 <li><b>Evolutionary Constraint.</b> Cursed Womb ancestry only: choose growing-pains constraints at creation (soft shell, weak constitution, no racial ASI, slow, small body, and more). Growth pangs at 8th level, true rebirth at 11th — each constraint pairs with a rebirth benefit (Harder Shell, Strongest Constitution, Powerful Affinity, Greater ASI, Mobility, Large Body). Your GM may move the thresholds, trigger rebirth at story moments, or trade a constraint for its benefit at level 1.</li>
 </ul>
-<h4>Nine Special Grade Boons <span class="small">(level 20 · GM-granted)</span></h4>
+<h4 id="rules-of-thumb-nine-special-grade-boons-level-20-gm-granted">Nine Special Grade Boons <span class="small">(level 20 · GM-granted)</span></h4>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Boon</th><th>Prerequisite</th><th>Effect</th></tr>
 <tr><td><b class="k">Ultimate Cursed Energy Trait</b></td><td>Level 20, Cursed Energy Trait Mastery</td><td>Creatures suffer your mastered trait penalty even on a successful save vs. your raw CE. Rough: +3 attack, +CE score damage. Smooth: reduce B/P/S by CE score, +15 ft. speed, 1 CE reaction for +3× CE mod AC. Elemental: bonus damage = CE score; penalties last until a long rest.</td></tr>
@@ -851,7 +852,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Reverse Cursed Master</b></td><td>Level 20, RCT</td><td>Your RCT pool is doubled, and the HP healed per CE spent is doubled.</td></tr>
 <tr><td><b class="k">Survivor</b></td><td>Level 20</td><td>At half your HP or lower, resistance to all damage.</td></tr>
 </table></div>
-<h4>Four Special Traits <span class="small">(high-power games only · GM approval required)</span></h4>
+<h4 id="rules-of-thumb-four-special-traits-high-power-games-only-gm-approval-required">Four Special Traits <span class="small">(high-power games only · GM approval required)</span></h4>
 <ul>
 <li><b>Six Eyes.</b> Human Gojo-clan sorcerers only. 120 ft. truesight (a blindfold guards against information overload); without eye protection in combat, exhaustion accrues; Perfect Cursed Energy Manipulation reduces CE costs by 10×; Technique Analyzer can learn a witnessed technique's capabilities; Infinity Optimization can eventually make Infinity free.</li>
 <li><b>Perfect Form.</b> The perfect body for jujutsu — not available to Cursed Corpses. Extra limbs step technique action costs down, powerful builds grow in size and HP, and unarmed strikes scale to 2d8.</li>
@@ -859,14 +860,14 @@ b.k{font-family:var(--serif)}
 <li><b>Living Prison.</b> A supremely powerful vessel-body, built to contain: growing HP and speed, rising physical scores with poison defenses, and — after six months as a reincarnated sorcerer's vessel — one of their Innate Technique features carved into you (GM-tracked campaign procedure).</li>
 </ul>
 <p>Stages grow with level: <b>Dormant</b> (levels 1–5), <b>Stirring</b> (6–13), <b>Awakened</b> (14+). Full stage mechanics live in the builder — pick them in the ancestry step and the sheet applies them.</p>
-<h3>Sorcerer Classifications</h3>
+<h3 id="rules-of-thumb-sorcerer-classifications">Sorcerer Classifications</h3>
 <p class="canon-note">NPC material · partial reference — Creeps and Curses §3.1. The curse-builder covers cursed spirits; these are the sorcerer-side NPC classifications. The source's §§3.3–3.8 are marked "Coming Soon" — this reference is intentionally partial.</p>
-<h4>Curse User</h4>
+<h4 id="rules-of-thumb-curse-user">Curse User</h4>
 <p>NPC classification · Humanoid · mechanically identical to a Sorcerer, but more likely to use dirty tactics when cornered. Jujutsu sorcerers who use their powers for criminal purposes, such as murder, are called Curse Users. Build one exactly as you would a sorcerer NPC of the same grade, then give it the dirty-tactics brief — hostages, civilians as shields, prepared escape routes. It is the doctrine, not the stat block, that makes it a Curse User.</p>
-<h4>Death Painting</h4>
+<h4 id="rules-of-thumb-death-painting">Death Painting</h4>
 <p>NPC classification · creature type varies — Humanoid, Undead, or Monstrosity — depending on circumstances. The Death Paintings are cursed objects created with the mixed blood of both a cursed spirit and a human: they occur through a Vessel consuming a Death Painting's cursed object to Incarnate, are born normally, or are created through experimentation to produce a Death Painting with its own body. Choose the creature type when you place it: Humanoid for the born or incarnated, Undead for the vessel-consumed, Monstrosity for the experiment-grown. The type changes what turns, banishes, or heals it — pick before the encounter, not during.</p>
 <p><b>Partial by design:</b> §§3.3–3.8 of the source chapter are "Coming Soon". When they publish, this reference extends; until then, no further classifications are invented.</p>
-<h3>Average Cursed Energy</h3>
+<h3 id="rules-of-thumb-average-cursed-energy">Average Cursed Energy</h3>
 <p class="canon-note">GM reference. A benchmark for the CE held by normal people, graded sorcerers, and spirits. Talent, not emotion, sets the aggregate; adjust freely for your table.</p>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Classification</th><th>CE</th><th>Context</th></tr>
@@ -879,7 +880,7 @@ b.k{font-family:var(--serif)}
 <tr><td>Grade 1</td><td class="num">31–50</td><td>High; veterans and elite spirits.</td></tr>
 <tr><td>Special Grade</td><td class="num">50+</td><td>Massive output; national-level threat.</td></tr>
 </table></div>
-<h3>Class-Specific Understandings</h3>
+<h3 id="rules-of-thumb-class-specific-understandings">Class-Specific Understandings</h3>
 <p class="canon-note">Optional rule. Different breakthroughs, different epiphanies. Requires the listed class and at least 2 Breakthroughs; you may only ever gain one.</p>
 <ul>
 <li><b>Juggernaut — Skilled Cursed Reinforcement.</b> When you use Cursed Reinforcement, you may instead gain 10 temporary hit points per CE spent, up to PB times per day.</li>
@@ -889,7 +890,7 @@ b.k{font-family:var(--serif)}
 <li><b>Support Specialist — Positive Energy Master.</b> A healing pool separate from RCT equal to twice your level; draw any amount as a bonus action to heal yourself (another creature you touch at 5th level).</li>
 <li><b>Warrior — Destructive Cursed Strike.</b> When you use Cursed Strike, deal additional necrotic damage equal to your CE modifier, up to twice PB times per day.</li>
 </ul>
-<h3>Original Innate Techniques — Design Guidelines</h3>
+<h3 id="rules-of-thumb-original-innate-techniques-design-guidelines">Original Innate Techniques — Design Guidelines</h3>
 <p class="canon-note">Player appendix / GM guide. For tables that homebrew techniques. Domains follow Section IV, and the 18th-level guideline below is written to match it.</p>
 <ul>
 <li><b>1st level — Lapse.</b> The most basic application, or a precursor ability. Low or no CE cost; not directly powerful, but it may scale with level.</li>
@@ -909,7 +910,7 @@ b.k{font-family:var(--serif)}
   <p class="deck">Every feat outside technique feats — the 71 general feats, grouped as the builder groups them. One line each: what it does, and what it needs. These are summaries for the table; the builder's feat picker carries the full text of each feat.</p>
 </div>
 <div class="sec-body">
-<h3>Barrier feats</h3>
+<h3 id="feats-barrier-feats">Barrier feats</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">Basic Curtain</b></td><td>14+ Cursed Energy score</td><td>Action, 5 CE: raise a 2,165-ft dome of darkness for 10 minutes that flushes cursed spirits out of hiding. HP equals CE modifier × level; AC equals your CE DC.</td></tr>
@@ -920,7 +921,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Simple Domain</b></td><td>16+ Cursed Energy score</td><td>Action or reaction, 4 CE: a 10-ft circle for 1 minute with HP equal to PB × 2 × CE modifier that absorbs damaging techniques, spells, and attacks aimed at you or overlapping it. Ends if you move.</td></tr>
 <tr><td><b class="k">Refined Domain</b></td><td>Must have Domain Expansion, 400 Refinement points</td><td>Pick one domain upgrade: bigger initiative-20 damage, an extra non-lethal condition, halved technique CE costs inside, action costs stepped down one, an imbued L6-or-earlier expression at half cost that auto-succeeds, or +CE modifier damage dice on one feature.</td></tr>
 </table></div>
-<h3>Cursed Energy feats</h3>
+<h3 id="feats-cursed-energy-feats">Cursed Energy feats</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">Bottomless Cursed Energy</b></td><td>20+ Cursed Energy score and a Breakthrough</td><td>CE maximum increases by twice your level when gained, and by 2 more every level after.</td></tr>
@@ -941,7 +942,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Blessed by Black Sparks</b></td><td>N/A</td><td>Your Black Flash confirms on 18–20.</td></tr>
 <tr><td><b class="k">Shikigami Specialist</b></td><td>Must be able to summon shikigami</td><td>Pick a summonable shikigami type as your special: +2 × PB ability points across its scores (maximum 20), command any shikigami as a free action once per turn, swap your special on a long rest.</td></tr>
 </table></div>
-<h3>Physical feats</h3>
+<h3 id="feats-physical-feats">Physical feats</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">Athlete</b></td><td>N/A</td><td>+1 Strength or Dexterity. Standing from prone costs 5 ft. of movement; climbing costs no extra movement; running jumps need only 5 ft. of movement.</td></tr>
@@ -967,7 +968,7 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Tavern Brawler</b></td><td>N/A</td><td>+1 Strength or Constitution. Improvised weapon proficiency. An unarmed or improvised hit lets you bonus-action grapple.</td></tr>
 <tr><td><b class="k">Tough</b></td><td>N/A</td><td>Hit point maximum increases by twice your level when gained, and by 2 more every level after.</td></tr>
 </table></div>
-<h3>Skill feats</h3>
+<h3 id="feats-skill-feats">Skill feats</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">2000 IQ</b></td><td>Proficiency in Arcana</td><td>Bonus-action Arcana check (Intelligence treated as 22) to understand a technique in play against the user's CE save DC. A full-turn attempt has advantage.</td></tr>
@@ -992,14 +993,14 @@ b.k{font-family:var(--serif)}
 <tr><td><b class="k">Tool Maker</b></td><td>16+ Cursed Energy score, Proficiency in Arcana</td><td>Craft cursed tools at a grade your level allows (Grade 4 from level 1, 72 hours; higher grades at higher levels, up to 1,944 hours). 8 hours of work per day; GM sets material costs; wait out the full crafting time before starting another.</td></tr>
 <tr><td><b class="k">Weapon Expert</b></td><td>N/A</td><td>+1 Strength or Dexterity. Proficiency with four simple or martial weapons of your choice.</td></tr>
 </table></div>
-<h3>Reverse Cursed Technique feats</h3>
+<h3 id="feats-reverse-cursed-technique-feats">Reverse Cursed Technique feats</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">Cursed Technique Reversal</b></td><td>Must have Reverse Cursed Technique</td><td>Feed your technique with reverse cursed energy instead of CE to invert its effect — debuffs become buffs, damage types flip.</td></tr>
 <tr><td><b class="k">Reverse Cursed Technique Output</b></td><td>Must have Reverse Cursed Technique</td><td>Spend CE from your healing pool on unarmed or melee hits against Monstrosities, Undead, or Cursed Spirits to add radiant damage.</td></tr>
 <tr><td><b class="k">Reverse Technique Prodigy</b></td><td>Must have Reverse Cursed Technique</td><td>Grant a touched creature your RCT benefits. Use RCT once per turn as a free action.</td></tr>
 </table></div>
-<h3>Special trait</h3>
+<h3 id="feats-special-trait">Special trait</h3>
 <div class="table-wrap"><table class="rtable">
 <tr><th>Feat</th><th>Prerequisite</th><th>What it does</th></tr>
 <tr><td><b class="k">Six Eyes</b></td><td>Gojo Clan sorcerer family, must be Human. GM permission — high-power Special Trait.</td><td>120 ft. truesight, CE cost reduction, and technique analysis, growing through Dormant, Stirring, and Awakened stages. Section XII's Special Traits sums up the stages; full stage mechanics live in the builder.</td></tr>
@@ -1013,57 +1014,57 @@ b.k{font-family:var(--serif)}
 <h2>❖ Quick Reference</h2>
 <p class="sub">Cut this out. Tape it to your character sheet.</p>
 <div class="cheat-grid">
-<div class="cheat-card"><h4>Cursed Energy</h4><ul>
+<div class="cheat-card"><h4 id="cheat-cursed-energy">Cursed Energy</h4><ul>
 <li>Max CE = die max (L1) + later gains + CE mod <b>once</b> + permanent bonuses</li>
 <li>CE attack = PB + CE mod · DC = 8 + PB + CE mod</li>
 <li>All CE returns on a long rest</li>
 <li>Temp CE: spent first, can't fund permanent costs, vanishes when its source ends</li>
 </ul></div>
-<div class="cheat-card"><h4>Spending</h4><ul>
+<div class="cheat-card"><h4 id="cheat-spending">Spending</h4><ul>
 <li>Pay the listed cost — cost is not a level gate</li>
 <li>Order: base → additions → multiplier → reduction; halves round up</li>
 <li>CE is committed on activation; misses and saves don't refund</li>
 <li>No universal Output Rank; the feature's own caps are the law</li>
 </ul></div>
-<div class="cheat-card"><h4>Techniques</h4><ul>
+<div class="cheat-card"><h4 id="cheat-techniques">Techniques</h4><ul>
 <li>Milestones: 1 / 3 / 6 / 11 (Maximum) / 18 (Domain), then the L20 capstone</li>
 <li>One Focus at a time; damage forces a CON save (DC 10 or half)</li>
 <li>Multiclassing never grants a second technique</li>
 </ul></div>
-<div class="cheat-card"><h4>Binding Vows</h4><ul>
+<div class="cheat-card"><h4 id="cheat-binding-vows">Binding Vows</h4><ul>
 <li>Every vow has a real price — restriction for power, or power with a penalty</li>
 <li>Compulsion needs a save or a willing-decline valve</li>
 <li>No precognition; temp CE can't pay permanent vow costs</li>
 </ul></div>
-<div class="cheat-card"><h4>Domains</h4><ul>
+<div class="cheat-card"><h4 id="cheat-domains">Domains</h4><ul>
 <li>Full-turn action · 20 CE · 30-ft enclosed radius (60 / 90 / 120 ft at 300 / 600 / 900 pts) · 1 min (2 min at 500+ refinement pts, 3 min at 1,000+)</li>
 <li>Sure-hit: one event at <b>initiative 20</b> (or continuous law, per the Domain)</li>
 <li>Simple Domain / Hollow Wicker Basket suppress sure-hit locally</li>
 <li>Any end → Technique Burnout (technique dark; weapons, CE reinforcement, RCT still work)</li>
 </ul></div>
-<div class="cheat-card"><h4>Clashes</h4><ul>
+<div class="cheat-card"><h4 id="cheat-clashes">Clashes</h4><ul>
 <li>Points: your refinement points — deterministic, no roll</li>
 <li>Gap of 100+ → weaker collapses immediately; equal/under → no auto-winner, no clash roll</li>
 <li>Burnout: 10 / 5 / 3 rounds by points (&lt;500 / 500–999 / 1,000)</li>
 <li>Winner's sure-hit resumes at the <b>next</b> initiative 20</li>
 </ul></div>
-<div class="cheat-card"><h4>RCT</h4><ul>
+<div class="cheat-card"><h4 id="cheat-rct">RCT</h4><ul>
 <li>Healing Reserve = level × (10 + CE modifier); refills on long rest</li>
 <li>While conscious: bonus action or reaction (no per-round cap), CE → 10 HP per CE</li>
 <li>Repairs: 20/30/40/60/80 reserve — poison, exhaustion, limbs, organs</li>
 <li>Can't: restore CE, revive, regrow a brain, heal soul damage</li>
 </ul></div>
-<div class="cheat-card"><h4>Black Flash</h4><ul>
+<div class="cheat-card"><h4 id="cheat-black-flash">Black Flash</h4><ul>
 <li>Critical → second unmodified d20 → nat 20 = <b>triple the completed critical</b> <i>(RA buff)</i></li>
 <li>Ignores resistance, not immunity; no per-round cap</li>
 <li>Zone: 1 minute · chain widens crit + confirmation by 1 per natural Black Flash (floor 15–20) · advantage + 1d4 on CE rolls · entering recovers Burnout and RCT pool</li>
 </ul></div>
-<div class="cheat-card"><h4>Maximum Output</h4><ul>
+<div class="cheat-card"><h4 id="cheat-maximum-output">Maximum Output</h4><ul>
 <li>CE ability 20 + feature/breakthrough, L11+; bonus-action declare</li>
 <li>Surcharge = base cost (min 2); pick one: Power · Reach · Duration · Pressure</li>
 <li>Can't touch Domains, RCT, vows, named Maximums, or Black Flash</li>
 </ul></div>
-<div class="cheat-card"><h4>Attunement</h4><ul>
+<div class="cheat-card"><h4 id="cheat-attunement">Attunement</h4><ul>
 <li>Cursed-tool slots = PB (2 → 6); separate from ordinary attunement</li>
 <li>Grade 1 &amp; Special Grade: 1 slot each, 1-hour ritual</li>
 <li>Grade 2: GM's call — unattuned (mundane only) or attuned</li>

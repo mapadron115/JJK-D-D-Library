@@ -4,15 +4,15 @@
 .technique-page [id] { scroll-margin-top:86px }
 .technique-page a { text-decoration-thickness:1px; text-underline-offset:.18em }
 .technique-page :is(.interactive,.toc,.endcap,.reference,.dossier-content,.source-note) a {color:var(--red-deep)}
-.technique-page :is(input,select,button,textarea) { font:inherit; color:var(--ink); max-width:100% }
+.technique-page :is(input,select,button,textarea):where(:not(.ra-header *,.ra-dialog *,.ra-context *)) { font:inherit; color:var(--ink); max-width:100% }
 .technique-page :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
   min-width:0; width:100%; padding:9px 10px; border:1px solid #ac9d79; border-radius:5px;
   background:#fffdf5; font-size:1rem; line-height:1.35
 }
 .technique-page :is(button,summary) {cursor:pointer}
 .technique-page :focus-visible {outline:3px solid #b47c0e;outline-offset:3px}
-.technique-page button:not(.die-roll) {background:var(--card); border:1px solid #baaa86; color:var(--ink); padding:9px 14px; border-radius:5px; line-height:1.35; font-weight:600; font-size:.87rem}
-.technique-page button:not(.die-roll):not(:disabled):hover {background:var(--paper2);border-color:#99742e}
+.technique-page button:not(.die-roll):where(:not(.ra-header *,.ra-dialog *,.ra-context *)) {background:var(--card); border:1px solid #baaa86; color:var(--ink); padding:9px 14px; border-radius:5px; line-height:1.35; font-weight:600; font-size:.87rem}
+.technique-page button:not(.die-roll):where(:not(.ra-header *,.ra-dialog *,.ra-context *)):not(:disabled):hover {background:var(--paper2);border-color:#99742e}
 .technique-page button:disabled { opacity:.55;cursor:not-allowed }
 .technique-page .hero.with-art { display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,29%); align-items:center; gap:clamp(18px,4vw,44px) }
 .technique-page .hero { padding:clamp(23px,4vw,44px) }
@@ -42,7 +42,7 @@
 .stage-nav a {font-weight:650;min-width:36px;line-height:36px;text-align:center;background:#fbf8ee;border:1px solid var(--rule);border-radius:4px;text-decoration:none;font-variant-numeric:tabular-nums}
 .stage-nav a:hover,.stage-nav a:focus {background:var(--paper2)}
 .step { margin:18px 0 22px; min-width:0 }
-.step>summary {background:#282117; color:#fffbea; border-left:5px solid var(--accent);padding:11px 16px;border-radius:5px;font:bold 1.23rem var(--serif)}
+.technique-page .dossier-content details.step>summary {background:#282117; color:#fffbea; border-left:5px solid var(--accent);padding:11px 16px;border-radius:5px;font:bold 1.23rem var(--serif)}
 .step>summary small { float:right; margin-top:3px;font:500 .86rem var(--sans);color:#ebd7a5 }
 .step[open]>summary {border-radius:5px 5px 0 0}
 .pairs,.blocks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;align-items:start}

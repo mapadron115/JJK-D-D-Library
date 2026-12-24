@@ -441,6 +441,7 @@ main .doc-head .lede{color:#e3d9bf}
 .opt-card[data-h],.opt-card[data-c]{padding-right:112px;min-height:108px}
 .opt-card[data-h]::after,.opt-card[data-c]::after{content:"";position:absolute;top:0;right:0;bottom:0;width:100px;background-image:var(--port);background-size:cover;background-position:center 15%;background-repeat:no-repeat;border-radius:0 3px 3px 0;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent 100%);mask-image:linear-gradient(270deg,#000 55%,transparent 100%)}
 .opt-card[data-h] .check,.opt-card[data-c] .check{right:auto;left:12px}
+#view-wizard .opt-card:is([data-h],[data-c]) h4::before{background-image:var(--port)}
 .opt-card[data-h="ordinary"]{--port:url('assets/img/portrait-todo-seated.jpg')}
 .opt-card[data-h="sorcerer"]{--port:url('assets/img/portrait-gojo-color.jpg')}
 .opt-card[data-h="superhuman"]{--port:url('assets/img/portrait-yuji-color.jpg')}
@@ -526,7 +527,9 @@ img{max-width:100%;height:auto}
   h1{font-size:1.9rem}
 }
 </style>
-</head>
+<link rel="stylesheet" href="assets/character.css?v=r22">
+<link rel="stylesheet" href="assets/play-sheet.css?v=r22">
+<link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="builder"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -543,31 +546,50 @@ img{max-width:100%;height:auto}
 
 <!-- ══════════ MANAGER VIEW ══════════ -->
 <section id="view-manager">
-  <div class="doc-head">
-<div class="hero-art" aria-hidden="true"><img src="assets/img/hero-pagoda-battle.jpg" alt="" loading="eager"></div>
-    <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-02 · Character Builder <span class="orn">❖</span></div>
-    <h1>Character <span class="amp">Builder</span></h1>
-    <p class="lede">Walk from concept to finished character sheet in nine steps — D&amp;D Beyond order, Ritual Archive canon. Roll your dice, pick any technique from the full codex, and the sheet builds itself.</p>
+  <div class="rb-cover">
+    <div>
+      <div class="rb-kicker">Character sheets</div>
+      <h1>Character Builder</h1>
+      <p>Take a sorcerer from concept to a playable sheet in nine steps. Your characters and drafts stay in this browser.</p>
+      <div class="rb-actions">
+        <button class="btn btn-primary" id="btnNewChar" type="button"><span data-ra-icon="plus" data-size="18"></span> New character</button>
+        <button class="btn" type="button" id="importButton"><span data-ra-icon="upload" data-size="17"></span> Import backup</button>
+        <input type="file" hidden id="importSheet" accept=".json,application/json" aria-label="Import a character backup">
+      </div>
+    </div>
+    <img src="assets/img/plate-builder.jpg" width="841" height="467" alt="The three first-year students at Tokyo Jujutsu High">
   </div>
-  <div id="mgrError"></div>
+  <div id="mgrError" role="alert"></div>
+  <p id="fileMessage" role="status" hidden></p>
   <div id="linkedPath"></div>
-  <p class="small no-print"><a href="revisions.html">Revised techniques, name changes &amp; saved characters →</a></p>
-  <div class="panel"><div class="panel-pad">
-    <h2>Your Sorcerers</h2>
-<p class="sub">Your characters and trackers stay in this browser. Use <b>Duplicate</b> for an independent local copy, including permanent losses and current resources. Clearing browser data removes all copies. <a href="revisions.html#changes">Older characters and updated techniques</a></p>
+  <section id="draftPanel" hidden>
+    <h2>Drafts</h2><div id="draftCards"></div>
+  </section>
+  <div class="rb-sheets">
+    <div class="rb-title"><h2>Your sorcerers</h2><a href="revisions.html">Technique updates ↗</a></div>
     <div id="mgrList"></div>
-    <button class="btn btn-primary" id="btnNewChar" type="button">✦ New Character</button>
-  </div></div>
-</section>
-
-<!-- ══════════ WIZARD VIEW ══════════ -->
-<section id="view-wizard" style="display:none">
-  <div class="doc-head">
-<div class="hero-art" aria-hidden="true"><img src="assets/img/hero-pagoda-battle.jpg" alt="" loading="eager"></div>
-    <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-02 · Character Builder <span class="orn">❖</span></div>
-    <h1 id="wizTitle">New <span class="amp">Sorcerer</span></h1>
+    <details class="rb-storage">
+      <summary>Backups, duplicates and older characters</summary>
+      <p>Choose <b>Export</b> on a saved sheet to download the character and combat trackers. Use <b>Import backup</b> on another device to add an independent copy. Only import files you trust. Use <b>Duplicate</b> to keep a second copy in this browser.</p>
+      <p>Clearing browser data removes local sheets, drafts and trackers. Make a backup before editing an older character. See <a href="revisions.html">updated techniques</a> and the <a href="dossiers/e290.html">Ten Shadows conversion guide</a> for changes.</p>
+    </details>
   </div>
-  <div class="steps no-print" id="stepBar"></div>
+</section>
+<section id="view-wizard" style="display:none">
+  <div class="rb-wiz-head no-print">
+    <div>
+      <div id="rbStepLabel" class="rb-kicker">Character Builder</div>
+      <h1 id="wizTitle">New sorcerer</h1>
+    </div>
+    <div id="draftBar">
+      <div class="rb-actions">
+        <button class="btn btn-small btn-ghost" id="keepDraft" type="button">Save draft</button>
+        <button class="btn btn-small" id="exitWizard" type="button">Your sorcerers</button>
+      </div>
+      <div id="draftState" role="status"></div>
+    </div>
+  </div>
+  <nav class="steps no-print" id="stepBar" tabindex="0" aria-label="Character creation steps"></nav>
   <div class="panel"><div class="panel-pad">
     <div id="stepBody"></div>
     <div class="wiz-nav no-print" id="wizNav"></div>
@@ -583,7 +605,7 @@ img{max-width:100%;height:auto}
   <span class="art-credit">Artwork © Gege Akutami / Shueisha / MAPPA and respective rights holders — manga &amp; anime art from the author's JJK 5e PDFs plus sourced franchise/comic/game imagery, used for personal, non-commercial fan purposes only. <a href="image-credits.html">Full image credits</a>.</span>
 </div></footer>
 
-<link rel="stylesheet" href="assets/builder-techniques.css?v=20261224r21">
+<link rel="stylesheet" href="assets/builder-techniques.css?v=r22">
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
 
 <script src="data/codex.js?v=20261224r21"></script>
@@ -594,6 +616,8 @@ img{max-width:100%;height:auto}
 <script src="data/technique_feats.js?v=20261224r21"></script>
 <script src="data/codex_feats.js?v=20261224r21"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
+<script src="assets/builder-files.js?v=r22"></script>
+<script src="assets/play-sheet.js?v=r22"></script>
 <script src="assets/technique-rules.js?v=20261224r21"></script>
 <script src="assets/ten-shadows.js?v=20261224r21"></script>
 <script src="assets/technique-trackers.js?v=20261224r21"></script>
@@ -730,9 +754,15 @@ function collect21(add,entry,l,tn){
   }else{
     // Only a single, unambiguous price may be deducted with one click.
     var candidates=cost.match(/\b\d+\s*CE\b/gi)||[];
-    if(candidates.length===1 && !/optional|temporar|refund|restore|recover|regain|variable|reserve|maximum|each|per (?:target|spirit|creature|shot|body|round|turn|object|point|hit|step|extra|soul|attack|card|level)|\bor\b|up to|at least|plus|×|\+|\d\s*[-–—/]\s*\d|less|instead|additional|costs? half|free|\d+\s*CE\s+and\b|focus upkeep/i.test(cost))
+    if(candidates.length===1 && !/optional|temporar|refund|restore|recover|regain|variable|reserve|maximum|each|per (?:target|spirit|creature|shot|body|round|turn|object|point|hit|step|extra|soul|attack|card|level)|\bor\b|up to|at least|plus|×|\+|\d\s*[-–—/]\s*\d|less|instead|additional|costs? half|ceiling|free|\d+\s*CE\s+and\b|focus upkeep/i.test(cost))
       amount=qrFixedCE(cost);
-    if(bucket==='other')bucket=qrInfer(l.title,cost+' '+narrative.slice(0,120));
+    // Individual costs often begin with a range or a condition. A triggered payment
+    // belongs in the usable list, and a Domain's price ceiling never spends energy.
+    if(/^(?:attack replacement|replace webshot|dispense\b)|\breplaces? one (?:regalia )?attack\b/i.test(cost))bucket='action';
+    else if(/(?:^|[·:,]\s*|\bas an |\b(?:transit|solar flight|tidecall|dispense) )action\b/i.test(cost))bucket='action';
+    else if(/^(?:no action|once on your turn|start of your own turn|on a hit|on changing|after rolling|object interaction)\b/i.test(cost)&&amount!=null)bucket='free';
+    else if(bucket==='other')bucket=qrInfer(l.title,cost+' '+narrative.slice(0,120));
+    if(bucket==='passive'&&amount!=null)bucket='other';
     if(/^full[ -]turn/i.test(cost))bucket='fullturn';
     if(/^(?:replace|as part of) (?:one|an?) attack/i.test(cost))bucket='action';
   }
@@ -2243,19 +2273,22 @@ function showView(which){
 }
 function renderManager(){
   if($('statsSide'))$('statsSide').classList.remove('open'); if($('statsToggle'))$('statsToggle').classList.remove('show');
+  document.body.classList.remove('rs-playing','rb-editing');
+  window.RAPlaySheet?.unmount();
   showView('manager');
   var err = '';
   if(!HAS_CODEX) err += '<div class="err"><b>Data missing:</b> <code>data/codex.js</code> did not load, so the technique browser will be unavailable. If you opened this file directly, make sure the <code>data/</code> folder sits next to <code>builder.html</code>.</div>';
   if(!HAS_LIB) err += '<div class="err"><b>Data missing:</b> <code>data/library.js</code> did not load — the Original Library catalogue will be unavailable.</div>';
   $('mgrError').innerHTML = err;
   intro21();
+  $('fileMessage').hidden=true;
+  drafts.list();
   var arr = loadAll();
   var html = '';
   if(!arr.length){
-    html = '<div class="empty-mgr">❖ No sorcerers yet. The page is blank, the ink is fresh — begin. ❖</div>';
+    html = '<div class="empty-mgr">Your first saved character will appear here. You can resume a draft at any step.</div>';
   }else{
     html = '<div class="mgr-grid">' + arr.map(function(c){
-    c=migrateChar(deep(c)); // previews never rewrite the stored entry
       c=migrateChar(deep(c));
       var t = null, t2 = null;
       var techArr = (c.techniques && c.techniques.length ? c.techniques : (c.technique?[c.technique]:[]));
@@ -2275,20 +2308,22 @@ function renderManager(){
         '<p class="m-sub">'+esc(anc+her)+' · '+esc(c.cls||'—')+' · Level '+(c.level||1)+'</p>'+
         '<p class="m-tech">'+(t?esc(tName(t))+(tIsFigure(t)&&t.figure?' — '+esc(t.figure):'')+(t2?' + '+esc(tName(t2)):''):'No technique chosen')+'</p>'+
         '<div class="mgr-actions">'+
-        '<button class="btn btn-small" data-act="load" data-id="'+esc(c.id)+'">Load</button>'+
+        '<button class="btn btn-small" data-act="load" data-id="'+esc(c.id)+'">Open sheet</button>'+
         '<button class="btn btn-small" data-act="edit" data-id="'+esc(c.id)+'">Edit</button>'+
         '<button class="btn btn-small btn-ghost" data-act="dup" data-id="'+esc(c.id)+'">Duplicate</button>'+
+        '<button class="btn btn-small btn-ghost" data-act="export" data-id="'+esc(c.id)+'">Export</button>'+
         '<button class="btn btn-small btn-danger" data-act="del" data-id="'+esc(c.id)+'">Delete</button>'+
         '</div></div>';
     }).join('') + '</div>';
   }
-  html += '<p class="store-note">Stored on this device only — '+arr.length+' character'+(arr.length===1?'':'s')+' in this browser\'s local storage.</p>';
+  if(arr.length)html+='<p class="store-note">'+arr.length+' saved character'+(arr.length===1?'':'s')+' in this browser.</p>';
   $('mgrList').innerHTML = html;
   $('mgrList').querySelectorAll('button[data-act]').forEach(function(b){
     b.addEventListener('click', function(){
       var id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
       var arr2 = loadAll();
       var found = arr2.find(function(x){ return x.id===id; });
+      if(act==='export' && found){drafts.export(found);return}
       if(act==='del'){
         if(confirm('Delete "'+(found?found.name:'this character')+'"? This cannot be undone.'))
           saveAll(arr2.filter(function(x){ return x.id!==id; })), renderManager();
@@ -2312,7 +2347,26 @@ function renderManager(){
 $('btnNewChar').addEventListener('click', function(){ char = blankChar(); startWizard(1); });
 
 /* ═══════════ WIZARD SHELL ═══════════ */
-function startWizard(step){
+$('draftBar').querySelector('.rb-actions').prepend($('statsToggle'));
+$('statsToggle').textContent='Live stats';
+var drafts=window.RACharacterFiles({
+  id:uid, names:STEP_NAMES, version:SCHEMA_VERSION, roster:loadAll, save:saveAll,
+  step:function(){return currentStep},
+  manager:renderManager,
+  snapshot:function(){return {sheet:char,step:currentStep,pool:dicePool,assigned:diceAssign,rolls:diceSets}},
+  resume:function(file){
+    char=migrateChar(deep(file.sheet));startWizard(file.step,file);
+  },
+  prepare:function(input){
+    var sheet=migrateChar(Object.assign(blankChar(),input));
+    if(!Object.prototype.hasOwnProperty.call(ANCESTRIES,sheet.ancestry) ||
+       !Object.prototype.hasOwnProperty.call(ANCESTRIES[sheet.ancestry].heritages,sheet.heritage) ||
+       !Object.prototype.hasOwnProperty.call(CLASSES,sheet.cls))throw Error('Unknown character options');
+    if(sheet.techniques.some(function(t){return !techEntryFor(t)}))throw Error('Unknown technique');
+    return sheet;
+  }
+});
+function startWizard(step,draft){
   currentStep = step||1;
   dicePool=[]; diceAssign={}; diceSets=[];
   /* restore session ability assignment when editing a saved character (array/dice);
@@ -2320,7 +2374,14 @@ function startWizard(step){
   if(char && char.abilityMethod && char.abilityMethod!=='manual' && char.abilityBase){
     ABILITIES.forEach(function(a){ if(char.abilityBase[a]!=null) diceAssign[a]=char.abilityBase[a]; });
   }
+  if(draft){
+    if(Array.isArray(draft.pool))dicePool=draft.pool;
+    if(Array.isArray(draft.rolls))diceSets=draft.rolls;
+    if(draft.assigned)diceAssign=draft.assigned;
+  }
+  techQ='';techOrigin='all';techGrade='';techGroup='';techRole='';techFranchise='';techSaved=false;
   showView('wizard');
+  drafts.begin(draft);
   renderStep();
 }
 function renderStepBar(){
@@ -2328,12 +2389,23 @@ function renderStepBar(){
     var k=i+1, cls='step-item';
     if(k===currentStep) cls+=' is-active';
     else if(k<currentStep) cls+=' is-done';
-    return '<div class="'+cls+'"><span class="n">'+k+'</span>'+n+'</div>';
+    var inner='<span class="n">'+k+'</span>'+esc(n);
+    if(k<currentStep)return '<button type="button" data-back-step="'+k+'" class="'+cls+'">'+inner+'</button>';
+    return '<div '+(k===currentStep?'aria-current="step" ':'')+'class="'+cls+'">'+inner+'</div>';
   }).join('');
-  $('stepBar').innerHTML = html;
+  $('stepBar').innerHTML=html;
+  $('rbStepLabel').textContent='Step '+currentStep+' / 9 · '+STEP_NAMES[currentStep-1];
+  $('stepBar').querySelectorAll('button[data-back-step]').forEach(function(b){
+    b.onclick=function(){currentStep=Number(b.dataset.backStep);renderStep();drafts.touch()};
+  });
+  var item=$('stepBar').querySelector('.is-active');
+  if(item)$('stepBar').scrollLeft=Math.max(0,item.offsetLeft-$('stepBar').clientWidth/2+item.offsetWidth/2);
 }
 var STEP_VALID = {};
 function renderStep(){
+  window.RAPlaySheet?.unmount();
+  document.body.classList.toggle('rs-playing',currentStep===9);
+  document.body.classList.toggle('rb-editing',currentStep!==9);
   migrateChar(char); ensureClassLevels();
   renderStepBar();
   renderStatsSidebar();
@@ -2343,6 +2415,9 @@ function renderStep(){
   body.innerHTML=''; nav.innerHTML='';
   ({1:stepConcept,2:stepAncestry,3:stepClass,4:stepAbilities,5:stepTechnique,6:stepBackground,7:stepLevelUps,8:stepDetails,9:stepSheet})[currentStep](body);
   renderNav();
+  var title=$('stepBody').querySelector('h2');
+  if(title&&currentStep!==9){title.setAttribute('tabindex','-1');title.focus({preventScroll:true})}
+  window.scrollTo({top:0,behavior:'instant'});
 }
 /* ── live stats sidebar: persistent at-a-glance vitals, updates every render ── */
 var statsPreference=null;
@@ -2359,7 +2434,7 @@ function renderStatsSidebar(){
   if(hasCEPool()){
     try{ ceTxt=String(ceMax()); }catch(e){ ceTxt='—'; }
   } else if(isHR()){ ceTxt='— (Pure Body)'; }
-  var pPerc=10+mod(ab.WIS||10)+bb.passivePerc+((char.skillExpertise&&char.skillExpertise.indexOf('Perception')>=0)?2*P:((char.skillProfs||[]).indexOf('Perception')>=0?P:0));
+  var pPerc=10+mod(ab.WIS||10)+bb.passivePerc+(expertiseSkills().includes('Perception')?2*P:skillProfs().includes('Perception')?P:0);
   var html='<div class="ss-head"><span>❖ Live Stats</span><button type="button" id="ssHide" title="Hide">✕</button></div>';
   /* abilities */
   html+='<div class="ss-sec"><div class="ss-label">Abilities</div><div class="ss-abilities">';
@@ -2407,7 +2482,7 @@ function renderStatsSidebar(){
   bb.extraNotes.forEach(function(n){ extra.push(n); });
   if(extra.length) html+='<div class="ss-sec"><div class="ss-label">Body Effects</div><div class="ss-note">'+extra.map(esc).join('<br>')+'</div></div>';
   side.innerHTML=html;
-  var showStats=statsPreference===null?window.innerWidth>=1520:statsPreference;
+  var showStats=currentStep!==9&&(statsPreference===null?window.innerWidth>=1580:statsPreference);
   side.classList.toggle('open',showStats);
   function setStats(open){
     statsPreference=open;side.classList.toggle('open',open);
@@ -2432,8 +2507,8 @@ function renderNav(){
     back.addEventListener('click',function(){ currentStep--; renderStep(); });
     nav.appendChild(back);
   }else{
-    var ex=document.createElement('button'); ex.className='btn btn-ghost'; ex.type='button'; ex.textContent='✕ Exit to Your Sorcerers';
-    ex.addEventListener('click',function(){ if(confirm('Leave the builder? Unsaved progress will be lost.')) renderManager(); });
+    var ex=document.createElement('button'); ex.className='btn btn-ghost'; ex.type='button'; ex.textContent='Your sorcerers';
+    ex.addEventListener('click',function(){ drafts.leave(); });
     nav.appendChild(ex);
   }
   var spacer=document.createElement('span'); nav.appendChild(spacer);
@@ -2448,7 +2523,26 @@ function renderNav(){
       currentStep++; renderStep();
     });
     /* visible block reason — a silently disabled Next is indistinguishable from broken */
-    var blockMsg=document.createElement('span'); blockMsg.className='nav-block-msg'; blockMsg.id='navBlockMsg';
+    var blockMsg=document.createElement('button'); blockMsg.type='button';blockMsg.className='nav-block-msg';
+    blockMsg.title='Go to the next required choice';
+    blockMsg.addEventListener('click',function(){
+      var targets=['','#cName','[data-a]','[data-c]','[data-m]','#tq','[data-bg]','[data-lvlclass]','#stepBody input'];
+      var msg=blockMsg.textContent,first=targets[currentStep];
+      if(/heritage/i.test(msg))first='[data-h]';
+      else if(/energy feat/i.test(msg))first='#sorcFeat';
+      else if(/ability \(Wisdom/i.test(msg))first='[data-ce]';
+      else if(/manual|all six ability scores/i.test(msg))first='[id^=man_]';
+      else if(/increases go/i.test(msg))first='[id^=apick_]';
+      else if(/background tool/i.test(msg))first='#bgTool';
+      else if(/background feat/i.test(msg))first='#bgFeat';
+      else if(/mindset/i.test(msg))first='[data-ms]';
+      else if(/class skill/i.test(msg))first='[data-clsskill]';
+      else if(/level \d+ feat/i.test(msg))first='[data-asifeatpreset]';
+      if(!first)return;
+      var opts=Array.from($('stepBody').querySelectorAll(first));
+      var el=opts.find(function(x){return !x.value&&!x.disabled;})||opts[0]||$('stepBody').querySelector('h2');
+      if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
+    }); blockMsg.id='navBlockMsg';
     blockMsg.textContent=res.ok?'':(res.msg||'Complete this step to continue');
     blockMsg.style.display=res.ok?'none':'';
     nav.appendChild(blockMsg);
@@ -2488,7 +2582,7 @@ function stepConcept(body){
     (isEdit
       ? '<div class="banner"><span class="bk">❖ Leveling up</span><p>Raise the level, then complete the new rows in <b>Step 7</b> — every roll, ASI, and feat choice you already made is kept. Lowering the level keeps the higher-level data stored but inactive.</p></div>'
       : '<div class="banner"><span class="bk">❖ Campaign note</span><p>This campaign opens at level 1 with 4–8 sorcerers — but the builder supports starting as high as level 20, with per-level HP and CE Reserve rolls handled in Step 7.</p></div>');
-  $('cName').addEventListener('input',function(e){ char.name=e.target.value; refreshNav(); });
+  $('cName').addEventListener('input',function(e){char.name=e.target.value;$('wizTitle').textContent=char.name||'New sorcerer';refreshNav()});
   $('cPlayer').addEventListener('input',function(e){ char.player=e.target.value; });
   $('cLevel').addEventListener('change',function(e){
     var v=parseInt(e.target.value,10); if(isNaN(v)) v=1;
@@ -3282,7 +3376,7 @@ function renderManualUI(){
   el.innerHTML='<p class="small">Enter each score directly (minimum 3, maximum 20 — Heavenly Restriction: 25 at 1st, +1/level, max 40).</p>'+
     '<table class="assign-table"><tr><th>Ability</th><th>Score</th></tr>'+
     ABILITIES.map(function(a){
-      return '<tr><td>'+ABIL_NAMES[a]+' ('+a+')</td><td><input type="number" min="3" id="man_'+a+'" value="'+(char.abilityBase[a]||'')+'" style="width:110px;font:inherit;background:var(--paper);border:1px solid var(--line2);border-radius:3px;padding:6px 8px"></td></tr>';
+      return '<tr><td>'+ABIL_NAMES[a]+' ('+a+')</td><td><input type="number" min="3" id="man_'+a+'" aria-label="'+ABIL_NAMES[a]+' base score" value="'+(char.abilityBase[a]||'')+'" style="width:110px;font:inherit;background:var(--paper);border:1px solid var(--line2);border-radius:3px;padding:6px 8px"></td></tr>';
     }).join('')+'</table>';
   ABILITIES.forEach(function(a){
     /* 'input' catches programmatic fills, autofill, and assistive tech that never
@@ -3393,7 +3487,7 @@ function renderFinal(){
     h.pick.counts.forEach(function(n,i){
       var cur=(char.ancestryPicks||{})['p'+i]||'';
       var others=Object.keys(char.ancestryPicks||{}).filter(function(k){return k!=='p'+i;}).map(function(k){return char.ancestryPicks[k];});
-      html+='<div class="field"><label>+'+n+' to…</label><select id="apick_'+i+'"><option value="">— choose —</option>'+
+      html+='<div class="field"><label for="apick_'+i+'">+'+n+' to…</label><select id="apick_'+i+'"><option value="">— choose —</option>'+
         pickAbs.map(function(a){ return '<option value="'+a+'"'+(cur===a?' selected':'')+(others.indexOf(a)>=0?' disabled':'')+'>'+ABIL_NAMES[a]+'</option>'; }).join('')+'</select></div>';
     });
     html+='</div>';
@@ -4006,7 +4100,7 @@ function renderLvlRows(){
   tb.innerHTML=levelRows().map(function(r){
     var C=CLASSES[r.cls];
     var ld=char.levelData[r.l]||{};
-    var clsCell='<select data-lvlclass="'+r.l+'">'+CLASS_ORDER.map(function(c){
+    var clsCell='<select aria-label="Class at level '+r.l+'" data-lvlclass="'+r.l+'">'+CLASS_ORDER.map(function(c){
       return '<option value="'+esc(c)+'"'+(c===r.cls?' selected':'')+'>'+esc(c)+'</option>';
     }).join('')+'</select>';
     if(r.cls!==char.cls && !mcPrereqMet(r.cls)){
@@ -4030,20 +4124,20 @@ function renderLvlRows(){
       var mode=char.asiMode[r.l];
       var greaterAvail=hrV()==='evo'&&(hrOpts()['evo']||{}).noASI&&r.l>=8;
       if(isHRRow){
-        asiCell='<select data-asimode="'+r.l+'">'+
+        asiCell='<select aria-label="Ability score or feat at level '+r.l+'" data-asimode="'+r.l+'">'+
           (mode==='asi'?'<option value="asi" selected>ASI +1/+1 (legacy)</option>':'')+
           '<option value="hr3"'+(mode==='hr3'?' selected':'')+'>HR ASI: +3 to one</option>'+
           '<option value="hr111"'+(mode==='hr111'?' selected':'')+'>HR ASI: +1 to three</option>'+
           '<option value="feat"'+(mode==='feat'?' selected':'')+'>Feat instead</option></select>';
       }else{
-        asiCell='<select data-asimode="'+r.l+'">'+
+        asiCell='<select aria-label="Ability score or feat at level '+r.l+'" data-asimode="'+r.l+'">'+
           '<option value="asi"'+(mode==='asi'?' selected':'')+'>ASI +1/+1</option>'+
           (greaterAvail?'<option value="greater"'+(mode==='greater'?' selected':'')+'>Greater ASI (+1×3)</option>':'')+
           '<option value="feat"'+(mode==='feat'?' selected':'')+'>Feat instead</option></select>';
       }
       if(mode==='feat'){
         var pf=((char.asiFeat||{})[r.l])||'';
-        asiCell+='<div style="margin-top:4px"><select data-asifeatpreset="'+r.l+'">'+featSelectOptions(pf)+'</select>'+
+        asiCell+='<div style="margin-top:4px"><select aria-label="Select feat at level '+r.l+'" data-asifeatpreset="'+r.l+'">'+featSelectOptions(pf)+'</select>'+
           featInfoHTML(pf)+featSkillPickersHTML('asi-'+r.l)+featASIHTML('asi-'+r.l)+featChoiceHTML('asi-'+r.l)+
           '<div class="asi-note">Replaces the ASI (D&D 5e rule). Technique feats list their prerequisite — you must meet it before selecting.</div></div>';
       }else if(mode==='hr3'){
@@ -4052,16 +4146,16 @@ function renderLvlRows(){
                 '<div class="asi-note">HR: +3 to one ability score.</div></div>';
       }else if(mode==='greater'||mode==='hr111'){
         var gcur=char.asi[r.l]||['STR','STR','STR'];
-        asiCell+='<div style="margin-top:4px"><select data-asi="'+r.l+'|0">'+ABILITIES.map(function(a){return '<option'+(gcur[0]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
-                '<select data-asi="'+r.l+'|1">'+ABILITIES.map(function(a){return '<option'+(gcur[1]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
+        asiCell+='<div style="margin-top:4px"><select aria-label="Ability increase 1 at level '+r.l+'" data-asi="'+r.l+'|0">'+ABILITIES.map(function(a){return '<option'+(gcur[0]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
+                '<select aria-label="Ability increase 2 at level '+r.l+'" data-asi="'+r.l+'|1">'+ABILITIES.map(function(a){return '<option'+(gcur[1]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
                 '<select data-asi="'+r.l+'|2">'+ABILITIES.map(function(a){return '<option'+(gcur[2]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select>'+
                 (mode==='hr111'
                   ? '<div class="asi-note">HR: +1 to three ability scores (repeat a score for +2 or +3).</div></div>'
                   : '<div class="asi-note">Greater ASI: +1 × 3 (repeat a score for +2 or +3). Replaces No ASI at 8th.</div></div>');
       }else{
         var cur=char.asi[r.l]||['STR','STR'];
-        asiCell+='<div style="margin-top:4px"><select data-asi="'+r.l+'|0">'+ABILITIES.map(function(a){return '<option'+(cur[0]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
-                '<select data-asi="'+r.l+'|1">'+ABILITIES.map(function(a){return '<option'+(cur[1]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select>'+
+        asiCell+='<div style="margin-top:4px"><select aria-label="Ability increase 1 at level '+r.l+'" data-asi="'+r.l+'|0">'+ABILITIES.map(function(a){return '<option'+(cur[0]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select> '+
+                '<select aria-label="Ability increase 2 at level '+r.l+'" data-asi="'+r.l+'|1">'+ABILITIES.map(function(a){return '<option'+(cur[1]===a?' selected':'')+'>'+a+'</option>';}).join('')+'</select>'+
                 '<div class="asi-note">+1 / +1 (or the same twice for +2)</div></div>';
       }
     }
@@ -4190,6 +4284,7 @@ STEP_VALID[7]=function(){
 };
 
 /* ═══════════ STEP 5 — TECHNIQUE ═══════════ */
+var techPageSize=12,techSaved=false;
 var techQ='', techGrade='', techGroup='', techRole='', techFranchise='', techOrigin='all';
 var GRADE_ORDER=['Reality Warping','Calamity','Special Grade','Grade 1','Grade 2','Grade 3','Grade 4','Unrated'];
 /* Canonical combat-role buckets for the filter. The figures' authored role
@@ -4265,7 +4360,7 @@ function bindManuscriptSection(body){
       var i=char.manuscripts.indexOf(id);
       if(box.checked && i<0) char.manuscripts.push(id);
       if(!box.checked && i>=0) char.manuscripts.splice(i,1);
-      upsertChar(char);
+      drafts.touch();
     });
   });
 }
@@ -4293,14 +4388,10 @@ function stepTechnique(body){
     html+='<p class="small">From the dossier · <b>'+esc(tName(findTechEntry(request21).e))+'</b>. Select the card to add it. Your current selections are unchanged.</p>';
   }
   html+=migration21(true);
-  html+='<div class="banner"><span class="bk">❖ Campaign rule — open selection</span>'+
-    '<p>You may choose <b>ANY technique from the full codex at character creation</b> — <b>'+PICKABLE_TECH+'</b> of the <b>'+TOTAL_TECH+'</b> entries are pickable, even at level 1. '+
-    'Your current level is '+char.level+'. Your sheet lists current features and upcoming milestones. Respect each feature’s story and training requirements.</p>'+
-    '<p class="small">Cursed tools — the arsenal, sacred treasures, and Djinn metal vessels — are <b>gear, not techniques</b>: they have their own tab in the codex and are awarded through campaign progression.</p>'+
-    '<p class="small">Vlad III\u2019s Impaler is GM-only (viewable, not selectable). <b>Campaign rule: up to two innate techniques per character.</b> Each technique\u2019s features unlock by your total character level.</p></div>';
-  /* ── Techniqueless (V6 §7.7): play with NO innate technique, 0 techniques total.
-     Turning it on replaces the picker with the compensating ASI/feat grants. */
-  html+=techniquelessBannerHTML();
+  html+='<p class="rb-pick-brief">Choose up to two innate techniques. Your level '+char.level+' sheet shows what you can use now and what unlocks later.</p>'+
+    '<details class="rb-pick-rules"><summary>Selection rules and alternatives</summary>'+
+    '<p>Choose from all '+PICKABLE_TECH+' player techniques at level 1. Each progresses with total character level. Story and training requirements still apply. Vlad III’s Impaler is reserved for the GM. Cursed tools, sacred treasures and Djinn vessels are campaign rewards in the Codex gear list.</p></details>';
+  if(hrV()!=='rce')html+='<details class="rb-pick-rules"'+(char.techniqueless?' open':'')+'><summary>Play without an innate technique</summary>'+techniquelessBannerHTML()+'</details>';
   if(char.techniqueless&&hrV()!=='rce'){
     html+=techniquelessGrantsHTML();
     html+=manuscriptSectionHTML(); /* manuscripts are learned CE applications, not techniques */
@@ -4323,8 +4414,10 @@ function stepTechnique(body){
   });
   /* filters: one unified catalogue — historical figures and original library entries
      in a single list, with an Origin filter for classification. */
-  html+='<div class="controls"><div class="ctrl-grid">'+
+  html+='<div class="controls rb-query"><div class="rb-search-field">'+
     '<div class="field"><label for="tq">Search techniques</label><input id="tq" type="search" placeholder="Name, figure, concept, feature text…" value="'+esc(techQ)+'"></div>'+
+    '<button class="btn btn-small btn-ghost" id="tClear" type="button">Clear</button></div>'+
+    '<details id="rb-filters"'+(techGrade||techGroup||techRole||techFranchise||techOrigin!=='all'?' open':'')+'><summary>Filter by origin, grade, role and more<span id="rb-active"></span></summary><div class="ctrl-grid">'+
     '<div class="field"><label for="to">Origin</label><select id="to">'+
       '<option value="all"'+(techOrigin==='all'?' selected':'')+'>All origins ('+TOTAL_TECH+')</option>'+
       '<option value="figures"'+(techOrigin==='figures'?' selected':'')+'>Historical figures ('+FIGURES.length+')</option>'+
@@ -4338,8 +4431,8 @@ function stepTechnique(body){
       roleOpts.map(function(r){ return '<option value="'+esc(r)+'"'+(techRole===r?' selected':'')+'>'+esc(r)+'</option>'; }).join('')+'</select></div>'+
     '<div class="field"><label for="tf">Franchise</label><select id="tf"><option value="">All franchises</option>'+
       franchOpts.map(function(f){ return '<option value="'+esc(f)+'"'+(techFranchise===f?' selected':'')+'>'+esc(f)+'</option>'; }).join('')+'</select></div>'+
-    '<div class="field"><label>&nbsp;</label><button class="btn btn-small btn-ghost" id="tClear" type="button">Clear</button></div>'+
-    '</div><div class="resultline"><span id="techResultCount"></span><span class="hint">Inspect any entry to see what is active at level 1 vs. what unlocks later.</span></div></div>';
+    '</div></details><div class="resultline"><span id="techResultCount"></span><span class="hint">Inspect a technique to see your active features and later unlocks.</span></div></div>';
+  html+='<div class="pick-shortcuts"><button type="button" class="btn btn-small" id="tSaved" aria-pressed="'+techSaved+'">Saved techniques</button><a href="codex.html" target="_blank" rel="noopener">Compare in Codex ↗</a></div>';
   html+='<div id="techResults"></div>';
   html+=manuscriptSectionHTML();
   body.innerHTML=html;
@@ -4351,10 +4444,12 @@ function stepTechnique(body){
   $('tt').addEventListener('change',function(e){ techGrade=e.target.value; renderTechResults(); });
   $('tr').addEventListener('change',function(e){ techRole=e.target.value; renderTechResults(); });
   $('tf').addEventListener('change',function(e){ techFranchise=e.target.value; renderTechResults(); });
-  $('tClear').addEventListener('click',function(){ techQ='';techGrade='';techGroup='';techRole='';techFranchise='';techOrigin='all'; stepTechnique(body); });
+  $('tSaved').onclick=function(){techSaved=!techSaved;this.setAttribute('aria-pressed',String(techSaved));renderTechResults()};
+  $('tClear').addEventListener('click',function(){techSaved=false; techQ='';techGrade='';techGroup='';techRole='';techFranchise='';techOrigin='all'; stepTechnique(body); });
   renderTechResults();
 }
 function techMatches(e){
+  if(techSaved && (!window.RitualArchive||!RitualArchive.pinned(e.id)))return false;
   var fig=tIsFigure(e);
   /* Origin classification: historical figures vs. the original library. */
   if(techOrigin==='figures' && !fig) return false;
@@ -4417,11 +4512,11 @@ function techCard(e,catalog){
     '<span class="t-name">'+esc(tName(e))+(sel?' <span style="color:var(--red)">✓ selected</span>':'')+'</span>'+
     (tConcept(e)?'<span class="t-concept">“'+esc(tConcept(e).length>220?tConcept(e).slice(0,220)+'…':tConcept(e))+'”</span>':'')+
     '<div class="chips">'+chips+'</div>'+
-    '<div class="tech-actions"><button class="btn btn-small btn-ghost" type="button" data-inspect>Inspect features</button>'+
+    '<div class="tech-actions"><button class="btn btn-small btn-ghost" type="button" aria-expanded="false" data-inspect>Inspect features</button>'+
     (isNPC?'<span class="npc-note">NPC technique — not player-selectable</span>':'<button class="btn btn-small'+(sel?'':' btn-primary')+'" type="button" data-choose>'+(sel?'✓ Selected — click to remove':'Choose this technique')+'</button>')+'</div>'+
-    variantHTML+
+    (window.RitualArchive?RitualArchive.saveButton(e.id):'')+variantHTML+
     '</div><div class="tech-side">' + techImg(e) + '</div></div>'+
-    '<div class="tech-body">'+techInspectHTML(e,catalog)+'</div></div>';
+    '<div class="tech-body"></div></div>';
 }
 /* Inline level progression for Original Library techniques, extracted from the
    dossier pages into data/dossier_levels.js and rendered in the Ritual Archive
@@ -4519,33 +4614,51 @@ function featuresHTML(features){
       }).join('');
   }).join('');
 }
+document.addEventListener('ra-pins',function(){
+  if(techSaved&&currentStep===5&&$('techResults'))renderTechResults();
+});
 function renderTechResults(){
   var res=$('techResults'); if(!res) return;
   /* One unified catalogue: figures first, then originals; every card labels its own origin. */
+  if(arguments[0]!==true)techPageSize=12;
   var list=FIGURES.filter(techMatches).concat(TECHNIQUES.filter(techMatches));
   if(request21) list.sort(function(a,b){return Number(b.id===request21)-Number(a.id===request21)});
-  var countText='Showing '+list.length+' of '+TOTAL_TECH+' techniques';
+  var countText=Math.min(techPageSize,list.length)+' of '+list.length+' shown';
   if((char.techniques||[]).length) countText+=' · '+(char.techniques||[]).length+' of 2 selected';
+  var filterCount=[techGrade,techGroup,techRole,techFranchise,techOrigin!=='all'].filter(Boolean).length;
+  if($('rb-active'))$('rb-active').textContent=filterCount?' ('+filterCount+')':'';
   $('techResultCount').textContent=countText;
   var html='';
   if(techOrigin==='all'&&(techFranchise!==''||techGroup!=='')){
     html+='<p class="small">Franchise and grouping describe the Original Library — historical figures carry neither, so they fall out while either filter is set.</p>';
   }
-  html+=list.map(function(e){ return techCard(e, tIsFigure(e)?'figures':'originals'); }).join('')||
+  html+=list.slice(0,techPageSize).map(function(e){ return techCard(e, tIsFigure(e)?'figures':'originals'); }).join('')||
     '<p class="small">No techniques match the current filters.</p>';
+  if(list.length>techPageSize)html+='<div class="rb-more"><span>'+techPageSize+' of '+list.length+' shown</span><button class="btn" type="button" id="addTechPage">Show 12 more</button><button class="btn btn-ghost" type="button" id="allTechPages">Show all</button></div>';
   res.innerHTML=html;
+  if($('addTechPage'))$('addTechPage').onclick=function(){
+    var last=techPageSize;techPageSize+=12;renderTechResults(true);
+    res.querySelectorAll('.tech-card')[last]?.querySelector('button[data-inspect]')?.focus({preventScroll:true});
+  };
+  if($('allTechPages'))$('allTechPages').onclick=function(){techPageSize=list.length;renderTechResults(true)};
   /* Manuscripts are learned CE applications, not techniques — they sit on
      the picker only as a browse-state convenience and must never linger
      under a technique search. Hide the whole section while any search or
      filter is active; it returns when the filters clear. */
   var ms=$('manuscriptSection');
   if(ms){
-    var filtering=(techQ.trim()!=='')||techGrade!==''||techGroup!==''||techRole!==''||techFranchise!==''||techOrigin!=='all';
+    var filtering=techSaved||(techQ.trim()!=='')||techGrade!==''||techGroup!==''||techRole!==''||techFranchise!==''||techOrigin!=='all';
     ms.style.display=filtering?'none':'';
   }
   res.querySelectorAll('[data-inspect]').forEach(function(b){
     b.addEventListener('click',function(){
-      var card=b.closest('.tech-card'); card.classList.toggle('open');
+      var card=b.closest('.tech-card'),parts=card.getAttribute('data-card').split('|'),inside=card.querySelector('.tech-body');
+      if(!inside.firstChild){
+        var match=findTechEntry(parts[1]);if(!match)return;
+        inside.innerHTML=techInspectHTML(match.e,parts[0]);
+      }
+      card.classList.toggle('open');
+      b.setAttribute('aria-expanded',String(card.classList.contains('open')));
       b.textContent=card.classList.contains('open')?'Hide features':'Inspect features';
     });
   });
@@ -4561,7 +4674,11 @@ function renderTechResults(){
       if(ix>=0) char.techniques.splice(ix,1);
       else if(char.techniques.length>=2) alert('Two techniques maximum — remove one before choosing another.');
       else char.techniques.push({catalog:catalog,id:id,variant:null});
-      renderTechResults(); renderStepBar(); renderNav();
+      var y=card.getBoundingClientRect().top;
+      renderTechResults(true);renderStepBar();renderNav();
+      var same=res.querySelector('[data-card="'+catalog+'|'+id+'"]');
+      if(same){window.scrollBy({top:same.getBoundingClientRect().top-y,behavior:'instant'});same.querySelector('[data-choose]')?.focus({preventScroll:true})}
+      if(ix<0&&entry&&char.techniques.some(function(t){return t.id===id}))window.RitualArchive?.notify(tName(entry)+' selected');
     });
   });
   /* technique variant picks (e.g. Sunshine expressions) */
@@ -4767,7 +4884,51 @@ function addedFeatOptions(){
 STEP_VALID[8]=function(){ return {ok:true}; };
 
 /* ═══════════ STEP 9 — SHEET ═══════════ */
-function bindSheetExtras(){ bindJournal(); bindShikigami(); }
+/* The play surface delegates all spending to the authoritative trackers. */
+function mountPlaySheet(){
+  if(!window.RAPlaySheet || !$('printSheet'))return;
+  var P=pb(char.level), a=abilitiesAt(char.level), has=hasCEPool();
+  var saves=(CLASSES[clsAt(1)]||{}).saves||'';
+  var extra=char.featASI||{};
+  var stats=ABILITIES.map(function(k){
+    var full=ABIL_NAMES[k],value=a[k]||10;
+    var proficient=saves.split(/,\s*/).includes(full)||Object.keys(extra).some(function(key){
+      var it=extra[key];
+      if(!it||it.ability!==k||it.feat!=='Resilient'||featASILiveName(key)!==it.feat)return false;
+      var m=key.match(/^(?:asi|tl)-(\d+)/);
+      return !m||+m[1]<=char.level;
+    });
+    return {key:k,name:full,value:value,modifier:mod(value),save:mod(value)+(proficient?P:0),trained:proficient};
+  });
+  var pr=skillProfs(),xp=expertiseSkills();
+  var skills=SKILL_LIST.map(function(name){
+    var k=SKILL_ABILITY[name],exp=xp.includes(name),train=exp||pr.includes(name);
+    return {name:name,key:k,trained:train,expert:exp,bonus:mod(a[k]||10)+(exp?2*P:train?P:0)};
+  });
+  var perception=skills.find(function(s){return s.name==='Perception'});
+  var paths=getTechniques().map(function(e){
+    var rows=(window.DOSSIER_LEVELS||{})[e.id]||[];
+    if(tIsFigure(e)&&!rows.length)rows=(e.features||[]).concat(e.maximum,e.domain,e.l20).filter(Boolean).map(function(f){
+      return {title:f.name,rules:f.text,level:f.level,cost_line:f.cost_line};
+    });
+    return {title:tName(e),id:e.id,img:e.img||'',url:tIsFigure(e)?'dossiers/'+(e.dossier||'fig-'+e.id+'.html'):e.href||'dossiers/'+e.id+'.html',rows:rows};
+  });
+  var ce=ceModNow()+hrCEModBonus();
+  var data={
+    id:char.id,name:char.name||'Unnamed sorcerer',level:char.level,
+    lineage:ANCESTRIES[char.ancestry]?.heritages?.[char.heritage]?.name||ANCESTRIES[char.ancestry]?.name||'',
+    classes:classBreakdown(),ability:stats,skills:skills,paths:paths,
+    attack:qrAttackStats(),actions:qrCollect().buckets,proficiency:P,ac:baseAC().ac,speed:walkSpeed(),
+    passive:10+(perception?perception.bonus:mod(a.WIS||10))+hrBodyBonuses().passivePerc,initiative:mod(a.DEX||10),
+    hp:hpMax(),ce:has?ceMax():null,ceLabel:cePoolLabel(),ceAttack:has?P+ce:null,dc:has?8+P+ce:null,
+    steps:STEP_NAMES,back:function(n){currentStep=n;renderStep();drafts.touch()},
+    state:trackerState,export:function(){drafts.export(deep(char))},
+    equipment:(char.equipment||[]).slice(),cursedTools:(char.cursedTools||[]).slice()
+  };
+  window.RAPlaySheet.mount($('printSheet'),data);
+}
+
+function bindSheetExtras(){bindJournal();bindShikigami();mountPlaySheet()}
 function bindJournal(){
   function once(el,fn){ if(el&&!el._b){ el._b=true; el.addEventListener('click',fn); } }
   once($('jrnlAdd'),function(){
@@ -4812,23 +4973,23 @@ function bindShikigami(){
 function stepSheet(body){
   body.innerHTML='<h2 class="no-print">Step 9 — Character Sheet</h2><p class="sub no-print">Review the finished sheet. <b>Save</b> stores it on this device; <b>Print</b> renders a clean paper sheet.</p><div id="sheetWrap">'+sheetHTML()+'</div>'+
   '<div class="wiz-nav no-print" style="border-top:none;margin-top:8px;padding-top:0">'+
-  '<button class="btn btn-primary" id="btnSave" type="button">💾 Save character</button>'+
-  '<button class="btn" id="btnPrint" type="button">🖨 Print sheet</button>'+
+  '<button class="btn btn-primary" id="btnSave" type="button">Save character</button>'+
+  '<button class="btn" id="btnPrint" type="button">Print sheet</button>'+
   '<button class="btn btn-ghost" id="btnNew2" type="button">＋ New character</button></div>'+
   '<p class="store-note no-print">Stored on this device only.</p>';
   bindTrackers(hpMax(), hasCEPool()?ceMax():null);
   bindSheetExtras();
   $('btnSave').addEventListener('click',function(){
     var c=deep(char);
-    if(upsertChar(c)){ alert('Saved "'+(c.name||'Unnamed')+'" to this device.'); renderManager(); }
+    if(upsertChar(c)){drafts.finish();renderManager();window.RitualArchive?.notify('Saved '+(c.name||'Unnamed')+' on this device') }
     else alert('Could not save — browser storage is unavailable or full.');
   });
   $('btnPrint').addEventListener('click',function(){ window.print(); });
   $('btnNew2').addEventListener('click',function(){
     var b=$('btnNew2');
-    if(b.getAttribute('data-armed')==='1'){ char=blankChar(); startWizard(1); return; }
+    if(b.getAttribute('data-armed')==='1'){ if(!drafts.save(true))return;char=blankChar();startWizard(1);return; }
     b.setAttribute('data-armed','1');
-    b.textContent='⚠ Click again — unsaved changes will be lost';
+    b.textContent='Click again to keep a draft and start over';
     setTimeout(function(){ var bb=$('btnNew2'); if(bb){ bb.removeAttribute('data-armed'); bb.textContent='＋ New character'; } },5000);
   });
 }
@@ -5213,13 +5374,25 @@ function qrAttackStats(){
   classesTaken().forEach(function(c){
     var cl=classLevelCount(c,char.level);
     (CF[c]||[]).forEach(function(f){
-      if((f.level||1)<=cl && /^extra attack$/i.test(String(f.name||'').trim())){ extra++; extraSrc.push(c+' '+(f.level||5)); }
+      if((f.level||1)>cl || !/^extra attack$/i.test(String(f.name||'').trim()))return;
+      // Warrior and Heavenly Restriction each have one feature with a scaling
+      // benefit in data/class_features.js. Count class levels, not total levels.
+      var milestones=c==='Warrior'?[5,11,17,20]:c==='Heavenly Restriction'?[5,11,18,20]:[f.level||5];
+      var gained=milestones.filter(function(l){return l<=cl;}).length;
+      extra+=gained;extraSrc.push(c+' '+cl+' (+'+gained+')');
     });
   });
-  /* Zack's ruling: every Extra Attack source stacks (+1 attack each). e024 Projection Sorcery's
-     "the Attack action contains one additional attack" (while active) stacks with class sources. */
+  // Stack class features. Conditional attacks never inflate the baseline.
+  var conditional=[];
+  if(classLevelCount('Shikigami User',char.level)>=5)conditional.push('Shikigami User · command your companion to move and attack or take another action as part of your Attack action.');
   getTechniques().forEach(function(e){
-    if(e && e.id==='e024'){ extra++; extraSrc.push('Projection Sorcery (e024, while active)'); }
+    if(!e)return;
+    var lv=char.level;
+    if(e.id==='e024')conditional.push('Projection Sorcery active · +1 attack in the Attack action.');
+    if(e.id==='e557'&&lv>=3)conditional.push('The Spider Emerges · +'+(lv>=11?3:lv>=6?2:1)+' natural weapon or unarmed attack'+(lv>=6?'s':'')+' on your turn, once across all Attack actions. Spider-Sense dodge is off.');
+    if(e.id==='e036'&&lv>=18)conditional.push('Emperor of the Living Dead · +1 weapon or unarmed attack when Siphon triggers, once per turn.');
+    if(e.id==='e117'&&lv>=18)conditional.push('We Are Venom active · +1 tendril attack when you take the Attack action.');
+    if(e.id==='jiang-wei'&&lv>=3)conditional.push('Expedition’s Momentum · +1 weapon attack once on your turn with count 5 or more. Recheck before the attack.');
   });
   var tier=ceManipTier(), cm=ceModNow();
   var strike=null;
@@ -5230,7 +5403,7 @@ function qrAttackStats(){
   }
   var md=null;
   classesTaken().forEach(function(c){ if(!md) md=martialDieFor(c,classLevelCount(c,char.level)); });
-  return { P:P, strM:strM, dexM:dexM, attacks:1+extra, extra:extra, extraSrc:extraSrc,
+  return { P:P, strM:strM, dexM:dexM, attacks:1+extra, conditional:conditional, extra:extra, extraSrc:extraSrc,
     toHit:strM+P, toHitR:dexM+P, strike:strike, martialDie:md, tier:tier, cm:cm };
 }
 
@@ -5389,7 +5562,7 @@ function qrEntryHTML(e){
     var eff=qrEffCE(e);
     btn=' <button type="button" class="btn qr-spend no-print" data-qr-spend="'+eff+'" data-qr-name="'+esc(e.name)+'"'+
       (eff!==e.ce?' title="Includes Efficiency discount (base '+e.ce+' CE)"':'')+
-      ' aria-label="Spend '+eff+' cursed energy: '+esc(e.name)+'">⚡ '+eff+' CE</button>';
+      ' aria-label="Spend '+eff+' CE for '+esc(e.name)+'">⚡ '+eff+' CE</button>';
   }
   /* QR cost pills removed 2026-10-26 (zack): the bucket heading already states the
      economy and the lightning button already states the CE cost, so a cost_line pill
@@ -5438,6 +5611,7 @@ function quickRefHTML(){
     qrSigned(atk.toHit)+' to hit · weapon die '+qrSigned(atk.strM)+' damage</div>';
   if(atk.extraSrc.length)
     html+='<div class="qr-one">↳ Extra Attack ('+esc(atk.extraSrc.join(' + '))+'): 1 → '+atk.attacks+' attacks'+(atk.extraSrc.length>1?' <span class="qr-src">stacked</span>':'')+'</div>';
+  atk.conditional.forEach(function(line){html+='<div class="qr-one">↳ '+esc(line)+'</div>';});
   if(atk.martialDie)
     html+='<div class="qr-one">↳ Unarmed: '+qrSigned(atk.toHit)+' to hit · '+esc(atk.martialDie)+qrSigned(atk.strM)+' bludgeoning</div>';
   html+='<div class="qr-one">↳ Ranged / finesse: '+qrSigned(atk.toHitR)+' to hit · weapon die '+qrSigned(atk.dexM)+'</div>';
@@ -5463,7 +5637,7 @@ function quickRefHTML(){
 
   /* passives — collapsed one-liners */
   if(B.passive.length){
-    html+='<div class="qr-bucket qr-passive"><h4><span class="qr-ico">✦</span> Always On <span class="qr-n">'+B.passive.length+'</span></h4>'+
+    html+='<div class="qr-bucket qr-passive"><h4><span class="qr-ico">✦</span> Passive &amp; triggers <span class="qr-n">'+B.passive.length+'</span></h4>'+
       '<ul class="qr-plist">'+B.passive.map(function(e){
         return '<li><b>'+esc(e.name)+'</b>'+(e.src?' <span class="qr-src">'+esc(e.src)+'</span>':'')+(e.one?' — '+esc(e.one):'')+'</li>';
       }).join('')+'</ul></div>';
@@ -7443,10 +7617,12 @@ function bindQrSpendButtons(st, ceMaxV, spendCe, save, toast, availableCe21){
 function bindTrackers(hpMaxV, ceMaxV){
   var sec=$('trackerSec'); if(!sec) return;
   var st=trackerState();
-  function save(){ trackerSave(st); }
+  sec.saveStars=function(keys){st.actionStars=keys.slice();return trackerSave(st)};
+  function save(){trackerSave(st);document.dispatchEvent(new Event('sheet-vitals'))}
   function toast(msg){
     var el=$('trkToast'); if(!el) return;
     el.textContent=msg; el.classList.add('show');
+    document.dispatchEvent(new CustomEvent('sheet-toast',{detail:msg}));
     clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('show'); }, 2200);
   }
   function refreshUses(){ $('trkUses').innerHTML=trackerUsesHTML(st); bindUsePips(); }
@@ -7520,6 +7696,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     save(); refreshUses(); renderGear(); toast('Short rest — short-rest uses restored.');
   });
   $('trkLongRest').addEventListener('click',function(){
+    if(!confirm('Finish a long rest? This restores HP and energy, clears temporary HP and resets rest-based trackers.'))return;
     (char.trackers||[]).forEach(function(t){ if(t.rest!=='manual') st.uses[t.id]=0; });
     st.hp=hpMaxV; $('trkHp').value=hpMaxV;
     st.tempHp=0; $('trkTemp').value=0;
@@ -10395,7 +10572,7 @@ function sheetHTML(){
   var acInfo=baseAC(), spd=walkSpeed();
   var ceLbl=cePoolLabel(), ceEff=ceMod==null?null:ceMod+hrCEModBonus();
   var _bb=hrBodyBonuses();
-  var _pPerc=10+mod(ab.WIS||10)+_bb.passivePerc+((char.skillExpertise&&char.skillExpertise.indexOf('Perception')>=0)?2*P:((char.skillProfs||[]).indexOf('Perception')>=0?P:0));
+  var _pPerc=10+mod(ab.WIS||10)+_bb.passivePerc+(expertiseSkills().includes('Perception')?2*P:skillProfs().includes('Perception')?P:0);
   html+='<div class="sheet-sec"><h3><span class="orn">❖</span> Vitals</h3><div class="vitals">'+
     '<div><b>'+hp+'</b><span>Max HP ('+classesTaken().map(function(c){ return 'd'+CLASSES[c].hd; }).join(' / ')+')</span></div>'+
     '<div><b>'+acInfo.ac+'</b><span>AC ('+esc(acInfo.note)+')</span></div>'+

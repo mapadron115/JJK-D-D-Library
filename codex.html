@@ -287,7 +287,7 @@ a.fig-dossier-link:hover{text-decoration:underline}
 .lib-headrow>*{max-width:100%;min-width:0}
 .head-side,.lib-headrow .head-side{flex-wrap:wrap}
 @media(max-width:540px){.entry.open .entry-head{background:#fffaf0}.head-side .role-tag{white-space:normal}}
-</style></head>
+</style><link rel="stylesheet" href="assets/catalogue.css?v=r22"><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="codex"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -296,64 +296,73 @@ a.fig-dossier-link:hover{text-decoration:underline}
   <span class="doc-tag">Illustrated · Codex</span>
 </div></header>
 
-<main>
-<section class="doc-head">
-<div class="hero-art" aria-hidden="true"><img src="assets/img/hero-curse-hallway.jpg" alt="" loading="eager"></div><div class="shell">
-  <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-01 · Player Reference <span class="orn">❖</span></div>
-  <h1><span class="amp">Codex</span></h1>
-  <p class="lede">Search by character, technique, feature, feat or former name. Open an entry to read the progression, then take the full dossier or a character sheet to the table.</p><p class="edition-index"><a href="revisions.html">Browse the 189 updated records →</a> <span>188 playable paths · One Ten Shadows conversion guide</span></p>
-  <div class="statstrip" id="statstrip">
-    <div class="stat"><b id="statTotal">—</b><span>catalogued entries</span></div>
-    <div class="stat"><b id="statFigures">—</b><span>historical techniques</span></div>
-    <div class="stat"><b id="statOriginals">—</b><span>original records</span></div>
-    <div class="stat"><b id="statCollections">—</b><span>collections</span></div>
-    <div class="stat"><b id="statSpirits">—</b><span>cursed spirits</span></div>
-  </div>
-</div></section>
-
-<section class="controls"><div class="shell">
-  <div class="source-row">
-    <span class="source-label">Catalogue</span>
-    <div class="seg" role="tablist" aria-label="Catalogue">
-      <button type="button" class="seg-btn is-active" data-tab="tech" role="tab" aria-selected="true">Techniques</button>
-      <button type="button" class="seg-btn" data-tab="tools" role="tab" aria-selected="false">Cursed Tools</button>
-      <button type="button" class="seg-btn" data-tab="bestiary" role="tab" aria-selected="false">Bestiary</button>
+<main id="top">
+  <section class="cx-title shell">
+    <div><h1>Codex</h1><p>Find a technique, compare progressions or open a full dossier.</p></div>
+    <a href="revisions.html">Technique updates <span data-ra-icon="arrow-up-right" data-size="16"></span></a>
+  </section>
+  <section aria-label="Catalogue controls" class="cx-bar">
+    <div class="shell cx-tools">
+      <div class="cx-tabs" role="tablist" aria-label="Catalogue">
+        <button type="button" id="tab-tech" data-tab="tech" role="tab" aria-selected="true" aria-controls="entries">Techniques <span id="statTotal"></span></button>
+        <button type="button" id="tab-tools" data-tab="tools" role="tab" aria-selected="false" aria-controls="entries">Cursed tools <span id="statTools"></span></button>
+        <button type="button" id="tab-bestiary" data-tab="bestiary" role="tab" aria-selected="false" aria-controls="entries">Bestiary <span id="statSpirits"></span></button>
+      </div>
+      <div class="cx-find">
+        <label class="cx-search"><span data-ra-icon="search"></span><input id="q" type="search" aria-label="Search the Codex" placeholder="Search by name, feature, feat or rule…" autocomplete="off" maxlength="160"></label>
+        <button type="button" class="cx-toggle" id="showFilters" aria-controls="filterBox" aria-expanded="false"><span data-ra-icon="sliders-horizontal" data-size="17"></span> Filters <span id="filterCount"></span></button>
+        <button type="button" id="savedOnly" aria-pressed="false"><span data-ra-icon="bookmark" data-size="17"></span>Saved</button>
+      </div>
     </div>
+  </section>
+  <div class="shell cx-layout">
+    <aside class="cx-filter" id="filterBox" aria-label="Filters">
+      <div class="cx-filter-head"><h2>Filters</h2><button type="button" id="clearAll">Clear all</button></div>
+      <div class="cx-fields">
+        <label data-tabs="tech">Show<select id="fView"><option value="">All entries</option><option value="playable">Player options</option><option value="revised">Updated paths</option></select></label>
+        <label data-tabs="tech">Origin<select id="fOrigin"><option value="all">All origins</option><option value="figures">Historical figures</option><option value="originals">Original techniques</option></select></label>
+        <label data-tabs="tech tools">Collection<select id="fCollection"></select></label>
+        <label data-tabs="tech tools">Tier<select id="fTier"></select></label>
+        <label data-tabs="tech">Combat role<select id="fRole"></select></label>
+        <label data-tabs="bestiary">Grade<select id="fGrade"></select></label>
+        <label data-tabs="bestiary">Challenge rating<select id="fCr"></select></label>
+      </div>
+      <details class="cx-extra" id="figureMore" data-tabs="tech">
+        <summary>Figure details</summary>
+        <div class="cx-fields"><label>Region<select id="fRegion"></select></label><label>Culture<select id="fCulture"></select></label>
+        <label>Record type<select id="fDetail"><option value="">All record types</option><option value="full">Full progression</option><option value="summary">Dossier summary</option><option value="bespoke">Bespoke record</option></select></label></div>
+      </details>
+      <details class="cx-extra" data-tabs="tech tools"><summary>Tier guide</summary><p>I · Grades 4 and 3<br>II · Grade 2<br>III · Grade 1<br>IV · Special Grade<br>V · Calamity<br>X · Reality Warping</p><p>Tier X techniques can change the rules of play.</p></details>
+      <p class="cx-promo"><a href="manuscripts.html">CE manuscripts ↗</a><br>Study Spinjitzu, Airjitzu and the Tornado of Creation.</p>
+      <button type="button" class="cx-toggle" id="applyFilters">Show results</button>
+    </aside>
+    <section class="cx-results" aria-label="Catalogue results">
+      <div class="cx-count"><span id="resultCount" role="status"></span>
+        <div class="cx-options">
+          <button id="copyFilters" type="button" aria-label="Copy filtered view" title="Copy filtered view"><span data-ra-icon="link" data-size="18"></span></button>
+          <select id="sortOrder" aria-label="Sort results"><option value="">Relevance</option><option value="az">Name A–Z</option><option value="high">Tier ↓</option><option value="low">Tier ↑</option></select>
+        </div>
+      </div>
+      <div id="cx-tags" role="group" aria-label="Active filters"></div>
+      <div id="entries" role="tabpanel" aria-labelledby="tab-tech"></div>
+      <div id="emptyState" hidden><h2>No matching entries</h2><p>Try a shorter name or remove a filter.</p><button id="resetResult" type="button">Reset search and filters</button></div>
+    </section>
   </div>
-  <div class="ctrl-grid">
-    <div class="field"><label for="q">Search the codex</label>
-      <input id="q" type="search" placeholder="Figure, technique, spirit, dossier, rule text…" autocomplete="off"></div>
-    <div class="field" data-tabonly="tech"><label for="fOrigin">Origin</label><select id="fOrigin">
-      <option value="all">All origins</option>
-      <option value="figures">Historical figures</option>
-      <option value="originals">Original techniques</option>
-    </select></div>
-    <div class="field" data-for="figures" data-tabonly="tech"><label for="fTier">Tier</label><select id="fTier"></select></div>
-    <div class="field" data-for="figures" data-tabonly="tech"><label for="fRole">Combat role</label><select id="fRole"></select></div>
-    <div class="field" data-for="figures" data-tabonly="tech"><label for="fRegion">Region</label><select id="fRegion"></select></div>
-    <div class="field" data-for="figures" data-tabonly="tech"><label for="fCulture">Culture</label><select id="fCulture"></select></div>
-    <div class="field" data-for="figures" data-tabonly="tech"><label for="fDetail">Record type</label>
-      <select id="fDetail">
-        <option value="">All record types</option>
-        <option value="full">Full progression</option>
-        <option value="summary">Dossier summary</option>
-        <option value="bespoke">Bespoke record</option>
-      </select></div>
-    <div class="field"><label for="fCollection">Collection</label><select id="fCollection"></select></div>
-    <div class="field btn-field"><button id="clearAll" type="button">Clear all ✦</button></div>
+  <div class="cx-compare-bar no-print" id="compareBar" hidden>
+    <span class="cx-compare-names"></span><span class="cx-compare-count" role="status"></span>
+    <button id="compareNow" type="button">Compare</button>
+    <button id="unpickAll" type="button" aria-label="Clear comparison" title="Clear comparison"><span data-ra-icon="x" data-size="18"></span></button>
   </div>
-  <div class="resultline"><span id="resultCount"></span>
-    <span class="hint">Search covers figures, techniques, spirits, concepts, dossier summaries, and every feature's text.</span></div>
-  <p class="hint" id="tierXNote" style="margin:6px 0 0">Tiers: I = Grade 4 and Grade 3, II = Grade 2, III = Grade 1, IV = Special Grade, V = Calamity. <b>Tier X · Reality Warping:</b> Reality warping powers outside the rules of D&amp;D: techniques that change the way the game works or is played.</p>
-</div></section>
-
-<section><div class="shell">
-  <div class="callout" style="margin-bottom:14px"><div class="callout-head"><span class="callout-kicker">❖ Manuscripts</span><h4>CE Applications</h4></div><p class="cost" style="border-top:none">Learnable arts — Spinjitzu, Airjitzu, the Tornado of Creation — taught by three of the four kings' manuscripts. Not techniques; studied, not awakened. <a href="manuscripts.html">Open the manuscripts →</a></p></div>
-  <div id="entries"></div>
-  <div class="empty" id="emptyState">❖ No entries match those orders. Loosen a filter or clear the search. ❖</div>
-</div></section>
+  <dialog id="compareDialog" aria-labelledby="compareTitle">
+    <header><h2 id="compareTitle">Compare techniques</h2><button type="button" id="closeCompare" aria-label="Close comparison"><span data-ra-icon="x"></span></button></header>
+    <div class="cx-range"><label for="compareLevel">Character level <output id="compareLv">1</output></label>
+      <input type="range" id="compareLevel" min="1" max="20" value="1">
+      <div class="cx-presets"><button type="button" data-to-level="1">1</button><button type="button" data-to-level="6">6</button><button type="button" data-to-level="11">11</button><button type="button" data-to-level="18">18</button><button type="button" data-to-level="20">20</button></div></div>
+    <div class="cx-table" tabindex="0" role="region" aria-label="Technique progression comparison"><div id="comparison"></div></div>
+    <p class="cx-disclaimer">Shows level milestones. Check the dossier for feat, training and resource requirements.</p>
+  </dialog>
+  <noscript><p class="shell">Enable JavaScript to filter the Codex, or <a href="revisions.html">read the technique index</a>.</p></noscript>
 </main>
-
 <footer class="footer"><div class="shell">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
   <span class="tiny">IL-RA-01 · Codex · fan-made JJK 5e homebrew reference. Domain profiles per the canon rules — figure Domains are Specific Domains.</span>
@@ -372,7 +381,7 @@ a.fig-dossier-link:hover{text-decoration:underline}
 <script src="data/technique_feats.js?v=20261224r21"></script>
 <script src="data/codex_feats.js?v=20261224r21"></script>
 <script src="assets/technique-rules.js?v=20261224r21"></script>
-<script src="assets/codex.js?v=20261224r21"></script>
+<script src="assets/codex.js?v=r22"></script>
 <script>
 /* responsive nav toggle (added 2026-09-11) */
 (function(){var t=document.querySelector('.topbar');var b=document.querySelector('.nav-toggle');if(!t||!b)return;function set(open){t.classList.toggle('nav-open',open);b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'\u2715':'\u2630';}b.addEventListener('click',function(){set(!t.classList.contains('nav-open'));});t.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){set(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
