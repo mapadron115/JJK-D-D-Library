@@ -1,0 +1,68 @@
+/* Technique actions, campaign records and reference links. */
+#trackerSec .tracker-card:has(.ten21),#trackerSec .tracker-card:has(.path21) {grid-column:1/-1;width:100%;min-width:0;overflow-wrap:anywhere}
+.ten21,.path21 {font-size:.92rem;line-height:1.6; color:var(--ink)}
+.ten21 h4,.path21 h4 {font-size:1.22rem;margin:0 0 .55rem;font-family:var(--serif)}
+.ten21 p,.path21 p {margin:.4rem 0 .7rem;max-width:76ch}
+.ten-section {border:1px solid var(--line);margin:10px 0 0;border-radius:6px;background:rgba(255,252,243,.62)}
+.ten-section>summary {padding:12px 14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.ten-section[open]>summary {border-bottom:1px solid var(--line)}
+.ten-inner,.ten-row,.ten-bar,.path-actions,.retrain-row {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.ten-inner,.ten-trial {padding:12px 15px}
+.ten-trial {border-left:3px solid var(--red);background:rgba(185,89,52,.08);margin-top:12px}
+.ten-inner>p,.ten-inner>h5,.ten-row {flex:1 0 100%;margin:0}
+.ten-row {padding:6px 0;border-bottom:1px solid var(--line)}
+.ten-row:last-child {border-bottom:0}
+.ten-row>b,.ten-row>a {min-width:120px}
+.ten-row>a,.ten-bar>a,.rule21 a,.path21 a {color:#842f21;font-weight:600}
+.ten-row>span {font-variant-numeric:tabular-nums}
+.ten-inner label,.path21 label,.retrain-row label {font-size:.86rem;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%;min-width:0}
+#trackerSec .ten-inner :is(input,textarea,select),#trackerSec .path21 :is(input,textarea,select) {font:inherit;min-width:0;max-width:100%;padding:7px 9px;line-height:1.25}
+#trackerSec .ten-inner input[type=number],#trackerSec .path21 input[type=number] {width:76px}
+#trackerSec .ten-inner input[type=text],#trackerSec .path21 input[type=text] {width:180px}
+#trackerSec :is(.ten-inner,.path21) textarea {width:100%}
+#trackerSec :is(.ten21,.path21) button {margin:0;min-height:34px;padding:6px 11px;line-height:1.35;white-space:normal;height:auto}
+#trackerSec :is(.ten21,.path21) button:disabled {opacity:.46;cursor:not-allowed}
+#trackerSec :is(.ten21,.path21) select {width:auto;min-height:34px}
+#trackerSec :is(.ten21,.path21) summary:focus-visible {outline:2px solid var(--red)}
+#trackerSec :is(.ten21,.path21) label:has(textarea) {width:100%}
+.retrain-row select {max-width:min(520px,100%)}
+#stepBody .feat-text .rules-full,#stepBody .feat-text p {white-space:pre-line}
+.rule21 {margin:12px 0}
+.qr-one,.feat-text,.tech-card,.tech-body,.ten-row>* {overflow-wrap:anywhere; min-width:0;max-width:100%}
+.tech-card .tech-side .tech-thumb {object-fit:contain;object-position:center;background:#211a15;opacity:1}
+@media(max-width:600px){
+  .ten-inner,.ten-trial {padding:10px}
+  .ten-row {gap:8px}
+  #trackerSec :is(.ten21,.path21) button {min-height:40px}
+  #trackerSec :is(.ten21,.path21) :is(select,input,textarea) {font-size:16px}
+  .ten-inner label:has(select),.ten-inner label:has(textarea) {width:100%}
+}
+
+@media(max-width:1519px){
+  #statsToggle {top:auto;bottom:16px;right:16px}
+}
+@media print{ #statsSide,#statsToggle {display:none!important} }
+#pathLedgers .ledger-row{border-bottom:1px solid var(--line);padding:.6rem 0;gap:.5rem .75rem}
+#pathLedgers .ledger-row:last-child{border-bottom:none}
+#pathLedgers :is(input,select,button,label){max-width:100%;min-width:0;white-space:normal}
+#pathLedgers .ledger-row label{display:inline-flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+#pathLedgers .ledger-row :is(button,select,input){min-height:36px}
+#pathLedgers .ledger-row input[type=checkbox]{min-height:auto}
+#pathLedgers .ledger-status:not(:empty){font-weight:650;border-left:3px solid #9b762d;padding:.4rem .75rem;margin:.65rem 0;background:#fff7dc;color:#422a12}
+@media(max-width:540px){#pathLedgers .ledger-row{align-items:flex-start}#pathLedgers .ledger-row :is(button,input:not([type=checkbox])){min-height:42px}}
+
+#trackerSec :is(.ten21,.path21) :is(button,input,select,textarea) {font-family:inherit;border-radius:5px;border:1px solid #b5a277;background:#fffdf7;color:#382712}
+#trackerSec :is(.ten21,.path21) button {font-size:.86rem;font-weight:650;cursor:pointer;background:#f7edd2;border-color:#b69656}
+#trackerSec :is(.ten21,.path21) button:enabled:is(:hover,:focus-visible){background:#f1d895;color:#241708}
+#trackerSec :is(.ten21,.path21) button:disabled{cursor:not-allowed}
+#trackerSec :is(.ten21,.path21) :focus-visible{outline:2px solid #9b3824;outline-offset:2px}
+#trackerSec :is(.ten21,.path21) button:is([data-ledger=banish],[data-ledger=lose],[data-ledger=uzumaki]){background:#ffefe6;border-color:#a04937;color:#842f21}
+#stepBody .chips{min-width:0;flex-wrap:wrap;max-width:100%}
+#stepBody .chip{white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto}
+.wiz-nav{flex-wrap:wrap}
+.wiz-nav .btn{max-width:100%;white-space:normal}
+@media(max-width:550px){
+  #trackerSec .campaign-ledger .ledger-row label:has(input:not([type=checkbox])){width:100%;flex:1 1 13rem}
+  #trackerSec .campaign-ledger .ledger-row input:not([type=number],[type=checkbox]){width:100%}
+  .wiz-nav>div{display:flex;min-width:0;flex-wrap:wrap;gap:.4rem}
+}

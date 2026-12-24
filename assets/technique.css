@@ -1,0 +1,145 @@
+/* Current technique dossiers and revision index. Extends the archive's paper theme. */
+.technique-page { --rule:#cdbf9d; overflow-wrap:anywhere }
+.technique-page [hidden] { display:none !important }
+.technique-page [id] { scroll-margin-top:86px }
+.technique-page a { text-decoration-thickness:1px; text-underline-offset:.18em }
+.technique-page :is(.interactive,.toc,.endcap,.reference,.dossier-content,.source-note) a {color:var(--red-deep)}
+.technique-page :is(input,select,button,textarea) { font:inherit; color:var(--ink); max-width:100% }
+.technique-page :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  min-width:0; width:100%; padding:9px 10px; border:1px solid #ac9d79; border-radius:5px;
+  background:#fffdf5; font-size:1rem; line-height:1.35
+}
+.technique-page :is(button,summary) {cursor:pointer}
+.technique-page :focus-visible {outline:3px solid #b47c0e;outline-offset:3px}
+.technique-page button:not(.die-roll) {background:var(--card); border:1px solid #baaa86; color:var(--ink); padding:9px 14px; border-radius:5px; line-height:1.35; font-weight:600; font-size:.87rem}
+.technique-page button:not(.die-roll):not(:disabled):hover {background:var(--paper2);border-color:#99742e}
+.technique-page button:disabled { opacity:.55;cursor:not-allowed }
+.technique-page .hero.with-art { display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,29%); align-items:center; gap:clamp(18px,4vw,44px) }
+.technique-page .hero { padding:clamp(23px,4vw,44px) }
+.technique-page .hero-art {margin:0;width:100%}
+.technique-page .hero-art img {max-width:100%;max-height:320px;object-fit:contain;background:#1b1511}
+.technique-page .hero .actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.technique-page .hero .actions a {color:var(--gold-pale);font-size:.9rem}
+.technique-page .hero .actions .primary-link {background:var(--gold-pale);color:#2a1e0c; padding:10px 16px;text-decoration:none;border-radius:4px;display:inline-block;font-weight:bold}
+.technique-page .hero .actions .primary-link:hover {background:#f9e3ad}
+.technique-page .hero .actions button {background:transparent;color:var(--gold-pale);font-size:.89rem;border-color:#b48f47}
+.technique-page .hero .actions button:not(:disabled):hover {background:#392c18}
+.technique-page .source-note {color:var(--ink2);margin:15px 0;font-size:.86rem}
+.toc,.stage-nav,.buttons,.formrow,.bench-head,.read-tools,.station,.quote,.tools { display:flex;gap:10px;align-items:center;flex-wrap:wrap }
+.toc {border-block:1px solid var(--rule);padding:14px 0;column-gap:clamp(16px,3vw,34px)}
+.toc a {font-size:.95rem;font-weight:650;text-decoration:none}
+.toc a:hover {text-decoration:underline}
+.read-tools {margin:18px 0 0;align-items:end}
+.read-tools>label:first-child {flex:1 0 min(225px,100%)}
+.interactive label,.manual label {display:flex;flex-direction:column; gap:5px; min-width:0;font-size:.86rem; color:#534930; font-weight:600;line-height:1.35}
+.interactive .check, .interactive label:has(input[type=checkbox]) {display:flex;align-items:center;flex-direction:row;min-height:40px;gap:7px}
+.interactive input:is([type=checkbox],[type=radio]) {width:18px;height:18px;accent-color:var(--red-deep);flex-shrink:0}
+#matchCount {text-align:right;font-size:.83rem;color:var(--ink2);align-self:center}
+.technique-page .dossier-part,.technique-page .renamed,.technique-page .historical {margin-top:34px}
+.technique-page .dossier-part>.stitle {font-size:clamp(1.56rem,3vw,2.15rem);margin-bottom:17px}
+.technique-page .dossier-part>.kicker,.tool>.label,.desk .label,.station .stamp,.calc .label {color:var(--red-deep);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.73rem}
+.stage-nav {margin:0 0 18px;gap:6px}
+.stage-nav a {font-weight:650;min-width:36px;line-height:36px;text-align:center;background:#fbf8ee;border:1px solid var(--rule);border-radius:4px;text-decoration:none;font-variant-numeric:tabular-nums}
+.stage-nav a:hover,.stage-nav a:focus {background:var(--paper2)}
+.step { margin:18px 0 22px; min-width:0 }
+.step>summary {background:#282117; color:#fffbea; border-left:5px solid var(--accent);padding:11px 16px;border-radius:5px;font:bold 1.23rem var(--serif)}
+.step>summary small { float:right; margin-top:3px;font:500 .86rem var(--sans);color:#ebd7a5 }
+.step[open]>summary {border-radius:5px 5px 0 0}
+.pairs,.blocks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;align-items:start}
+.pairs {align-items:stretch}
+.technique-page .card.move,.tool,.desk,.playbench,.calc,.checkpoint,.renamed,.historical,.manual .block,.supplement {
+  padding:clamp(15px,2.6vw,26px);background:var(--card);border:1px solid var(--line2);border-radius:6px;
+  color:var(--ink);min-width:0;box-shadow:0 3px 5px rgba(65,46,12,.035);margin:0 0 12px
+}
+.technique-page .step .move {margin:0;border-top:0;border-radius:0}
+.technique-page .step .move:last-child {border-radius:0 0 5px 5px}
+.technique-page .pairs .move { margin:0 }
+.technique-page .card.move h3,.desk h3,.tool h3,.tool h4,.manual h3,.calc h3 {font:700 clamp(1.16rem,2.1vw,1.42rem)/1.25 var(--serif);margin:0 0 10px;color:var(--ink)}
+.technique-page .card .price,.technique-page .aside { color:var(--red-deep);font-weight:650; font-size:.92rem;margin-bottom:9px }
+.technique-page .kind {display:inline-block;border-radius:4px; background:#efe3be; font:600 .74rem var(--sans);padding:5px 8px; margin:0 8px 0 0;vertical-align:3px}
+.technique-page .step .domain {border-left:4px solid #80649a}
+.technique-page .step .maximum {border-left:4px solid var(--red)}
+.technique-page .step .l20 {border-left:4px solid #a98334}
+.technique-page .card.move .rules-line,.manual .rules-line {font:400 1rem/1.67 var(--sans);color:var(--ink);background:none;border:0; padding:0; margin:10px 0; max-width:88ch;white-space:normal}
+.technique-page :is(.card.move,.manual) .rules-line::before {content:none}
+.technique-page .card.move>:last-child {margin-bottom:0}
+.technique-page .card.example {border-left:4px solid var(--gold);background:#f8f2e0}
+.technique-page .renamed dl {display:grid;grid-template-columns:1fr 1fr; gap:10px; margin-bottom:0}
+.technique-page .renamed dd {margin:0}
+.technique-page summary {font-weight:bold}
+.renamed summary,.historical summary,.supplement>summary,.checkpoint>summary,.domain-guide>summary,.manual .block>summary { color:var(--red-deep) }
+.technique-page .scroller, .technique-page .wide-table,.technique-page .table-wrap,.technique-page .overflow {overflow-x:auto; width:100%;min-width:0}
+.technique-page .manual .formrow {align-items:end}
+.technique-page .formrow>label { flex:1 0 min(240px,100%) }
+.technique-page .manual .block {margin:0;padding:14px 16px}
+.manual .block summary small {color:var(--ink2);margin-left:.5rem}
+.manual .block h5 {font:700 1.14rem var(--serif);margin:1em 0 .6em}
+.manual .block[open] { grid-column:1/-1 }
+.manual .transcript p {margin:.5rem 0}
+.chaos-list {padding-left:2rem}
+.chaos-list li {padding:.52rem .3rem; border-bottom:1px solid var(--line)}
+.chaos-list li::marker {font-weight:bold;color:var(--red-deep)}
+.historical .dossier-content {border-top:2px dotted var(--red-deep); padding-top:16px}
+.interactive .controls,.interactive :is(.fields,.subform,.tools,.formgrid,.formGrid,.trio,.quads),.metrics,.bench-stats {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));align-items:end; gap:12px;min-width:0
+}
+.interactive .wide {grid-column:span 2}
+.interactive :is(.metrics,.bench-stats) {grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));margin:15px 0;gap:8px; align-items:stretch}
+.interactive :is(.metrics,.bench-stats)>div {display:flex;flex-direction:column;padding:10px 11px; border-radius:4px;border:1px solid var(--line);background:var(--paper);min-width:0}
+.interactive :is(.bench-stats,.metrics) strong {font:700 1.26rem/1.25 var(--serif); margin-top:4px}
+.interactive :is(.bench-stats,.metrics) small,.interactive .quoteText,.soft,.interactive .bench-description {color:var(--ink2);font-size:.85rem}
+.bench-head,.station,.quote {justify-content:space-between;margin-bottom:14px}
+.bench-head span {font-size:.95rem;font-weight:700;letter-spacing:.5px}
+.interactive .warn,.interactive .result,.interactive .status:not(:empty),.interactive .note,.interactive .invalid {border-left:3px solid #737539; padding:12px 15px; background:#eff0dc;margin:10px 0}
+.interactive .warn,.interactive .invalid {background:#fae9e1;border-color:var(--red);color:#75281d}
+.interactive :is(.warn,.result) p,.bench-description{margin:.35em 0 0}
+.interactive p {max-width:85ch}
+.interactive :is(.bench-description,.buttons,.out,.sheetlog,.stationbook,.subform,.tools,.tally,.domain-guide) {margin-top:14px}
+.interactive :is(.buttons,.sample,.domain-guide,.sheetlog) {margin-bottom:12px}
+.interactive .sheetlog {max-height:340px;overflow:auto}
+.interactive :is(.desk,.tool) :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {margin:3px 0 6px}
+.interactive svg,.reference img,.manual img,.dossier-part img {max-width:100%;height:auto}
+.interactive .ballistic {max-width:720px; margin:10px auto}
+.interactive :is(.buttons>button:first-child,.sample,#saveWork,.stationbook button:first-of-type):not(:disabled) {background:#35281a; color:#fff2cb}
+.interactive :is(.stamp,.v19) {font-weight:600; font-size:.85rem; color:var(--red-deep)}
+.interactive .ballistic,.interactive .sheetview,.interactive .bookview,.interactive .out,.interactive .desk,.technique-page .reference,.technique-page .move {overflow-x:auto}
+.interactive .track,.interactive .meter,.interactive .bar19,.interactive .rail {background:var(--paper2);overflow:hidden;border-radius:5px}
+.interactive :is(.track,.meter,.bar19,.rail)>i {display:block;min-height:8px;background:var(--red-deep)}
+.interactive table {font-size:.9rem}
+.interactive textarea {min-height:74px}
+#feats.empty::after {content:'No feats match these filters.'; color:var(--ink2)}
+.technique-page .endcap {display:flex;justify-content:center; gap:10px;flex-wrap:wrap}
+.technique-page .endcap a {background:none;padding:0}
+@media(max-width:730px){
+  .technique-page .bar {gap:6px;padding:10px 14px}
+  .technique-page .shell {padding:20px 13px 64px}
+  .technique-page .hero.with-art,.pairs,.blocks {grid-template-columns:minmax(0,1fr)}
+  .technique-page .hero-art {max-width:270px;margin:0 auto}
+  .technique-page .hero-art img {max-height:220px}
+  .read-tools>label:first-child {flex-basis:100%}
+  .interactive .wide {grid-column:1/-1}
+  .interactive :is(.controls,.fields,.subform,.tools,.formgrid,.formGrid) {grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:9px}
+  .technique-page .toc {gap:8px 18px}
+  .technique-page .bar .brand {font-size:.95rem}
+  .technique-page .bar .back {font-size:.69rem}
+  .technique-page .dossier-part,.technique-page .card {max-width:100%}
+}
+@media print {
+  .technique-page .interactive,.technique-page .toc,.technique-page .stage-nav,.technique-page .actions,.technique-page .manual .formrow,#manualCount,.technique-page .endcap {display:none!important}
+  .technique-page .hero {display:block!important}
+  .technique-page .hero-art {display:none}
+  .technique-page .step>summary {border-bottom:1px solid #000;color:black;background:none}
+  .technique-page .step>summary small {color:#333}
+  .technique-page .pairs,.technique-page .blocks {display:block}
+  .technique-page .pairs .move,.technique-page .manual .block {margin-bottom:10px}
+  .technique-page .card.move,.technique-page .manual .block {break-inside:auto;overflow:visible; box-shadow:none;padding:9pt}
+  .technique-page .card.move h3,.technique-page summary,.technique-page .price {break-after:avoid}
+  .technique-page .card.move .rules-line,.manual .rules-line {font-size:10.4pt;line-height:1.48}
+  .technique-page .step,.technique-page .dossier-part {break-inside:auto}
+  .technique-page .source-note {font-size:9pt}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.technique-page .hero-art figcaption {text-align:right;font-size:.76rem;margin-top:6px}
+.technique-page .hero-art figcaption a {color:#ddcfad}
+@media print{.technique-page .hero-art figcaption{display:none}}

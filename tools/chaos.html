@@ -29,16 +29,17 @@
   <h3>Roll the table</h3>
   <div class="grid2">
     <div class="field"><label><span>Your CE modifier (X)</span>
-      <input id="ceMod" type="number" min="0" max="10" step="1" value="3">
+      <input id="ceMod" type="number" min="1" max="10" step="1" value="3">
     </label></div>
     <div class="field"><span>&nbsp;</span>
       <div class="btn-row" style="margin:0">
         <button class="btn btn-gold" id="rollBtn" type="button" style="font-size:1.25rem;padding:.9rem 2.4rem;">Roll d100</button>
+        <button class="btn" type="button" id="delayed">Delayed roll</button>
         <button class="btn" id="clearHistBtn" type="button">Clear history</button>
       </div>
     </div>
   </div>
-  <p class="note">X = your CE modifier (e480 Vairocana, L3 Chaos). Entries 62 and 95 roll additional effects automatically; 97–99 are your choice — read the entry and pick.</p>
+  <p class="note">For a positive count, use at least 1. A 62 or 95 rolls its additional effects here. For 97–99 choose distinct results from 1–94. A child or delayed result of 1, 62, 95 or 97–99 is a harmless flash. <a href="../dossiers/e480.html#reference">Resolution rules</a> · <a href="../dossiers/e480.html#chaos100">All 100 outcomes</a></p>
 </section>
 
 <section class="out" id="result" hidden aria-live="polite"></section>
@@ -187,7 +188,7 @@ var CHAOS_TABLE=[
   }
 
   var hist = [];
-  function ceMod(){ return Math.max(0, Math.min(10, Math.floor(Number($('ceMod').value) || 0))); }
+  function ceMod(){ return Math.max(1, Math.min(10, Math.floor(Number($('ceMod').value) || 0))); }
   function subX(text){
     var x = ceMod();
     return text.replace(/X(?=d\d)/g, String(x)).replace(/\bX\b/g, String(x));
@@ -196,26 +197,28 @@ var CHAOS_TABLE=[
 
   /* Expand reroll entries one level: 62 rolls 2, 95 rolls 3. Sub-rolls are shown
      as-is to avoid recursion; choose entries (97–99) are left to the player. */
+  function blocked(n){return [1,62,95,97,98,99].indexOf(n)!==-1;}
+  var flash='Harmless flash. This branch ends.';
   function subRolls(n, count){
     var out = [];
     for (var i = 0; i < count; i++) {
       var r = rollD100();
-      out.push({ n: r, text: TABLE[r - 1] });
+      out.push({ n: r, text: blocked(r) ? flash : TABLE[r - 1] });
     }
     return out;
   }
 
-  function renderResult(n, subs){
+  function renderResult(n, subs, stopped){
     var html = '<div class="big">Chaos result</div>'
       + '<div class="chaos-num">' + n + '</div>'
-      + '<div class="chaos-effect">' + esc(subX(TABLE[n - 1])) + '</div>';
+      + '<div class="chaos-effect">' + esc(stopped ? flash : subX(TABLE[n - 1])) + '</div>';
     subs.forEach(function (s) {
       html += '<div class="subroll"><b>' + s.n + '.</b> ' + esc(subX(s.text)) + '</div>';
     });
-    if (n === 62) html += '<div class="sub">The timeline splits — two more effects above.</div>';
-    if (n === 95) html += '<div class="sub">Chaos compounds — three more effects above.</div>';
-    if (n >= 97 && n <= 99) html += '<div class="sub">Your choice — pick ' + (n - 96) + ' effect' + (n > 97 ? 's' : '') + ' below 95 from the full table.</div>';
-    if (n === 1) html += '<div class="sub">Ongoing: roll on this table at the start of each of your turns for the next minute.</div>';
+    if (!stopped && n === 62) html += '<div class="sub">The timeline splits — two more effects above.</div>';
+    if (!stopped && n === 95) html += '<div class="sub">Chaos compounds — three more effects above.</div>';
+    if (!stopped && n >= 97 && n <= 99) html += '<div class="sub">Your choice — pick ' + (n - 96) + ' effect' + (n > 97 ? 's' : '') + ' below 95 from the full table.</div>';
+    if (!stopped && n === 1) html += '<div class="sub">Ongoing: use Delayed roll at each of your next ten normal turn starts.</div>';
     var el = $('result');
     el.innerHTML = html;
     el.hidden = false;
@@ -230,18 +233,21 @@ var CHAOS_TABLE=[
     }).join('');
   }
 
-  $('rollBtn').addEventListener('click', function () {
+  function roll(delayed) {
     if (TABLE.length !== 100) { toast('Table data unavailable.'); return; }
     var n = rollD100(), subs = [];
-    if (n === 62) subs = subRolls(n, 2);
-    if (n === 95) subs = subRolls(n, 3);
-    renderResult(n, subs);
-    var short = subX(TABLE[n - 1]);
+    var stopped=delayed && blocked(n);
+    if (!stopped && n === 62) subs = subRolls(n, 2);
+    if (!stopped && n === 95) subs = subRolls(n, 3);
+    renderResult(n, subs, stopped);
+    var short = stopped ? flash : subX(TABLE[n - 1]);
     if (short.length > 110) short = short.slice(0, 110) + '…';
     hist.unshift({ n: n, short: short });
     if (hist.length > 20) hist.length = 20;
     renderHist();
-  });
+  }
+  $('rollBtn').addEventListener('click',function(){roll(false)});
+  $('delayed').addEventListener('click',function(){roll(true)});
   $('clearHistBtn').addEventListener('click', function () {
     hist = []; renderHist(); toast('History cleared.');
   });

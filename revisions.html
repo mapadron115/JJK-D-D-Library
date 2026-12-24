@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technique updates · Ritual Archive</title>
+<link rel="stylesheet" href="assets/dossier-paper.css">
+<link rel="stylesheet" href="assets/technique.css?v=20261224r21">
+<style>
+#archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:1.1rem;padding:0;margin:1.2rem 0;list-style:none}
+#archive>li{display:flex;flex-direction:column;background:#fffcf5;color:#33281c;border:1px solid #cdbf9d;border-top:3px solid #9c7834;border-radius:6px;padding:1.2rem;box-shadow:0 3px 8px #392d1510}
+#archive>li[hidden]{display:none}
+#archive>li:target{outline:3px solid #aa3125}
+#archive>li[data-state="retired"]{border-top-color:#a8342b}
+#archive .stamp,.jump,.result,.filters label{font:650 .82rem/1.45 system-ui,sans-serif}
+.stamp{color:#735822}
+#archive h2{margin:.5rem 0;font-size:1.48rem;line-height:1.18;letter-spacing:0;text-transform:none}
+#archive h2 a{color:inherit;text-decoration:none}
+#archive h2 a:is(:hover,:focus){text-decoration:underline}
+#archive p{margin:.28rem 0 1rem;line-height:1.48}
+a{color:#8f2d20}.jump{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin-top:auto;padding-top:.8rem;border-top:1px solid #e3d8be}
+.oldnames{padding:0 0 0 1rem;margin:0 0 1rem;font-size:.92em;line-height:1.5}
+.filters{display:flex;gap:.85rem;align-items:end;flex-wrap:wrap}
+.filters label{display:grid;gap:.35rem;flex:1 1 155px}.filters label:first-child{flex:2 1 220px}
+.filters :is(select,input){width:100%;height:44px}.filters button{height:44px}
+.result{display:flex;gap:1rem;justify-content:space-between;margin-top:1.1rem}
+.transition{border-block:1px solid var(--rule);padding:1rem 0;margin:1.2rem 0}
+.transition summary{cursor:pointer;font-size:1.13rem;font-weight:bold}
+.transition li{margin:.5rem 0;line-height:1.45}
+#up{position:fixed;right:1rem;bottom:1rem;border-radius:50%;color:#ffe5a3;background:#24190f;line-height:42px;text-align:center;width:42px;text-decoration:none;box-shadow:0 2px 10px #331a1240}
+@media print{#archive{display:block}#archive>li{break-inside:avoid;margin-bottom:1rem}#up,.filters,.jump,.result,.bar{display:none}}
+</style></head>
+<body class="technique-page" style="--accent:#d8b86a">
+<header class="bar"><a class="brand" href="index.html"><span>呪</span>Ritual Archive</a><a class="back" href="codex.html">← Codex</a></header>
+<main class="shell" id="top"><article>
+<header class="hero"><div class="heading"><div class="eyebrow">Technique index · Batches 01–21</div>
+<h1>Technique updates</h1><p class="summary">188 playable paths and one conversion guide. Find your technique by its current name, an earlier name or a feature on your sheet.</p>
+<div class="actions"><a class="primary-link" href="builder.html">Character builder →</a><a href="rules.html">Field Guide</a></div></div></header>
+<details class="transition" id="changes"><summary>Bringing an existing character forward</summary>
+<ol><li>Use <b>Duplicate</b> in the <a href="builder.html">builder</a> before changing your choices. It creates a separate local copy of your sheet and trackers in this browser. Open the saved character and check its level, grants and feats. The builder recognizes older names and combines duplicate records for the same technique.</li>
+<li>Review any marked feat replacements. If a feature now arrives by level, replace the earlier purchase where the dossier allows it. Check the timing of GM grants with your table.</li>
+<li>For <a href="dossiers/e290.html">older Ten Shadows characters</a>, carry forward living and lost originals. Check each Dog and Gama individually. Use <a href="dossiers/e035.html">expanded Ten Shadows</a> for every new trial.</li>
+<li>Use the current dossier for costs, limits, examples and interactions. Its specific rules take precedence over earlier guide entries. Apply the <a href="rules.html">Field Guide</a> for shared rules. Your GM resolves scene-specific calls.</li></ol>
+<p>Looking for the complete catalogue, including unchanged techniques, spirits and equipment? <a href="codex.html">Open the Codex</a>.</p></details>
+<div class="filters" hidden>
+<label>Find a technique<input type="search" id="query" autocomplete="off" placeholder="Name, ID, figure or feature"></label>
+<label>Review batch<select id="batch"><option value="">All 21 batches</option><option value="1">Batch 01 · 3</option><option value="2">Batch 02 · 4</option><option value="3">Batch 03 · 4</option><option value="4">Batch 04 · 3</option><option value="5">Batch 05 · 6</option><option value="6">Batch 06 · 4</option><option value="7">Batch 07 · 5</option><option value="8">Batch 08 · 5</option><option value="9">Batch 09 · 8</option><option value="10">Batch 10 · 8</option><option value="11">Batch 11 · 8</option><option value="12">Batch 12 · 10</option><option value="13">Batch 13 · 10</option><option value="14">Batch 14 · 9</option><option value="15">Batch 15 · 3</option><option value="16">Batch 16 · 10</option><option value="17">Batch 17 · 10</option><option value="18">Batch 18 · 20</option><option value="19">Batch 19 · 20</option><option value="20">Batch 20 · 20</option><option value="21">Batch 21 · 19</option></select></label>
+<label>Show<select id="status"><option value="">All records</option><option value="active">Playable paths</option><option value="renamed">Renamed features</option><option value="retired">Conversion only</option></select></label>
+<button type="button" id="clear">Reset</button></div>
+<div class="result"><span id="total" role="status">189 records</span><a href="image-credits.html">Artwork credits</a></div>
+<ul id="archive"><li class="record" id="e042" data-batch="16" data-find="Netero Guanyin Bodhisattva prayer hands  Prayer Palm Two practiced lines First Hand · Heaven’s Descent Prayer Before Violence Third Hand · Converging Mercy Faster Than Sound Prayer of the Heart Ninety-Ninth Hand · Endless Litany Hundredfold Response Maximum · Zero Hand, Final Gratitude Temple of Ten Thousand Gratitudes Prayer Outside Time Unbroken Mudra Great Compassion Opening Salutation Hundred-and-First Hand · Lotus Prison The Hundredth Name" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e042 · Batch 16</div>
+<h2><a href="dossiers/e042.html">100-Type Guanyin Bodhisattva</a></h2><p>Prayer Outside Time costs 1 CE on your own turn. The Domain’s extra Palm has a separate window.</p>
+<div class="jump"><a href="dossiers/e042.html#progression">Progression</a> <a href="dossiers/e042.html#play">Table tools</a> <a href="builder.html?technique=e042">Builder →</a></div></li>
+<li class="record" id="e159" data-batch="18" data-find="  Scars and Data The Second Wound Pursuit or Carapace Install Adaptation Regenerative Hate Reactive Morphology Hardened Adaptation Termination Failure Maximum · Abhorrent Evolution Lent Loathing Hostile Evolution Keter Genome Consume and Rebuild" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e159 · Batch 18</div>
+<h2><a href="dossiers/e159.html">Adaptive Hatred</a></h2><p>The archer strikes the same scar. Your ribs split into a shield that makes pursuit difficult, or your forelegs lengthen until you can reach her but cannot brace. You have to choose now.</p>
+<div class="jump"><a href="dossiers/e159.html#progression">Progression</a> <a href="dossiers/e159.html#play">Table tools</a> <a href="builder.html?technique=e159">Builder →</a></div></li>
+<li class="record" id="e125" data-batch="8" data-find="  Warrior’s Favor Amazon Arms Lasso of Truth Amazon Leap Divine Guard Olympian Ascent Godkiller Training Bracelet Shockwave Champion of Themyscira Maximum: Godwave Counter Truth &amp; War Bullets &amp; Bracelets Amazon Grappler Princess of Peace Warrior Born" data-state="active" data-renamed="1">
+<div class="stamp">DC · e125 · Batch 08</div>
+<h2><a href="dossiers/e125.html">Amazon Champion</a></h2><p>Win Favor in the thick of the fight. Turn a projectile, bind a fleeing enemy or take a hit for an ally.</p><ul class="oldnames"><li>Flight → Olympian Ascent</li></ul>
+<div class="jump"><a href="dossiers/e125.html#progression">Progression</a> <a href="dossiers/e125.html#play">Table tools</a> <a href="builder.html?technique=e125">Builder →</a></div></li>
+<li class="record" id="john-dee" data-batch="21" data-find="  Operator and Skryer Consult the Shew-Stone The sealed question Cross-Examination Distant Conference Four Castles Maximum · Monas Hieroglyphica Angelic Grammar What He Never Asked Second Sitting The Skryer Shows The Castles Listen The Grammar Argues" data-state="active" data-renamed="0">
+<div class="stamp">John Dee · john-dee · Batch 21</div>
+<h2><a href="dossiers/fig-john-dee.html">Angelic Correspondence</a></h2><p>The stone gives its answer to the apprentice. She turns it face down, writes a question of her own and hands the mirror back.</p>
+<div class="jump"><a href="dossiers/fig-john-dee.html#progression">Progression</a> <a href="dossiers/fig-john-dee.html#play">Table tools</a> <a href="builder.html?technique=john-dee">Builder →</a></div></li>
+<li class="record" id="e537" data-batch="18" data-find="  Atlantean Blood Water Shaping and Lash Trident of the King Declare a shore Marine Telepathy King of the Seven Seas The Trench Answers Maximum · Leviathan’s Wake Pressure King Tidecaller’s Step Stormcaller’s Wake Abyssal Gaze" data-state="active" data-renamed="0">
+<div class="stamp">DC · e537 · Batch 18</div>
+<h2><a href="dossiers/e537.html">Atlantean Kingship</a></h2><p>No rain. No sea. Forty people on a station platform and a trident you can either throw or leave behind.</p>
+<div class="jump"><a href="dossiers/e537.html#progression">Progression</a> <a href="dossiers/e537.html#play">Table tools</a> <a href="builder.html?technique=e537">Builder →</a></div></li>
+<li class="record" id="e539" data-batch="3" data-find="  Read the room backwards Opening act Stagecraft Write your own verb Bigger Words Countercharm The Headliner Maximum • The Backwards Word Last-Minute Rewrite Escape Artist The Prestige Stage Fright Rabbit Out of the Hat" data-state="active" data-renamed="1">
+<div class="stamp">DC · e539 · Batch 03</div>
+<h2><a href="dossiers/e539.html">Backwards Magic</a></h2><p>The guard watches your hands. You look past him at the revolving door and whisper “NIPS.”</p><ul class="oldnames"><li>Encore → Last-Minute Rewrite</li></ul>
+<div class="jump"><a href="dossiers/e539.html#progression">Progression</a> <a href="dossiers/e539.html#play">Table tools</a> <a href="builder.html?technique=e539">Builder →</a></div></li>
+<li class="record" id="e060" data-batch="17" data-find="Gido spinning tops  Dancing Tops Top Strike Relay Spin Battle Waltz Tornado Top Shotgun Blues Maximum · Fifty-Top Funeral Perfect Gyroscope Gyro Balance Low Waltz Blue Shot Ringmaster" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e060 · Batch 17</div>
+<h2><a href="dossiers/e060.html">Battle Waltz</a></h2><p>The first shot skids past the guard. Next turn a second top can bank off the first and take the guard from behind.</p><ul class="oldnames"><li>Bank shot → Relay Spin</li></ul>
+<div class="jump"><a href="dossiers/e060.html#progression">Progression</a> <a href="dossiers/e060.html#play">Table tools</a> <a href="builder.html?technique=e060">Builder →</a></div></li>
+<li class="record" id="e050" data-batch="12" data-find="Godskin Duo Black Flame Twin Rite  Vestments of the Godhunt Kindling Swaddling Recovery Black Flame Scripture · Black Flame Orb Scouring Black Flame Twin Detonation Ritual Circle Second Skin · Apostle Extension Noble Roll Stance Cancel Skinbound Partner You protect the partner The partner protects you Black Flame Tornado Apostasy Refuses Death Maximum: Godskin Sabbath Godhunt Apostle’s Reach Shared Vestments Swaddling Cloth Choir of Two" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e050 · Batch 12</div>
+<h2><a href="dossiers/e050.html">Black Flame Apostasy</a></h2><p>Each half of the Godskin duo has a reason to keep the other standing.</p>
+<div class="jump"><a href="dossiers/e050.html#progression">Progression</a> <a href="dossiers/e050.html#play">Table tools</a> <a href="builder.html?technique=e050">Builder →</a></div></li>
+<li class="record" id="e544" data-batch="18" data-find="black flash spark chain distortion cascade crimson 2.5  Chasing the Spark Follow the contact See the Gap Inside the Arc Step Inside The Spark Remembers Maximum · Crimson Distortion Ride the Red The Gap Wears You Reverse in the Red Spark-Sight" data-state="active" data-renamed="0">
+<div class="stamp">Original · e544 · Batch 18</div>
+<h2><a href="dossiers/e544.html">Black Flash Chaining</a></h2><p>The first punch skims the guard. You felt where the opening was. Do you give the next strike to your partner or take it yourself?</p>
+<div class="jump"><a href="dossiers/e544.html#progression">Progression</a> <a href="dossiers/e544.html#play">Table tools</a> <a href="builder.html?technique=e544">Builder →</a></div></li>
+<li class="record" id="e115" data-batch="12" data-find="  Consume and repair Change form Blade and Hammerfist Whipfist and Shield Perfect Disguise Armor Viral Ascendance Critical Mass Viral Cataclysm Blacklight Apex Parkour Predator Patsy Adaptive Biomass Pack Leader" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e115 · Batch 12</div>
+<h2><a href="dossiers/e115.html">Blacklight</a></h2><p>Alex Mercer’s strongest moment is deciding how much of himself to spend.</p>
+<div class="jump"><a href="dossiers/e115.html#progression">Progression</a> <a href="dossiers/e115.html#play">Table tools</a> <a href="builder.html?technique=e115">Builder →</a></div></li>
+<li class="record" id="e255" data-batch="19" data-find="blazing courage striker flaming weapon ignition  Ignition A Hand to Lend Hold Fast Mantle of Courage Eternal Flames Maximum · Conflagration Fire of the Heart Ferocious Courage Blazing Heart Soulfire Last Coal" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e255 · Batch 19</div>
+<h2><a href="dossiers/e255.html">Blazing Courage</a></h2><p>Your friend can still hear the chains dragging. She cannot close her hand. The flame leaves your sword, curls into fingers and turns the key.</p><ul class="oldnames"><li>Technique Release → Last Coal</li></ul>
+<div class="jump"><a href="dossiers/e255.html#progression">Progression</a> <a href="dossiers/e255.html#play">Table tools</a> <a href="builder.html?technique=e255">Builder →</a></div></li>
+<li class="record" id="e141" data-batch="18" data-find="  Void Void Limb Slip Between Warp Space Scion Annihilator The Missing Square Reality Hunger Titan Anatomy Exile The Hunger Between Worlds Maximum · Annihilation Process Titan Manifest Pathrazer Brood Lineage Reality Smasher Ulamog’s Hunger Kozilek’s Distortion Emrakul’s Whisper" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e141 · Batch 18</div>
+<h2><a href="dossiers/e141.html">Blind Eternities</a></h2><p>The enemy planned to retreat behind the pillar. Decide whether removing it is worth shrinking back to your ordinary size.</p><ul class="oldnames"><li>Blind Eternities → The Hunger Between Worlds</li></ul>
+<div class="jump"><a href="dossiers/e141.html#progression">Progression</a> <a href="dossiers/e141.html#play">Table tools</a> <a href="builder.html?technique=e141">Builder →</a></div></li>
+<li class="record" id="e136" data-batch="18" data-find="  Blood of the House Vampiric Thirst Blood Needle Aristocrat’s Command Vampire Spawn The First Cup Blood Magic Markov Immortality Lord of Innistrad Castle Markov Maximum · Exsanguinate Ancient Vampire Vampiric Link Blood Artist Ancient Grudge Sanguine Bond" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e136 · Batch 18</div>
+<h2><a href="dossiers/e136.html">Bloodlord</a></h2><p>Your Spawn has taken the guard’s spear twice. The next meal can keep you in the air or win back its trust.</p>
+<div class="jump"><a href="dossiers/e136.html#progression">Progression</a> <a href="dossiers/e136.html#play">Table tools</a> <a href="builder.html?technique=e136">Builder →</a></div></li>
+<li class="record" id="e250" data-batch="19" data-find="blood techniques striker blaster constructs convergence  Kamo school Blood Constructs Net, ring and edge Rain, burst, stone and spring Flowing Red Scale Existing Stack characters Convergence Piercing Blood Bloodbath Blood Production Poisonous Blood Blood Crystallization Crimson Afterimage Bloodshot Constellation Wing King Imitation" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e250 · Batch 19</div>
+<h2><a href="dossiers/e250.html">Blood Techniques</a></h2><p>Your cousin pays in blood to lengthen a shot. You plant both feet, surrender your reaction and wait for the guard to step into line.</p><ul class="oldnames"><li>Supernova → Bloodshot Constellation</li></ul>
+<div class="jump"><a href="dossiers/e250.html#progression">Progression</a> <a href="dossiers/e250.html#play">Table tools</a> <a href="builder.html?technique=e250">Builder →</a></div></li>
+<li class="record" id="gilles-de-rais" data-batch="21" data-find="  The Ledger Settle the account Debtor’s Blade Aura of the Accused Spend the Page Compound Interest The Trial at Nantes Hanged, Then Burned Mass Confession Maximum · Close the Books The Courtroom at Nantes The Erased Page The Ledger Accepts Confessions The Debt Finds Them Entered as Evidence Read as Precedent" data-state="active" data-renamed="0">
+<div class="stamp">Gilles de Rais · gilles-de-rais · Batch 21</div>
+<h2><a href="dossiers/fig-gilles-de-rais.html">Bluebeard&#x27;s Ledger</a></h2><p>The ledger lies open between two enemies. A name, a sum and a blank space for the person who will walk free.</p>
+<div class="jump"><a href="dossiers/fig-gilles-de-rais.html#progression">Progression</a> <a href="dossiers/fig-gilles-de-rais.html#play">Table tools</a> <a href="builder.html?technique=gilles-de-rais">Builder →</a></div></li>
+<li class="record" id="e004" data-batch="15" data-find="  Graverobber Write the host sheet Muscle memory Choose a native reflex The forehead scar Skill Theft Prepare the library Play the stolen technique Second nature Split instinct Immortality &amp; composure Flawless Acting Memory Bank Maximum · Backup" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e004 · Batch 15</div>
+<h2><a href="dossiers/e004.html">Body Manipulation</a></h2><p>Collect without limit. Prepare up to your proficiency bonus in stolen features at the end of a long rest.</p>
+<div class="jump"><a href="dossiers/e004.html#progression">Progression</a> <a href="dossiers/e004.html#play">Table tools</a> <a href="builder.html?technique=e004">Builder →</a></div></li>
+<li class="record" id="e164" data-batch="19" data-find=" 02 Flatwoods Monster · Modern American cryptid folklore Braxton Veil Area Controller / Debuffer · Tier III · Apex ⌄ Best  Unnatural Atmosphere Exposure Weather signs Atmospheric Pulse Floating Apparition Wrong Physics The Hill Beneath the Red Star Eddy Reading Sickening Trail Static Autopsy Red Star Descent" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e164 · Batch 19</div>
+<h2><a href="dossiers/e164.html">Braxton Veil</a></h2><p>A nail lifts out of the floor. The medic takes one look at it and goes the long way around.</p>
+<div class="jump"><a href="dossiers/e164.html#progression">Progression</a> <a href="dossiers/e164.html#play">Table tools</a> <a href="builder.html?technique=e164">Builder →</a></div></li>
+<li class="record" id="e118" data-batch="17" data-find="  Red Weapon Kill Chain Sever the weapon Autonomous Tendrils Red Feast Twin Manifestation Red Finale Carnage Rules Carnage Unleashed Maximum · Carnage Storm Red Event Blood Trail Wall of Teeth Red Rain Born Killer" data-state="active" data-renamed="0">
+<div class="stamp">Marvel · e118 · Batch 17</div>
+<h2><a href="dossiers/e118.html">Carnage</a></h2><p>The general has no soldiers left. His spear is still a target. Put your next hit into his grip and decide whether the opening is worth surrendering the damage.</p>
+<div class="jump"><a href="dossiers/e118.html#progression">Progression</a> <a href="dossiers/e118.html#play">Table tools</a> <a href="builder.html?technique=e118">Builder →</a></div></li>
+<li class="record" id="e191" data-batch="19" data-find=" 09 Japanese folklore Chimeric Night Cry Nue · Modular chimera / adaptation skirmisher ⌄ Tier IV · Special Grade Chimeric  Fourfold Body Aftertrait Night Cry Crossbred Transition Unclassifiable Beast Maximum · Chimera Beneath the Black Cloud Monkey’s Cunning Tiger’s Pounce Serpent’s Patience Tanuki Mist" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e191 · Batch 19</div>
+<h2><a href="dossiers/e191.html">Chimeric Night Cry</a></h2><p>The tail still grips the beam when the tiger’s shoulders arrive. There is one heartbeat to use both.</p>
+<div class="jump"><a href="dossiers/e191.html#progression">Progression</a> <a href="dossiers/e191.html#play">Table tools</a> <a href="builder.html?technique=e191">Builder →</a></div></li>
+<li class="record" id="e143" data-batch="18" data-find="  The Color Council White and Blue Black, Red and Green Two-Color Gold Allied guilds Opposed guilds Color Signatures Threefold Accord Mana Fixing Four-Color Mastery The World Tree Maximum · Chromatic Convergence WUBRG Mana Dork Fetchland Gold Spell Command Tower Progenitus Echo Door to Nothingness" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e143 · Batch 18</div>
+<h2><a href="dossiers/e143.html">Chromatic Ascension</a></h2><p>Do you want a reliable counter and a wall tomorrow, or enough colors to change the entire field? Make the choice before you rest.</p><ul class="oldnames"><li>Convergence → Threefold Accord</li></ul>
+<div class="jump"><a href="dossiers/e143.html#progression">Progression</a> <a href="dossiers/e143.html#play">Table tools</a> <a href="builder.html?technique=e143">Builder →</a></div></li>
+<li class="record" id="e103" data-batch="10" data-find="  Banked Seconds Time Theft Chrono Step Stasis Sphere Stored Future A blocked return Accelerate Age to Dust Chrono Anastasis Domain Expansion, Archive of the Stolen Hour Maximum: The Future I Refuse Time Emperor Second Hand Precise Stasis Borrowed Second Grand Clock" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e103 · Batch 10</div>
+<h2><a href="dossiers/e103.html">Chronological Reserve</a></h2><p>Borrowed time should return you to a useful place, with the earlier decisions still binding.</p><ul class="oldnames"><li>The vault → Banked Seconds</li></ul>
+<div class="jump"><a href="dossiers/e103.html#progression">Progression</a> <a href="dossiers/e103.html#play">Table tools</a> <a href="builder.html?technique=e103">Builder →</a></div></li>
+<li class="record" id="e289" data-batch="20" data-find="clone clones duplicate duplication one man army twice the fun three is a crowd four is a party divide and conquer self-duplication  One Man Army The shared sheet Twice the Fun Three Is a Crowd Four Is a Party Divide and Conquer Many Hands Long Leash Meant to Be Expendable Decoy Exchange Shared Burden Maximum · Conga Line" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e289 · Batch 20</div>
+<h2><a href="dossiers/e289.html">Clone</a></h2><p>Leave a copy at the gate, one beside the captive, and a decision about where to wake up.</p><ul class="oldnames"><li>Shell Game → Decoy Exchange</li></ul>
+<div class="jump"><a href="dossiers/e289.html#progression">Progression</a> <a href="dossiers/e289.html#play">Table tools</a> <a href="builder.html?technique=e289">Builder →</a></div></li>
+<li class="record" id="e246" data-batch="19" data-find="comedian controller tank comedy confidence economy  Comedy Your Line Losing the Room Commit to the Bit Comedic Foil Maximum · Peak Comedy Cutaway Stand Up Comedy Straight Man Lasting Laughs Super Gag Laugh Track" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e246 · Batch 19</div>
+<h2><a href="dossiers/e246.html">Comedian</a></h2><p>The axeman’s blow splits your desk. You slide him the repair bill. He can sign it, take a bow and step through the wreckage, or get his axe stuck in the receipt printer.</p>
+<div class="jump"><a href="dossiers/e246.html#progression">Progression</a> <a href="dossiers/e246.html#play">Table tools</a> <a href="builder.html?technique=e246">Builder →</a></div></li>
+<li class="record" id="e140" data-batch="18" data-find="  Glistening Oil Glistening Talon Adapt The Borrowed Limb Proliferate Compleat Limb Perfected Form Praetor Evolution Corrupted Conversion New Phyrexia Maximum · March of the Machine All Will Be One Toxic Viral Drake Steel Thane Gitaxian Probe" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e140 · Batch 18</div>
+<h2><a href="dossiers/e140.html">Compleation</a></h2><p>The scout can climb the tower if you lend her a hand. Keeping it working means staying close while the rest of the squad moves on.</p>
+<div class="jump"><a href="dossiers/e140.html#progression">Progression</a> <a href="dossiers/e140.html#play">Table tools</a> <a href="builder.html?technique=e140">Builder →</a></div></li>
+<li class="record" id="e548" data-batch="18" data-find="compound accrual interest principal ledger overtime endurance   Principal Collect in passing Draw It Out Compounding Maturity The Ledger Never Forgets Maximum · Total Liquidation Living Off the Interest Short Sell Compound Fracture Trust Fund" data-state="active" data-renamed="0">
+<div class="stamp">Original · e548 · Batch 18</div>
+<h2><a href="dossiers/e548.html">Compound</a></h2><p>The courier steps back, plainly inviting a swing. A second one is already running for the door.</p>
+<div class="jump"><a href="dossiers/e548.html#progression">Progression</a> <a href="dossiers/e548.html#play">Table tools</a> <a href="builder.html?technique=e548">Builder →</a></div></li>
+<li class="record" id="e101" data-batch="17" data-find="  Rip Cord Swallow the name Blood-Fed Engine Hero’s Rush Devil Butcher Partial Devour Hero of Hell Fear Resonance True Devour Maximum · Eat the Name The cord turns again Vrrrm Vrrrm Blood Lash Door to Hell Save Me" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e101 · Batch 17</div>
+<h2><a href="dossiers/e101.html">Concept Devourer</a></h2><p>The curse’s servants know exactly who they serve. When they try to call it back, all you hear is the saw turning over.</p>
+<div class="jump"><a href="dossiers/e101.html#progression">Progression</a> <a href="dossiers/e101.html#play">Table tools</a> <a href="builder.html?technique=e101">Builder →</a></div></li>
+<li class="record" id="e114" data-batch="3" data-find="  Draw from the city Smoke Conduit Absorption Neon Video Concrete Source Cache Karmic Finishers Hybrid Conduit Maximum • Conduit Symphony Second Son Smoke &amp; Mirrors Neon Runner Digital Angel Concrete Skin" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e114 · Batch 03</div>
+<h2><a href="dossiers/e114.html">Conduit Mimic</a></h2><p>A blackout kills every sign on the street. The enemy throws lightning. For the first time tonight you have exactly what you need.</p>
+<div class="jump"><a href="dossiers/e114.html#progression">Progression</a> <a href="dossiers/e114.html#play">Table tools</a> <a href="builder.html?technique=e114">Builder →</a></div></li>
+<li class="record" id="e257" data-batch="19" data-find="contractual recreation controller bindingvow exchange  Binding Vow Four offers Breach Retrial Reconsideration Theft-Proof Black Friday Forcible Confession Cunning Judicator" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e257 · Batch 19</div>
+<h2><a href="dossiers/e257.html">Contractual Recreation</a></h2><p>You can close the road to a runner by giving up your own retreat. Read the terms aloud. The other player should be able to point to the price on your sheet.</p>
+<div class="jump"><a href="dossiers/e257.html#progression">Progression</a> <a href="dossiers/e257.html#play">Table tools</a> <a href="builder.html?technique=e257">Builder →</a></div></li>
+<li class="record" id="taira-no-masakado" data-batch="21" data-find="  Raise a Rebel Seat The first defector Eastern Road Local Sovereignty The Head Still Flies East Maximum · New Imperial Capital Three Seats of the East The True Capital The Seat Surveys The Road Carries The Capital Exiles The Capital Advances" data-state="active" data-renamed="0">
+<div class="stamp">Taira no Masakado · taira-no-masakado · Batch 21</div>
+<h2><a href="dossiers/fig-taira-no-masakado.html">Counter-Capital — The Rebel Seat</a></h2><p>A porter tears the imperial seal from the gate. The last ten feet of the courtyard now belong to the people inside it.</p>
+<div class="jump"><a href="dossiers/fig-taira-no-masakado.html#progression">Progression</a> <a href="dossiers/fig-taira-no-masakado.html#play">Table tools</a> <a href="builder.html?technique=taira-no-masakado">Builder →</a></div></li>
+<li class="record" id="e514" data-batch="9" data-find="Kite clown lottery weapons Conjurer  Spin the Clown Use conditions • 1–4 Use conditions • 5–8 Weapon profiles · 1–4 Weapon profiles · 5–8 Second Spin Bad review No Dead Air Double Feature The Clown’s Contract Domain Expansion: The House Always Deals Full House The Number You Never Rolled The clown remembers Palmed Card Rigged Applause Prop Master Parting Throw The Clown Knows" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e514 · Batch 09</div>
+<h2><a href="dossiers/e514.html">Crazy Slots</a></h2><p>Eight weapons, each with an unfinished obligation. The ninth arrives only when you are about to die.</p><ul class="oldnames"><li>Encore → No Dead Air</li><li>Curtain Call → Parting Throw</li></ul>
+<div class="jump"><a href="dossiers/e514.html#progression">Progression</a> <a href="dossiers/e514.html#play">Table tools</a> <a href="builder.html?technique=e514">Builder →</a></div></li>
+<li class="record" id="e107" data-batch="10" data-find="  Soul Stock Blood Drinker Black Hound Extra Life Named Familiar Vampiric Body Restriction Level One True Vampire Restriction Level Zero Maximum: Sea of the Dead Everywhere and Nowhere, Optional Schrödinger Pinnacle Baskerville Casull &amp; Jackal No Life King Named Dead" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e107 · Batch 10</div>
+<h2><a href="dossiers/e107.html">Crimson Legion</a></h2><p>Restriction Level Zero now specifies how to form swarms, command the whole army with one bonus action and account for lost souls.</p>
+<div class="jump"><a href="dossiers/e107.html#progression">Progression</a> <a href="dossiers/e107.html#play">Table tools</a> <a href="builder.html?technique=e107">Builder →</a></div></li>
+<li class="record" id="e007" data-batch="15" data-find="  Granite Blast Brace the barrel Grape Shot Guided Shell Nuclear Shell More output Il Gran Dolce Detonate Canshot Maximum · Antimatter Bomb Croquembouche" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e007 · Batch 15</div>
+<h2><a href="dossiers/e007.html">Cursed Cannon</a></h2><p>A gunner ducks behind a marble counter. Two wounded guards race for the side doors. You can put a beam through the counter or catch both runners before they get out.</p>
+<div class="jump"><a href="dossiers/e007.html#progression">Progression</a> <a href="dossiers/e007.html#play">Table tools</a> <a href="builder.html?technique=e007">Builder →</a></div></li>
+<li class="record" id="e483" data-batch="20" data-find="  Cursed Lotus Downwind Bud exchange Blue procession Maximum · The Last Pond Perennial Double Bloom Petal Screen Seeded Ground Second Spring Petal Reading The Gardener’s Mercy Seed Petal" data-state="active" data-renamed="1">
+<div class="stamp">Creeps and Curses · e483 · Batch 20</div>
+<h2><a href="dossiers/e483.html">Cursed Lotus</a></h2><p>Play the full level 1–20 path as your main technique. The former single move is unavailable as a secondary pick.</p><ul class="oldnames"><li>Double Bloom → Second Spring</li></ul>
+<div class="jump"><a href="dossiers/e483.html#progression">Progression</a> <a href="dossiers/e483.html#play">Table tools</a> <a href="builder.html?technique=e483">Builder →</a></div></li>
+<li class="record" id="e009" data-batch="15" data-find="  Who qualifies Cursed Spirit Absorption Digestion and collection strain First haunting Summon and recall Give orders Curse-Infused Spirits Sacrificial defense Perfect Control Loose Coil Maximum Uzumaki Extracted Action Procession of a Hundred Demons Cursed Spirit Embodiment Defensive Summoning Minimum · Uzumaki Uzumaki Versatility" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e009 · Batch 15</div>
+<h2><a href="dossiers/e009.html">Cursed Spirit Manipulation</a></h2><p>Loose Coil and Maximum Uzumaki arrive together at level 11.</p>
+<div class="jump"><a href="dossiers/e009.html#progression">Progression</a> <a href="dossiers/e009.html#play">Table tools</a> <a href="builder.html?technique=e009">Builder →</a></div></li>
+<li class="record" id="e259" data-batch="19" data-find="cursed transmutation controller matter  The fixed point Mattercraft Elemental Manipulation Alchemy of the Soul Cursed Energy Transmutation Mandala of Dependant Origination Master Alchemist Philosopher’s Stone Soul Alchemy" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e259 · Batch 19</div>
+<h2><a href="dossiers/e259.html">Cursed Transmutation</a></h2><p>You can make a bridge out of the iron gate. One hinge still has to meet the old post. Which bank did you bring the gate to?</p><ul class="oldnames"><li>Cursed Transmutation → Mattercraft</li></ul>
+<div class="jump"><a href="dossiers/e259.html#progression">Progression</a> <a href="dossiers/e259.html#play">Table tools</a> <a href="builder.html?technique=e259">Builder →</a></div></li>
+<li class="record" id="e260" data-batch="19" data-find="dark claw striker mahoraga adaptation  Dark Claw Scar Reader Eight-Handled Sword Divine Adaptation Hall of the Five Clawed Dragon Wheel of Adaptation Close Combat Specialist Mahoraga’s Fury Perfect Adaptation" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e260 · Batch 19</div>
+<h2><a href="dossiers/e260.html">Dark Claw</a></h2><p>The claw grows a seam of white glass where the first flame hit it. The archer sees the seam too. She reaches for a different arrow.</p><ul class="oldnames"><li>Adaptation → Scar Reader</li></ul>
+<div class="jump"><a href="dossiers/e260.html#progression">Progression</a> <a href="dossiers/e260.html#play">Table tools</a> <a href="builder.html?technique=e260">Builder →</a></div></li>
+<li class="record" id="e048" data-batch="17" data-find="Ranni Age of Stars Cold Fate Beyond the Fingers  The Cold Moon Watches Cold Moon Guard Spirit Bell Freezing Mist Doll-Soul Art Keep the last memory Dark Moon and Spirit Court Black Moon Transit and Greater Dark Moon Age of Stars · Dark Moon Passage Sever the Fingers Sigil Shatter Occult Moon Bell of Many Ashes Fingerslayer Principle" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e048 · Batch 17</div>
+<h2><a href="dossiers/e048.html">Dark Moon Covenant</a></h2><p>Your wolf falls across the bridge. The last crescent it drew is still shining on the enemy. Leave it there for the next spell, or call it home to the doll.</p>
+<div class="jump"><a href="dossiers/e048.html#progression">Progression</a> <a href="dossiers/e048.html#play">Table tools</a> <a href="builder.html?technique=e048">Builder →</a></div></li>
+<li class="record" id="e174" data-batch="13" data-find=" 12 Lernaean Hydra · Greek mythology Death Makes Two Regenerating Bruiser / Tank · Tier IV · Special Grade ⌄ Bestiary Tec  Count Heads first Shed the Neck Survive the wound Cauterization Bite Hydra Venom Two From One Unkillable Neck Ninefold Lernaean Body Swamp-Born Guarding Heads Venom Reservoir Heracles Problem" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e174 · Batch 13</div>
+<h2><a href="dossiers/e174.html">Death Makes Two</a></h2><p>A surviving wound can grow an extra head. A sacrificed head buys immediate safety.</p>
+<div class="jump"><a href="dossiers/e174.html#progression">Progression</a> <a href="dossiers/e174.html#play">Table tools</a> <a href="builder.html?technique=e174">Builder →</a></div></li>
+<li class="record" id="e508" data-batch="5" data-find="Lobo The Wolf Death  Reaper&#x27;s Sickles Death&#x27;s Mark The Whistle &quot;Why Did You Run?&quot; Wounds That Do Not Close The Circle Closes Maximum Technique: The Reaping Domain Expansion: The Last Whistle The Inevitable Pick Up Your Sword Red in the Dark Snuffed Light The Parting Cleave Death&#x27;s Mercy The Whistle Carries Pursuit of the Fearful The Final Accounting" data-state="active" data-renamed="0">
+<div class="stamp">DreamWorks · e508 · Batch 05</div>
+<h2><a href="dossiers/e508.html">Death’s Due</a></h2><p>Embody Death himself, come to collect — twin sickles that join into a greatsickle, a mark that makes one creature your inevitable due, a fear-whistle, cut-off escapes, a closing ring of fire, the Reaping that sweeps the crowd, wounds that refuse to close, the rules-Domain of the Last Whistle, and a Reversal that affirms life.</p>
+<div class="jump"><a href="dossiers/e508.html#progression">Progression</a> <a href="dossiers/e508.html#play">Table tools</a> <a href="builder.html?technique=e508">Builder →</a></div></li>
+<li class="record" id="e059" data-batch="9" data-find="Morel smoke soldiers Conjurer Manipulator  Smoke, Obey Deploy now or prepare Release Pay before they act Downsize deliberately Give orders Field specialists Eyes in the Fog Screen The Ranks Swell Hands of Smoke The General Vanishes Domain Expansion: The Barracks of Fog The Smoking Parade The Fog Itself False General Dead Drop Secondhand Lungs Fog of War The Last Soldier" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e059 · Batch 09</div>
+<h2><a href="dossiers/e059.html">Deep Purple</a></h2><p>Prepare smoke in advance, release your soldiers in waves and pay upkeep before they act. Each soldier takes a full turn.</p>
+<div class="jump"><a href="dossiers/e059.html#progression">Progression</a> <a href="dossiers/e059.html#play">Table tools</a> <a href="builder.html?technique=e059">Builder →</a></div></li>
+<li class="record" id="e045" data-batch="17" data-find="X To Be Hero X 2D 3D  Dimension at Your Fingertips Panel Strike and Panel Step Paper Defense and Fold the Panel The Scene Supplies Its Own Props Perfect Trajectory Scene Transition Private Panel Battlespace Fourth-Dimensional Access Cross-Scene Cut and Scene Replay The Author Is Present Five Rewrites Cite the earlier panel Maximum · Final Draft, Publish Reality The Unpublished World Behind the Panels Postage Due Unreliable Narrator Smash Cut Living Illustration Continuity Error Executive Editor" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e045 · Batch 17</div>
+<h2><a href="dossiers/e045.html">Dimensional Authorship</a></h2><p>For a broad rewrite, the author nominates a consequence to preserve and the GM checks that it matters.</p><ul class="oldnames"><li>Archive → Scene Replay</li></ul>
+<div class="jump"><a href="dossiers/e045.html#progression">Progression</a> <a href="dossiers/e045.html#play">Table tools</a> <a href="builder.html?technique=e045">Builder →</a></div></li>
+<li class="record" id="e251" data-batch="19" data-find="disaster storms blaster controller of  Storms of Disaster Windward mark Forked Bolt Storm Creation Maximum · Divine Storm Sovereign Heavenly Throne of the Raging Tempest Aerokinesis Flying Nimbus Squall" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e251 · Batch 19</div>
+<h2><a href="dossiers/e251.html">Disaster Storms</a></h2><p>The banner blows east. A guard ducks behind a cart to the north. The second bolt comes through the gap under the banner.</p><ul class="oldnames"><li>Lightning → Forked Bolt</li></ul>
+<div class="jump"><a href="dossiers/e251.html#progression">Progression</a> <a href="dossiers/e251.html#play">Table tools</a> <a href="builder.html?technique=e251">Builder →</a></div></li>
+<li class="record" id="e012" data-batch="16" data-find="  Tides of Disaster Lay a current Horizon of Captivating Skandha Abyssal Feeding Frenzy Death Swarm Water Defensive Ring Flash Flood Maximum · Tsunami Hydrokinesis Shoal Typhoon" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e012 · Batch 16</div>
+<h2><a href="dossiers/e012.html">Disaster Tides</a></h2><p>The eel can reach the swimmer. The trick is to put it between the swimmer and the stairs.</p>
+<div class="jump"><a href="dossiers/e012.html#progression">Progression</a> <a href="dossiers/e012.html#play">Table tools</a> <a href="builder.html?technique=e012">Builder →</a></div></li>
+<li class="record" id="e014" data-batch="16" data-find="  Divergent Flow Catch the response Martial Prowess Controlled Divergent Flow Stance of the Sparks Chosen by the Sparks Black Belt Opportunistic Blow Maximum · Soul Punch" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e014 · Batch 16</div>
+<h2><a href="dossiers/e014.html">Divergent Fist</a></h2><p>The fist lands. The curse reaches for its counterattack. That is when the second impact catches up.</p>
+<div class="jump"><a href="dossiers/e014.html#progression">Progression</a> <a href="dossiers/e014.html#play">Table tools</a> <a href="builder.html?technique=e014">Builder →</a></div></li>
+<li class="record" id="e529" data-batch="4" data-find="unspeakable 2521 word hazard name  Unspeakable What answers A Short Phrase The Brush Ten Miles It Comes Manifestation Finish the sentence Also Written Strike the Word Heard It Say It Thrice" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e529 · Batch 04</div>
+<h2><a href="dossiers/e529.html">Do Not Speak</a></h2><p>The courier whispers the password. You can stop the next sentence. You let it through. Now you know which platform the train leaves from.</p><ul class="oldnames"><li>The Redaction → Strike the Word</li></ul>
+<div class="jump"><a href="dossiers/e529.html#progression">Progression</a> <a href="dossiers/e529.html#play">Table tools</a> <a href="builder.html?technique=e529">Builder →</a></div></li>
+<li class="record" id="e054" data-batch="17" data-find="Dragon Communion Elden Ring dragon  First Communion A visible price Breath of the Heart Half-Dragon Ancient Blood Maximum · True Dragon Dragonlord Ascendant Dragon Communion Savant Scale Shelter Winged Predator Dragonlord’s Echo" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e054 · Batch 17</div>
+<h2><a href="dossiers/e054.html">Dragonheart Incarnation</a></h2><p>The claws can hold you on a rain-slick tower. They cannot work the tiny catch on the window. Decide which problem you want when you arrive.</p>
+<div class="jump"><a href="dossiers/e054.html#progression">Progression</a> <a href="dossiers/e054.html#play">Table tools</a> <a href="builder.html?technique=e054">Builder →</a></div></li>
+<li class="record" id="e130" data-batch="2" data-find="  Graveyard Raise Dead Dark Bargain Death’s Majesty Diabolic Tutor Mass Reanimation Contract of Four Demons Dreadhorde General Domain Expansion • The Chain Veil Maximum • Rise of the Dreadhorde Death Cannot Hold Me Gravecrawler Cruel Bargain Necromancer’s Command Liliana’s Triumph" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e130 · Batch 02</div>
+<h2><a href="dossiers/e130.html">Dreadhorde</a></h2><p>The first corpse holds the door. The second pulls a child out of the crush. The third is the price you pay to keep breathing.</p>
+<div class="jump"><a href="dossiers/e130.html#progression">Progression</a> <a href="dossiers/e130.html#play">Table tools</a> <a href="builder.html?technique=e130">Builder →</a></div></li>
+<li class="record" id="e263" data-batch="19" data-find="eight heads tank  Eight Lives Eight small inheritances Collective Will Fangs of Orochi Maximum · Trigram Offering Ama ga Fuchi Snake Scales Blessing of the Hydra Fang Versatility" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e263 · Batch 19</div>
+<h2><a href="dossiers/e263.html">Eight Heads</a></h2><p>Eight Fangs can bite, with a ceiling of four bites on any one enemy.</p><ul class="oldnames"><li>Sacrifice → Trigram Offering</li></ul>
+<div class="jump"><a href="dossiers/e263.html#progression">Progression</a> <a href="dossiers/e263.html#play">Table tools</a> <a href="builder.html?technique=e263">Builder →</a></div></li>
+<li class="record" id="e134" data-batch="18" data-find="  The Dragon’s Court Elder Dragon Imperious Presence Mind Shatter Spellbreaker Slave of Bolas God-Pharaoh’s Theft Crown Tribute Ruinous Ultimatum Planeswalker Meditation Realm Maximum · God-Pharaoh’s Ascension Dragon-God Cruel Intellect Dragon’s Hoard Schemer The Ravager Planeswalker Spark Bolas’s Citadel" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e134 · Batch 18</div>
+<h2><a href="dossiers/e134.html">Elder Dragon Supremacy</a></h2><p>The envoy recognizes her stolen ward hanging from your horn. She has a round to take it back before you can use it against her.</p>
+<div class="jump"><a href="dossiers/e134.html#progression">Progression</a> <a href="dossiers/e134.html#play">Table tools</a> <a href="builder.html?technique=e134">Builder →</a></div></li>
+<li class="record" id="e126" data-batch="8" data-find="  The ring Emerald Construct Ring Flight and Shield Complex Constructs Hand or vehicle Cage Willpower Ring Scan Mecha Construct No Evil Shall Escape Domain, Sector 2814 Maximum: Emerald Colossus Indomitable Will Creative Mind Ring Slinging Fearless Emergency Protocol" data-state="active" data-renamed="1">
+<div class="stamp">DC · e126 · Batch 08</div>
+<h2><a href="dossiers/e126.html">Emerald Will</a></h2><p>A ring that can build nearly anything still needs a plan. Trade Charge and Will for tools, armor, a cage or a shot.</p><ul class="oldnames"><li>Flight → Ring Flight</li></ul>
+<div class="jump"><a href="dossiers/e126.html#progression">Progression</a> <a href="dossiers/e126.html#play">Table tools</a> <a href="builder.html?technique=e126">Builder →</a></div></li>
+<li class="record" id="e540" data-batch="18" data-find="  Empathic Sense and Soul-Self I see it too Empathic Bolt Soul-Self Strikes Shared Pain Azarath Ascendant Maximum · Daughter of Trigon Still Point Grief Eater Nevermore Trigon’s Bargain" data-state="active" data-renamed="0">
+<div class="stamp">DC · e540 · Batch 18</div>
+<h2><a href="dossiers/e540.html">Empathic Sorcery</a></h2><p>“You’re afraid the archers will catch you in that doorway.” The scout nods. The raven is already there.</p>
+<div class="jump"><a href="dossiers/e540.html#progression">Progression</a> <a href="dossiers/e540.html#play">Table tools</a> <a href="builder.html?technique=e540">Builder →</a></div></li>
+<li class="record" id="e510" data-batch="9" data-find="Kurapika Chains Specialist  The Designated Middle • Chain Jail Thumb and ring Index • Steal Chain Judgment Chain Emperor Time Two hands of the clock Stealth Dolphin Twin Fetters The Oathbound Arsenal Maximum: The Unappealable Sentence Domain Expansion: The Scarlet Courtroom Post-Mortem Protocol The Snare Left Behind The Pulse Remembers Oathbound Ally Borrowed Hours The Thumb&#x27;s Diagnosis" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e510 · Batch 09</div>
+<h2><a href="dossiers/e510.html">Emperor’s Chains</a></h2><p>Each finger has its own purpose. The dangerous vow belongs to the jailer’s chain.</p>
+<div class="jump"><a href="dossiers/e510.html#progression">Progression</a> <a href="dossiers/e510.html#play">Table tools</a> <a href="builder.html?technique=e510">Builder →</a></div></li>
+<li class="record" id="zhuge-liang" data-batch="21" data-find="  Borrowed Arrows The Open Gates The Guqin on the Wall Stone Sentinel Maze Phantom Ambush Sima Yi’s Doubt The Empty Fort, Perfected Maximum · Sima Yi Turns Back The Northern Expedition The Empty City · Xicheng The Empty Battlefield · The Unwritten Formation The Dead Frighten the Living Straw Boats on the River The Hummed Bar The Invoice, Rewritten The Gate Is Open, the Invoice Is Due" data-state="active" data-renamed="1">
+<div class="stamp">Zhuge Liang · zhuge-liang · Batch 21</div>
+<h2><a href="dossiers/fig-zhuge-liang.html">Empty Fort Stratagem</a></h2><p>Place a marker in the undefended arch. If the enemy archer lowers her bow and goes the long way round, the bluff has already bought you time.</p><ul class="oldnames"><li>The Empty City: Sima Yi Turned Back → Sima Yi Turns Back</li></ul>
+<div class="jump"><a href="dossiers/fig-zhuge-liang.html#progression">Progression</a> <a href="dossiers/fig-zhuge-liang.html#play">Table tools</a> <a href="builder.html?technique=zhuge-liang">Builder →</a></div></li>
+<li class="record" id="gesar-of-ling" data-batch="21" data-find="  The Naming The Thirty Ride Deed Numbered Demon-Slayer’s Grip The Mountain Endures The Host Musters The Straw King Maximum · The King’s Great Bound Ling Assembled · The Epic Sung Aloud The Epic Does Not End The Host Speaks the Name The Epic Counts Every Fall The Straw Man Remains The Bound Interposes" data-state="active" data-renamed="1">
+<div class="stamp">Gesar of Ling · gesar-of-ling · Batch 21</div>
+<h2><a href="dossiers/fig-gesar-of-ling.html">Epic Kingship</a></h2><p>The king calls the stranger a gate-breaker. A ferryman remembers the same hands carrying children out through the breach. For one breath the song falters.</p><ul class="oldnames"><li>Lutzen Falls Again → The King’s Great Bound</li></ul>
+<div class="jump"><a href="dossiers/fig-gesar-of-ling.html#progression">Progression</a> <a href="dossiers/fig-gesar-of-ling.html#play">Table tools</a> <a href="builder.html?technique=gesar-of-ling">Builder →</a></div></li>
+<li class="record" id="e535" data-batch="10" data-find="Bakugo Katsuki explosion sweat AP Shot howitzer  Sweat clock Between fights Warm-up Explosion and Blast Dash AP Shot Growing Arsenal Howitzer Impact Cluster Grenadier Gauntlets AP Shot: Auto-Cannon Point-Blank Final Howitzer" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e535 · Batch 10</div>
+<h2><a href="dossiers/e535.html">Explosion</a></h2><p>The longer and hotter the fight, the harder the next detonation can hit.</p>
+<div class="jump"><a href="dossiers/e535.html#progression">Progression</a> <a href="dossiers/e535.html#play">Table tools</a> <a href="builder.html?technique=e535">Builder →</a></div></li>
+<li class="record" id="e267" data-batch="19" data-find="faceless god controller  Madness Inducement A shared obsession Thresholds and berserk Madness Enhancement Obsession and Insanity Maximum Rumination Theia Mania Veil of the Faceless God Hands of Madness True Mania" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e267 · Batch 19</div>
+<h2><a href="dossiers/e267.html">Faceless God</a></h2><p>You tell the guard that someone will die if the red door opens. Now neither of you can pass it without flinching.</p>
+<div class="jump"><a href="dossiers/e267.html#progression">Progression</a> <a href="dossiers/e267.html#play">Table tools</a> <a href="builder.html?technique=e267">Builder →</a></div></li>
+<li class="record" id="e266" data-batch="19" data-find="fa jin striker  Store and Release Second repetition Instantaneous Movement Fist of Explosive Power Maximize Potential Energy Maximum · Destructive Release Hall of Divine Bagua Kinetic Absorption Carried Momentum Instantaneous Charge" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e266 · Batch 19</div>
+<h2><a href="dossiers/e266.html">Fa Jin</a></h2><p>For two rounds you turn a stiff brass knob. When the swordsman commits, your heel repeats the same quarter turn and the line of air sweeps across the staircase.</p>
+<div class="jump"><a href="dossiers/e266.html#progression">Progression</a> <a href="dossiers/e266.html#play">Table tools</a> <a href="builder.html?technique=e266">Builder →</a></div></li>
+<li class="record" id="e557" data-batch="18" data-find="fateweaver webs webshot spider sense thread fate sever glimpse swarm venom mandibles stinger dominion destiny  Spider Physique and manifested weapons Webshot A fate tied in silk Spider-Sense and Wall-Crawling The Spider Emerges Thread Sense Web Dominion Web of Destiny Sever Thread Swarm Body Venom Fate’s Glimpse Tangle of Misfortune" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e557 · Batch 18</div>
+<h2><a href="dossiers/e557.html">Fateweaver</a></h2><p>Fateweaver adds attacks in stages at levels 3, 6 and 11. Apply Venom once per turn.</p><ul class="oldnames"><li>Fate Sever → Tangle of Misfortune</li></ul>
+<div class="jump"><a href="dossiers/e557.html#progression">Progression</a> <a href="dossiers/e557.html#play">Table tools</a> <a href="builder.html?technique=e557">Builder →</a></div></li>
+<li class="record" id="e147" data-batch="6" data-find="  Inscribe and load Rupture 2 • Tremor 4 • Fissure 6 • Upheaval Mapped Ground Aftershock 8 • Cataclysm World Beneath the Cracks Seismograph Hairline Crack Cascade Failure" data-state="active" data-renamed="0">
+<div class="stamp">Original · e147 · Batch 06</div>
+<h2><a href="dossiers/e147.html">Faultline Ledger</a></h2><p>Mark the ground, load each fault through movement and impact, then call the fracture.</p>
+<div class="jump"><a href="dossiers/e147.html#progression">Progression</a> <a href="dossiers/e147.html#play">Table tools</a> <a href="builder.html?technique=e147">Builder →</a></div></li>
+<li class="record" id="e182" data-batch="19" data-find=" 20 Simurgh · Persian mythology and epic tradition Feathers of Remembered Wisdom High-End Support / Rescue · Tier IV · Sp  Remembered Wisdom Borrowed Method Healing Plumage Wing of Rescue Ancient Counsel Nest at the End of Time Zal’s Feather Scholar of Ages Memory of Fire Carry the Young" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e182 · Batch 19</div>
+<h2><a href="dossiers/e182.html">Feathers of Remembered Wisdom</a></h2><p>You remember how the scout kept a count while crossing the beams. A healer uses that same count to time a delicate stitch.</p>
+<div class="jump"><a href="dossiers/e182.html#progression">Progression</a> <a href="dossiers/e182.html#play">Table tools</a> <a href="builder.html?technique=e182">Builder →</a></div></li>
+<li class="record" id="e484" data-batch="20" data-find="  Residual Catch Set the current Change banks Crosscurrent Return channel Maximum · Watershed Return to source Catch and Release Still Water Reservoir Upstream Floodgate Deep Current Ripples" data-state="active" data-renamed="1">
+<div class="stamp">Creeps and Curses · e484 · Batch 20</div>
+<h2><a href="dossiers/e484.html">Flow Technique</a></h2><p>Play the full level 1–20 path as your main technique. The former single move is unavailable as a secondary pick.</p><ul class="oldnames"><li>Still Water → Reservoir</li></ul>
+<div class="jump"><a href="dossiers/e484.html#progression">Progression</a> <a href="dossiers/e484.html#play">Table tools</a> <a href="builder.html?technique=e484">Builder →</a></div></li>
+<li class="record" id="e560" data-batch="20" data-find="The Captain&#x27;s answer; reflection with interest  Read the Blow Full Counter Amplification and injury Counter Vanish Second Helping Revenge Counter The Captain’s Counter Maximum · Absolute Counter Last watch Read and Riposte Vanish Point Interest on Pain Cover the Sin" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e560 · Batch 20</div>
+<h2><a href="dossiers/e560.html">Full Counter</a></h2><p>Draw the line where the courier must pass. The archer can shoot you, shoot through that guard or spend the turn finding another angle.</p>
+<div class="jump"><a href="dossiers/e560.html#progression">Progression</a> <a href="dossiers/e560.html#play">Table tools</a> <a href="builder.html?technique=e560">Builder →</a></div></li>
+<li class="record" id="e200" data-batch="14" data-find=" 18 Mesopotamian Gate of the Protective Colossus Lamassu · Guardian / anti-entry support ⌄ Tier IV · Special Grade Gate o  Guardian Threshold Gatekeeper’s Notice Bull-Lion Intercession Five-Legged Perspective Name on the Gate Gate No Enemy Crosses Uncounted Inscribed Gate Winged Guardian Palace Watch No Unrecorded Passage" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e200 · Batch 14</div>
+<h2><a href="dossiers/e200.html">Gate of the Protective Colossus</a></h2><p>A guardian who decides which doorway matters and who gets through it.</p>
+<div class="jump"><a href="dossiers/e200.html#progression">Progression</a> <a href="dossiers/e200.html#play">Table tools</a> <a href="builder.html?technique=e200">Builder →</a></div></li>
+<li class="record" id="e176" data-batch="13" data-find=" 14 Fenrir and the binding of the wolf · Norse mythology Gleipnir Breaker Binding-Vow Berserker / Anti-Control · Tier IV   Prepare two Bonds The six triggers Bound Wolf The Chain Remembers Wolf at the Rope Five Impossible Bindings Ragnarök Unbound Iron Appetite Moon-Eater Slipped Leash Unbroken Oath" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e176 · Batch 13</div>
+<h2><a href="dossiers/e176.html">Gleipnir Breaker</a></h2><p>The wolf is stronger for living under restrictions it could actually break.</p>
+<div class="jump"><a href="dossiers/e176.html#progression">Progression</a> <a href="dossiers/e176.html#play">Table tools</a> <a href="builder.html?technique=e176">Builder →</a></div></li>
+<li class="record" id="e270" data-batch="20" data-find="time stop golden hour the world pose majestic samsara rewind clock hand  Golden Hour Attack ceiling in stopped time Majestic Pose Golden Week Samsara Rewind The World Maximum · Clock Hand Quick Pose Prime Time The Eleventh Hour" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e270 · Batch 20</div>
+<h2><a href="dossiers/e270.html">Golden Hour</a></h2><p>Use your full attack allowance on the first stopped turn. On each later stopped turn, make at most half your proficiency bonus in attacks, rounded down. Take Clock Hand early by feat at 11 or gain it automatically at 18 and retrain the feat.</p><ul class="oldnames"><li>Maximum: Clock Hand → The Eleventh Hour</li></ul>
+<div class="jump"><a href="dossiers/e270.html#progression">Progression</a> <a href="dossiers/e270.html#play">Table tools</a> <a href="builder.html?technique=e270">Builder →</a></div></li>
+<li class="record" id="dreamworks-sandman" data-batch="5" data-find="  Dreamsand Lullaby Sand Good Dreams Guardian&#x27;s Watch Dreamcraft Sand-Speech The Golden Dawn The Eternal Guardian Sandwright&#x27;s Hands The Restful Hour Nightlight The Sandship" data-state="active" data-renamed="0">
+<div class="stamp">Sandman · dreamworks-sandman · Batch 05</div>
+<h2><a href="dossiers/fig-dreamworks-sandman.html">Golden Slumber</a></h2><p>The silent Guardian answers fear with wonder — golden dreamsand that shields the sleeping, soothes the frightened, and carries sweet dreams home.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-sandman.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-sandman.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-sandman">Builder →</a></div></li>
+<li class="record" id="e046" data-batch="17" data-find="Radahn Starscourge Conqueror of the Stars  Starscourge Fundamentals Vector Command Redmane orbit Starcaller Arts General of the Battlefield Lord of the Wailing Dunes Perfect Gravity and Meteor Rain Wailing Firmament · Heaven Falls Prime Conqueror Redmane Greatbow Starcaller’s Mark Lion’s Gravity Grand Conjunction" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e046 · Batch 17</div>
+<h2><a href="dossiers/e046.html">Gravity Sovereignty</a></h2><p>Firmament adds its dice on the first hit against each target per casting of Collapsing Stars.</p>
+<div class="jump"><a href="dossiers/e046.html#progression">Progression</a> <a href="dossiers/e046.html#play">Table tools</a> <a href="builder.html?technique=e046">Builder →</a></div></li>
+<li class="record" id="e058" data-batch="9" data-find="Knuckle Conjurer APR Potclean loan interest bankruptcy  A.P.R. (Potclean) · Open the account Post each event once Default and closure Reversal · Repossession Audit Branch Offices Garnish Wages Chapter 7 Domain Expansion: Ledger of Ruin Bailout Payment Plan Credit Check Predatory Lending Debt Transfer Collateral" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e058 · Batch 09</div>
+<h2><a href="dossiers/e058.html">Hakoware • Bankruptcy, Chapter Seven</a></h2><p>A loan has to benefit the opponent enough to make the lender nervous.</p>
+<div class="jump"><a href="dossiers/e058.html#progression">Progression</a> <a href="dossiers/e058.html#play">Table tools</a> <a href="builder.html?technique=e058">Builder →</a></div></li>
+<li class="record" id="e195" data-batch="14" data-find=" 13 Irish folklore Headless Road Dullahan · Mounted pursuit / doom controller ⌄ Tier IV · Special Grade Headless Road Dul  Black Steed Head Held High Name on the Road Whip of the Spine The Road With No Turning Lantern Eyes Unbroken Gallop Death Coach Last Name Spoken" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e195 · Batch 14</div>
+<h2><a href="dossiers/e195.html">Headless Road</a></h2><p>The rider can build momentum without a quarry. Naming a quarry should improve the chase.</p>
+<div class="jump"><a href="dossiers/e195.html#progression">Progression</a> <a href="dossiers/e195.html#play">Table tools</a> <a href="builder.html?technique=e195">Builder →</a></div></li>
+<li class="record" id="e513" data-batch="9" data-find="Knov mansion portal Scream Conjurer  The Mansion Door Scream Breaking out Release and stranding Reversal · Seek and Find Escape seam Paired Doors and More Rooms The expanded network Keyholder’s Step Domain Expansion: The Fourth-Dimensional Estate Exile The Estate, Perfected Doormat Mail Slot The Vault Spare Key Catch, Don&#x27;t Kill" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e513 · Batch 09</div>
+<h2><a href="dossiers/e513.html">Hide and Seek</a></h2><p>Hang a door in the world. Lead allies through your mansion, or trap an enemy in a cell with a way out.</p>
+<div class="jump"><a href="dossiers/e513.html#progression">Progression</a> <a href="dossiers/e513.html#play">Table tools</a> <a href="builder.html?technique=e513">Builder →</a></div></li>
+<li class="record" id="e185" data-batch="14" data-find=" 03 Norse / Germanic Hoard-Heart Dragon Fafnir · Greed engine / armored dragon bruiser ⌄ Tier IV · Special Grade Hoard-He  Covetous Scale Robbing the vault Dragon’s Claim Wyrm Shape Hoard breath Gold-Sick Immortality Hall Beneath the Glittering Heath Appraiser’s Eye Jealous Wings No Thief Escapes Accursed Gold" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e185 · Batch 14</div>
+<h2><a href="dossiers/e185.html">Hoard-Heart Dragon</a></h2><p>Put something precious on the map. Decide how much of your second life you can afford to breathe away.</p>
+<div class="jump"><a href="dossiers/e185.html#progression">Progression</a> <a href="dossiers/e185.html#play">Table tools</a> <a href="builder.html?technique=e185">Builder →</a></div></li>
+<li class="record" id="shaka-zulu" data-batch="21" data-find="  Assign the Bull Chest Holds Horns Close Loins Commit Encirclement Maximum · The Bull Closes Living Formation The Bull Remembers The Hunt-Call Head and Horns Exchange The Order Is Set The Ring, Not the Close" data-state="active" data-renamed="0">
+<div class="stamp">Shaka Zulu · shaka-zulu · Batch 21</div>
+<h2><a href="dossiers/fig-shaka-zulu.html">Horns of the Bull — Impondo Zenkhomo</a></h2><p>A shield catches the charge. One runner circles wide. Nobody is standing on the far side yet, and the enemy can see the gap.</p>
+<div class="jump"><a href="dossiers/fig-shaka-zulu.html#progression">Progression</a> <a href="dossiers/fig-shaka-zulu.html#play">Table tools</a> <a href="builder.html?technique=shaka-zulu">Builder →</a></div></li>
+<li class="record" id="e198" data-batch="14" data-find=" 16 Maya-inspired House of Bats Camazotz · Darkness ambusher / execution-threat striker ⌄ Tier IV · Special Grade House o  Place an Echo Bat House Sense Razor Swoop Ceiling of Wings Neck-Seeking Blade House Where Dawn Was Tested Roost Walker Blood Echo Silent Wing Vanishing Wing" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e198 · Batch 14</div>
+<h2><a href="dossiers/e198.html">House of Bats</a></h2><p>An Echo is an address. The payoff comes from knowing where the next attack will end.</p>
+<div class="jump"><a href="dossiers/e198.html#progression">Progression</a> <a href="dossiers/e198.html#play">Table tools</a> <a href="builder.html?technique=e198">Builder →</a></div></li>
+<li class="record" id="e120" data-batch="17" data-find="  Flame On! Jet Flight and rescue Fire Sculpting and Superheated Body Catch in flight Plasma Burst and White Flame Cool corridor Cover the landing Nova Instability Maximum · Nova Flame Living Star Hotshot Skywriter Thermal Updraft Flame Cage" data-state="active" data-renamed="1">
+<div class="stamp">Marvel · e120 · Batch 17</div>
+<h2><a href="dossiers/e120.html">Human Torch</a></h2><p>Heat upgrades stay at 6, 11 and 18. Rescue improvements cover the intervening levels.</p><ul class="oldnames"><li>Supernova → Nova Flame</li></ul>
+<div class="jump"><a href="dossiers/e120.html#progression">Progression</a> <a href="dossiers/e120.html#play">Table tools</a> <a href="builder.html?technique=e120">Builder →</a></div></li>
+<li class="record" id="e189" data-batch="19" data-find=" 07 Japanese folklore Hundred-Demon Revel Oni · Stance-switch bruiser ⌄ Tier IV · Special Grade Hundred-Demon Revel Oni i  Three Oni Masks Catch the Mask Kanabō Principle Demon’s Feast Night Parade Maximum · Ō-Oni Iron Skin Red Horn Dread Laugh Parade Master" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e189 · Batch 19</div>
+<h2><a href="dossiers/e189.html">Hundred-Demon Revel</a></h2><p>The oni changes from Red to Blue. A spectator catches the horns and decides whose shoulder to shove.</p>
+<div class="jump"><a href="dossiers/e189.html#progression">Progression</a> <a href="dossiers/e189.html#play">Table tools</a> <a href="builder.html?technique=e189">Builder →</a></div></li>
+<li class="record" id="e184" data-batch="14" data-find=" 02 Greek Hundred-Handed Arsenal Hecatoncheires · Action-economy bruiser / projectile controller ⌄ Tier IV · Special Grad  Hands Beyond Counting Stone Barrage Fifty Heads, Hundred Tasks Titan-Burying Volley Three Hundred Stones Ambidexterity Is Meaningless Jailor of Titans Catch the Sky Briarean Barrage" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e184 · Batch 14</div>
+<h2><a href="dossiers/e184.html">Hundred-Handed Arsenal</a></h2><p>The danger of a perfect volley is discovering who needed a shield.</p>
+<div class="jump"><a href="dossiers/e184.html#progression">Progression</a> <a href="dossiers/e184.html#play">Table tools</a> <a href="builder.html?technique=e184">Builder →</a></div></li>
+<li class="record" id="e515" data-batch="20" data-find="illusion mirage mirrors distortion house of mirrors  Cursed Illusion Self Distortion Contradictory Evidence Object Distortion Illusive Terrain Gallery of False Faces The third account Funny Faces The Unseen Thread Maximum · Absolute Perspective" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e515 · Batch 20</div>
+<h2><a href="dossiers/e515.html">Illusive Mirage</a></h2><p>One guard saw the courier wearing a red scarf. The other swears it was the captain’s face. When they compare notes, the lie has to give.</p><ul class="oldnames"><li>Cursed Tracking → The Unseen Thread</li><li>House of Mirrors → Gallery of False Faces</li></ul>
+<div class="jump"><a href="dossiers/e515.html#progression">Progression</a> <a href="dossiers/e515.html#play">Table tools</a> <a href="builder.html?technique=e515">Builder →</a></div></li>
+<li class="record" id="e162" data-batch="18" data-find="  Flat-Pack Catalog Blind Corner Closing Shift Store Cycle Settlement &amp; exit Staff &amp; Remains Settlement Founder Restocking Cycle Infinite Floorplan Flat-Pack Trap Fire Exit Plan Night Watch Exchange &amp; Returns" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e162 · Batch 18</div>
+<h2><a href="dossiers/e162.html">Infinite Retail</a></h2><p>The injured runner vanishes behind a bookcase and steps out beside the loading bay. On the other side, someone has volunteered to watch the corner.</p>
+<div class="jump"><a href="dossiers/e162.html#progression">Progression</a> <a href="dossiers/e162.html#play">Table tools</a> <a href="builder.html?technique=e162">Builder →</a></div></li>
+<li class="record" id="e119" data-batch="8" data-find="  Field Integrity Invisibility and Brace Force Screen Force Shapes Selective Dome Invisible Lift Internal Bubble City Wall Absolute Sphere Maximum: Event Horizon Shell Unseen Architect Invisible Objects Hard-Light Step Fine Control Mother&#x27;s Shield" data-state="active" data-renamed="1">
+<div class="stamp">Marvel · e119 · Batch 08</div>
+<h2><a href="dossiers/e119.html">Invisible Force</a></h2><p>Your invisibility survives an attack. Your barriers all draw from the same supply of Field Integrity.</p><ul class="oldnames"><li>Flight → Invisible Lift</li></ul>
+<div class="jump"><a href="dossiers/e119.html#progression">Progression</a> <a href="dossiers/e119.html#play">Table tools</a> <a href="builder.html?technique=e119">Builder →</a></div></li>
+<li class="record" id="e123" data-batch="2" data-find="  The six Schemes Doom Armor Arcane Bolt &amp; Counterspell Doombot Latverian Arsenal Power Siphon Master of Science &amp; Sorcery Time Platform Domain Expansion • Castle Doom Maximum • Power Cosmic Theft Protocol Doom Above All Diplomatic Immunity Hidden Doombot Mystic Armor DOOM Does Not Beg" data-state="active" data-renamed="0">
+<div class="stamp">Marvel · e123 · Batch 02</div>
+<h2><a href="dossiers/e123.html">Iron Sorcery</a></h2><p>The assassin cuts the power to the palace. Somewhere beneath the floor, a second generator switches on. You wrote his name on it yesterday.</p>
+<div class="jump"><a href="dossiers/e123.html#progression">Progression</a> <a href="dossiers/e123.html#play">Table tools</a> <a href="builder.html?technique=e123">Builder →</a></div></li>
+<li class="record" id="e055" data-batch="9" data-find="Gon Rock Paper Scissors Enhancer  Rock • charge Rock • release Paper Call the bluff Scissors Held Gambit Crater Maximum: All-In Rock Forbidden Vow · The Future, Spent Everything I Have Ground Slam Signal Paper Sunder Piercing Shockwave Paper Mine" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e055 · Batch 09</div>
+<h2><a href="dossiers/e055.html">Jajanken</a></h2><p>The spoken windup should frighten a foe into making a mistake.</p><ul class="oldnames"><li>Aftershock → Piercing Shockwave</li></ul>
+<div class="jump"><a href="dossiers/e055.html#progression">Progression</a> <a href="dossiers/e055.html#play">Table tools</a> <a href="builder.html?technique=e055">Builder →</a></div></li>
+<li class="record" id="e109" data-batch="12" data-find="  Yamato Concentration Trick Judgement Cut Mirage Blades Doppelganger Choose the echo Azure Awakening Judgement Cut End Azure Ascension Maximum: Dimensional Judgement Motivated Perfect Sheathe Rapid Slash Summoned Sword Master Dark Slayer Rift Doorway" data-state="active" data-renamed="1">
+<div class="stamp">Video Games · e109 · Batch 12</div>
+<h2><a href="dossiers/e109.html">Judgement Cut</a></h2><p>A delayed cut should still threaten the place the sword passed through.</p><ul class="oldnames"><li>Devil Trigger → Azure Awakening</li><li>Sin Devil Trigger → Azure Ascension</li></ul>
+<div class="jump"><a href="dossiers/e109.html#progression">Progression</a> <a href="dossiers/e109.html#play">Table tools</a> <a href="builder.html?technique=e109">Builder →</a></div></li>
+<li class="record" id="e196" data-batch="19" data-find=" 14 Irish folklore Keening Before Death Banshee · Death-warning support / sonic debuffer ⌄ Tier IV · Special Grade Keenin  Warning Keen Before the Threshold Piercing Wail Mourning Veil The Cry Arrives First House That Heard the Cry Family Wail Professional Mourner Glass-Shattering Keen Second Cry" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e196 · Batch 19</div>
+<h2><a href="dossiers/e196.html">Keening Before Death</a></h2><p>The Domain can restore each ally to 1 HP once per round. Further falls use the death-save rule.</p>
+<div class="jump"><a href="dossiers/e196.html#progression">Progression</a> <a href="dossiers/e196.html#play">Table tools</a> <a href="builder.html?technique=e196">Builder →</a></div></li>
+<li class="record" id="e037" data-batch="6" data-find="Burn Out Perpetual Motion Zugzwang Engine Kenji Ren  Wind-Up Engine Acceleration Shift Impact Shift Clutch Control · Continuous Cycle Brake Shift Absorb Anchor Land Velocity Override Brake Shift during Redline Perfect Transmission Redline First Ignition · Perpetual Motion, Zugzwang Engine Flywheel Counter Suspended Interval Vector Skip Relativistic Break" data-state="active" data-renamed="0">
+<div class="stamp">Original · e037 · Batch 06</div>
+<h2><a href="dossiers/e037.html">Kinetic Transmission</a></h2><p>Turn movement and contact into Gear. Convert the next revolution into speed, impact or a desperate brake.</p>
+<div class="jump"><a href="dossiers/e037.html#progression">Progression</a> <a href="dossiers/e037.html#play">Table tools</a> <a href="builder.html?technique=e037">Builder →</a></div></li>
+<li class="record" id="dreamworks-alex" data-batch="5" data-find="  Center Stage Showstopper The Triumphant Roar Give In to the Hunger Feed the audience Someone Calls Your Name Encore Stage directions Maximum • The Wild Takes the Stage The King Remembers Warm Up the Crowd No One Upstages the King Playing With Your Food Curtain Call" data-state="active" data-renamed="1">
+<div class="stamp">Alex · dreamworks-alex · Batch 05</div>
+<h2><a href="dossiers/fig-dreamworks-alex.html">King of New York</a></h2><p>The audience chooses the encore. Hunger decides how dangerous it becomes.</p><ul class="oldnames"><li>Opening Act → Warm Up the Crowd</li></ul>
+<div class="jump"><a href="dossiers/fig-dreamworks-alex.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-alex.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-alex">Builder →</a></div></li>
+<li class="record" id="e124" data-batch="18" data-find="  Sun account Solar Body Take the weight Heat Vision Solar Flight and Super Breath Super Senses Man of Steel Solar Flare Shoulder the Sky Sun-Dipped Maximum · World of Cardboard Last Son Faster Than a Bullet Freeze Breath Hope Sun-Drinker" data-state="active" data-renamed="1">
+<div class="stamp">DC · e124 · Batch 18</div>
+<h2><a href="dossiers/e124.html">Kryptonian</a></h2><p>The lifting stance and level 18 Maximum have separate names and costs.</p><ul class="oldnames"><li>Flight → Solar Flight</li><li>World of Cardboard → Shoulder the Sky</li></ul>
+<div class="jump"><a href="dossiers/e124.html#progression">Progression</a> <a href="dossiers/e124.html#play">Table tools</a> <a href="builder.html?technique=e124">Builder →</a></div></li>
+<li class="record" id="e273" data-batch="20" data-find="laplace demon intellect overclock future past overload calculate scenario  Demonic Intellect After the Answer 2000 IQ Future and Past Overload Perfect Calculation Laplace Threshold Combat IQ Read the Board Hyper-Intellect Calculate Scenario" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e273 · Batch 20</div>
+<h2><a href="dossiers/e273.html">Laplace&#x27;s Demon</a></h2><p>The guard will pull the lever. If you called it, you get to answer. If the bridge has already dropped, you have a different problem.</p><ul class="oldnames"><li>Laplace’s Demon → Perfect Calculation</li></ul>
+<div class="jump"><a href="dossiers/e273.html#progression">Progression</a> <a href="dossiers/e273.html#play">Table tools</a> <a href="builder.html?technique=e273">Builder →</a></div></li>
+<li class="record" id="e165" data-batch="19" data-find=" 03 Jersey Devil · Modern American cryptid folklore Leeds Infernal Aerial Striker / Pursuer · Tier III · Apex ⌄ Bestiary   Pine Barrens Predator Cryptid Body Breakaway lane Marked Quarry Devil’s Cry True Flight Night Pursuit Maximum · The Leeds Devil Takes Flight Roofline Hunter Near Miss Hellish Whinny Broken-Bridle Pursuit" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e165 · Batch 19</div>
+<h2><a href="dossiers/e165.html">Leeds Infernal</a></h2><p>The giant refuses to run. You knock it off the flagstone, bank around a pillar and come back down the gap it left.</p>
+<div class="jump"><a href="dossiers/e165.html#progression">Progression</a> <a href="dossiers/e165.html#play">Table tools</a> <a href="builder.html?technique=e165">Builder →</a></div></li>
+<li class="record" id="e167" data-batch="13" data-find=" 05 Fresno Nightcrawlers · Modern American cryptid folklore Long Step Procession Evasion / Positioning Controller · Tier   Impossible Stride Stilt Kick Procession Path Between the Frames Processional Echoes An actual near miss Footage That Should Not Exist Tall Enough Walk Behind the Camera Friendly Procession Dropped Frame" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e167 · Batch 13</div>
+<h2><a href="dossiers/e167.html">Long Step Procession</a></h2><p>You should be able to walk back into the footprint you left behind.</p>
+<div class="jump"><a href="dossiers/e167.html#progression">Progression</a> <a href="dossiers/e167.html#play">Table tools</a> <a href="builder.html?technique=e167">Builder →</a></div></li>
+<li class="record" id="e139" data-batch="18" data-find="  Artificer’s Blueprint Three field instruments Three field machines Powerstone Thopter Foundry Mightstone and Weakstone Tolarian Academy Prototype Portal Titan Engine The Sylex Workshop Maximum · Golgothian Sylex Urza Planeswalker Mox Engineer Academy Rector Master Transmuter Blind Seer Mishra’s Rival The Brothers’ War" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e139 · Batch 18</div>
+<h2><a href="dossiers/e139.html">Lord High Artificer</a></h2><p>Two stones are bolted into the Titan’s heart. Which other machines can you still afford when the bridge gives way?</p><ul class="oldnames"><li>Beam → Prism Lance</li><li>Shield → Aegis Plate</li><li>Sensor → Survey Lens</li><li>Grapnel → Anchor Line</li><li>Drone → Scout Drone</li><li>Utility Construct → Helping Hand</li></ul>
+<div class="jump"><a href="dossiers/e139.html#progression">Progression</a> <a href="dossiers/e139.html#play">Table tools</a> <a href="builder.html?technique=e139">Builder →</a></div></li>
+<li class="record" id="e481" data-batch="4" data-find="Light technique, Light Constructs, Reverse Transcendence  Dual Engraving Murderous Designation Killing Edge Light Lance and Light Constructs Luminous Architecture Reversal • Darkness, Black Sun Radiant Pursuit Close the distance Malicious Light Perfect Emission Maximum • Malicious Aurora Unbounded Intent Sub-Light Cataclysm Otherworld Between Darkness and Light A road home Two Deaths Foretold Living Architecture Measured Velocity Black Sun Dominion" data-state="active" data-renamed="0">
+<div class="stamp">Creeps and Curses · e481 · Batch 04</div>
+<h2><a href="dossiers/e481.html">Malicious Radiance</a></h2><p>Mark a victim with Tangible Killing Intent, build roads of light or bring both engravings together in a single strike. Choose Wisdom or Charisma at creation.</p>
+<div class="jump"><a href="dossiers/e481.html#progression">Progression</a> <a href="dossiers/e481.html#play">Table tools</a> <a href="builder.html?technique=e481">Builder →</a></div></li>
+<li class="record" id="e202" data-batch="14" data-find=" 20 Persian-origin classical tradition Man-Eater&#x27;s Ballistics Manticore · Ranged skirmisher / ammunition predator ⌄ Tier   Tail Volley Rattle the Barbs Lion’s Maw Three-Quill Load Predator’s Geometry Sky Black With Quills Compound Payload Scorpion Tail Quill Catcher Hunter’s Mouth" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e202 · Batch 14</div>
+<h2><a href="dossiers/e202.html">Man-Eater’s Ballistics</a></h2><p>The quarry is limping behind cover. Getting close enough to refill is the dangerous part.</p>
+<div class="jump"><a href="dossiers/e202.html#progression">Progression</a> <a href="dossiers/e202.html#play">Table tools</a> <a href="builder.html?technique=e202">Builder →</a></div></li>
+<li class="record" id="e127" data-batch="1" data-find="  Shapeshift Fear of fire Light Density Phase Phase Other Mind Link Martian Strength Deep Telepathy Selective Phasing True Martian Maximum · Psychic Communion Last Martian Detective Mind Ghost Many Faces Fear of Flame" data-state="active" data-renamed="0">
+<div class="stamp">DC · e127 · Batch 01</div>
+<h2><a href="dossiers/e127.html">Martian</a></h2><p>Your partner hears the hostage breathing behind a concrete wall. You reach through, take their hand and lead them out. Then the sprinkler pipes start glowing red.</p>
+<div class="jump"><a href="dossiers/e127.html#progression">Progression</a> <a href="dossiers/e127.html#play">Table tools</a> <a href="builder.html?technique=e127">Builder →</a></div></li>
+<li class="record" id="e129" data-batch="18" data-find="  Thought Telepath Record an intention Illusory Double Unsummon Memory Mill Mind Palace Thoughtseize Perfect Illusion Infinite Library Maximum · Mindbreak Living Guildpact Mental Fortress False Memory Architect of Thought Unraveler" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e129 · Batch 18</div>
+<h2><a href="dossiers/e129.html">Mind Sculptor</a></h2><p>You learn that the duelist intends to protect the left stair. Write it down. Now give them a second stair to worry about.</p>
+<div class="jump"><a href="dossiers/e129.html#progression">Progression</a> <a href="dossiers/e129.html#play">Table tools</a> <a href="builder.html?technique=e129">Builder →</a></div></li>
+<li class="record" id="e275" data-batch="20" data-find="missile impact devastating barrage unrelenting fury brutal bombardment  Missile Impact Devastating Barrage Knuckle Hold Unrelenting Fury Maximum · Brutal Bombardment Unrelenting Ring of Spirit Exploding Fighting Spirit Armored Missile Fist Titan’s Grasp" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e275 · Batch 20</div>
+<h2><a href="dossiers/e275.html">Missile Fist</a></h2><p>The first fist misses. Leave it in the lintel. The next one can pull the guard out of the doorway.</p>
+<div class="jump"><a href="dossiers/e275.html#progression">Progression</a> <a href="dossiers/e275.html#play">Table tools</a> <a href="builder.html?technique=e275">Builder →</a></div></li>
+<li class="record" id="e551" data-batch="18" data-find="moonphase lunar moon phases tide eclipse totality lunacy new half gibbous full  Moon-Touched Borrowed Light One phase ahead The Tide’s Pull Phase Eclipse Lunar Constant Maximum · Both Faces of the Moon Lunacy Moonrest Tidefinder The Dark Side" data-state="active" data-renamed="1">
+<div class="stamp">Original · e551 · Batch 18</div>
+<h2><a href="dossiers/e551.html">Moonphase</a></h2><p>The sky is dark. The bridge is narrow. You can have the tide now if you are prepared to pay for it after dawn.</p><ul class="oldnames"><li>Totality → Both Faces of the Moon</li></ul>
+<div class="jump"><a href="dossiers/e551.html#progression">Progression</a> <a href="dossiers/e551.html#play">Table tools</a> <a href="builder.html?technique=e551">Builder →</a></div></li>
+<li class="record" id="e149" data-batch="6" data-find="  Plant and feed Remote Fruiting and Symbiotic Pulse Grasping Mycelium Fruiting Bodies Bulwark • Hold the line Lantern • Find the hunter Puffball • Guard the gap Save your reaction Distributed Organism Maximum Technique: Worldroot Fruiting Old Growth Medicinal Culture Cordyceps Reflex" data-state="active" data-renamed="0">
+<div class="stamp">Original · e149 · Batch 06</div>
+<h2><a href="dossiers/e149.html">Mycelial Testament</a></h2><p>Grow a network across the battlefield. Every Node can become a sanctuary, a lantern or a trap.</p>
+<div class="jump"><a href="dossiers/e149.html#progression">Progression</a> <a href="dossiers/e149.html#play">Table tools</a> <a href="builder.html?technique=e149">Builder →</a></div></li>
+<li class="record" id="dreamworks-tai-lung" data-batch="5" data-find="  Nerve Strike Leopard Blitz Scroll-Denied Fury Fury timing Nerve Cascade Maximum • Seven-Point Shutdown &quot;You Don&#x27;t Know&quot; Chor Gom Breaker The Leopard Unbound Deadened Nerves Run Up the Walls Denied Again Not Done Yet" data-state="active" data-renamed="0">
+<div class="stamp">Tai Lung · dreamworks-tai-lung · Batch 05</div>
+<h2><a href="dossiers/fig-dreamworks-tai-lung.html">Nerve Strike</a></h2><p>Open a point, then choose whether to risk a second strike.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-tai-lung.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-tai-lung.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-tai-lung">Builder →</a></div></li>
+<li class="record" id="dreamworks-toothless" data-batch="1" data-find="  Night wings Plasma Blast Night Fury Cloak Echolocation Lightning-Rider Alpha’s Command Stormcall He Who Drinks the Sky Maximum · Lightning’s Heir King of Dragons Off the Cliffside Death from the Dark The Click That Maps The Alpha’s Mercy" data-state="active" data-renamed="0">
+<div class="stamp">Toothless · dreamworks-toothless · Batch 01</div>
+<h2><a href="dossiers/fig-dreamworks-toothless.html">Night Fury</a></h2><p>The sentry hears a click over the water. By the time the torch swings around, the blast has struck the cliff behind him and you are already below the parapet.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-toothless.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-toothless.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-toothless">Builder →</a></div></li>
+<li class="record" id="dreamworks-pitch-black" data-batch="5" data-find="  Fear Sand Nightmare Touch What the sand remembers Feed on Fear Make it real One with the Dark Nightmare Steeds Hoofprints The Fear Grows Teeth Maximum • Eternal Nightmare The Long Dark: Every Dream Ends Here The Boogeyman Sand in the Gears Sweet Dreams The Dark Is Listening Terror, Bottled" data-state="active" data-renamed="0">
+<div class="stamp">Pitch Black · dreamworks-pitch-black · Batch 05</div>
+<h2><a href="dossiers/fig-dreamworks-pitch-black.html">Nightmare King</a></h2><p>Use light and distance to fight the nightmare.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-pitch-black.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-pitch-black.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-pitch-black">Builder →</a></div></li>
+<li class="record" id="e137" data-batch="12" data-find="  Waking Terror and Fear Marks Dream Token Blueprint Hunter and Swarm Dread Snare and Borrowed Face Abyss Nightmare Shikigami Exile Thought Fear Made Flesh Stored Dream tokens Domain, The Unwritten Nightmare Maximum: Nightmare Incarnate Fear Has No Face Dream Eater Faceless Fear Mill the Mind Night Terror" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e137 · Batch 12</div>
+<h2><a href="dossiers/e137.html">Nightmare Weaver</a></h2><p>A private fear deserves to change how the Nightmare moves or hunts.</p><ul class="oldnames"><li>Nightmare Touch → Waking Terror</li><li>Cage → Dread Snare</li><li>Doppelganger → Borrowed Face</li></ul>
+<div class="jump"><a href="dossiers/e137.html#progression">Progression</a> <a href="dossiers/e137.html#play">Table tools</a> <a href="builder.html?technique=e137">Builder →</a></div></li>
+<li class="record" id="jiang-wei" data-batch="21" data-find="  The expedition record Inherited Spear The Standard of Shu The Defector’s Step Expedition’s Momentum The Ninth Camp Chengdu’s Defiance The Expeditions Compound No Unfinished Campaigns Maximum · The Tenth Expedition The Spearhead, Perfected Nine Expeditions Against Wei The Gallbladder of the Dou The March Advances on Foot The Standard Advances With Him The Campaign Is Shared The Tenth Begins the Advance" data-state="active" data-renamed="0">
+<div class="stamp">Jiang Wei · jiang-wei · Batch 21</div>
+<h2><a href="dossiers/fig-jiang-wei.html">Nine Expeditions</a></h2><p>The first column never reached the gate. The second finds an arrow cut into the stone where the path disappears. Somebody got far enough to leave a way through.</p>
+<div class="jump"><a href="dossiers/fig-jiang-wei.html#progression">Progression</a> <a href="dossiers/fig-jiang-wei.html#play">Table tools</a> <a href="builder.html?technique=jiang-wei">Builder →</a></div></li>
+<li class="record" id="e146" data-batch="3" data-find="  Cursed Cord Three base Knots Snare and Slip Compound Knot Nine ordered pairings Gordian Binding Second braid Domain Expansion • Temple of the Nine Ties The master’s splice Sailor’s Hands Quick Release Executioner’s Knot Spare Hand" data-state="active" data-renamed="0">
+<div class="stamp">Original · e146 · Batch 03</div>
+<h2><a href="dossiers/e146.html">Nine Knots</a></h2><p>On the left wrist you tie a promise to stay. On the right you tie a promise to bleed together. Reverse the order and the room remembers where you last stood.</p>
+<div class="jump"><a href="dossiers/e146.html#progression">Progression</a> <a href="dossiers/e146.html#play">Table tools</a> <a href="builder.html?technique=e146">Builder →</a></div></li>
+<li class="record" id="dreamworks-puss" data-batch="4" data-find="  Nine Lives The Legend’s Blade Three left • Count the exits One left • Take mine Fear Me, If You Dare Softpaws Lives Behind Him The Duelist’s Challenge Death Keeps His Word Maximum • Nine Lives, One Cut Live It Well Every Death a Teacher Boots, Hat, and Flourish Fear Me, All of You The Thief of Del Mar" data-state="active" data-renamed="0">
+<div class="stamp">Puss in Boots · dreamworks-puss · Batch 04</div>
+<h2><a href="dossiers/fig-dreamworks-puss.html">Nine Lives</a></h2><p>The first eight times, someone asked how you died. This time they ask who you came back for.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-puss.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-puss.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-puss">Builder →</a></div></li>
+<li class="record" id="tamamo-no-mae" data-batch="21" data-find="  Lantern of the Court Nine Shadows The Court Wants Never Where You Think Sessho-seki’s Breath Wear the Shadow The Smile That Ruins Kingdoms Tails as Lives The Ninth Tail The Gilded Cage of Nine Tails The Pattern Eternal Foxfire Messenger The Court Abroad The Wrong Woman Breach of Etiquette" data-state="active" data-renamed="1">
+<div class="stamp">Tamamo-no-Mae · tamamo-no-mae · Batch 21</div>
+<h2><a href="dossiers/fig-tamamo-no-mae.html">Nine Shadows of the Court</a></h2><p>Each of nine shadows spends 1 CE per shot from the shared pool. A banished identity is gone for a century. Its slot returns after a long rest.</p><ul class="oldnames"><li>Foxfire → Lantern of the Court</li></ul>
+<div class="jump"><a href="dossiers/fig-tamamo-no-mae.html#progression">Progression</a> <a href="dossiers/fig-tamamo-no-mae.html#play">Table tools</a> <a href="builder.html?technique=tamamo-no-mae">Builder →</a></div></li>
+<li class="record" id="e128" data-batch="18" data-find="  Dominion Omega Beam Public Terms God of Tyranny Omega Pursuit Boom Tube Avatar Omega Sanction Anti-Life Fragment Apokolips Is Maximum · Omega Erasure Darkseid Is Parademon General Stone God Too Afraid to Flee There Is No Escape Contagious Defeat Tyrant’s Decree Final Crisis" data-state="active" data-renamed="1">
+<div class="stamp">DC · e128 · Batch 18</div>
+<h2><a href="dossiers/e128.html">Omega Effect</a></h2><p>The beam follows the captain around a blind corner. Everyone in the stairwell hears the offer. The captain’s player gets the next word.</p><ul class="oldnames"><li>Kneel → Tyrant’s Decree</li><li>Equation Fragment → Too Afraid to Flee</li></ul>
+<div class="jump"><a href="dossiers/e128.html#progression">Progression</a> <a href="dossiers/e128.html#play">Table tools</a> <a href="builder.html?technique=e128">Builder →</a></div></li>
+<li class="record" id="e111" data-batch="1" data-find="  Despair Masamune Shadow Flare Octaslash Heartless Angel One Wing Hell’s Gate Pale Horse Domain Expansion · Nibelheim’s Burning Memory Maximum · Supernova Safer Sephiroth Long Blade Chosen by Jenova Peerless SOLDIER Black Materia" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e111 · Batch 01</div>
+<h2><a href="dossiers/e111.html">One-Winged Calamity</a></h2><p>A guard stands between you and a wounded enemy. Offer him ten feet of safety. If he holds his ground, remember it when the eighth cut comes.</p>
+<div class="jump"><a href="dossiers/e111.html#progression">Progression</a> <a href="dossiers/e111.html#play">Table tools</a> <a href="builder.html?technique=e111">Builder →</a></div></li>
+<li class="record" id="e152" data-batch="7" data-find="  Scent Notes Courage Accord Funeral Myrrh Hunter’s Trace New Formulas Bottled Memory Synesthetic Poison Group Accord Maximum Technique: Perfect Accord Perfumer’s Case Cold Extraction Acquired Taste" data-state="active" data-renamed="0">
+<div class="stamp">Original · e152 · Batch 07</div>
+<h2><a href="dossiers/e152.html">Osmothèque</a></h2><p>Prepare a small library of scents. A breath of courage can guard a friend or blindside the attacker who breaks the ward.</p>
+<div class="jump"><a href="dossiers/e152.html#progression">Progression</a> <a href="dossiers/e152.html#play">Table tools</a> <a href="builder.html?technique=e152">Builder →</a></div></li>
+<li class="record" id="e512" data-batch="9" data-find="Feitan Transmuter heat sun  Armor and bank Burst Heat Sense Backdraft Slow Burn Keep feeding the fire Deep Bank Maximum: Rising Sun Domain Expansion: High Noon Solar Core Banked Light Cauterize Pain Ledger Heat Haze Solar Forge" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e512 · Batch 09</div>
+<h2><a href="dossiers/e512.html">Pain Packer</a></h2><p>Pain becomes a threat the enemy has helped create.</p>
+<div class="jump"><a href="dossiers/e512.html#progression">Progression</a> <a href="dossiers/e512.html#play">Table tools</a> <a href="builder.html?technique=e512">Builder →</a></div></li>
+<li class="record" id="e150" data-batch="7" data-find="  Inscribe a Record Restore Object Position Note Revision Dice Persistent Margins Living Layer Redaction Maximum Technique: First Draft Archivist’s Eye Margin Walker Errata" data-state="active" data-renamed="0">
+<div class="stamp">Original · e150 · Batch 07</div>
+<h2><a href="dossiers/e150.html">Palimpsest</a></h2><p>An editor needs a prior draft. The snapshot makes that idea playable.</p>
+<div class="jump"><a href="dossiers/e150.html#progression">Progression</a> <a href="dossiers/e150.html#play">Table tools</a> <a href="builder.html?technique=e150">Builder →</a></div></li>
+<li class="record" id="e533" data-batch="10" data-find="Tserriednich parallel future second chapter precognition fourth prince specialist  First Chapter Lived It Already Domain Expansion · Parallel Future, Second Chapter The Future Is Fixed Ten Seconds Ahead Parallel Steps The Vision Rewrites Restore the round The rewritten round Second Chapter, Perfected Final Chapter Theta&#x27;s Lesson The Fourth Prince&#x27;s Requiem Kakin Negotiator Murder in the Second Chapter" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e533 · Batch 10</div>
+<h2><a href="dossiers/e533.html">Parallel Future</a></h2><p>A rewind should leave two witnesses desperately trying to avert an outcome.</p>
+<div class="jump"><a href="dossiers/e533.html#progression">Progression</a> <a href="dossiers/e533.html#play">Table tools</a> <a href="builder.html?technique=e533">Builder →</a></div></li>
+<li class="record" id="e156" data-batch="18" data-find="  Clinical Examination Prognosis Clinical Touch Palliative Harvest The Cure Crude Surgery Systemic Pestilence Split Rounds Ward of the Final Physician House Call Second Opinion Field Surgeon Humoral Imbalance" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e156 · Batch 18</div>
+<h2><a href="dossiers/e156.html">Pestilence Doctrine</a></h2><p>Say what the duelist will do next. If she sheaths the sword and runs, your diagnosis was wrong and she has bought herself time.</p><ul class="oldnames"><li>Ward of the Final Physician → Split Rounds</li></ul>
+<div class="jump"><a href="dossiers/e156.html#progression">Progression</a> <a href="dossiers/e156.html#play">Table tools</a> <a href="builder.html?technique=e156">Builder →</a></div></li>
+<li class="record" id="e023" data-batch="16" data-find="  Prayer Five beats Marcado and the advance Caesura and the pause Crescendo Dance Dance Revolution Fortissimo Cadence Maximum · Grand Chorus" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e023 · Batch 16</div>
+<h2><a href="dossiers/e023.html">Prayer Song</a></h2><p>Take two steps toward your partner. Now stop. They know exactly when you plan to interrupt them.</p>
+<div class="jump"><a href="dossiers/e023.html#progression">Progression</a> <a href="dossiers/e023.html#play">Table tools</a> <a href="builder.html?technique=e023">Builder →</a></div></li>
+<li class="record" id="e113" data-batch="17" data-find="  Prime Conduit Lightning Bolt Pack a field battery Shock Grenade Induction Grind Bio-Leech or Healing Pulse Lightning Tether Ionic Power Lightning Storm Ionic Storm Maximum · Empire Thunderhead Beast of the Grid Conductive Arc Polarity Shift Thunder Drop Karmic Overload" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e113 · Batch 17</div>
+<h2><a href="dossiers/e113.html">Prime Conduit</a></h2><p>Bolt and Tether use 1 CE with optional Charge. Keep the full discharge and take at most one full grid refill per scene.</p>
+<div class="jump"><a href="dossiers/e113.html#progression">Progression</a> <a href="dossiers/e113.html#play">Table tools</a> <a href="builder.html?technique=e113">Builder →</a></div></li>
+<li class="record" id="e171" data-batch="13" data-find=" 09 Bigfoot / Sasquatch · North American cryptid folklore Proof Without Capture Scout / Stealth Skirmisher · Tier II · Ve  Evidence and False Trail Blurry Sighting Patterson-Gimlin Principle Wrong Ridge Misfiled Proof No Specimen Exists Ambush Sign Tree Line No Clear Photo Track the Tracker" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e171 · Batch 13</div>
+<h2><a href="dossiers/e171.html">Proof Without Capture</a></h2><p>A witness who loses you becomes fuel for the next escape.</p>
+<div class="jump"><a href="dossiers/e171.html#progression">Progression</a> <a href="dossiers/e171.html#play">Table tools</a> <a href="builder.html?technique=e171">Builder →</a></div></li>
+<li class="record" id="e025" data-batch="16" data-find="  The workshop Make the sheet Basic Puppet and strings Borrow senses and record The handoff Lesser Puppet Advanced Puppet Absolute Puppet Puppet Show Communication Puppets Maximum · Ultimate Puppet Puppet Armor" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e025 · Batch 16</div>
+<h2><a href="dossiers/e025.html">Puppet Manipulation</a></h2><p>Your scout is down to a handful of hit points. Let it finish hauling the witness through the door while you open the next shell’s eyes.</p>
+<div class="jump"><a href="dossiers/e025.html#progression">Progression</a> <a href="dossiers/e025.html#play">Table tools</a> <a href="builder.html?technique=e025">Builder →</a></div></li>
+<li class="record" id="e131" data-batch="18" data-find="  Ember Into the Breach Heart of the Furnace Pyrobolt Chandra’s Ignition Flame Dash Spontaneous Combustion Regulator Off Elemental Incarnation Inferno Emblem of Flame Maximum · Incandescent Cataclysm Torch of Defiance Young Pyromancer Shared Flame Reckless Spark Can’t Be Extinguished" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e131 · Batch 18</div>
+<h2><a href="dossiers/e131.html">Pyromantic Soul</a></h2><p>A burning carriage is sliding downhill. You can let the guard take the hit or step between the wheels and the crowd.</p>
+<div class="jump"><a href="dossiers/e131.html#progression">Progression</a> <a href="dossiers/e131.html#play">Table tools</a> <a href="builder.html?technique=e131">Builder →</a></div></li>
+<li class="record" id="e026" data-batch="16" data-find="  Critical Focus Ratio Collapse Improved Ratio Golden Ratio Measured Guard Weapon Breaker Fatal Ratio" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e026 · Batch 16</div>
+<h2><a href="dossiers/e026.html">Ratio Technique</a></h2><p>At 18, claim one perfect cut each turn. Make the usual Ratio rolls for subsequent attacks.</p>
+<div class="jump"><a href="dossiers/e026.html#progression">Progression</a> <a href="dossiers/e026.html#play">Table tools</a> <a href="builder.html?technique=e026">Builder →</a></div></li>
+<li class="record" id="e163" data-batch="13" data-find=" 01 Mothman · Modern American cryptid folklore Red-Eyed Omen Divination / Reaction Support · Tier III · Apex ⌄ Bestiary T  Omen Sight Eyes Before the Storm Disaster Clock Winged Intercession Catastrophe Map Point Pleasant Bridgewatcher Scarlet Afterimage Bad Feeling Prophet of Impact" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e163 · Batch 13</div>
+<h2><a href="dossiers/e163.html">Red-Eyed Omen</a></h2><p>The player sees a disaster coming and has to commit before certainty arrives.</p>
+<div class="jump"><a href="dossiers/e163.html#progression">Progression</a> <a href="dossiers/e163.html#play">Table tools</a> <a href="builder.html?technique=e163">Builder →</a></div></li>
+<li class="record" id="e279" data-batch="20" data-find="soul bound treasure cursed wave divine protection celestial raiment weapon  Soul Seal Cursed Wave Divine Protection Soul Bound Treasure Cursed Soul Armory Regalia Versatility Celestial Raiment Shatter the Seal" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e279 · Batch 20</div>
+<h2><a href="dossiers/e279.html">Regalia</a></h2><p>It still knows the way to the hand that held yours. One more intercepted hit might cost it that memory.</p><ul class="oldnames"><li>Regalia → Soul Seal</li><li>Technique Release → Shatter the Seal</li></ul>
+<div class="jump"><a href="dossiers/e279.html#progression">Progression</a> <a href="dossiers/e279.html#play">Table tools</a> <a href="builder.html?technique=e279">Builder →</a></div></li>
+<li class="record" id="e151" data-batch="7" data-find="  Paint the Lane Write the Citation Cash Citation Signal Controller Intersection Priority Vehicle Domain Expansion: Metropolitan Gridlock Emergency Lane Traffic Camera Repeat Offender" data-state="active" data-renamed="0">
+<div class="stamp">Original · e151 · Batch 07</div>
+<h2><a href="dossiers/e151.html">Right of Way</a></h2><p>The player directs traffic by anticipating routes.</p>
+<div class="jump"><a href="dossiers/e151.html#progression">Progression</a> <a href="dossiers/e151.html#play">Table tools</a> <a href="builder.html?technique=e151">Builder →</a></div></li>
+<li class="record" id="e056" data-batch="9" data-find="Phinks wind-up rotations multiplying punch  Ripper Cyclotron · Wind and release Audible windup Shockwave Release Bleed-Off Split Winding Ground Zero Maximum: Full Rotation Domain Expansion: Centrifuge The Arm Never Stops Pre-Wound Bank Shot Backblast Gyroscope Wind Reading" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e056 · Batch 09</div>
+<h2><a href="dossiers/e056.html">Ripper Cyclotron</a></h2><p>The rotating arm should give the enemy time to panic and interrupt.</p>
+<div class="jump"><a href="dossiers/e056.html#progression">Progression</a> <a href="dossiers/e056.html#play">Table tools</a> <a href="builder.html?technique=e056">Builder →</a></div></li>
+<li class="record" id="e281" data-batch="20" data-find="sound amplification jacked audio resonating music epic solo hall of fame  Sound Amplification Call and Response Jacked Audio Resonating Music Maximum · Epic Solo Hall of Fame Musical Climax Emotional Melodies Rock Squad" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e281 · Batch 20</div>
+<h2><a href="dossiers/e281.html">Rockstar</a></h2><p>The drummer can answer between phrases. A heavy beat drives the guard back. A clipped one keeps her in the doorway.</p>
+<div class="jump"><a href="dossiers/e281.html#progression">Progression</a> <a href="dossiers/e281.html#play">Table tools</a> <a href="builder.html?technique=e281">Builder →</a></div></li>
+<li class="record" id="e248" data-batch="19" data-find="rot striker blaster rotten blood hpcost economy  Rotten Blood Opening a wound Hunting a target Close arts Decay Scarlet Rot Maximum · Wing King Mind Palace of Corrupted Ego Black Ichor Condensed Decay Blackened Blood Wingbeat" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e248 · Batch 19</div>
+<h2><a href="dossiers/e248.html">Rot</a></h2><p>Blood Shield can cover only the incoming hit, even when the Domain transfers the blood price.</p><ul class="oldnames"><li>Crimson Rain → Caustic Downpour</li><li>Blood Production → Black Ichor</li></ul>
+<div class="jump"><a href="dossiers/e248.html#progression">Progression</a> <a href="dossiers/e248.html#play">Table tools</a> <a href="builder.html?technique=e248">Builder →</a></div></li>
+<li class="record" id="e052" data-batch="12" data-find="Malenia Scarlet Rot Blade of Decay  Undefeated Blade · Blade Lifesteal Flowing Sword Rot Marks and Scarlet Rot Prosthetic Precision · Scarlet Thrust Kick of the Severed Aeonian Phantom Waterfowl Dance Rotting Edge Unalloyed Pride Scarlet Aeonia Scarlet Wings Lifesteal Unbound Surrender to the Rot Second Bloom • once per long rest Haligtree of the Third Bloom Scarlet Phantoms True Goddess Flowing Blade Disciple Cleanrot Resolve Waterfowl Savant Rot-Petal Squall" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e052 · Batch 12</div>
+<h2><a href="dossiers/e052.html">Scarlet Bloom</a></h2><p>Record each time the Scarlet Bloom changes you. A rescue or costly surrender to the Rot can unlock a new form.</p>
+<div class="jump"><a href="dossiers/e052.html#progression">Progression</a> <a href="dossiers/e052.html#play">Table tools</a> <a href="builder.html?technique=e052">Builder →</a></div></li>
+<li class="record" id="e121" data-batch="17" data-find="  Hex Chaos Dice and Instability Telekinesis Probability Collapse Chaos Construct Mental Hex Rewrite Wound Localized Reality House of M Maximum · No More Scarlet Witch Lucky Hex Chaos Vision Red Thread What Hex? Nexus Being Witch’s Grief" data-state="active" data-renamed="0">
+<div class="stamp">Marvel · e121 · Batch 17</div>
+<h2><a href="dossiers/e121.html">Scarlet Hex</a></h2><p>Carry Instability through rests until the event at 10. Refresh Chaos Dice separately.</p>
+<div class="jump"><a href="dossiers/e121.html#progression">Progression</a> <a href="dossiers/e121.html#play">Table tools</a> <a href="builder.html?technique=e121">Builder →</a></div></li>
+<li class="record" id="e201" data-batch="19" data-find=" 19 Mesopotamian Seven Terrors of the Cedar Forest Humbaba · Aura boss / fear-state controller ⌄ Tier IV · Special Grade   First Three Terrors Cedar Forest Heartwood Fourth and Fifth Terrors Sixth and Seventh Terrors Cedar Forest Before the Axe Forest Voice Cedar Warden Terrible Countenance Sevenfold Guardian" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e201 · Batch 19</div>
+<h2><a href="dossiers/e201.html">Seven Terrors of the Cedar Forest</a></h2><p>The intruder expects every cedar to wear the king’s new face. The old tree by the ruined gate is still glaring.</p>
+<div class="jump"><a href="dossiers/e201.html#progression">Progression</a> <a href="dossiers/e201.html#play">Table tools</a> <a href="builder.html?technique=e201">Builder →</a></div></li>
+<li class="record" id="e155" data-batch="13" data-find="  Witness Viewing test Name a Quarry Fury Nothing Stops the Pursuit Four Pixels No Known Material Relentless Pace Domain · Face in Every Frame Grief-Fueled Momentum Unseen Photograph No Rest Until Silence Inhuman Acceleration" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e155 · Batch 13</div>
+<h2><a href="dossiers/e155.html">Shamebound Pursuit</a></h2><p>Seeing the photograph starts a chase. The prey still decides how to run.</p><ul class="oldnames"><li>Face in Every Frame → Relentless Pace</li></ul>
+<div class="jump"><a href="dossiers/e155.html#progression">Progression</a> <a href="dossiers/e155.html#play">Table tools</a> <a href="builder.html?technique=e155">Builder →</a></div></li>
+<li class="record" id="liu-bowen" data-batch="11" data-find="  Cast the Verse Resolve a match The Song Remembers Fulfillment Lands and Counter-Verse One event, one fulfillment The Observatory Stargazer’s Patience The Song, Perfected Read the Court The Dynasty’s Horoscope Maximum — Shaobing Song, Sung Aloud Domain Expansion — The Shaobing Song: What Was Foretold The Prophecy Remembers Everything The Couplet Carries Words The Prophecy Is Posted The Meter Is Memorized The Prophecy Outlives the Battle" data-state="active" data-renamed="0">
+<div class="stamp">Liu Bowen · liu-bowen · Batch 11</div>
+<h2><a href="dossiers/fig-liu-bowen.html">Shaobing Prophecy</a></h2><p>A public prophecy should make the target consider a different course.</p>
+<div class="jump"><a href="dossiers/fig-liu-bowen.html#progression">Progression</a> <a href="dossiers/fig-liu-bowen.html#play">Table tools</a> <a href="builder.html?technique=liu-bowen">Builder →</a></div></li>
+<li class="record" id="e509" data-batch="7" data-find="Broken Mirror Insecurity Made Glass  Face the Shards The Worst of You Reversal · Internalized Look Away Crueler Reflection Someone Worth Shielding Kept Wounds • Record Kept Wounds • Release Domain Expansion: Hall of Broken Mirrors Unflinching Angle the Shard Show Them Themselves Averted Gaze Nursed Grudges See Yourself The Mirror Remembers A Kinder Reflection Hall of Mirrors Shelter in Glass" data-state="active" data-renamed="0">
+<div class="stamp">Original · e509 · Batch 07</div>
+<h2><a href="dossiers/e509.html">Shattered Mirror</a></h2><p>Send the shot back, swallow it or carry the wound into the next exchange.</p>
+<div class="jump"><a href="dossiers/e509.html#progression">Progression</a> <a href="dossiers/e509.html#play">Table tools</a> <a href="builder.html?technique=e509">Builder →</a></div></li>
+<li class="record" id="e135" data-batch="12" data-find="  Mark Artifacts Silver Body Damage or reinforce Animate Artifact Liquimetal Null Rod Construct Legion Legacy Weapon Creator&#x27;s Touch Domain, Argentum Maximum: Great Creator Father of Machines Walking Ballista Voltaic Key Darksteel Urza&#x27;s Legacy" data-state="active" data-renamed="0">
+<div class="stamp">Magic: The Gathering · e135 · Batch 12</div>
+<h2><a href="dossiers/e135.html">Silver Golem</a></h2><p>Karn should remember which tool he repaired before the battle.</p>
+<div class="jump"><a href="dossiers/e135.html#progression">Progression</a> <a href="dossiers/e135.html#play">Table tools</a> <a href="builder.html?technique=e135">Builder →</a></div></li>
+<li class="record" id="e036" data-batch="6" data-find="Amphitheater of the Living Dead Arena Beasts Victor&#x27;s Momentum  Five native CE Spend what you stole Siphon · Follow the blows Siphon Tap Single Combat Admission to the arena Amphitheater of the Living Dead · Blood on the Sand Roar of the Crowd Emperor of the Living Dead Early Trigger Redistributed Drain Blood-Price Champion Curator of Spoils" data-state="active" data-renamed="0">
+<div class="stamp">Original · e036 · Batch 06</div>
+<h2><a href="dossiers/e036.html">Siphon</a></h2><p>Keep a separate temporary CE pool. Discount the arena once and check its temporary CE threshold before paying.</p>
+<div class="jump"><a href="dossiers/e036.html#progression">Progression</a> <a href="dossiers/e036.html#play">Table tools</a> <a href="builder.html?technique=e036">Builder →</a></div></li>
+<li class="record" id="e029" data-batch="16" data-find="  Forbidden Zone Conduct Bless Arena Maximize Output Hallowed Zone Blessing Relay Blessing of Combat Maximum · Shrine of the Gods" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e029 · Batch 16</div>
+<h2><a href="dossiers/e029.html">Solo Forbidden Area</a></h2><p>The front line moves past the last row of seats. Widen the song to reach the scout or hold the note for the striker already at your side.</p>
+<div class="jump"><a href="dossiers/e029.html#progression">Progression</a> <a href="dossiers/e029.html#play">Table tools</a> <a href="builder.html?technique=e029">Builder →</a></div></li>
+<li class="record" id="e285" data-batch="20" data-find="starlight symphony cursed fog kitsune fox shikigami living fog inari heaven and earth mist  Cursed Fog Kitsune Creation Silver Wick Living Fog Inari Maximum · Fog of Exorcism Heaven and Earth Fox in the Mist Fox Fire" data-state="active" data-renamed="1">
+<div class="stamp">Jujutsu Kaisen · e285 · Batch 20</div>
+<h2><a href="dossiers/e285.html">Starlight Symphony</a></h2><p>A scout scratches a crescent on the floor. When it unspools into silver mist, you know exactly where to appear.</p><ul class="oldnames"><li>Fog of Exorcism → Blue Breath</li></ul>
+<div class="jump"><a href="dossiers/e285.html#progression">Progression</a> <a href="dossiers/e285.html#play">Table tools</a> <a href="builder.html?technique=e285">Builder →</a></div></li>
+<li class="record" id="e030" data-batch="16" data-find="  Virtual Mass Increase Mass Impact Improved Duration and throw Virtual Mass Improvement and intercept Virtual Mass Mastery and Garuda Event Horizon Massive Push Shooting Star Maximum · Black Hole" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e030 · Batch 16</div>
+<h2><a href="dossiers/e030.html">Star Rage</a></h2><p>Five points of mass will win the grapple. Spend two of them to catch the next blow and your last punch gets lighter.</p>
+<div class="jump"><a href="dossiers/e030.html#progression">Progression</a> <a href="dossiers/e030.html#play">Table tools</a> <a href="builder.html?technique=e030">Builder →</a></div></li>
+<li class="record" id="e181" data-batch="13" data-find=" 19 Gashadokuro · Japanese folklore Starvation Colossus Escalating Construct Bruiser · Tier IV · Special Grade ⌄ Bestiary  Harvest Starve or spend Build a part Rattle of the Giant Skeletal Armor Torso of a Nation Gashadokuro Pay the remainder Bone Chime Graveyard Architecture Starving Maw Jaw of Famine" data-state="active" data-renamed="0">
+<div class="stamp">Cryptids · e181 · Batch 13</div>
+<h2><a href="dossiers/e181.html">Starvation Colossus</a></h2><p>A battlefield gradually becomes a skeleton.</p>
+<div class="jump"><a href="dossiers/e181.html#progression">Progression</a> <a href="dossiers/e181.html#play">Table tools</a> <a href="builder.html?technique=e181">Builder →</a></div></li>
+<li class="record" id="e482" data-batch="20" data-find="  Stone-Cut Body Stone Cutting Strike Swift Fury Follow the grain Load bearing Catch the lintel Fault survey Two shores Keystone Break Mason’s Eye Quarry Sense Chisel and Mallet Dust Veil The Mason’s Reply Living Quarry" data-state="active" data-renamed="0">
+<div class="stamp">Creeps and Curses · e482 · Batch 20</div>
+<h2><a href="dossiers/e482.html">Stone Cutting Style</a></h2><p>A gate has two jobs. It keeps the mob out, and when you drop it across the canal it becomes a bridge.</p>
+<div class="jump"><a href="dossiers/e482.html#progression">Progression</a> <a href="dossiers/e482.html#play">Table tools</a> <a href="builder.html?technique=e482">Builder →</a></div></li>
+<li class="record" id="e183" data-batch="19" data-find=" 01 Greek Stormfather Catastrophe Typhon · Disaster artillery / transforming controller ⌄ Tier V · Calamity Stormfather C  Hundred-Throated Storm Cataclysm Storm remnants Serpent Limbs Many-Mouthed Tempest Mountain-Buried Monster Maximum · Siege of Heaven Polyphonic Horror Tireless Coils Volcanic Prison Last Challenge of Olympus" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e183 · Batch 19</div>
+<h2><a href="dossiers/e183.html">Stormfather Catastrophe</a></h2><p>A poison cloud hangs in the alley. Lightning can flash through it, but the archer has a whole turn to clear the corner.</p>
+<div class="jump"><a href="dossiers/e183.html#progression">Progression</a> <a href="dossiers/e183.html#play">Table tools</a> <a href="builder.html?technique=e183">Builder →</a></div></li>
+<li class="record" id="e110" data-batch="12" data-find="  Enter Royalguard Spend for defense Style Rank Style Switch Devil Arm Arsenal Royal Release Devil Trigger Perfect Guard Devil Sword Dante Quadruple Style Sin Gauge Quadruple S Maximum: Sin Finisher, Judgement Legendary Dark Knight Enemy Step Royal Guard Savant Weapon Freak Jackpot" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e110 · Batch 12</div>
+<h2><a href="dossiers/e110.html">Style Devil</a></h2><p>Switch Styles and climb the ranks. Spend Guard for defense or hold it for a punishing Royal Release.</p>
+<div class="jump"><a href="dossiers/e110.html#progression">Progression</a> <a href="dossiers/e110.html#play">Table tools</a> <a href="builder.html?technique=e110">Builder →</a></div></li>
+<li class="record" id="e192" data-batch="14" data-find=" 10 South Asian mythic motif Sun-Eater Wings Garuda · Aerial rescue / anti-binding support ⌄ Tier IV · Special Grade Sun-  Golden Pinions Enemy of Venom Wingbeat Deliverance Sunward Ascent Wings That Eclipse the Serpent Feather Shield Sky Ferry Venom Breaker Solar Plumage" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e192 · Batch 14</div>
+<h2><a href="dossiers/e192.html">Sun-Eater Wings</a></h2><p>The winged rescuer can break a binding with one hand and still count the feathers needed for the next rescue.</p>
+<div class="jump"><a href="dossiers/e192.html#progression">Progression</a> <a href="dossiers/e192.html#play">Table tools</a> <a href="builder.html?technique=e192">Builder →</a></div></li>
+<li class="record" id="e039" data-batch="10" data-find="Escanor Mael The One  Solar Station · Read the sky Pride’s Strength Solar Memory First Light Cruel Sun The body rises with the sun Lion’s Heat The body circulates the sun Solar Infusion Pride Flare Sun-Rider Sun-Wrought Stature Solar Fist Fine Control Prideful Endurance Crazy Prominence Super Slash Sunspot Orbital Origin The Battlefield Burns The One · Strength and defense The One Divine Sword Divine Spear Perfect Grace Maximum: Greatest Sun Solar Authority Domain Expansion: Throne Beneath a Merciless Noon / Empyrean of the Greatest Sun The One Ultimate Final Prominence Sun Without Horizon Absolute Circulation No artificial ceiling Unbounded Sunshine Bestowed Memory Corona of Command Night-Prowling Lion Grace Bestowed" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e039 · Batch 10</div>
+<h2><a href="dossiers/e039.html">Sunshine</a></h2><p>Choose Pride Incarnate or Solar Grace. The height of the real sun determines what you can store, spend or become.</p>
+<div class="jump"><a href="dossiers/e039.html#progression">Progression</a> <a href="dossiers/e039.html#play">Table tools</a> <a href="builder.html?technique=e039">Builder →</a></div></li>
+<li class="record" id="e117" data-batch="8" data-find="  Bond and Living Suit Ablative Weave Web &amp; Tendril Predatory Morphology Rampart Adaptive Camouflage Ablative Tithe Symbiotic Recovery Host Override Perfect Bond We Are Venom King in Black Echo Lethal Protector Spider-Sense Echo Living Parachute Eat Your Brains Anti-Sonic Conditioning" data-state="active" data-renamed="0">
+<div class="stamp">Marvel · e117 · Batch 08</div>
+<h2><a href="dossiers/e117.html">Symbiote</a></h2><p>A living suit can stretch to cover someone else after taking a hit itself.</p>
+<div class="jump"><a href="dossiers/e117.html#progression">Progression</a> <a href="dossiers/e117.html#play">Table tools</a> <a href="builder.html?technique=e117">Builder →</a></div></li>
+<li class="record" id="e516" data-batch="20" data-find="synovia bone broth devour marrow mites liquefy skeleton  Synovia Manipulation Ease the hinge Devour the Marrow Bone Broth Softened Frame Marrow Brood Total Liquefaction Ossuary Sense Joint Lock Marrow Hound Broth of the Fallen" data-state="active" data-renamed="0">
+<div class="stamp">Creeps and Curses · e516 · Batch 20</div>
+<h2><a href="dossiers/e516.html">Synovia Manipulation</a></h2><p>Softening a knee buys the pursuer one chance. It matters which of your friends lands the next blow.</p>
+<div class="jump"><a href="dossiers/e516.html#progression">Progression</a> <a href="dossiers/e516.html#play">Table tools</a> <a href="builder.html?technique=e516">Builder →</a></div></li>
+<li class="record" id="e526" data-batch="3" data-find="take two 330 candy bowl rule  The Bowl The Third Sweeten the deal Room Service Honor System The Gift Mercy and Plenty A place at my table Sticky Fingers Regifting After-Dinner Mint The Third One" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e526 · Batch 03</div>
+<h2><a href="dossiers/e526.html">Take Two</a></h2><p>The bowl prints the warning in your own handwriting. Two sweets will close the wound. The third will get your brother out before the ceiling comes down.</p>
+<div class="jump"><a href="dossiers/e526.html#progression">Progression</a> <a href="dossiers/e526.html#play">Table tools</a> <a href="builder.html?technique=e526">Builder →</a></div></li>
+<li class="record" id="e032" data-batch="16" data-find="  Extinguishment Save one application Angel’s Blessing Improved Extinguishment Maximum · Jacob’s Ladder Ladder against an object Maximum Output exception Garden of Eden · Choir of Extinction Blessed Blow Archangel’s Present Sword of Michael" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e032 · Batch 16</div>
+<h2><a href="dossiers/e032.html">Technique Extermination</a></h2><p>The light reaches the barrier. Let it go, and you may still have enough of your technique left to fight your way out.</p>
+<div class="jump"><a href="dossiers/e032.html#progression">Progression</a> <a href="dossiers/e032.html#play">Table tools</a> <a href="builder.html?technique=e032">Builder →</a></div></li>
+<li class="record" id="e133" data-batch="12" data-find="  Time Counters Slip Between Seconds Delay Temporal Step Time Raveler Hero of Dominaria Temporal Reversal Stasis Domain, The Slow Sunset Maximum: Hero&#x27;s Rewind Master of Time Mage of Zhalfir Momentary Blink Untap No, Not Yet" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e133 · Batch 12</div>
+<h2><a href="dossiers/e133.html">Temporal Archmage</a></h2><p>Teferi wins by taking the right small action at exactly the wrong moment for the enemy.</p><ul class="oldnames"><li>Phase → Slip Between Seconds</li></ul>
+<div class="jump"><a href="dossiers/e133.html#progression">Progression</a> <a href="dossiers/e133.html#play">Table tools</a> <a href="builder.html?technique=e133">Builder →</a></div></li>
+<li class="record" id="e035" data-batch="14" data-find="Megumi Mahoraga Chimera Shadow Garden Shadow Wearing Well&#x27;s Unknown Abyss Mahoraga Divine Dogs Nue Great Serpent Toad Max Elephant Rabbit Escape Round Deer Piercing Ox Tiger Funeral Chimera Shadow Garden Shadow Wearing Well’s Unknown Abyss Wells Unknown Abyss Chimerafication  Divine Dogs and manifestation Independent turns Full roster subjugation Interference and failure Death and Totality Build an inherited form Expanded Manifestation Shadow Storage Shadow Wearing Three slots and free direction Wells Unknown Abyss Wheel Wearing Chimera Shadow Garden Originals and copies Divine Dog Totality Shadow Skulker Chimerafication Maximum • Embodiment" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e035 · Batch 14</div>
+<h2><a href="dossiers/e035.html">Ten Shadows Technique</a></h2><p>Start paid trials at 1. Track permanent losses, independent turns, Shadow Wearing, fifteen Wells recipes and Chimeras. Free direction starts at 11.</p>
+<div class="jump"><a href="dossiers/e035.html#progression">Progression</a> <a href="dossiers/e035.html#play">Table tools</a> <a href="builder.html?technique=e035">Builder →</a></div></li>
+<li class="record" id="khutulun" data-batch="21" data-find="  Issue the Wager First to two The wrestler’s step Minor Stakes No Empty Wager Major Stakes Champion’s Purse Maximum · The Ten-Thousand-Horse Wager Undefeated Until Proven Otherwise The Horses Are Never Taken The Bookmaker Display the Purse The Thrown Gauntlet Back Their Double" data-state="active" data-renamed="0">
+<div class="stamp">Khutulun · khutulun · Batch 21</div>
+<h2><a href="dossiers/fig-khutulun.html">Ten Thousand Horses</a></h2><p>The rider puts down her sword and points at the pass. Three throws. If the guard wins, his people cross first.</p>
+<div class="jump"><a href="dossiers/fig-khutulun.html#progression">Progression</a> <a href="dossiers/fig-khutulun.html#play">Table tools</a> <a href="builder.html?technique=khutulun">Builder →</a></div></li>
+<li class="record" id="frida-kahlo" data-batch="11" data-find="  Viva la Vida · The Shared Wound Exhibited Pain One wound, one division The Broken Column · Gallery of Nails Henry Ford Hospital · Wards The Two Fridas · Two Hearts, One Wound Self-Portrait with Thorn Necklace · Thorns &quot;I Hope the Exit Is Joyful&quot; (Capstone) Viva la Vida, Sung Louder The Bench Holds Two The Exhibition, Hung Elsewhere The Procession Carries Her" data-state="active" data-renamed="0">
+<div class="stamp">Frida Kahlo · frida-kahlo · Batch 11</div>
+<h2><a href="dossiers/fig-frida-kahlo.html">The Broken Column</a></h2><p>The painter makes the attacker confront a wound shared between friends.</p>
+<div class="jump"><a href="dossiers/fig-frida-kahlo.html#progression">Progression</a> <a href="dossiers/fig-frida-kahlo.html#play">Table tools</a> <a href="builder.html?technique=frida-kahlo">Builder →</a></div></li>
+<li class="record" id="e524" data-batch="14" data-find="builder 1048 replication construct swarm  First Assembly One instruction Replication Overtime Second Shift The Foreman Master Craftsmen Literal Minds Scrap Armor Assembly Line Demolition Order" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e524 · Batch 14</div>
+<h2><a href="dossiers/e524.html">The Builder</a></h2><p>Twelve small workers can do twelve things. They all heard the same sentence.</p>
+<div class="jump"><a href="dossiers/e524.html#progression">Progression</a> <a href="dossiers/e524.html#play">Table tools</a> <a href="builder.html?technique=e524">Builder →</a></div></li>
+<li class="record" id="nero" data-batch="11" data-find="  The Audience Gathers Who hears it? Two programs Fan the Flames The Critic’s Ear Encore of Embers Symphony of Ash The Eternal City Aflame &quot;What an Artist Dies in Me&quot; The Fall Gets a Verse Sung From the Embers The Dirge Travels The City Is the Audience" data-state="active" data-renamed="1">
+<div class="stamp">Nero · nero · Batch 11</div>
+<h2><a href="dossiers/fig-nero.html">The Burning Lyre</a></h2><p>A performer controls an encounter through who can hear the music.</p><ul class="oldnames"><li>Crescendo → Fan the Flames</li></ul>
+<div class="jump"><a href="dossiers/fig-nero.html#progression">Progression</a> <a href="dossiers/fig-nero.html#play">Table tools</a> <a href="builder.html?technique=nero">Builder →</a></div></li>
+<li class="record" id="ajuricaba" data-batch="11" data-find="  Membership No One Bleeds Alone The remainder Chain-Breaker Take the Blow The Line Remembers Confederation Wall The River Takes the Blow Maximum: THE MEETING OF THE WATERS THE CONFEDERATION ASSEMBLED HE NEVER SURRENDERED The Chief Knows His People The River Returns Him The Chains Catch The Wall Leaves a Shadow" data-state="active" data-renamed="0">
+<div class="stamp">Ajuricaba · ajuricaba · Batch 11</div>
+<h2><a href="dossiers/fig-ajuricaba.html">The Confederation’s Wound</a></h2><p>The injured member is asking for help, with a real right to refuse.</p>
+<div class="jump"><a href="dossiers/fig-ajuricaba.html#progression">Progression</a> <a href="dossiers/fig-ajuricaba.html#play">Table tools</a> <a href="builder.html?technique=ajuricaba">Builder →</a></div></li>
+<li class="record" id="elizabeth-b-thory" data-batch="21" data-find="  First Sip Years Drunk Aging Presence and Crimson Vintage Drink Deep The Bath Overflows The Countess’s Due Maximum · Eternal Vintage Never Old, Never Caught Pour for Your Guests Open Veins The Bath Knows No Walls Pass the Vintage" data-state="active" data-renamed="0">
+<div class="stamp">Elizabeth Báthory · elizabeth-b-thory · Batch 21</div>
+<h2><a href="dossiers/fig-elizabeth-bathory.html">The Crimson Bath</a></h2><p>A rival lays down the sword and offers a year of their strength for safe passage. You can let them walk. You will remember their name until the same hour tomorrow.</p>
+<div class="jump"><a href="dossiers/fig-elizabeth-bathory.html#progression">Progression</a> <a href="dossiers/fig-elizabeth-bathory.html#play">Table tools</a> <a href="builder.html?technique=elizabeth-b-thory">Builder →</a></div></li>
+<li class="record" id="cyrus-the-great" data-batch="11" data-find="  Proclaim The Cylinder’s Echo Satrap’s Administration The Great Edict Universal Empire &quot;BABYLON OPENED&quot; The Author of Peace Breaking the original After repeal The Cylinder Answers The Law Travels by Relay The Satraps Report The King Pardons" data-state="active" data-renamed="0">
+<div class="stamp">Cyrus the Great · cyrus-the-great · Batch 11</div>
+<h2><a href="dossiers/fig-cyrus-the-great.html">The Cylinder</a></h2><p>A public law gains dramatic weight from a real, breakable original.</p>
+<div class="jump"><a href="dossiers/fig-cyrus-the-great.html#progression">Progression</a> <a href="dossiers/fig-cyrus-the-great.html#play">Table tools</a> <a href="builder.html?technique=cyrus-the-great">Builder →</a></div></li>
+<li class="record" id="e530" data-batch="20" data-find="dispensary 294 coffee beverage liquid grief  Dispense The Grief A Gallon Table Service The Regular’s Order Pharmacist The Usual Closing shift Still Warm On the House Decaf The Grief Cup" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e530 · Batch 20</div>
+<h2><a href="dossiers/e530.html">The Dispensary</a></h2><p>A chipped green cup, tea gone almost cold and a slice of lemon left on the saucer. The first time he gets it right, someone finally says her name.</p>
+<div class="jump"><a href="dossiers/e530.html#progression">Progression</a> <a href="dossiers/e530.html#play">Table tools</a> <a href="builder.html?technique=e530">Builder →</a></div></li>
+<li class="record" id="e531" data-batch="13" data-find="stairwell 087 descent stairs knocking  Descend Closing and reopening Deeper The Trap New Entrance Two Entrances The Bottom Watch Your Step Emergency Exit It Follows Down Only" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e531 · Batch 13</div>
+<h2><a href="dossiers/e531.html">The Downward Stair</a></h2><p>The player brings a piece of impossible architecture into a rescue.</p>
+<div class="jump"><a href="dossiers/e531.html#progression">Progression</a> <a href="dossiers/e531.html#play">Table tools</a> <a href="builder.html?technique=e531">Builder →</a></div></li>
+<li class="record" id="roy-mata" data-batch="21" data-find="  Witness This The Fifty-Three The Names Are Spoken The Retinue Answers Second Burial The Island Is Tapu The Mortuary Feast Maximum · The Whole Island Stood Retoka · The Witness Drum The Three Hundred The Feast Knows Its Guests The Retinue Carries the Burial The Feast Seats Its Enemies The Feast Collects at the Drum" data-state="active" data-renamed="1">
+<div class="stamp">Roy Mata · roy-mata · Batch 21</div>
+<h2><a href="dossiers/fig-roy-mata.html">The Feast that Never Ends</a></h2><p>Tavoa moves his bowl beside the door. The next spear will find him there. Send him away and the guest he was watching loses a protector.</p><ul class="oldnames"><li>Retoka · The Feast That Never Ends → Retoka · The Witness Drum</li></ul>
+<div class="jump"><a href="dossiers/fig-roy-mata.html#progression">Progression</a> <a href="dossiers/fig-roy-mata.html#play">Table tools</a> <a href="builder.html?technique=roy-mata">Builder →</a></div></li>
+<li class="record" id="medea" data-batch="21" data-find="  The First Betrayal Apsyrtus’s Share The Bride’s Crown · Corinth’s Invitation The Children’s Silence The Wedding at Corinth I Kept Every Oath · The Ledger Opens The Second Witness No Comfort for the Comforter The House Went Quiet The Bride Names Her Champion" data-state="active" data-renamed="0">
+<div class="stamp">Medea · medea · Batch 21</div>
+<h2><a href="dossiers/fig-medea.html">The Fleece Betrayed</a></h2><p>“No one will touch the prisoner.” Write down who said it, who heard and what would count as breaking it. The gold thread needs nothing else.</p>
+<div class="jump"><a href="dossiers/fig-medea.html#progression">Progression</a> <a href="dossiers/fig-medea.html#play">Table tools</a> <a href="builder.html?technique=medea">Builder →</a></div></li>
+<li class="record" id="maquinna" data-batch="11" data-find="  I Give This Wound Standing A real transfer The Giver&#x27;s Eye Name the Gift Copper’s Logic The Great Giveaway THE BOSTON&#x27;S CARGO THE HOUSE OF GIFTS The Name Grows The Eye Sees Debts The Wound, Given Back The Giving Does Not Stop Guests of the House" data-state="active" data-renamed="0">
+<div class="stamp">Maquinna · maquinna · Batch 11</div>
+<h2><a href="dossiers/fig-maquinna.html">The Giveaway</a></h2><p>A gift should cost the giver something that another person actually receives.</p>
+<div class="jump"><a href="dossiers/fig-maquinna.html#progression">Progression</a> <a href="dossiers/fig-maquinna.html#play">Table tools</a> <a href="builder.html?technique=maquinna">Builder →</a></div></li>
+<li class="record" id="hypatia-of-alexandria" data-batch="21" data-find="  The Ashen Catalogue The page that survived Index of Frailties Peer Review Burning Scroll Theorem of Falling Bodies The Catalogue Defends Disputation Scrollstorm Four high shelves Maximum · The Burning of the Library The Alexandria That Burned The Unburnable Circulate the Index The Traveling Lecture Read Aloud Restore the Burned" data-state="active" data-renamed="1">
+<div class="stamp">Hypatia of Alexandria · hypatia-of-alexandria · Batch 21</div>
+<h2><a href="dossiers/fig-hypatia-of-alexandria.html">The Library Burns</a></h2><p>At 20 open the full eligible spell catalogue. Cast each of ranks 6 through 9 once per long rest.</p><ul class="oldnames"><li>Publish the Marginalia → Circulate the Index</li><li>Marginalia → Index of Frailties</li></ul>
+<div class="jump"><a href="dossiers/fig-hypatia-of-alexandria.html#progression">Progression</a> <a href="dossiers/fig-hypatia-of-alexandria.html#play">Table tools</a> <a href="builder.html?technique=hypatia-of-alexandria">Builder →</a></div></li>
+<li class="record" id="dreamworks-north" data-batch="5" data-find="  The List Second chances Dual Curved Swords Portal Tattoos Center of Wonder Judgment The Reading of the List Maximum • The Final Judgment Guardian of Wonder He Sees You When You&#x27;re Sleeping Plus One Borrowed Wonder Guilt by Association" data-state="active" data-renamed="0">
+<div class="stamp">North · dreamworks-north · Batch 05</div>
+<h2><a href="dossiers/fig-dreamworks-north.html">The List</a></h2><p>Make a judgment, then let somebody surprise you.</p>
+<div class="jump"><a href="dossiers/fig-dreamworks-north.html#progression">Progression</a> <a href="dossiers/fig-dreamworks-north.html#play">Table tools</a> <a href="builder.html?technique=dreamworks-north">Builder →</a></div></li>
+<li class="record" id="hotu-matu-a" data-batch="21" data-find="  The Ariki’s Word Swell-Reading A fixed star The Fleet Is Moored Star-Path The Moai Witness The Anchorage Maximum · The Shore Holds The Fleet at Anchor The First Ariki The Name Is on the Hull The Harbor Holds The Star Reroutes The Stone Speaks the Word" data-state="active" data-renamed="0">
+<div class="stamp">Hotu Matu&#x27;a · hotu-matu-a · Batch 21</div>
+<h2><a href="dossiers/fig-hotu-matua.html">The Mooring</a></h2><p>The ship holds fast below the cliffs. A runner on the ridge sights its mast between two stones. The stars tell her where to put her foot.</p>
+<div class="jump"><a href="dossiers/fig-hotu-matua.html#progression">Progression</a> <a href="dossiers/fig-hotu-matua.html#play">Table tools</a> <a href="builder.html?technique=hotu-matu-a">Builder →</a></div></li>
+<li class="record" id="askia-muhammad" data-batch="21" data-find="  The Rolls Post the Watch The last ration The Granaries Requisition The Four Viceroys Held in Committee The Standing Army Maximum · The Pilgrim’s Return The Empire Administered The Record Outlives the Ruler The Ledger Is Current Standing Requisition The Viceroys Ride Out Stuck in Committee" data-state="active" data-renamed="0">
+<div class="stamp">Askia Muhammad · askia-muhammad · Batch 21</div>
+<h2><a href="dossiers/fig-askia-muhammad.html">The Mustering of Songhai</a></h2><p>The forward scout is one stride short of the tower. The wounded reserve is still on the road. There is one sealed packet on the cart.</p>
+<div class="jump"><a href="dossiers/fig-askia-muhammad.html#progression">Progression</a> <a href="dossiers/fig-askia-muhammad.html#play">Table tools</a> <a href="builder.html?technique=askia-muhammad">Builder →</a></div></li>
+<li class="record" id="tecumseh" data-batch="21" data-find="  The Confederacy Watch, footing or steel Panther’s Crossing Shared Strikes The Fallen Lend Their Strength No Tribe Stands Alone The Council Fire The Comet Returns Maximum · The Land Held in Common The Confederacy Assembled The Panther Never Lands The Comet Takes a Name The Hearth Travels The Kill Calls the Sky The Comet Falls for Another" data-state="active" data-renamed="0">
+<div class="stamp">Tecumseh · tecumseh · Batch 21</div>
+<h2><a href="dossiers/fig-tecumseh.html">The Panther across the Sky</a></h2><p>The scout offers her eyes. The rider offers his spear. When the ford gives way, he takes back the spear and offers his footing instead.</p>
+<div class="jump"><a href="dossiers/fig-tecumseh.html#progression">Progression</a> <a href="dossiers/fig-tecumseh.html#play">Table tools</a> <a href="builder.html?technique=tecumseh">Builder →</a></div></li>
+<li class="record" id="chen-shou" data-batch="11" data-find="  So It Is Written Read-back The Biographer&#x27;s Eye Record the Failure Third Person Only The Archive Heaven Keeps Accounts The Record, Perfected Write Truthfully The Standard History Maximum — The Verdict of History Domain Expansion — Records of the Three Kingdoms: What Was Written Heaven Remembers The Record Is Cited The Well-Placed Footnote The Fair Copy The Verdict Is the Whole Record" data-state="active" data-renamed="0">
+<div class="stamp">Chen Shou · chen-shou · Batch 11</div>
+<h2><a href="dossiers/fig-chen-shou.html">The Record</a></h2><p>The historian needs actual witnessed deeds. Earlier rolls acquire meaning later.</p>
+<div class="jump"><a href="dossiers/fig-chen-shou.html#progression">Progression</a> <a href="dossiers/fig-chen-shou.html#play">Table tools</a> <a href="builder.html?technique=chen-shou">Builder →</a></div></li>
+<li class="record" id="cobra-norato" data-batch="21" data-find="  Encantado and the Deep Place Coil and Strike A river in a gourd The River Decides The Drowned Rise Own the Crossing The Flood Comes Up Maximum · The Cobra Grande The River Remembers No Chain Holds Water The Water Remembers Crossings The Drowned Bear Them The Toll Is Remembered The Grande Bears His People" data-state="active" data-renamed="0">
+<div class="stamp">Cobra Norato · cobra-norato · Batch 21</div>
+<h2><a href="dossiers/fig-cobra-norato.html">The River that Walks</a></h2><p>The courtyard is dry. The ferryman loosens a stopper with his teeth. One black curve of water reaches the gate and falls away.</p>
+<div class="jump"><a href="dossiers/fig-cobra-norato.html#progression">Progression</a> <a href="dossiers/fig-cobra-norato.html#play">Table tools</a> <a href="builder.html?technique=cobra-norato">Builder →</a></div></li>
+<li class="record" id="tr-ng-tr-c" data-batch="11" data-find="  The Second Blade Command and answer The Answer · The duet Hát River&#x27;s Refusal Twin Rebellion The Fallen Sister’s Share The Queen&#x27;s Elephant Sixty-Five Citadels Maximum: THE QUEEN&#x27;S ANSWER (action, 10 CE, once per long rest) Domain Expansion: HÁT MÔN — WHERE THE SISTERS RULED The River’s Verdict Catch the blow The Duet Teaches the Line Any Sister Will Do The Herd Wheels The River Holds the Banks" data-state="active" data-renamed="0">
+<div class="stamp">Trưng Trắc · tr-ng-tr-c · Batch 11</div>
+<h2><a href="dossiers/fig-trung-trac.html">The Sisters’ Rebellion</a></h2><p>The sisters should feel like two fighters who know each other’s timing.</p>
+<div class="jump"><a href="dossiers/fig-trung-trac.html#progression">Progression</a> <a href="dossiers/fig-trung-trac.html#play">Table tools</a> <a href="builder.html?technique=tr-ng-tr-c">Builder →</a></div></li>
+<li class="record" id="e293" data-batch="8" data-find="the thing ben grimm bedrock rocky hide clobberin fantastic four  Bedrock Body Ripped-Up Arsenal Bull Rush Stonewall Groundbreak Stomp Shake It Off Unbreakable Line Living Avalanche Maximum: Clobberin&#x27; Time Foundation Stone Fastball Special Dead Stick Landing Yancy Street Rules Seismic Sense" data-state="active" data-renamed="0">
+<div class="stamp">Marvel · e293 · Batch 08</div>
+<h2><a href="dossiers/e293.html">The Thing</a></h2><p>Stonewall delivers the moment of physically stepping between danger and a friend.</p>
+<div class="jump"><a href="dossiers/e293.html#progression">Progression</a> <a href="dossiers/e293.html#play">Table tools</a> <a href="builder.html?technique=e293">Builder →</a></div></li>
+<li class="record" id="e528" data-batch="20" data-find="tickle 999 euphoria joy laughter  Tickle Across the Room Contagious Hideous Laughter Total Euphoria Room to breathe Friendly Fire The Giggles Linger Comfort Hysterics" data-state="active" data-renamed="0">
+<div class="stamp">SCP Anomalies · e528 · Batch 20</div>
+<h2><a href="dossiers/e528.html">The Tickle Doctrine</a></h2><p>The guard can still close the umbrella over the child. For one turn the two of you agree that this is the most important thing on the street.</p>
+<div class="jump"><a href="dossiers/e528.html#progression">Progression</a> <a href="dossiers/e528.html#play">Table tools</a> <a href="builder.html?technique=e528">Builder →</a></div></li>
+<li class="record" id="e552" data-batch="18" data-find="tithe offering sacrifice priest altar collection plate congregation vow price benefit house cut  The Offering The Collection Plate The menu Return a share The Altar The Revival The Congregation Maximum · The Grand Tithe Indulgences Confession False Idol Scapegoat" data-state="active" data-renamed="1">
+<div class="stamp">Original · e552 · Batch 18</div>
+<h2><a href="dossiers/e552.html">The Tithe</a></h2><p>The priest names two dice of flesh. The patient turns one die back across the altar. Both have to roll.</p><ul class="oldnames"><li>Flesh → Votive Scar</li><li>Sense → Veiled Sense</li><li>Blood → Threefold Tribute</li></ul>
+<div class="jump"><a href="dossiers/e552.html#progression">Progression</a> <a href="dossiers/e552.html#play">Table tools</a> <a href="builder.html?technique=e552">Builder →</a></div></li>
+<li class="record" id="e532" data-batch="20" data-find="score 012 music composition melody  The First Bars Compulsion and cutoff Rush the Measure The Audience The Conductor’s Cue The Draw The Final Note Rest sign Keep Your Own Tempo Ensemble Earworm The Missing Page" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e532 · Batch 20</div>
+<h2><a href="dossiers/e532.html">The Unfinished Score</a></h2><p>You know the next note. The person beside you knows the signal to cut you off. When the audience starts walking toward you, decide whether to give it.</p><ul class="oldnames"><li>Crescendo → Rush the Measure</li><li>Fortissimo → The Conductor’s Cue</li><li>Perfect Pitch → Keep Your Own Tempo</li><li>Unfinished Business → The Missing Page</li></ul>
+<div class="jump"><a href="dossiers/e532.html#progression">Progression</a> <a href="dossiers/e532.html#play">Table tools</a> <a href="builder.html?technique=e532">Builder →</a></div></li>
+<li class="record" id="e525" data-batch="13" data-find="unwritten 055 antimeme forget memory  Unwritten Damage Exception No Footage Fading Ink The Exception True Unwritten • The Hour Forgets Redacted Footnote Read the Blank Page Expunged" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e525 · Batch 13</div>
+<h2><a href="dossiers/e525.html">The Unwritten</a></h2><p>An investigator still sees an empty cell and a missing key. What disappears is the culprit.</p><ul class="oldnames"><li>Palimpsest → Read the Blank Page</li></ul>
+<div class="jump"><a href="dossiers/e525.html#progression">Progression</a> <a href="dossiers/e525.html#play">Table tools</a> <a href="builder.html?technique=e525">Builder →</a></div></li>
+<li class="record" id="kiviuq" data-batch="21" data-find="  Not Where You Look A detail from the telling The Story Provides Wrong Footing The Tale Turns Where the Story Needs Him The Unmappable Maximum · Everywhere in the Telling The Trail With No End The Story Goes On The Tale Takes Two Struck Where He Was The Tale Knows His Name No Fixed Point, No Quarter" data-state="active" data-renamed="0">
+<div class="stamp">Kiviuq · kiviuq · Batch 21</div>
+<h2><a href="dossiers/fig-kiviuq.html">The Unwritten Trail</a></h2><p>Before the watch changed, you asked where the old boats were kept. When the pier burns you are already beneath it, undoing the last knot.</p>
+<div class="jump"><a href="dossiers/fig-kiviuq.html#progression">Progression</a> <a href="dossiers/fig-kiviuq.html#play">Table tools</a> <a href="builder.html?technique=kiviuq">Builder →</a></div></li>
+<li class="record" id="sima-yi" data-batch="2" data-find="  Outlast Xicheng’s Lesson The Camp Examined Steel Yourself The Siege That Waits Never Surprised Again Wuzhang’s Accounting &amp; Regent’s Authority Maximum • The Empty Throne The Wall, Perfected Domain Expansion • The Nine-Year Wait The Sima Succession The Turtle Lunges The Wall Answers in Motion The Shell Covers Two The Throne Empties Again" data-state="active" data-renamed="0">
+<div class="stamp">Sima Yi · sima-yi · Batch 02</div>
+<h2><a href="dossiers/fig-sima-yi.html">The Waiting Game</a></h2><p>Your opponent has finally learned to leave you alone. Now make them regret which soldier they chose instead.</p>
+<div class="jump"><a href="dossiers/fig-sima-yi.html#progression">Progression</a> <a href="dossiers/fig-sima-yi.html#play">Table tools</a> <a href="builder.html?technique=sima-yi">Builder →</a></div></li>
+<li class="record" id="william-wallace" data-batch="2" data-find="  The Martyr’s Ledger Claymore Stirling Cry Take the Field Falkirk Line Quartered, Not Ended Division The Speech Maximum • Freedom Is a Weapon FREEDOM Pay Out Promptly Throw the Cry Cede the Field The Ledger Testifies" data-state="active" data-renamed="0">
+<div class="stamp">William Wallace · william-wallace · Batch 02</div>
+<h2><a href="dossiers/fig-william-wallace.html">They May Take Our Lives</a></h2><p>The western gate falls. The cry goes up from the bridge, the chapel and the last two streets. Every one of them sounds like you.</p>
+<div class="jump"><a href="dossiers/fig-william-wallace.html#progression">Progression</a> <a href="dossiers/fig-william-wallace.html#play">Table tools</a> <a href="builder.html?technique=william-wallace">Builder →</a></div></li>
+<li class="record" id="e286" data-batch="20" data-find="tool manipulation guided control floating tool wind scythe tsukumogami cursed tool  Guided Control Floating Tool Wind Scythe Two hands free Tool Mastery Maximum · Tsukumogami Tsukumogami Spirit World Tools of the Craft Eyes in the Skies" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e286 · Batch 20</div>
+<h2><a href="dossiers/e286.html">Tool Manipulation</a></h2><p>A knife cuts through a cord. A needle can close the seam behind a courier. The same order should not produce the same answer.</p>
+<div class="jump"><a href="dossiers/e286.html#progression">Progression</a> <a href="dossiers/e286.html#play">Table tools</a> <a href="builder.html?technique=e286">Builder →</a></div></li>
+<li class="record" id="e033" data-batch="16" data-find="  First Core · Three voices The responses Second Core Form menu Third Core Insurance Domain Expansion · Rule of Three Maximum · Crippling Strikes Maximum · Blast Away Maximum · Fortress" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e033 · Batch 16</div>
+<h2><a href="dossiers/e033.html">Triple Core</a></h2><p>The scout wants the high ground. The fighter wants another punch. The one who keeps the body alive is asking you to save your reaction.</p>
+<div class="jump"><a href="dossiers/e033.html#progression">Progression</a> <a href="dossiers/e033.html#play">Table tools</a> <a href="builder.html?technique=e033">Builder →</a></div></li>
+<li class="record" id="e112" data-batch="12" data-find="  Witch Tempo Bullet Arts Witch Time Wicked Weave Beast Within Infernal Summon Demon Masquerade Phantasmaraneae Umbran Climax Two finishers Queen Sheba Contract Maximum: Climax: Infernal Finale Witch Without Equal Moon of Mahaa-Kalaa Bat Within Umbran Sidestep Pure Platinum" data-state="active" data-renamed="0">
+<div class="stamp">Video Games · e112 · Batch 12</div>
+<h2><a href="dossiers/e112.html">Umbral Witchcraft</a></h2><p>Perfect dodges should buy a burst that genuinely changes the combo.</p>
+<div class="jump"><a href="dossiers/e112.html#progression">Progression</a> <a href="dossiers/e112.html#play">Table tools</a> <a href="builder.html?technique=e112">Builder →</a></div></li>
+<li class="record" id="e153" data-batch="7" data-find="  Lost and Found Issue a Loaner Return to Sender Loaner Tool Evidence Locker Repossession Notice Domain Expansion: Department of Lost Property Organized Shelving No Receipt Needed Premium Loaner" data-state="active" data-renamed="1">
+<div class="stamp">Original · e153 · Batch 07</div>
+<h2><a href="dossiers/e153.html">Unclaimed Property</a></h2><p>Claim what others have abandoned. Loan a weapon, raise a barricade or snatch a projectile out of its flight.</p><ul class="oldnames"><li>Archive → Lost and Found</li></ul>
+<div class="jump"><a href="dossiers/e153.html#progression">Progression</a> <a href="dossiers/e153.html#play">Table tools</a> <a href="builder.html?technique=e153">Builder →</a></div></li>
+<li class="record" id="e108" data-batch="10" data-find="  Negate Death Repair Reserve Paying at low HP Parts Bullet Blood Propulsion Dead Line Repair Boost Swarm of Limbs Dead Road Interpretation Shift Victor Maximum: Dead Quartet Undead Completion Crimson Bullet Bloody Arts Sword in the Body Never Stop" data-state="active" data-renamed="1">
+<div class="stamp">Anime &amp; Manga · e108 · Batch 10</div>
+<h2><a href="dossiers/e108.html">Undead</a></h2><p>An immortal fighter still needs a body capable of fighting.</p><ul class="oldnames"><li>Division → Swarm of Limbs</li></ul>
+<div class="jump"><a href="dossiers/e108.html#progression">Progression</a> <a href="dossiers/e108.html#play">Table tools</a> <a href="builder.html?technique=e108">Builder →</a></div></li>
+<li class="record" id="e480" data-batch="20" data-find="  Harmony Reversal · Cosmic Genesis Chaos Chaos Amplification Balance Mandala of Mutual Paradox Equal measure Tides of Harmony Harmony’s Ear Chaos Control Tides of Chaos Overcharge the Bolt The Universe Answers Back Ordered Chaos Equilibrium Field Chaos Theory" data-state="active" data-renamed="0">
+<div class="stamp">Creeps and Curses · e480 · Batch 20</div>
+<h2><a href="dossiers/e480.html">Vairocana</a></h2><p>The same pulse that locates a friend in the mountains can find one heartbeat in a stampede. When the sky splits, choose who gets to stay put.</p>
+<div class="jump"><a href="dossiers/e480.html#progression">Progression</a> <a href="dossiers/e480.html#play">Table tools</a> <a href="builder.html?technique=e480">Builder →</a></div></li>
+<li class="record" id="sun-tzu" data-batch="21" data-find="  Laying Plans Tempo Debt Linked Plans Revealed Strategy Distributed Command Maximum · Subdue the Enemy Without Fighting No Plan Survives Contact Supreme Excellence Victory Already Decided · The War Room Beneath Heaven Master of the Field The Revealed Hand After-Action Commentary The Empty City Counter-Doctrine" data-state="active" data-renamed="0">
+<div class="stamp">Sun Tzu · sun-tzu · Batch 21</div>
+<h2><a href="dossiers/fig-sun-tzu.html">Victory Before Battle</a></h2><p>A correct prediction can compel the full action without a saving throw.</p>
+<div class="jump"><a href="dossiers/fig-sun-tzu.html#progression">Progression</a> <a href="dossiers/fig-sun-tzu.html#play">Table tools</a> <a href="builder.html?technique=sun-tzu">Builder →</a></div></li>
+<li class="record" id="e287" data-batch="20" data-find="voracity hunger accursed regurgitation digestion body devourer tomb devoured cannibalism devour eat  Hunger of the Accursed First meal · Lantern moth Regurgitation Digestion Maximum · Body of the Devourer Tomb of the Devoured Cannibalism Necrophage Gourmand" data-state="active" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e287 · Batch 20</div>
+<h2><a href="dossiers/e287.html">Voracity</a></h2><p>The wings are useful. The thing they belonged to could not fly in the rain. Write both down.</p>
+<div class="jump"><a href="dossiers/e287.html#progression">Progression</a> <a href="dossiers/e287.html#play">Table tools</a> <a href="builder.html?technique=e287">Builder →</a></div></li>
+<li class="record" id="e044" data-batch="10" data-find="Bishamon Regalia Noragami  The active household Ordinary break A refusal matters The first four names Borderline The Guidepost Hafuri Vessel Sacrificial Bloom Maximum: Heaven&#x27;s Grand Muster Sevenfold Muster Two names Sovereign Household Domain Expansion: Golden Citadel of Ten Thousand Names Many Names, One Banner Line That Casts Out Evil Blessed Beyond Death Cavalry of Heaven" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e044 · Batch 10</div>
+<h2><a href="dossiers/e044.html">War God’s Household</a></h2><p>Give each soul a name, a promise and a form. A Blessed Vessel may break itself to keep you alive.</p>
+<div class="jump"><a href="dossiers/e044.html#progression">Progression</a> <a href="dossiers/e044.html#play">Table tools</a> <a href="builder.html?technique=e044">Builder →</a></div></li>
+<li class="record" id="e188" data-batch="19" data-find=" 06 Japanese folklore White Silence Yuki-onna · Cold controller / concealment assassin ⌄ Tier IV · Special Grade White Si  Breath of White Frost A Warm Memory Snowfield Woman in the Storm Warmth Stolen Gently Village Lost Beneath Snow Footprints Vanish Kiss of Winter Snowblind First Flurry" data-state="active" data-renamed="0">
+<div class="stamp">Mythology · e188 · Batch 19</div>
+<h2><a href="dossiers/e188.html">White Silence</a></h2><p>He gives up the sound of the kettle at home. His boots come free. He still has to get his sister across the snow.</p>
+<div class="jump"><a href="dossiers/e188.html#progression">Progression</a> <a href="dossiers/e188.html#play">Table tools</a> <a href="builder.html?technique=e188">Builder →</a></div></li>
+<li class="record" id="e138" data-batch="12" data-find="  Earn a Trophy Blueprint Beast Call Hunter&#x27;s Mark Trophy Trait Flight, Burrow and Amphibious Pack Tactics, Venomous Bite and Armored Hide Charge and Reach Primal Might Two Beasts Apex Trophy Overrun Domain, The Great Hunt Maximum: Caller of the Pack Apex Predator Pack Bond Primal Hunter Trample Unnatural Predation" data-state="active" data-renamed="1">
+<div class="stamp">Magic: The Gathering · e138 · Batch 12</div>
+<h2><a href="dossiers/e138.html">Wildspeaker</a></h2><p>A patient naturalist should return with a trophy worth naming.</p><ul class="oldnames"><li>Venom → Venomous Bite</li><li>Armor → Armored Hide</li></ul>
+<div class="jump"><a href="dossiers/e138.html#progression">Progression</a> <a href="dossiers/e138.html#play">Table tools</a> <a href="builder.html?technique=e138">Builder →</a></div></li>
+<li class="record" id="e158" data-batch="13" data-find="  Voiceprints Amnestic Breath Lost Moments Predatory Strike Troglobitic Senses Borrowed Distress AMN-C227 Saturation Predator’s Haze Domain · Corridor Without Memory Perfect Voiceprint Dark Hunter No New Memories Pack Echo" data-state="active" data-renamed="1">
+<div class="stamp">SCP Anomalies · e158 · Batch 13</div>
+<h2><a href="dossiers/e158.html">With Many Voices</a></h2><p>The voice of a friend draws someone out of formation.</p><ul class="oldnames"><li>Corridor Without Memory → Predator’s Haze</li></ul>
+<div class="jump"><a href="dossiers/e158.html#progression">Progression</a> <a href="dossiers/e158.html#play">Table tools</a> <a href="builder.html?technique=e158">Builder →</a></div></li>
+<li class="record" id="e536" data-batch="10" data-find="Uraraka Ochaco zero gravity float weightless meteor  Safe and absolute limits Five-finger touch Lighten Self and Release Strain Gunhead Martial Arts Debris Lift Meteor Shower Weightless World Iron Stomach Precision Drop Tether Pull Combat Float" data-state="active" data-renamed="0">
+<div class="stamp">Anime &amp; Manga · e536 · Batch 10</div>
+<h2><a href="dossiers/e536.html">Zero Gravity</a></h2><p>Release a convoy, throw a meteor shower or catch one last falling passenger. The final two lifts are always a risk.</p>
+<div class="jump"><a href="dossiers/e536.html#progression">Progression</a> <a href="dossiers/e536.html#play">Table tools</a> <a href="builder.html?technique=e536">Builder →</a></div></li>
+<li class="record" id="e290" data-batch="20" data-find="ten shadows shikigami divine dogs megumi nue gama mahoraga totality chimera shadow garden shadow manipulation trial  Transfer the roster Paid trials and permanent loss Independent turns Second slot Storage migration Shadow Wearing Three slots and Wells Wheel Wearing Garden transfer Shadow User → Shadow Skulker Shadow Kennel → retrain Chimerafication → expanded recipe Embodiment → expanded Maximum" data-state="retired" data-renamed="0">
+<div class="stamp">Jujutsu Kaisen · e290 · Batch 20</div>
+<h2><a href="dossiers/e290.html">Ten Shadows · Conversion guide</a></h2><p>Retired from character creation. Transfer the roster, permanent losses and eligible purchases to the expanded Ten Shadows Technique.</p>
+<div class="jump"><a href="dossiers/e290.html">Conversion guide</a> <a href="dossiers/e035.html">Current path →</a></div></li></ul>
+<a id="up" href="#top" aria-label="Back to filters">↑</a>
+<footer class="endcap"><a href="index.html">Ritual Archive</a> · <a href="rules.html">Field Guide</a> · <a href="codex.html">Full Codex</a></footer>
+</article></main>
+<script>
+(function(){
+ const get=id=>document.getElementById(id);
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'').replace(/[-–—]/g,' ');
+ const rows=[...document.querySelectorAll('.record')].map(el=>[el,fold(el.textContent+' '+el.dataset.find)]);
+ const query=get('query'),batch=get('batch'),status=get('status');
+ function filter(){
+  const terms=fold(query.value).trim().split(/\s+/);
+  let count=0;
+  for(const [el,words] of rows){
+   const valid=!status.value||(status.value==='renamed'?el.dataset.renamed==='1':el.dataset.state===status.value);
+   el.hidden=!(valid&&(!batch.value||el.dataset.batch===batch.value)&&terms.every(t=>words.includes(t)));
+   if(!el.hidden) count++;
+  }
+  get('total').textContent=count ? count+' of '+rows.length+' records' : 'No matches. Try the full Codex or reset the filters.';
+ }
+ function reset(){query.value=batch.value=status.value='';filter()}
+ function reveal(){
+  const el=get(location.hash.slice(1));
+  if(!el)return;
+  if(el.id==='changes')el.open=true;
+  if(el.classList.contains('record')&&el.hidden) reset();
+  el.scrollIntoView({block:'start'});
+ }
+ document.querySelector('.filters').hidden=false;
+ query.oninput=batch.onchange=status.onchange=filter;
+ get('clear').onclick=()=>{reset();query.focus()};
+ filter();if(location.hash) requestAnimationFrame(reveal);
+ addEventListener('hashchange',reveal);
+})();
+</script></body></html>

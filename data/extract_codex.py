@@ -379,7 +379,10 @@ def main():
 def merge(existing, techniques):
     """Keep every existing entry in place; swap in rebuilt ones; append new ones."""
     existing_ids = {e.get("id") for e in existing}
-    built = {t["id"]: t for t in techniques}
+    # Keep reviewed rules and linked library records when importing source drafts.
+    protected = {e.get("id") for e in existing
+                 if e.get("revision") == 21 or e.get("canonical_id")}
+    built = {t["id"]: t for t in techniques if t["id"] not in protected}
     rebuilt = [i for i in built if i in existing_ids]
     added = [i for i in built if i not in existing_ids]
     out = [built.pop(e.get("id"), e) for e in existing]

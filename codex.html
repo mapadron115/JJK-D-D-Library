@@ -263,7 +263,31 @@ a.fig-dossier-link:hover{text-decoration:underline}
   .domain-data>div{padding:10px 16px}
 }
 </style>
-</head>
+<style>
+.layout>*,.layout .sec-body{min-width:0;max-width:100%}
+.layout :is(p,li,h2,h3){overflow-wrap:anywhere}
+.layout table{max-width:100%}
+.edition-index{color:#ffe8ad;text-shadow:0 2px 3px #130a05;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin:1.1rem auto 0;font:600 .9rem/1.5 system-ui,sans-serif}
+.edition-index a{text-shadow:none;border-radius:4px;padding:.5rem .9rem;background:#f3d589;color:#241708!important;text-decoration:none;border:1px solid #a5853c}
+.edition-index a:is(:hover,:focus){background:#fff2be;text-decoration:underline}
+</style><style>
+.entry-body .feat-text{white-space:pre-line;overflow-wrap:anywhere}
+.revised-links{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}
+.revised-links>div{display:grid;gap:.45rem}
+.revised-links a{font:700 .9rem/1.42 system-ui,sans-serif;text-underline-offset:3px}
+.revised-links .clean-art{width:min(16rem,100%)}
+.clean-art img{display:block;width:100%;max-height:12rem;object-fit:contain;background:#1c1611;border-radius:.3rem}
+.entry.open .entry-body{min-width:0}
+.entry{scroll-margin-top:5rem}
+.entry[data-source]::before,.entry[data-source]::after,.entry.open .source-thumb{display:none}
+.source-thumb{width:140px;height:88px;border-radius:5px;object-fit:contain;background:#221b14;border:1px solid #a18243}
+@media(max-width:660px){.source-thumb{width:clamp(108px,36vw,160px);height:84px}}
+.entry.open[data-img]::before,.entry.open[data-img]::after{display:none}
+.lib-headrow{flex-wrap:wrap}
+.lib-headrow>*{max-width:100%;min-width:0}
+.head-side,.lib-headrow .head-side{flex-wrap:wrap}
+@media(max-width:540px){.entry.open .entry-head{background:#fffaf0}.head-side .role-tag{white-space:normal}}
+</style></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -277,11 +301,11 @@ a.fig-dossier-link:hover{text-decoration:underline}
 <div class="hero-art" aria-hidden="true"><img src="assets/img/hero-curse-hallway.jpg" alt="" loading="eager"></div><div class="shell">
   <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-01 · Player Reference <span class="orn">❖</span></div>
   <h1><span class="amp">Codex</span></h1>
-  <p class="lede">One codex for the whole campaign: the historical figures' techniques with full level-by-level mechanics, the original techniques from the library, the cursed tools of the arsenal — and the cursed spirits of the bestiary, with complete monster stat blocks. Classify by origin, search across all of it, then open a figure entry for its progression, follow a card to its dossier, or take a spirit's stat block to the table.</p>
+  <p class="lede">Search by character, technique, feature, feat or former name. Open an entry to read the progression, then take the full dossier or a character sheet to the table.</p><p class="edition-index"><a href="revisions.html">Browse the 189 updated records →</a> <span>188 playable paths · One Ten Shadows conversion guide</span></p>
   <div class="statstrip" id="statstrip">
     <div class="stat"><b id="statTotal">—</b><span>catalogued entries</span></div>
     <div class="stat"><b id="statFigures">—</b><span>historical techniques</span></div>
-    <div class="stat"><b id="statOriginals">—</b><span>original techniques</span></div>
+    <div class="stat"><b id="statOriginals">—</b><span>original records</span></div>
     <div class="stat"><b id="statCollections">—</b><span>collections</span></div>
     <div class="stat"><b id="statSpirits">—</b><span>cursed spirits</span></div>
   </div>
@@ -338,13 +362,17 @@ a.fig-dossier-link:hover{text-decoration:underline}
 </div></footer>
 
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
-<script src="data/library.js?v=20261210a"></script>
-<script src="data/codex.js?v=20261210a"></script>
-<script src="data/dossier_levels.js?v=20261210a"></script>
+<script src="data/library.js?v=20261224r21"></script>
+<script src="data/codex.js?v=20261224r21"></script>
+<script src="data/dossier_levels.js?v=20261224r21"></script>
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
-<script src="data/codex_inner_circle.js?v=20261210a"></script>
+<script src="data/codex_inner_circle.js?v=20261224r21"></script>
 <script src="data/bestiary.js?v=20261012a"></script>
-<script src="assets/codex.js?v=20261218dw"></script>
+<script src="data/technique_migrations.js?v=20261224r21"></script>
+<script src="data/technique_feats.js?v=20261224r21"></script>
+<script src="data/codex_feats.js?v=20261224r21"></script>
+<script src="assets/technique-rules.js?v=20261224r21"></script>
+<script src="assets/codex.js?v=20261224r21"></script>
 <script>
 /* responsive nav toggle (added 2026-09-11) */
 (function(){var t=document.querySelector('.topbar');var b=document.querySelector('.nav-toggle');if(!t||!b)return;function set(open){t.classList.toggle('nav-open',open);b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'\u2715':'\u2630';}b.addEventListener('click',function(){set(!t.classList.contains('nav-open'));});t.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){set(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();

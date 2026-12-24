@@ -147,7 +147,14 @@ h1 .amp{color:var(--red)}
   .about{padding:24px 20px;margin-bottom:40px}
 }
 </style>
-</head>
+<style>
+.layout>*,.layout .sec-body{min-width:0;max-width:100%}
+.layout :is(p,li,h2,h3){overflow-wrap:anywhere}
+.layout table{max-width:100%}
+.edition-index{color:#ffe8ad;text-shadow:0 2px 3px #130a05;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin:1.1rem auto 0;font:600 .9rem/1.5 system-ui,sans-serif}
+.edition-index a{text-shadow:none;border-radius:4px;padding:.5rem .9rem;background:#f3d589;color:#241708!important;text-decoration:none;border:1px solid #a5853c}
+.edition-index a:is(:hover,:focus){background:#fff2be;text-decoration:underline}
+</style></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -163,6 +170,7 @@ h1 .amp{color:var(--red)}
   <div class="eyebrow"><span>❖</span> Illustrated · IL-RA-00 · Player Edition <span>❖</span></div>
   <h1>Ritual <span class="amp">Archive</span></h1>
   <p class="lede">The complete Jujutsu Kaisen 5e homebrew in one illustrated volume: the rules of the adaptation, a guided character builder, every technique in the library, and the story so far. You know D&amp;D 5e — this is everything else.</p>
+  <p class="edition-index"><a href="revisions.html">Browse the 189 updated records →</a> <span>188 playable paths · One Ten Shadows conversion guide</span></p>
 </div></section>
 
 <section><div class="shell">

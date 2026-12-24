@@ -1,5 +1,11 @@
 # Codex Schema v1
 
+## Campaign revision 21
+
+A record with `revision: 21` provides individual level rows for both the builder and the Codex. Include level, name, text, kind and cost line on each action. A populated Maximum, Domain or level-20 record is merged by the shared progression reader. Keep additional actions at those levels in features. Use `canonical_id` for links into the original library. These seven aliases do not count as additional playable paths.
+
+The main file and Inner Circle both have a JSON and a JS form. Use the shared checks in `tools/verify_techniques.cjs` after changing either.
+
 ## Adding figures (regen is add-only)
 
 From the repo root:
@@ -14,8 +20,7 @@ Reads every `*.md` draft in `~/workspace/goals/ritual-archive-campaign-lore-bibl
 `data/figure_atlas.json` for region/era/culture. `codex.json` is hand-maintained
 now, so the script keeps every existing entry as it is and only appends figures
 it doesn't have, writing both `data/codex.json` and `data/codex.js`.
-`--rebuild <id> ...` rebuilds named entries from their drafts; check the diff,
-because that replaces reviewed text with draft text. Hand-built modules
+`--rebuild <id> ...` refreshes eligible records from drafts. Reviewed campaign records and canonical aliases are preserved. Hand-built modules
 (21–42, 78) are never rebuilt. `codex.html` renders purely from `window.CODEX`
 (+ `window.LIBRARY_ENTRIES` from `data/library.js`).
 

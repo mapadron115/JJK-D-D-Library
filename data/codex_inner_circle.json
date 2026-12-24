@@ -1,1 +1,457 @@
-{"count":4,"generated":"2026-09-11","source":"Figure techniques (modules 82-85); same schema as data/codex.json v1. Do not merge into codex.json — the library page owner handles unification.","techniques":[{"ce_ability":"STR","concept":"He marched north nine times for a cause that was already dead — and he came back because some soldiers never learn how to stop marching.","culture":"Chinese","detail":"full","domain":{"cost_line":"Disclosed","kind":"domain","level":null,"name":"Domain Expansion — Nine Expeditions Against Wei: The Campaign That Never Ended","text":"The northern mountains, thirty years of them. This is a **muster-domain**, and its **sure-hit** is the continuous law *The Campaign Continues*: at the start of each hostile creature's turn inside the domain, it takes 2d8 force damage, +1d8 for each round the domain has persisted (maximum +5d8) — the expeditions compound. Additionally, your Expedition count increases by 1 at the start of each of your turns inside the domain. (He marched north nine times. The domain is the tenth, the eleventh, the twelfth — forever.)"},"era":"202–264 · Three Kingdoms","features":[{"cost_line":"Passive","kind":"feature","level":1,"name":"Inherited Spear","text":"While wielding a spear, pike, or other polearm, your weapon attacks deal additional force damage equal to your current Expedition count. (The spearhead sharpens with every expedition.)"},{"cost_line":"Bonus action, 2 CE, 1 minute","kind":"feature","level":1,"name":"The Standard of Shu","text":"Plant your standard — or raise your spear: allies within 30 ft of you deal +2 force damage with weapon attacks while they remain within the aura. (He carried the Han banner north nine times. It never broke.)"},{"cost_line":"Reaction, 1 CE","kind":"feature","level":3,"name":"The Defector's Step","text":"When a creature misses you with an attack, you may move up to half your speed without provoking opportunity attacks. (He changed sides mid-battle once. He never stopped moving.)"},{"cost_line":"Passive","kind":"feature","level":3,"name":"Expedition's Momentum","text":"When your Expedition count is 3 or higher, your weapon attacks score a critical hit on a roll of 19–20. When it is 5 or higher, you may make one additional weapon attack when you take the Attack action. (The campaign compounds.)"},{"cost_line":"Bonus action, 5 CE, 1 minute (concentration)","kind":"simple_domain","level":6,"name":"Simple Domain: The Ninth Camp","text":"You project a 20-ft radius simple domain — the camp his army made nine times, in the same mountains, against the same enemy. Disclosed rule: **The Camp Holds** — allies inside the domain add your proficiency bonus to weapon damage rolls. (It held every time.)"},{"cost_line":"Passive","kind":"feature","level":6,"name":"Chengdu's Defiance","text":"The first time each combat you are reduced to half your hit points or fewer, your Expedition count immediately increases by 2 (up to its maximum). (Backed against Chengdu, he attacked.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"The Expeditions Compound","text":"At the start of each of your turns, your Expedition count increases by 2 instead of 1 (maximum = 2 × your proficiency bonus). (Nine expeditions. He was always planning the tenth.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"No Unfinished Campaigns","text":"When you reduce a creature to 0 hit points, you gain temporary hit points equal to twice your current Expedition count. (The campaign feeds itself.)"},{"cost_line":"Passive","kind":"feature","level":18,"name":"The Spearhead, Perfected","text":"Your Inherited Spear damage becomes twice your Expedition count; your Standard of Shu grants +4 force damage instead of +2; and your weapon attacks ignore resistance to force damage. (The inheritance, complete.)"}],"figure":"Jiang Wei","id":"jiang-wei","l20":{"cost_line":"Once per long rest","kind":"l20","level":20,"name":"The Gallbladder of the Dou","text":"When you drop to 0 hit points, you do not fall: for 1 minute you remain conscious and fighting — your Expedition count becomes maximum and stays there, your technique features cost no CE, and your spear attacks deal an additional 2d8 force damage. At the end of the minute, you die unless healed above 0 hit points in the meantime. (After Chengdu they cut him open and found his courage: a gallbladder as big as a dou. It was still working.)"},"maximum":{"cost_line":"Action, 10 CE","kind":"maximum","level":null,"name":"Maximum — The Tenth Expedition","text":"The one that never happened, happening now: your Expedition count immediately becomes its maximum, and you make three spear attacks as part of this action, each dealing an additional 5d8 force damage on a hit. (Nine times against Wei. This is the tenth.)"},"module":"82","primary_verb":"Continue","region":"China","role":"Striker (Commander)","source_file":"82-jiang-wei.md","summary_text":null,"technique":"Nine Expeditions","tier":"IV","grade":"Special Grade","title":"82 - JIANG WEI - Nine Expeditions"},{"ce_ability":"INT","concept":"The Ming court's great prophet: verses that named the rise and fall of dynasties centuries before they happened — written as poetry, so no emperor could burn them.","culture":"Chinese","detail":"full","domain":{"cost_line":"Disclosed","kind":"domain","level":null,"name":"Domain Expansion — The Shaobing Song: What Was Foretold","text":"Six hundred years of fulfilled verses, sung at once. This is a **truth-domain**, and its **sure-hit** is the continuous law *The Song Is Being Sung*: every time a hostile creature inside the domain takes an action, a verse fulfills against it — disadvantage on its next d20 roll. No save: the sure-hit is the song itself, and the decline is *not acting*. (Six hundred years of readers heard the verses come true. Inside the domain, you hear them come true faster.)"},"era":"1311–1375 · Yuan–Ming","features":[{"cost_line":"Bonus action, 1 CE","kind":"feature","level":1,"name":"Cast the Verse","text":"Compose a verse: name one creature you can see within 60 ft and declare a trigger — a kind of action ('when you move', 'when you attack', 'when you cast a technique feature'). You may hold verses up to your proficiency bonus. When the named creature takes the declared kind of action within the verse's duration, the verse *fulfills*: the triggering creature has disadvantage on its next d20 roll, or one ally of your choice gains advantage on their next d20 roll against it (your choice at fulfillment). Unfulfilled verses fade after 1 minute. (The couplet rhymes. The rhyme is doing work.)"},{"cost_line":"Passive","kind":"feature","level":1,"name":"The Song Remembers","text":"You have advantage on History checks. Your verses persist for 10 minutes instead of 1 minute. (The song outlived the singer by six centuries.)"},{"cost_line":"Passive","kind":"feature","level":3,"name":"Fulfillment Lands","text":"When a verse fulfills, the triggering creature also takes 2d8 psychic damage — the line of poetry, landing. (The creature chose to act. The decline was not acting.)"},{"cost_line":"Reaction, 2 CE","kind":"feature","level":3,"name":"Counter-Verse","text":"When a creature you can see within 60 ft begins casting a technique feature, compose a verse naming it (trigger: 'when you finish casting') without spending your bonus action. (He interrupts the meter, not the spell.)"},{"cost_line":"Bonus action, 5 CE, 1 minute (concentration)","kind":"simple_domain","level":6,"name":"Simple Domain: The Observatory","text":"You project a 15-ft radius simple domain — the stars, read properly. Disclosed rule: **The Stars Rhyme** — verses you compose inside the domain may name any number of creatures sharing a single trigger, and you may hold up to 2 × PB verses. (Read properly, the heavens rhyme.)"},{"cost_line":"Passive","kind":"feature","level":6,"name":"Stargazer's Patience","text":"When a verse fades unfulfilled, you regain 1 CE. (The unplayed line returns its ink.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"The Song, Perfected","text":"Your verse maximum becomes 2 × PB. Fulfilled verses impose disadvantage on the triggering creature's next *two* d20 rolls. (The later verses hit harder. That's how songs work.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"Read the Court","text":"You have advantage on Insight checks; enemies have disadvantage on Deception checks against you. (He reads courts the way other men read books.)"},{"cost_line":"Passive","kind":"feature","level":18,"name":"The Dynasty's Horoscope","text":"When you roll initiative, immediately compose up to PB verses (no action, no CE). (The song was written before the battle.)"}],"figure":"Liu Bowen","id":"liu-bowen","l20":{"cost_line":"Once per long rest","kind":"l20","level":20,"name":"The Prophecy Remembers Everything","text":"For 1 minute, composing a verse costs no action and no CE, and your verse maximum is 2 × PB. (Centuries of verses, all at once.)"},"maximum":{"cost_line":"Action, 10 CE","kind":"maximum","level":null,"name":"Maximum — Shaobing Song, Sung Aloud","text":"You recite the prophecy plainly: each enemy within 60 ft must make an INT save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. (The poem, spoken plainly, is the most frightening thing in the room.)"},"module":"83","primary_verb":"Foretell","region":"China","role":"Controller (Seer)","source_file":"83-liu-bowen.md","summary_text":null,"technique":"Shaobing Prophecy","tier":"IV","grade":"Special Grade","title":"83 - LIU BOWEN - Shaobing Prophecy"},{"ce_ability":"WIS","concept":"He looked into the Empty City and chose to retreat — and then he spent the rest of his life, and his family's next three generations, proving that retreat was the strongest move on the board.","culture":"Chinese","detail":"full","domain":{"cost_line":"Disclosed","kind":"domain","level":null,"name":"Domain Expansion — The Nine-Year Wait: Where Zhuge Died First","text":"Nine years of facing the same man across the same border. This is a **law-domain**, and its **sure-hit** is the continuous law *Time Favors the Patient*: at the start of each hostile creature's turn inside the domain, it must make a WIS save — on a failure, it loses its bonus action and reaction until the start of its next turn. (The sure-hit is the law itself; the save is Heaven's courtesy to the hasty.) You gain 1 Patience at the start of each of your turns inside the domain. (He didn't win the campaign. He won the calendar.)"},"era":"179–251 · Han–Three Kingdoms","features":[{"cost_line":"Passive","kind":"feature","level":1,"name":"Outlast","text":"When you take the Dodge action, you gain 1 Patience. The first attack that misses you before the start of your next turn grants 1 additional Patience. (Every attack spent on the wall is invoiced.)"},{"cost_line":"Reaction, 1 Patience","kind":"feature","level":1,"name":"Xicheng's Lesson","text":"When a creature misses you with an attack, make one weapon attack against that creature. (The wall answers.)"},{"cost_line":"Passive","kind":"feature","level":3,"name":"The Camp Examined","text":"You have advantage on Insight checks; enemies have disadvantage on Deception checks against you. (He walked the abandoned camp at Wuzhang and understood everything except how to beat it.)"},{"cost_line":"Bonus action, 2 CE","kind":"feature","level":3,"name":"Steel Yourself","text":"Gain 2 Patience and +2 AC until the start of your next turn. (The turtle pulls in its head. The head is still counting.)"},{"cost_line":"Bonus action, 5 CE, 1 minute (concentration)","kind":"simple_domain","level":6,"name":"Simple Domain: The Siege That Waits","text":"You project a 15-ft radius simple domain — the waiting room. Disclosed rule: **Haste Decays** — enemies inside the domain cannot gain advantage on attacks against you, and you gain 1 Patience at the start of each of your turns while the domain stands. (Advantage is haste. Haste rots here.)"},{"cost_line":"Passive","kind":"feature","level":6,"name":"Never Surprised Again","text":"You cannot be surprised. (After Xicheng — after retreating from one man with a guqin — never again.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"Wuzhang's Accounting","text":"Your Patience maximum becomes 2 × PB. Your counterattacks (Xicheng's Lesson) deal an additional 2d8 force damage. (The ledger of every slight, kept for decades, paid at once.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"Regent's Authority","text":"Allies within 30 ft of you gain +1 AC while you hold at least 3 Patience. (The regent's shadow is also a wall.)"},{"cost_line":"Passive","kind":"feature","level":18,"name":"The Wall, Perfected","text":"While you hold maximum Patience, attacks against you have disadvantage, and your counterattacks score critical hits on a roll of 19–20. (The finished wall doesn't need the Dodge. It *is* the Dodge.)"}],"figure":"Sima Yi","id":"sima-yi","l20":{"cost_line":"Once per long rest","kind":"l20","level":20,"name":"The Sima Succession","text":"When you would drop to 0 hit points, instead drop to 1 hit point and immediately gain maximum Patience. (The dynasty outlives the man.)"},"maximum":{"cost_line":"Action, 10 CE, 1 minute (concentration)","kind":"maximum","level":null,"name":"Maximum — The Empty Throne","text":"You become the empty fort incarnate: you cannot be targeted by attacks or techniques requiring sight; at the start of each of your turns, you gain 2 Patience. When the duration ends or you dismiss it (no action required), you may immediately make one weapon attack against each enemy within 10 ft, dealing an additional 1d8 force damage per Patience currently held — then your Patience resets to 0. (He waited. The throne emptied. His family sat in it.)"},"module":"84","primary_verb":"Outlast","region":"China","role":"Tank (Controller)","source_file":"84-sima-yi.md","summary_text":null,"technique":"The Waiting Game","tier":"V","grade":"Calamity","title":"84 - SIMA YI - The Waiting Game"},{"ce_ability":"INT","concept":"He never fought a battle — he wrote the battles down, and what he wrote, Heaven remembers.","culture":"Chinese","detail":"full","domain":{"cost_line":"Disclosed","kind":"domain","level":null,"name":"Domain Expansion — Records of the Three Kingdoms: What Was Written","text":"Sixty-five chapters, and no second editions. This is a **truth-domain**, and its **sure-hit** is the continuous law *No Revision*: no creature inside the domain can reroll a d20 — features granting rerolls fail while inside. (Advantage and disadvantage on the initial roll still apply; what was written cannot be unwritten.) (The Sanguozhi has no errata.)"},"era":"233–297 · Three Kingdoms–Jin","features":[{"cost_line":"Bonus action, 1 CE","kind":"feature","level":1,"name":"So It Is Written","text":"Record an event you witnessed since your last turn: one ally's successful attack roll, saving throw, or ability check — or one enemy's failed attack roll or saving throw. Note the creature and the kind of roll. You can hold entries up to your proficiency bonus; entries fade after 1 minute. **Read-back:** as a reaction when an ally makes a roll of a recorded kind, grant them advantage on that roll — the deed, once written, can be repeated. (The record teaches.)"},{"cost_line":"Passive","kind":"feature","level":1,"name":"The Biographer's Eye","text":"You have advantage on History and Insight checks. (He spent his life reading people into permanence.)"},{"cost_line":"Passive","kind":"feature","level":3,"name":"Record the Failure","text":"When you record an enemy's failed roll, the next time that enemy makes the same kind of roll, it has disadvantage on it (once per enemy per combat). (The failure, written down, repeats.)"},{"cost_line":"Passive","kind":"feature","level":3,"name":"Third Person Only","text":"You can never record your own rolls. The historian is always third person. (Heaven enforces this. He tried, once.)"},{"cost_line":"Bonus action, 5 CE, 1 minute (concentration)","kind":"simple_domain","level":6,"name":"Simple Domain: The Archive","text":"You project a 15-ft radius simple domain — the archive. Disclosed rule: **Nothing Is Forgotten** — entries recorded inside the domain last for the domain's full duration, and your read-back extends to every ally inside it. (The archive doesn't forget. That's the whole point of archives.)"},{"cost_line":"Passive","kind":"feature","level":6,"name":"Heaven Keeps Accounts","text":"When an ally within 60 ft succeeds on a saving throw against a technique feature, you may record it immediately without spending your bonus action. (Some entries write themselves.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"The Record, Perfected","text":"Your entry maximum becomes 2 × PB. Your read-back may grant advantage to an ally's roll *or* impose disadvantage on an enemy's roll of a recorded kind. (The mature historian edits both sides of the story.)"},{"cost_line":"Passive","kind":"feature","level":11,"name":"Write Truthfully","text":"If you attempt to record an event that did not occur (the GM judges), the record rejects you: you take 3d8 psychic damage and lose all held entries. (The witness must be honest. Heaven checks.)"},{"cost_line":"Passive","kind":"feature","level":18,"name":"The Standard History","text":"You begin each combat holding one entry of your choice, carried forward from the previous combat (if any). (History doesn't reset between battles. Neither does he.)"}],"figure":"Chen Shou","id":"chen-shou","l20":{"cost_line":"Once per long rest","kind":"l20","level":20,"name":"Heaven Remembers","text":"For 1 minute, your read-back costs no reaction, and every ally's first successful roll each round is recorded automatically, for free. (The historian stops writing. Heaven takes dictation.)"},"maximum":{"cost_line":"Action, 10 CE","kind":"maximum","level":null,"name":"Maximum — The Verdict of History","text":"You close the record on one enemy within 60 ft: it must make a WIS save. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"},"module":"85","primary_verb":"Record","region":"China","role":"Support (Chronicler)","source_file":"85-chen-shou.md","summary_text":null,"technique":"The Record","tier":"IV","grade":"Special Grade","title":"85 - CHEN SHOU - The Record"}]}
+{
+  "count": 4,
+  "generated": "2026-12-24",
+  "source": "Figure techniques (modules 82-85); same schema as data/codex.json v1. Do not merge into codex.json — the library page owner handles unification.",
+  "techniques": [
+    {
+      "ce_ability": "STR",
+      "concept": "The first column never reached the gate. The second finds an arrow cut into the stone where the path disappears. Somebody got far enough to leave a way through.",
+      "culture": "Chinese",
+      "detail": "full",
+      "domain": {
+        "level": 18,
+        "name": "Nine Expeditions Against Wei",
+        "cost_line": "Disclosed Domain · The Campaign Continues",
+        "kind": "domain",
+        "text": "An exposed hostile at the start of its turn takes 2d8 force plus 1d8 per completed round since opening, maximum +5d8, plus the applicable Domain dice. No save. Count a completed round each time initiative returns to the opening point. No additional damage at opening or count 20. A brief expansion has one immediate base event only. Suppression skips the event. Never accumulate missed pulses.\n\nAt each of your own turn starts inside the standing Domain gain 1 additional Expedition within the cap. Opening ends Camp Focus. A rival suppressing the law in the overlap does not erase this personal gain."
+      },
+      "era": "202–264 · Three Kingdoms",
+      "features": [
+        {
+          "level": 1,
+          "name": "The expedition record",
+          "cost_line": "Passive · STR",
+          "kind": "feature",
+          "text": "At initiative in a genuine combat set Expeditions to zero. At each of your turn starts in it gain 1, up to twice PB. Clear the count at encounter end. No accumulation during travel, harmless sparring, initiative manipulation or attacking helpless props. The same continuing engagement does not restart uses. Record one concrete objective when you set out.\n\nThe road left behind. If the party retreats, loses ground or fails that objective against actual resistance, note one real obstacle encountered and a plausible route you learned. Keep one route between encounters. On a later attempt at that same objective, spend it on your turn without an action. You and one willing ally who sees your signal within 30 ft each move up to 10 ft along that approach without provoking. Ignore nonmagical difficult terrain on these steps. No passage through solid barriers, teleport or free attack. One route claim per encounter. Erase on success. A staged failure grants nothing."
+        },
+        {
+          "level": 1,
+          "name": "Inherited Spear",
+          "cost_line": "Passive · Polearms",
+          "kind": "feature",
+          "text": "On the first hit on your turn with a spear, pike or comparable polearm add force equal to your count. On further hits and off-turn attacks add the lesser of that amount and PB. Holding a spear does not improve a sidearm. Treat a thrown spear as a spear. A miss never spends the full hit. At 18 double the count before applying the later-hit ceiling."
+        },
+        {
+          "level": 1,
+          "name": "The Standard of Shu",
+          "cost_line": "Bonus action · 2 CE · 1 minute",
+          "kind": "feature",
+          "text": "Raise a standard or spear. Other willing allies within 30 ft of you deal +2 force on each weapon hit while in the aura. One active banner. Replanting moves the symbol or refreshes its duration, never the bonus. These flat points are not dice."
+        },
+        {
+          "level": 3,
+          "name": "The Defector’s Step",
+          "cost_line": "Reaction · 1 CE",
+          "kind": "feature",
+          "text": "When a creature misses you with an attack, move up to half your speed without provoking. This costs your reaction and needs an actual path. No teleport."
+        },
+        {
+          "level": 3,
+          "name": "Expedition’s Momentum",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "At count 3 or more your weapon attacks score a critical on 19–20. At count 5 or more, once on your turn when taking the Attack action you may make one additional weapon attack as part of it. Recheck the threshold before taking that attack. Never add it to the Maximum, reactions or another bonus attack. The normal cap of 4 at levels 3–4 delays this second benefit until 5."
+        },
+        {
+          "level": 6,
+          "name": "The Ninth Camp",
+          "cost_line": "Bonus action · 5 CE · Simple Domain · Focus",
+          "kind": "simple_domain",
+          "text": "For 1 minute create a 20-ft radius around you. Disclose the rule. Suppress opposing sure-hits locally for yourself and protected allies. Other allies inside add your PB to weapon damage rolls, once per hit using the weapon’s damage type. The Standard can add its own force. This specific Camp has no absorbing HP, free reaction opening, Refinement attack or clash score. The separate basic or New Shadow Style options do not waive this price or acquire the Camp’s buff. Ending the Camp causes no expansion Burnout."
+        },
+        {
+          "level": 6,
+          "name": "Chengdu’s Defiance",
+          "cost_line": "Passive · First crossing each combat",
+          "kind": "feature",
+          "text": "When damage first brings you from above half maximum HP to half or below, immediately gain 2 Expeditions up to your limit. If you entered combat at or below half, take the gain on your first actual damaging hit of the fight. Healing and recrossing never refresh it."
+        },
+        {
+          "level": 11,
+          "name": "The Expeditions Compound",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "Your ordinary gain at each combat turn start becomes 2 instead of 1. Maximum stays twice PB. Spending immediately changes threshold benefits. Future turn gains restore spent count normally."
+        },
+        {
+          "level": 11,
+          "name": "No Unfinished Campaigns",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "On reducing a real enemy to 0 gain temporary HP equal to twice your current count. Replace or keep existing protection. No stacking or harvest from a staged victim."
+        },
+        {
+          "level": 18,
+          "name": "The Spearhead, Perfected",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "Double your inherited opening force and raise the Standard to +4 force. Your own weapon attacks ignore resistance to force. No effect on immunity or another wielder’s attack."
+        }
+      ],
+      "figure": "Jiang Wei",
+      "id": "jiang-wei",
+      "l20": {
+        "level": 20,
+        "name": "The Gallbladder of the Dou",
+        "cost_line": "At 0 HP · Once per long rest",
+        "kind": "l20",
+        "text": "On dropping to 0 remain conscious and fighting for 1 minute. Set and hold count at maximum. Gain 2d8 force on each spear attack hit. The printed CE activation costs of this technique, including its own Camp, Maximum and expansion, become 0. Other techniques, enhancements, RCT, general defenses and mandatory surcharges retain their prices. Pay all action, Focus, use, sign and Burnout requirements. A count-spending feat still requires the full amount. Restore the fixed count immediately after paying it. No second Maximum this fight.\n\nSuspend ordinary unconsciousness and death saves at 0 for this minute. Damage can still kill outright. Healing does not end the offensive benefits. Track whether you actually reached positive HP during the minute. If you never did, you die when it ends. If healed and later back at 0, resume ordinary unconsciousness and death saves then. No repeat trigger that day."
+      },
+      "maximum": {
+        "level": 11,
+        "name": "Maximum · The Tenth Expedition",
+        "cost_line": "Action · 10 CE · Once per encounter",
+        "kind": "maximum",
+        "text": "Set your count to its limit immediately. Make three separate attacks with a spear you can actually use, each adding 5d8 force on a hit. Choose legal targets individually. One thrown spear must return before it can be thrown again. Resolve Inherited Spear against the hits, including the later-hit limit. Never an Attack action. No extra attack for immediately reaching 5."
+      },
+      "module": "82",
+      "primary_verb": "Continue",
+      "region": "China",
+      "role": "Striker / Support",
+      "source_file": "82-jiang-wei.md",
+      "summary_text": null,
+      "technique": "Nine Expeditions",
+      "tier": "IV",
+      "grade": "Special Grade",
+      "title": "82 - JIANG WEI - Nine Expeditions",
+      "img": "source-jiang-wei.jpg",
+      "revision": 21,
+      "aliases": "The March Advances on Foot · The Standard Advances With Him · The Campaign Is Shared · The Tenth Begins the Advance",
+      "dossier": "fig-jiang-wei.html"
+    },
+    {
+      "ce_ability": "INT",
+      "concept": "A public prophecy should make the target consider a different course.",
+      "culture": "Chinese",
+      "detail": "full",
+      "domain": {
+        "level": 18,
+        "name": "Domain Expansion — The Shaobing Song: What Was Foretold",
+        "cost_line": "Disclosed",
+        "kind": "domain",
+        "text": "Six hundred years of fulfilled verses, sung at once. This is a truth-domain, and its sure-hit is the continuous law The Song Is Being Sung: every time a hostile creature inside the domain takes an action, a verse fulfills against it — disadvantage on its next d20 roll. No save: the sure-hit is the song itself, and the decline is not acting. (Six hundred years of readers heard the verses come true. Inside the domain, you hear them come true faster.)"
+      },
+      "era": "1311–1375 · Yuan–Ming",
+      "features": [
+        {
+          "level": 1,
+          "name": "Cast the Verse",
+          "cost_line": "Bonus action · 1 CE",
+          "kind": "feature",
+          "text": "Name one visible creature within 60 feet and a recognizable action such as moving, making an attack or casting a technique. Announce the trigger. Hold up to PB verses. The Song Remembers is also a level 1 passive, so use ten minutes rather than the base minute. An unfulfilled verse then fades."
+        },
+        {
+          "level": 1,
+          "name": "Resolve a match",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "Once per declared event per prophet, choose one matching verse before the roll. Spend that verse. Other matches remain for later distinct events until expiry. Impose disadvantage on the creature’s next d20 or give a chosen ally advantage on their next d20 against it. If the action includes no roll, the rider waits up to one minute for the next eligible roll. Apply normal advantage and disadvantage rules."
+        },
+        {
+          "level": 1,
+          "name": "The Song Remembers",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "You have advantage on History checks. Your verses persist for 10 minutes instead of 1 minute. (The song outlived the singer by six centuries.)"
+        },
+        {
+          "level": 3,
+          "name": "Fulfillment Lands and Counter-Verse",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "The chosen ordinary fulfillment also deals 2d8 psychic. Lock your choice of rider before rolling. As a reaction for 2 CE when a visible creature within 60 feet starts casting a technique, write a verse triggered by finishing that cast. It resolves after the cast and cannot retroactively penalize its rolls. An interrupted cast leaves the verse waiting. You cannot resolve this and an ordinary prediction for the same cast."
+        },
+        {
+          "level": 3,
+          "name": "One event, one fulfillment",
+          "cost_line": "Before any rolls",
+          "kind": "feature",
+          "text": "One event, one fulfillment per prophet. If several ordinary verses would trigger from the same declared action, choose one before any rolls. Resolve its damage and rider. Other matches remain for later distinct actions until expiry. All attacks of one Attack action are one event. Moving in segments within a turn counts as one movement event. Completing a cast predicted by Counter-Verse is part of that same casting event."
+        },
+        {
+          "level": 6,
+          "name": "The Observatory",
+          "cost_line": "Bonus action · 5 CE · one minute of concentration, 15-foot radius",
+          "kind": "simple_domain",
+          "text": "Inside, one verse can name multiple creatures sharing a trigger. The first qualifying creature fulfills the whole verse. For simultaneous triggers, choose one qualifying creature. Capacity becomes twice PB. If it later drops, release surplus verses without a refund."
+        },
+        {
+          "level": 6,
+          "name": "Stargazer’s Patience",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "Regain 1 CE on natural expiry of a paid, unfulfilled verse. No CE from deliberately discarding verses or letting a free composition expire. This prevents the later free-composition features from generating limitless CE."
+        },
+        {
+          "level": 11,
+          "name": "The Song, Perfected",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "Capacity becomes twice PB permanently. The disadvantage branch now affects the creature’s next two d20 rolls. Observatory and the level 20 cap do not multiply this further."
+        },
+        {
+          "level": 11,
+          "name": "Read the Court",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "You have advantage on Insight checks; enemies have disadvantage on Deception checks against you. (He reads courts the way other men read books.)"
+        },
+        {
+          "level": 18,
+          "name": "The Dynasty’s Horoscope",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "At initiative compose up to PB verses without an action or CE, subject to the current cap. At level 20 the once-per-long-rest minute of free composition still obeys the cap. Write before the trigger. A special verse from the Maximum or Domain uses its printed effects without adding ordinary fulfillment damage."
+        }
+      ],
+      "figure": "Liu Bowen",
+      "id": "liu-bowen",
+      "l20": {
+        "level": 20,
+        "name": "The Prophecy Remembers Everything",
+        "cost_line": "Once per long rest",
+        "kind": "l20",
+        "text": "For 1 minute, composing a verse costs no action and no CE, and your verse maximum is 2 × PB. (Centuries of verses, all at once.)\n\nOnly on your own turn, compose up to PB new ordinary verses per turn. Write before the predicted act. Maximum and Domain verses retain their own procedures."
+      },
+      "maximum": {
+        "level": 18,
+        "name": "Maximum — Shaobing Song, Sung Aloud",
+        "cost_line": "Action, 10 CE",
+        "kind": "maximum",
+        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an INT save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. (The poem, spoken plainly, is the most frightening thing in the room.)"
+      },
+      "module": "83",
+      "primary_verb": "Foretell",
+      "region": "China",
+      "role": "Controller / Utility",
+      "source_file": "83-liu-bowen.md",
+      "summary_text": null,
+      "technique": "Shaobing Prophecy",
+      "tier": "IV",
+      "grade": "Special Grade",
+      "title": "83 - LIU BOWEN - Shaobing Prophecy",
+      "img": "source-liu-bowen.png",
+      "revision": 21,
+      "aliases": "The Couplet Carries Words · The Prophecy Is Posted · The Meter Is Memorized · The Prophecy Outlives the Battle",
+      "dossier": "fig-liu-bowen.html"
+    },
+    {
+      "ce_ability": "WIS",
+      "concept": "Your opponent has finally learned to leave you alone. Now make them regret which soldier they chose instead.",
+      "culture": "Chinese",
+      "detail": "full",
+      "domain": {
+        "level": 18,
+        "name": "Domain Expansion • The Nine-Year Wait",
+        "cost_line": "Where Zhuge Died First · Standard Domain cost",
+        "kind": "domain",
+        "text": "Disclose Time Favors the Patient. At the start of each hostile turn inside, a creature subject to the law makes a Wisdom save. On failure it loses its bonus action and reaction until the start of its next turn or collapse, whichever comes first. This continuous law keeps its save and has no second pulse at initiative 20. Sure-hit protection prevents the check. Gain 1 Patience at the start of each of your turns inside."
+      },
+      "era": "179–251 · Han–Three Kingdoms",
+      "features": [
+        {
+          "level": 1,
+          "name": "Outlast",
+          "cost_line": "Passive · Suggested CE ability Intelligence",
+          "kind": "feature",
+          "text": "Begin combat at 0 Patience, maximum PB. Lose all Patience at encounter end. Once on your turn taking Dodge earns 1. The first hostile attack to miss you before your next turn following that Dodge earns 1 more, before any counter. Ignore gains above your cap.\n\nWhile that Dodge lasts, when a visible enemy declares an attack on an ally within 5 ft of you, spend 1 Patience and your reaction before the roll to become the target if you are legal. Resolve against your AC with normal Dodge benefits. This can earn the miss point but uses the reaction you would need to counter. You need not swap spaces."
+        },
+        {
+          "level": 1,
+          "name": "Xicheng’s Lesson",
+          "cost_line": "Reaction · 1 Patience",
+          "kind": "feature",
+          "text": "When an enemy misses you with an attack, make one legal weapon attack against it. Pay after resolving the miss. No movement or extra attacks unless a feature explicitly grants them."
+        },
+        {
+          "level": 3,
+          "name": "The Camp Examined",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "Advantage on Insight. Creatures attempting to deceive you have disadvantage on Deception. Inspecting an empty camp can reveal which trail shows a deliberate decoy through a successful Insight check against the deceiver’s result."
+        },
+        {
+          "level": 3,
+          "name": "Steel Yourself",
+          "cost_line": "Bonus action · 2 CE",
+          "kind": "feature",
+          "text": "Gain 2 Patience and +2 AC until the start of your next turn. Only the AC bonus expires at that time. You can attack normally this turn."
+        },
+        {
+          "level": 6,
+          "name": "The Siege That Waits",
+          "cost_line": "Simple Domain · Bonus action · 5 CE · Focus up to 1 minute",
+          "kind": "simple_domain",
+          "text": "Disclose Haste Decays. Within 15 ft of you enemies cannot benefit from advantage on attacks against you. Remove those advantage sources before checking disadvantage. Gain 1 Patience at each turn start while it stands. Apply normal Simple Domain erosion and protection."
+        },
+        {
+          "level": 6,
+          "name": "Never Surprised Again",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "You cannot be surprised. Hidden enemies remain hidden until detected."
+        },
+        {
+          "level": 11,
+          "name": "Wuzhang’s Accounting & Regent’s Authority",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "Double your cap to twice PB. Xicheng’s Lesson adds 2d8 force on a hit. While you hold 3 or more Patience other allies within 30 ft gain +1 AC. Check immediately after every expenditure, including before a redirected attack."
+        },
+        {
+          "level": 18,
+          "name": "The Wall, Perfected",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "At maximum Patience attacks against you have disadvantage. If full immediately before paying for Xicheng’s Lesson, its attack crits on 19–20. Spending the point drops your defense immediately. Dodge can still protect you."
+        }
+      ],
+      "figure": "Sima Yi",
+      "id": "sima-yi",
+      "l20": {
+        "level": 20,
+        "name": "The Sima Succession",
+        "cost_line": "Once per long rest",
+        "kind": "l20",
+        "text": "When you would drop to 0 HP, stay at 1 and fill Patience immediately. This grants neither another reaction nor another turn."
+      },
+      "maximum": {
+        "level": 11,
+        "name": "Maximum • The Empty Throne",
+        "cost_line": "Action · 10 CE · Focus up to 1 minute",
+        "kind": "maximum",
+        "text": "Gain 2 Patience at the start of each turn. Enemies cannot choose you as the target of an attack or technique requiring sight. Areas, blind attacks permitted by their own rules and hazards still work. You cannot redirect an attack that cannot legally target you.\n\nWhen time expires or you dismiss on your turn without an action, make one weapon attack against each enemy of your choice within 10 ft. The technique extends melee reach to 10 ft for this release only. Each hit adds 1d8 force per point held at release. After all rolls reset to 0 even if nobody was in reach. Broken Focus or incapacitation empties the pool without attacks. Starting another Focus effect counts as breaking this one unless you dismiss first."
+      },
+      "module": "84",
+      "primary_verb": "Outlast",
+      "region": "China",
+      "role": "Tank / Controller",
+      "source_file": "84-sima-yi.md",
+      "summary_text": null,
+      "technique": "The Waiting Game",
+      "tier": "V",
+      "grade": "Calamity",
+      "title": "84 - SIMA YI - The Waiting Game",
+      "img": "source-sima-yi.jpg",
+      "revision": 21,
+      "aliases": "The Turtle Lunges · The Wall Answers in Motion · The Shell Covers Two · The Throne Empties Again",
+      "dossier": "fig-sima-yi.html"
+    },
+    {
+      "ce_ability": "INT",
+      "concept": "The historian needs actual witnessed deeds. Earlier rolls acquire meaning later.",
+      "culture": "Chinese",
+      "detail": "full",
+      "domain": {
+        "level": 18,
+        "name": "Domain Expansion — Records of the Three Kingdoms: What Was Written",
+        "cost_line": "Disclosed",
+        "kind": "domain",
+        "text": "Sixty-five chapters, and no second editions. This is a truth-domain, and its sure-hit is the continuous law No Revision: no creature inside the domain can reroll a d20 — features granting rerolls fail while inside. (Advantage and disadvantage on the initial roll still apply; what was written cannot be unwritten.) (The Sanguozhi has no errata.)"
+      },
+      "era": "233–297 · Three Kingdoms–Jin",
+      "features": [
+        {
+          "level": 1,
+          "name": "So It Is Written",
+          "cost_line": "Bonus action · 1 CE",
+          "kind": "feature",
+          "text": "Record a witnessed event since your previous turn. Eligible events are an ally’s successful attack, save or check, or an enemy’s failed attack or save. Write the creature, category, time and event. Categories are attack, save and ability check. A single event supplies one entry. Hold PB entries, each lasting one minute. You cannot record yourself."
+        },
+        {
+          "level": 1,
+          "name": "Read-back",
+          "cost_line": "Reaction · no additional CE",
+          "kind": "feature",
+          "text": "When an ally you perceive declares a roll in a recorded category, cite one matching entry before dice are thrown. Grant advantage on that roll. The subject of the entry need not be the beneficiary. The entry remains available until it expires. Mark it read for the round. Each entry can be cited once per round, even without a reaction cost."
+        },
+        {
+          "level": 1,
+          "name": "The Biographer's Eye",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "You have advantage on History and Insight checks. (He spent his life reading people into permanence.)"
+        },
+        {
+          "level": 3,
+          "name": "Record the Failure",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "When recording an enemy failure, mark that enemy once per combat. Apply disadvantage to its next roll of the same category while the entry remains. This automatic consequence uses neither your reaction nor the entry’s Read-back allowance. The same failed event cannot create duplicate entries."
+        },
+        {
+          "level": 3,
+          "name": "Third Person Only",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "You can never record your own rolls. The historian is always third person. (Heaven enforces this. He tried, once.)"
+        },
+        {
+          "level": 6,
+          "name": "The Archive",
+          "cost_line": "Bonus action · 5 CE · one minute of concentration",
+          "kind": "simple_domain",
+          "text": "In the 15-foot Simple Domain, entries made inside last at least until the Domain ends. One Read-back can cover all allies inside making matching rolls against the same event, such as one blast. It cannot cover unrelated later rolls. Heaven Keeps Accounts can record an ally’s successful technique save within 60 feet for free once the result is known."
+        },
+        {
+          "level": 6,
+          "name": "Heaven Keeps Accounts",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "When an ally within 60 ft succeeds on a saving throw against a technique feature, you may record it immediately without spending your bonus action. (Some entries write themselves.)"
+        },
+        {
+          "level": 11,
+          "name": "The Record, Perfected",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "Double capacity to twice PB. A Read-back may now impose disadvantage on a perceived enemy’s matching roll instead of assisting an ally. Choose before rolling. A deliberately fabricated record still costs all held entries and deals 3d8 psychic to you."
+        },
+        {
+          "level": 11,
+          "name": "Write Truthfully",
+          "cost_line": "Passive",
+          "kind": "feature",
+          "text": "If you attempt to record an event that did not occur (the GM judges), the record rejects you: you take 3d8 psychic damage and lose all held entries. (The witness must be honest. Heaven checks.)"
+        },
+        {
+          "level": 18,
+          "name": "The Standard History",
+          "cost_line": "",
+          "kind": "feature",
+          "text": "Bring one actual entry from the previous combat into a new fight if available. Refresh its one-minute duration and clear its read mark. This exception does not resurrect other expired entries."
+        }
+      ],
+      "figure": "Chen Shou",
+      "id": "chen-shou",
+      "l20": {
+        "level": 20,
+        "name": "Heaven Remembers",
+        "cost_line": "",
+        "kind": "l20",
+        "text": "Once per long rest for one minute, Read-back uses no reaction. Each ally’s first successful roll per round is recorded free after resolution. Maintain the normal cap. Choose one old entry to replace if full. Newly written entries can help a later roll that round. Each distinct entry still permits one citation per round."
+      },
+      "maximum": {
+        "level": 18,
+        "name": "Maximum — The Verdict of History",
+        "cost_line": "Action, 10 CE",
+        "kind": "maximum",
+        "text": "You close the record on one enemy within 60 ft: it must make a WIS save. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"
+      },
+      "module": "85",
+      "primary_verb": "Record",
+      "region": "China",
+      "role": "Support / Utility",
+      "source_file": "85-chen-shou.md",
+      "summary_text": null,
+      "technique": "The Record",
+      "tier": "IV",
+      "grade": "Special Grade",
+      "title": "85 - CHEN SHOU - The Record",
+      "img": "source-chen-shou.jpg",
+      "revision": 21,
+      "aliases": "The Record Is Cited · The Well-Placed Footnote · The Fair Copy · The Verdict Is the Whole Record",
+      "dossier": "fig-chen-shou.html"
+    }
+  ]
+}

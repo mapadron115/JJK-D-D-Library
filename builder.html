@@ -550,9 +550,11 @@ img{max-width:100%;height:auto}
     <p class="lede">Walk from concept to finished character sheet in nine steps — D&amp;D Beyond order, Ritual Archive canon. Roll your dice, pick any technique from the full codex, and the sheet builds itself.</p>
   </div>
   <div id="mgrError"></div>
+  <div id="linkedPath"></div>
+  <p class="small no-print"><a href="revisions.html">Revised techniques, name changes &amp; saved characters →</a></p>
   <div class="panel"><div class="panel-pad">
     <h2>Your Sorcerers</h2>
-    <p class="sub">Characters are stored on this device only (your browser's local storage) — no accounts, no cloud. They never leave this machine unless you print or copy them.</p>
+<p class="sub">Your characters and trackers stay in this browser. Use <b>Duplicate</b> for an independent local copy, including permanent losses and current resources. Clearing browser data removes all copies. <a href="revisions.html#changes">Older characters and updated techniques</a></p>
     <div id="mgrList"></div>
     <button class="btn btn-primary" id="btnNewChar" type="button">✦ New Character</button>
   </div></div>
@@ -581,19 +583,25 @@ img{max-width:100%;height:auto}
   <span class="art-credit">Artwork © Gege Akutami / Shueisha / MAPPA and respective rights holders — manga &amp; anime art from the author's JJK 5e PDFs plus sourced franchise/comic/game imagery, used for personal, non-commercial fan purposes only. <a href="image-credits.html">Full image credits</a>.</span>
 </div></footer>
 
+<link rel="stylesheet" href="assets/builder-techniques.css?v=20261224r21">
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
-<script src="data/codex.js?v=20261210a"></script>
+
+<script src="data/codex.js?v=20261224r21"></script>
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
-<script src="data/codex_inner_circle.js?v=20261210a"></script>
-<script src="data/library.js?v=20261210a"></script>
-<script src="data/dossier_levels.js?v=20261210a"></script>
-<script src="data/technique_feats.js?v=20261210a"></script>
-<script src="data/codex_feats.js?v=20261210a"></script>
+<script src="data/codex_inner_circle.js?v=20261224r21"></script>
+<script src="data/library.js?v=20261224r21"></script>
+<script src="data/dossier_levels.js?v=20261224r21"></script>
+<script src="data/technique_feats.js?v=20261224r21"></script>
+<script src="data/codex_feats.js?v=20261224r21"></script>
+<script src="data/technique_migrations.js?v=20261224r21"></script>
+<script src="assets/technique-rules.js?v=20261224r21"></script>
+<script src="assets/ten-shadows.js?v=20261224r21"></script>
+<script src="assets/technique-trackers.js?v=20261224r21"></script>
 <script src="data/class_features.js?v=20260926a"></script>
 <script src="data/class_choices.js?v=20260926a"></script>
 <script src="data/backgrounds.js?v=20260913a"></script>
 <script src="data/mindsets.js?v=20260913a"></script>
-<script src="data/general_feats.js?v=20261210a"></script>
+<script src="data/general_feats.js?v=20261224r21"></script>
 <script src="data/manuscripts.js?v=20261002a"></script>
 <script>
 /* ════════════════════════════════════════════════════════════════
@@ -617,10 +625,127 @@ function techImg(e){
   return '';
 }
 
+/* Dossier, saved-character, and level-gate integration. */
+var rules21=window.RitualTechniques;
+rules21.registerFigures();
+var request21=rules21.resolve(new URLSearchParams(location.search).get('technique')||'');
+function opening21(id,level){
+  return rules21.opening(id,level,domainBaseCost(),domainRadius());
+}
+function featBlock21(f){
+  if(!f || !f.level)return '';
+  if(f.until && char.level>=f.until)return 'Replace this feat for free. The ability now unlocks automatically.';
+  if(f.level>char.level)return 'Requires level '+f.level+'.';
+  if(f.ceScore && ceScoreNow()<f.ceScore)return 'Requires a CE ability score of '+f.ceScore+'.';
+  return '';
+}
+function activeNames21(){
+  var a=(char.feats||[]).slice();
+  if(char.backgroundFeat)a.push(char.backgroundFeat);
+  if(char.heritage==='sorcerer' && !isHR() && char.ancestryPicks && char.ancestryPicks.sorcererFeat)a.push(char.ancestryPicks.sorcererFeat);
+  return a.concat(asiFeatEntries().map(function(x){return x.name}));
+}
+function earlyFeat21(id,l,lvl){
+  if(id!=='e270'||l.title!=='Maximum · Clock Hand'||lvl<11||lvl>=18)return false;
+  return activeNames21().indexOf('The Eleventh Hour')>=0;
+}
+function reversal21(l){
+  return /^Reversal · (?:Repossession|Seek and Find)$/.test(l.title||'');
+}
+function info21(entry){
+  var html='',id=entry.id;
+  if(entry.revision!==21)return '';
+  if(entry.ce_ability)html+='<p class="small"><b>CE ability</b> · '+esc(entry.ce_ability)+'</p>';
+  if(id==='e035')html+='<p class="small"><a href="'+esc(tHref(entry))+'#manual" target="_blank" rel="noopener">Roster, Wearing and fusion profiles ↗</a> · <a href="'+esc(dossierBase())+'e290.html" target="_blank" rel="noopener">Convert an older sheet ↗</a></p>';
+  if(tHref(entry))html+='<p class="small no-print"><a href="'+esc(tHref(entry))+'#play" target="_blank" rel="noopener">Open table tools ↗</a></p>';
+  return html;
+}
+function roadmap21(entry){
+  var rows=(window.DOSSIER_LEVELS||{})[entry.id]||[],lv=char.level;
+  var domain=rows.find(function(x){return x.kind==='domain'});
+  if(!domain)return '';
+  var q=opening21(entry.id,lv);
+  return '<div class="banner rule21"><span class="bk">Domain · '+(libLevelActive(entry.id,domain,lv)?'opening':'preview at level '+domain.level)+'</span>'+
+    '<p>'+esc(domainAction())+' · '+q.price+' CE · '+q.radius+' ft. '+esc(q.note)+'</p>'+refinementInputHTML()+'</div>';
+}
+function oldFeat21(name){
+  if((char.retrainFeats||[]).includes(name))return 'Retired purchase. Choose a replacement at no cost.';
+  return featBlock21(featInfo(name));
+}
+function migration21(sheet){
+  var html='',prior=(char.beforeRevision21||{}).techniques||[];
+  if(prior.some(function(t){return t.id==='e290'}))
+    html+='<p>Your older Ten Shadows character now uses the expanded path. Preserve earned victories, losses and inheritance. <a href="'+esc(dossierBase())+'e290.html" target="_blank" rel="noopener">Roster conversion ↗</a></p>';
+  var inactive=activeNames21().filter(function(n){return oldFeat21(n)});
+  if(inactive.length)html+='<p>'+inactive.map(function(n){return '<b>'+esc(n)+'</b> · '+esc(oldFeat21(n))}).join('<br>')+'</p>';
+  if(inactive.some(function(n){return (char.retrainFeats||[]).includes(n)||featInfo(n)?.until<=char.level}))
+    html+='<p>'+ (sheet?'Open Step 8 to use a free retraining choice.':'Choose a new feat below. Its original source stays the same.')+'</p>';
+  return html?'<div class="banner warn"><span class="bk">Character update</span>'+html+'</div>':'';
+}
+function retraining21(){
+  var result=migration21(false);
+  var eligible=activeNames21().filter(function(n){return (char.retrainFeats||[]).includes(n)||featInfo(n)?.until<=char.level});
+  for(var i=0;i<eligible.length;i++){
+    var name=eligible[i];
+    result+='<div class="field retrain-row"><label>Replace '+esc(name)+'<select data-retrain-feat="'+esc(name)+'">'+featSelectOptions('')+'</select></label>'+
+      '<button type="button" class="btn" data-retrain-now>Retrain for free</button></div>';
+  }
+  return result;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-retrain-now]');if(!b)return;
+  var select=b.closest('.retrain-row').querySelector('select');
+  var name=select.dataset.retrainFeat,choice=select.value;
+  if(!choice||select.selectedOptions[0].disabled||activeNames21().includes(choice)){
+    alert('Choose an eligible feat you do not already own.');return;
+  }
+  var picked=false;
+  function change(o,key){if(!picked&&o&&o[key]===name){o[key]=choice;picked=true}}
+  change(char.ancestryPicks,'sorcererFeat');change(char,'backgroundFeat');
+  asiFeatEntries().forEach(function(a){change(char.asiFeat,a.level)});
+  (char.feats||[]).forEach(function(_,i){change(char.feats,i)});
+  if(picked) {
+    char.retrainingLog=char.retrainingLog||[];
+    char.retrainingLog.push({level:char.level,previous:name,selected:choice});
+    renderStep();
+  }
+});
+function intro21(){
+  var n=rules21.resolve(request21);
+  var match=findTechEntry(n);
+  if(!match ||match.e.visibility==='npc'||!FIGURES.concat(TECHNIQUES).includes(match.e))return;
+  $('linkedPath').innerHTML='<div class="banner"><span class="bk">From the dossier</span><p><b>'+esc(tName(match.e))+'</b> will appear first in Step 5. Choose it there to add it to your character.</p></div>';
+}
+function collect21(add,entry,l,tn){
+  var cost=String(l.cost_line||''), rules=l.rules||'';
+  var narrative=cost&&rules.startsWith(cost+' · ')?rules.slice(cost.length+3):rules;
+  var bucket=qrBucket(cost), amount=null, discount=true;
+  if(l.kind==='domain'){
+    var q=opening21(entry.id,char.level);
+    cost=domainAction()+' · '+q.price+' CE · '+q.radius+' ft';
+    if(q.note)cost+=' · '+q.note;
+    amount=q.manual?null:q.price;
+    discount=false;
+    bucket=qrBucket(domainAction());
+  }else{
+    // Only a single, unambiguous price may be deducted with one click.
+    var candidates=cost.match(/\b\d+\s*CE\b/gi)||[];
+    if(candidates.length===1 && !/optional|temporar|refund|restore|recover|regain|variable|reserve|maximum|each|per (?:target|spirit|creature|shot|body|round|turn|object|point|hit|step|extra|soul|attack|card|level)|\bor\b|up to|at least|plus|×|\+|\d\s*[-–—/]\s*\d|less|instead|additional|costs? half|free|\d+\s*CE\s+and\b|focus upkeep/i.test(cost))
+      amount=qrFixedCE(cost);
+    if(bucket==='other')bucket=qrInfer(l.title,cost+' '+narrative.slice(0,120));
+    if(/^full[ -]turn/i.test(cost))bucket='fullturn';
+    if(/^(?:replace|as part of) (?:one|an?) attack/i.test(cost))bucket='action';
+  }
+  if(hasSiphon()&&entry.id==='e036')amount=null;
+  var quote=(cost?cost+' · ':'')+qrOneLiner(narrative);
+  add(bucket,l.title||'Feature',tn,cost,quote,amount!=null?{ce:amount,tech:discount?1:0}:null);
+}
+
+
 /* ── data guards (must also work from file://) ── */
 var HAS_CODEX = !!(window.CODEX && window.CODEX.techniques && window.CODEX.techniques.length);
 var HAS_LIB   = !!(window.LIBRARY_ENTRIES && window.LIBRARY_ENTRIES.length);
-var FIGURES   = HAS_CODEX ? window.CODEX.techniques : [];
+var FIGURES   = HAS_CODEX ? rules21.figures() : [];
 var ORIGINALS = HAS_LIB ? window.LIBRARY_ENTRIES : [];
 /* Cursed tools are gear, not techniques — awarded through campaign progression, never as the innate technique. */
 function isToolEntry(e){
@@ -860,7 +985,9 @@ function techFeatsFor(entry){
   var out = [];
   if(window.TECHNIQUE_FEATS && window.TECHNIQUE_FEATS[entry.id]) out = out.concat(window.TECHNIQUE_FEATS[entry.id]);
   if(window.CODEX_FEATS && window.CODEX_FEATS[entry.id]) out = out.concat(window.CODEX_FEATS[entry.id]);
-  return out;
+  return out.filter(function(f,index){
+    return out.findIndex(function(item){return item.name===f.name})===index;
+  });
 }
 function featInfo(name){
   var tf = techFeatsForAll();
@@ -875,7 +1002,7 @@ function featInfo(name){
 function featInfoHTML(name){
   var fi = name ? featInfo(name) : null;
   if(!fi) return '';
-  return '<div class="asi-note" style="margin-top:4px"><b>'+esc(fi.prereq||'No prerequisite listed')+'.</b> '+esc(fi.text)+'</div>';
+  return (featBlock21(fi)?'<p class="err">'+esc(featBlock21(fi))+'</p>':'')+'<div class="asi-note" style="margin-top:4px"><b>'+esc(fi.prereq||'No prerequisite listed')+'.</b> '+esc(fi.text)+'</div>';
 }
 /* Builds the <option> list for every feat picker: the chosen technique's
    feats first, then the general feats. A name already stored on the character
@@ -896,8 +1023,8 @@ function featSelectOptions(selected, opts){
       if(ef.length){
         html += '<optgroup label="'+esc(tName(entry))+' — technique feats">' +
           ef.map(function(f){
-            var label = f.name + (f.prereq ? ' ('+f.prereq+')' : '');
-            return '<option value="'+esc(f.name)+'"'+(selected===f.name?' selected':'')+
+            var reason=featBlock21(f); var label = (reason?'Locked · ':'')+f.name + (f.prereq ? ' ('+f.prereq+')' : '');
+            return '<option value="'+esc(f.name)+'"'+(selected===f.name?' selected':'')+(reason?' disabled':'')+
               ' title="'+esc((f.prereq?f.prereq+'. ':'')+f.text)+'">'+esc(label)+'</option>';
           }).join('') + '</optgroup>';
       }
@@ -1074,11 +1201,11 @@ function dossierBase(){
   }catch(e){}
   return DOSSIER_BASE;
 }
-function tHref(e){ var h=e?(e.href||''):''; return (h.indexOf('dossiers/')===0)?dossierBase()+h.slice(9):h; }
+function tHref(e){ var h=e?(e.href||(e.dossier?'dossiers/'+e.dossier:'')):''; return (h.indexOf('dossiers/')===0)?dossierBase()+h.slice(9):h; }
 
 /* ── character state ── */
 var LS_KEY = 'ritual-archive-characters';
-var SCHEMA_VERSION = 4; /* bump when the save shape changes; migrateChar upgrades older saves */
+var SCHEMA_VERSION = 5; /* bump when the save shape changes; migrateChar upgrades older saves */
 var char = null;
 var currentStep = 1;
 var dicePool = [];      // rolled/standard-array pool for ability assignment
@@ -1263,8 +1390,9 @@ function hasSiphon(){
 }
 function ceMax(){
   var base;
+  if(hasSiphon() && hasCEPool())return 5;
   if(clsAt(1)==='Heavenly Restriction') base=hrCEMax();
-  else if(hasSiphon()) base=5;
+
   else{
     var r = ceReserveSum();
     var ab = abilitiesAt(char.level);
@@ -1273,7 +1401,7 @@ function ceMax(){
   }
   /* Special Grade Boon: Unending Cursed Energy Reserves — applies to all CE pools */
   if(hasBoon('unending-ce') && base>0) base+=20;
-  return base;
+  return hasCEPool()?Math.max(1,base):base;
 }
 function isHR(){ return clsAt(1)==='Heavenly Restriction'; }
 /* ── Heavenly Restriction variant packages (Creeps and Curses) ──
@@ -1463,6 +1591,7 @@ function grantToggleHTML(id, kind){
 function libPinKind(l){
   if(!l) return '';
   if(l.pinnacle) return l.pinnacle;
+  if(l.kind) return ''; // Only explicit pinnacles get overrides in current progressions.
   var t=String(l.title||''), r=String(l.rules||'');
   if(/maximum output/i.test(t)) return '';
   if(/^domain expansion\b|^domain,/i.test(t) || /^(domain expansion\b|domain\s*\u00b7|domain \()/i.test(r)) return 'domain';
@@ -1471,8 +1600,14 @@ function libPinKind(l){
 }
 function libEarlyKey(l){ return 'early:'+(l.title||('level '+l.level)); }
 function libEarlyUnlocked(id, l){ return !!libPinKind(l) && techGrant(id, libEarlyKey(l)); }
-function libLevelActive(id, l, lvl){ return l.level<=lvl || libEarlyUnlocked(id, l); }
+function libLevelActive(id,l,lvl){
+  if(reversal21(l) && hrV()!=='rce' && !hasFeatNamed('Cursed Technique Reversal'))return false;
+  if(l.kind==='l20'&&techGrant(id,'l20'))return true;
+  return l.level<=lvl || libEarlyUnlocked(id,l) || earlyFeat21(id,l,lvl);
+}
 function earlyToggleHTML(id, l){
+  if(earlyFeat21(id,l,char.level))return '<span class="small">Unlocked by The Eleventh Hour</span>';
+  if(l.kind==='l20')return grantToggleHTML(id,'l20');
   var on=libEarlyUnlocked(id, l);
   return '<label class="grant-toggle no-print"><input type="checkbox" data-grant="'+esc(id)+'|'+esc(libEarlyKey(l))+'"'+(on?' checked':'')+'> '+(on?'\u2713 Unlocked early by the GM':'GM unlocks early (story)')+'</label>';
 }
@@ -2069,7 +2204,7 @@ function migrateChar(c){
   if(!c.techniques){ c.techniques=c.technique?[c.technique]:[]; }
   else if(c.technique && !c.techniques.some(function(t){ return t.id===c.technique.id; }) && c.techniques.length<2){ c.techniques.push(c.technique); }
   delete c.technique;
-  return c;
+  return rules21.migrate(c);
 }
 function techEntryFor(t){
   if(!t) return null;
@@ -2107,17 +2242,21 @@ function showView(which){
   window.scrollTo(0,0);
 }
 function renderManager(){
+  if($('statsSide'))$('statsSide').classList.remove('open'); if($('statsToggle'))$('statsToggle').classList.remove('show');
   showView('manager');
   var err = '';
   if(!HAS_CODEX) err += '<div class="err"><b>Data missing:</b> <code>data/codex.js</code> did not load, so the technique browser will be unavailable. If you opened this file directly, make sure the <code>data/</code> folder sits next to <code>builder.html</code>.</div>';
   if(!HAS_LIB) err += '<div class="err"><b>Data missing:</b> <code>data/library.js</code> did not load — the Original Library catalogue will be unavailable.</div>';
   $('mgrError').innerHTML = err;
+  intro21();
   var arr = loadAll();
   var html = '';
   if(!arr.length){
     html = '<div class="empty-mgr">❖ No sorcerers yet. The page is blank, the ink is fresh — begin. ❖</div>';
   }else{
     html = '<div class="mgr-grid">' + arr.map(function(c){
+    c=migrateChar(deep(c)); // previews never rewrite the stored entry
+      c=migrateChar(deep(c));
       var t = null, t2 = null;
       var techArr = (c.techniques && c.techniques.length ? c.techniques : (c.technique?[c.technique]:[]));
       if(techArr.length){
@@ -2155,7 +2294,13 @@ function renderManager(){
           saveAll(arr2.filter(function(x){ return x.id!==id; })), renderManager();
       }else if(act==='dup' && found){
         var copy = deep(found); copy.id = uid(); copy.name = (copy.name||'Unnamed')+' (copy)';
-        migrateChar(copy); arr2.push(copy); saveAll(arr2); renderManager();
+        try{
+          var originalState=localStorage.getItem('ra_trackers_'+found.id);
+          if(originalState!==null)localStorage.setItem('ra_trackers_'+copy.id,originalState);
+          arr2.push(copy);
+          if(!saveAll(arr2)){localStorage.removeItem('ra_trackers_'+copy.id);throw Error('storage');}
+          renderManager();
+        }catch(err){$('mgrError').textContent='The copy could not be stored. Check available browser space. Your original is unchanged.'}
       }else if(act==='load' && found){
         char = migrateChar(deep(found)); startWizard(9); /* load = view the finished sheet */
       }else if(act==='edit' && found){
@@ -2200,6 +2345,7 @@ function renderStep(){
   renderNav();
 }
 /* ── live stats sidebar: persistent at-a-glance vitals, updates every render ── */
+var statsPreference=null;
 function renderStatsSidebar(){
   var side=$('statsSide'), tog=$('statsToggle');
   if(!side) return;
@@ -2261,13 +2407,21 @@ function renderStatsSidebar(){
   bb.extraNotes.forEach(function(n){ extra.push(n); });
   if(extra.length) html+='<div class="ss-sec"><div class="ss-label">Body Effects</div><div class="ss-note">'+extra.map(esc).join('<br>')+'</div></div>';
   side.innerHTML=html;
-  side.classList.add('open');
-  var hide=$('ssHide');
-  if(hide) hide.addEventListener('click', function(){ side.classList.remove('open'); if(tog) tog.classList.add('show'); });
-  if(tog){
-    tog.classList.remove('show');
-    tog.onclick=function(){ side.classList.add('open'); tog.classList.remove('show'); };
+  var showStats=statsPreference===null?window.innerWidth>=1520:statsPreference;
+  side.classList.toggle('open',showStats);
+  function setStats(open){
+    statsPreference=open;side.classList.toggle('open',open);
+    if(tog)tog.classList.toggle('show',!open);
   }
+  var hide=$('ssHide');
+  if(hide)hide.onclick=function(){setStats(false)};
+  if(tog){tog.classList.toggle('show',!showStats);tog.onclick=function(){setStats(true)}}
+
+
+
+
+
+
 }
 function renderNav(){
   var nav = $('wizNav');
@@ -4135,9 +4289,13 @@ function stepTechnique(body){
       'Make sure the <code>data/</code> folder sits next to <code>builder.html</code> — this page cannot continue without the codex.</div>';
     return;
   }
+  if(request21 && findTechEntry(request21)){
+    html+='<p class="small">From the dossier · <b>'+esc(tName(findTechEntry(request21).e))+'</b>. Select the card to add it. Your current selections are unchanged.</p>';
+  }
+  html+=migration21(true);
   html+='<div class="banner"><span class="bk">❖ Campaign rule — open selection</span>'+
     '<p>You may choose <b>ANY technique from the full codex at character creation</b> — <b>'+PICKABLE_TECH+'</b> of the <b>'+TOTAL_TECH+'</b> entries are pickable, even at level 1. '+
-    'The gate is on <b>features, not choice</b>: only features of level ≤ '+char.level+' are active now; everything else unlocks as you level and appears on your sheet as a roadmap.</p>'+
+    'Your current level is '+char.level+'. Your sheet lists current features and upcoming milestones. Respect each feature’s story and training requirements.</p>'+
     '<p class="small">Cursed tools — the arsenal, sacred treasures, and Djinn metal vessels — are <b>gear, not techniques</b>: they have their own tab in the codex and are awarded through campaign progression.</p>'+
     '<p class="small">Vlad III\u2019s Impaler is GM-only (viewable, not selectable). <b>Campaign rule: up to two innate techniques per character.</b> Each technique\u2019s features unlock by your total character level.</p></div>';
   /* ── Techniqueless (V6 §7.7): play with NO innate technique, 0 techniques total.
@@ -4214,9 +4372,10 @@ function techMatches(e){
   if(techQ){
     var q=techQ.toLowerCase();
     var hay=[tName(e),tSource(e),tConcept(e),tTier(e),tGrade(e),tRole(e),e.aliases||'',e.id||''];
-    if(tIsFigure(e)&&(e.features||[]).forEach){ e.features.forEach(function(f){ hay.push(f.name||''); }); }
+    if(e.revision!==21&&tIsFigure(e)&&(e.features||[]).forEach){ e.features.forEach(function(f){ hay.push(f.name||''); }); }
     else{ var _lv=((window.DOSSIER_LEVELS||{})[e.id])||[]; _lv.forEach(function(l){ hay.push(l.title||'',l.rules||''); }); }
-    if(!hay.join(' ').toLowerCase().includes(q)) return false;
+    var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase()};
+    if(!plain(hay.join(' ')).includes(plain(q))) return false;
   }
   return true;
 }
@@ -4239,6 +4398,8 @@ function techCard(e,catalog){
   if(gchip) chips+='<span class="chip solid">'+esc(gchip)+'</span>';
   if(tRole(e)) chips+='<span class="chip">'+esc(tRole(e))+'</span>';
   if(e.detail) chips+='<span class="chip plain">'+esc(e.detail)+' record</span>';
+  if(e.ce_ability) chips+='<span class="chip">CE · '+esc(e.ce_ability)+'</span>';
+  if(request21===e.id) chips+='<span class="chip solid">From dossier</span>';
   var variants=techVariants(e.id);
   var variantHTML='';
   if(sel&&variants){
@@ -4289,13 +4450,14 @@ function libProgressionHTML(id, level, full){
   var active=levels.filter(function(l){ return libLevelActive(id, l, lvl); });
   var locked=levels.filter(function(l){ return !libLevelActive(id, l, lvl); });
   var html='';
+  var found=findTechEntry(id); if(found && found.e.revision===21) html+=roadmap21(found.e);
   if(active.length){
     html+='<span class="gate-label active">✓ Active at your level ('+lvl+') — ('+active.length+' feature'+(active.length===1?'':'s')+')</span>';
     html+=active.map(function(l){ return libLevelHTML(l, full, l.level>lvl?earlyToggleHTML(id, l):''); }).join('');
   }
   if(locked.length){
     html+='<span class="gate-label locked">🔒 Unlocks as you level — your roadmap</span><ul class="locked-list">';
-    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+'</span>'+(libPinKind(l)?' '+earlyToggleHTML(id, l):'')+'</li>'; });
+    locked.forEach(function(l){ html+='<li><span class="lk">Level '+l.level+'</span><span>'+esc(l.title||'Feature')+(reversal21(l)?' · Requires Cursed Technique Reversal':'')+'</span>'+(libPinKind(l)?' '+earlyToggleHTML(id, l):'')+'</li>'; });
     html+='</ul>';
   }
   return html;
@@ -4303,7 +4465,7 @@ function libProgressionHTML(id, level, full){
 function techInspectHTML(e,catalog){
   var fig=tIsFigure(e);
   var html='';
-  if(fig){
+  if(fig && e.revision!==21){
     if(e.visibility==='npc') html+='<div class="banner"><span class="bk">❖ NPC</span><p>This is an NPC technique — viewable here but not player-selectable.</p></div>';
     if(e.detail==='summary'&&e.summary_text){
       html+='<span class="gate-label active">Active now — dossier record</span><div class="feat-text">'+md(e.summary_text)+'</div>';
@@ -4314,8 +4476,9 @@ function techInspectHTML(e,catalog){
     }
     html+=roadmapHTML(e, char.level);
   }else{
-    html+='<span class="gate-label active">Library entry</span><div class="feat-text"><p>'+esc(tConcept(e)||'No summary recorded.')+'</p></div>';
+    html+='<span class="gate-label active">'+(fig?'Figure technique':'Library entry')+'</span><div class="feat-text"><p>'+esc(tConcept(e)||'No summary recorded.')+'</p></div>';
     html+=libProgressionHTML(e.id, char.level);
+    html+=info21(e);
     if(tHref(e)) html+='<p class="small"><a href="'+esc(tHref(e))+'" target="_blank" rel="noopener">Full dossier record →</a> <span class="small">(field notes, feats, and printable record)</span></p>';
     else html+='<p class="small">Full level progression lives in the Codex — track unlocks with your GM.</p>';
   }
@@ -4360,6 +4523,7 @@ function renderTechResults(){
   var res=$('techResults'); if(!res) return;
   /* One unified catalogue: figures first, then originals; every card labels its own origin. */
   var list=FIGURES.filter(techMatches).concat(TECHNIQUES.filter(techMatches));
+  if(request21) list.sort(function(a,b){return Number(b.id===request21)-Number(a.id===request21)});
   var countText='Showing '+list.length+' of '+TOTAL_TECH+' techniques';
   if((char.techniques||[]).length) countText+=' · '+(char.techniques||[]).length+' of 2 selected';
   $('techResultCount').textContent=countText;
@@ -4473,7 +4637,8 @@ function stepDetails(body){
     '<input id="ctoolNotes" type="text" placeholder="What it does…"></div>'+
     '<button type="button" id="ctoolAddBtn" class="btn">Add Cursed Tool</button>';
   /* Additional feats — Cursed Energy + Barrier lists (GM-granted / bonus feats) */
-  html+='<h3>Additional Feats</h3><p class="small">Feats granted outside the usual slots — GM awards, story rewards, downtime training — drawn from the Cursed Energy and Barrier (curtain) lists. Feats taken through your heritage, background, or level-up choices live in those steps and are not repeated here.</p>';
+  html+=retraining21();
+  html+='<h3>Additional Feats</h3><p class="small">Feats granted outside the usual slots — GM awards, story rewards, downtime training — drawn from your techniques, Cursed Energy and Barrier lists. Feats taken through your heritage, background, or level-up choices live in those steps and are not repeated here.</p>';
   if(hrV()==='rce'){
     html+='<div class="banner"><span class="bk">❖ Reverse Cursed Energy Generation</span><p class="small" style="margin:4px 0">This variant cannot take Cursed Energy or Barrier feats.</p></div>';
   }else if(window.GENERAL_FEATS){
@@ -4578,7 +4743,7 @@ function addedFeatListHTML(){
   var html='<ul style="margin:4px 0;padding-left:1.3em">';
   feats.forEach(function(f,i){
     var fi=featInfo(f);
-    html+='<li class="small"><b>'+esc(f)+'</b>'+(fi&&fi.prereq&&fi.prereq!=='N/A'?' <span style="opacity:.7">('+esc(fi.prereq)+')</span>':'')+
+    html+='<li class="small"><b>'+esc(f)+'</b>'+(oldFeat21(f)?' <span class="small">'+esc(oldFeat21(f))+'</span>':'')+(fi&&fi.prereq&&fi.prereq!=='N/A'?' <span style="opacity:.7">('+esc(fi.prereq)+')</span>':'')+
       ' <button type="button" data-feat-rm="'+i+'" class="btn" style="padding:2px 8px;font-size:.75rem">Remove</button></li>';
   });
   return html+'</ul>';
@@ -4587,7 +4752,7 @@ function addedFeatOptions(){
   var owned={}; allFeatNames().forEach(function(n){ owned[n]=1; });
   function group(label, arr){
     if(!arr||!arr.length) return '';
-    var opts=arr.filter(function(f){ return !owned[f.name]; }).map(function(f){
+    var opts=arr.filter(function(f){ return !owned[f.name] && !featBlock21(f); }).map(function(f){
       var lab=f.name+(f.prereq?' ('+f.prereq+')':'');
       return '<option value="'+esc(f.name)+'" title="'+esc((f.prereq?f.prereq+'. ':'')+f.text)+'">'+esc(lab)+'</option>';
     }).join('');
@@ -4595,6 +4760,7 @@ function addedFeatOptions(){
   }
   var GF=window.GENERAL_FEATS||{};
   return '<option value="">— choose a feat —</option>'+
+    group('Innate technique feats',hasCEPool()&&!char.techniqueless?techFeatsForAll():[])+
     group('Cursed Energy feats', GF.ce)+
     group('Barrier feats', GF.barrier);
 }
@@ -4669,7 +4835,7 @@ function stepSheet(body){
 function techniqueSheetHTML(entry, variantName){
   var html='';
   if(variantName) html+='<p class="small" style="margin:0 0 4px"><b>Expression:</b> '+esc(variantName)+'</p>';
-  if(tIsFigure(entry)){
+  if(tIsFigure(entry) && entry.revision!==21){
     var parts=featLists(entry, char.level);
     html+='<p style="font-family:var(--serif);font-size:1.5rem;font-weight:bold;margin:0">'+esc(tName(entry))+'</p>'+
       '<p class="small" style="margin-top:2px">'+esc(entry.figure||'')+(entry.tier?' · Tier '+esc(entry.tier):'')+(entry.role?' · '+esc(entry.role):'')+'</p>'+
@@ -4684,6 +4850,7 @@ function techniqueSheetHTML(entry, variantName){
     html+='<p style="font-family:var(--serif);font-size:1.5rem;font-weight:bold;margin:0">'+esc(tName(entry))+'</p>'+
       '<p class="small" style="margin-top:2px">'+esc(tSource(entry))+(tGrade(entry)?' · '+esc(tGrade(entry)):'')+'</p>'+
       (tConcept(entry)?'<p style="font-style:italic;color:var(--ink2)">“'+esc(tConcept(entry))+'”</p>':'')+
+      info21(entry)+
       libProgressionHTML(entry.id, char.level, true)+
       (tHref(entry)?'<p class="small"><a href="'+esc(tHref(entry))+'" target="_blank" rel="noopener">Full dossier record →</a></p>':'');
   }
@@ -5081,7 +5248,7 @@ function qrCollect(){
   /* — technique features (codex cost_line) — */
   if(hasCEPool()&&hrV()!=='rce'){
     getTechniques().forEach(function(entry){
-      if(!tIsFigure(entry)) return;
+      if(!tIsFigure(entry)||entry.revision===21) return;
       var tn=tName(entry), parts=featLists(entry,char.level), locked=[];
       parts.active.forEach(function(f){
         var fixed=qrFixedCE(f.cost_line);
@@ -5115,13 +5282,14 @@ function qrCollect(){
        bucket like figure features (active at your level only), with CE-spend
        buttons for fixed costs. */
     getTechniques().forEach(function(entry){
-      if(tIsFigure(entry)) return;
+      if(tIsFigure(entry)&&entry.revision!==21) return;
       var levels=((window.DOSSIER_LEVELS||{})[entry.id])||[];
       var tn=tName(entry), added=false;
       levels.forEach(function(l){
         if(!libLevelActive(entry.id, l, char.level)) return;
         added=true;
-        var ce=qrFixedCE(l.rules); if(ce!=null) ce=qrEffCE({ce:ce, tech:1});
+        if(entry.revision===21){collect21(add,entry,l,tn);return;}
+        var ce=qrFixedCE(l.rules);
         add(qrBucket(l.rules),l.title||'Feature',tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
       });
       if(!added) B.other.push({name:tn+' — technique actions',src:'Technique',cost:'',
@@ -5154,6 +5322,7 @@ function qrCollect(){
     techniquelessFeatEntries().forEach(function(e){ names.push({n:e.name,s:'Feat (Lv '+e.level+', techniqueless)'}); });
     names.forEach(function(e){
       if(seen[e.n]) return; seen[e.n]=1;
+      if(oldFeat21(e.n))return;
       var fi=featInfo(e.n), b=qrInfer(e.n,fi&&fi.text);
       if(b==='passive'){ B.passive.push({name:e.n,src:e.s,cost:'',one:fi?qrOneLiner(fi.text):''}); return; }
       add(b,e.n,e.s,fi&&fi.prereq?('Req: '+fi.prereq):'',fi?qrOneLiner(fi.text):'');
@@ -5316,7 +5485,10 @@ function trackerState(){
   if(!Array.isArray(char.trackers)) char.trackers=[];
   return d;
 }
-function trackerSave(st){ try{ localStorage.setItem(trackerKey(), JSON.stringify(st)); }catch(e){} }
+function trackerSave(st){
+  try{localStorage.setItem(trackerKey(),JSON.stringify(st));return true}
+  catch(e){var el=$('trkToast');if(el){clearTimeout(el._t);el.textContent='This browser could not save your tracker changes. Check available storage.';el.classList.add('show')}return false}
+}
 /* ── new tracker card bodies ── */
 function rctCardHTML(st){
   var m=rctMax(), cur=st.rct==null?m:Math.min(st.rct,m);
@@ -5499,6 +5671,7 @@ function trackerHTML(hpMaxV, ceMaxV){
   if(hasTen()){
     html+='<div class="tracker-card"><div id="trkTenBody">'+tenCardHTML(st)+'</div></div>';
   }
+  html+='<div id="pathLedgers" style="display:contents"></div>';
   /* custom use-trackers */
   html+='<div class="tracker-card"><div class="tracker-title"><span>Limited Uses</span><span>Mark when expended</span></div>'+
     '<div id="trkUses">'+trackerUsesHTML(st)+'</div>'+
@@ -5574,7 +5747,7 @@ var SIPHON_MOMENTUM=[
 function siphonThreshold(){ return char.level>=6?2:3; }
 function siphonTempCap(){ return 5*char.level; }
 function siphonFavor(pool){ return Math.min(pb(char.level), Math.floor((pool||0)/5)); }
-function siphonState(st){ if(!st.siphon) st.siphon={counter:0,tempCE:0,pool:0,momentum:-1,spoil:0,spoil2:0,pendingDrain:false}; return st.siphon; }
+function siphonState(st){ if(!st.siphon) st.siphon={counter:0,tempCE:0,pool:0,momentum:-1,spoil:0,spoil2:0,pendingDrain:false}; st.siphon.tempCE=Math.min(siphonTempCap(),Math.max(0,st.siphon.tempCE||0)); return st.siphon; }
 function siphonMomentumFor(score){ for(var i=0;i<SIPHON_MOMENTUM.length;i++){ var m=SIPHON_MOMENTUM[i]; if(score>=m.min&&score<=m.max) return i; } return -1; }
 /* ── Guanyin matrix (e042) ──
    Renders only for characters with e042 (hasGuanyin gate at the call
@@ -5587,17 +5760,68 @@ function hasGuanyin(){
 }
 var GUANYIN_VECTORS=['Zenith','Nadir','Forward','Return','Left','Right','Forward-Left','Forward-Right','Return-Left','Return-Right'];
 var GUANYIN_INTENTIONS=[
-  {code:'OPN', name:'Open', effect:'Damage + 10-ft move along the vector.'},
-  {code:'FOC', name:'Focused', effect:'Heavier damage, no move. (The dossier fixes no bonus — table call.)'},
-  {code:'DRV', name:'Driving', effect:'Hurl the target 30 ft along the vector.'},
-  {code:'GRD', name:'Guarding', effect:'Reaction: reduce damage by Prayer Dice + CE modifier.'},
-  {code:'PRS', name:'Pressing', effect:'Prone, and speed 0 while against a wall.'},
-  {code:'GRP', name:'Grasping', effect:'Grapple the target.'},
-  {code:'PRC', name:'Piercing', effect:'Prayer Dice are maximized vs objects and structures.'},
-  {code:'SWP', name:'Sweeping', effect:'Cone or line, Dexterity save.'},
-  {code:'CRS', name:'Crossing', effect:'Strikes two targets.'},
-  {code:'MRC', name:'Merciful', effect:'Move a willing creature along the vector, no damage.'}
+  {
+    "code": "OPN",
+    "name": "Open",
+    "effect": "adds 10 ft of movement."
+  },
+  {
+    "code": "FOC",
+    "name": "Focused",
+    "effect": "adds a second Prayer Die without movement."
+  },
+  {
+    "code": "DRV",
+    "name": "Driving",
+    "effect": "moves 30 ft."
+  },
+  {
+    "code": "GRD",
+    "name": "Guarding",
+    "effect": "replaces the attack procedure entirely. When you or a creature in Reach takes damage, react for 1 CE and subtract one Prayer Die + CE modifier from one packet, minimum reduction and result 0. The move arrives at 18."
+  },
+  {
+    "code": "PRS",
+    "name": "Pressing",
+    "effect": "knocks prone and fixes speed at 0 until your next turn starts while against a solid surface directly behind it along the vector. Ground qualifies for a downward press. Separation releases the pin."
+  },
+  {
+    "code": "GRP",
+    "name": "Grasping",
+    "effect": "grapples until your next turn starts. An action and a successful Athletics, Acrobatics or CE ability check against your CE DC ends it."
+  },
+  {
+    "code": "PRC",
+    "name": "Piercing",
+    "effect": "maximizes the Prayer Dice against objects and structures, without bypassing immunity."
+  },
+  {
+    "code": "SWP",
+    "name": "Sweeping",
+    "effect": "replaces the attack. Choose a visible origin in Reach and either a 15-ft cone or a 30-by-5-ft line along the vector. All creatures in it save DEX. Roll one Prayer Die + CE modifier once, half on success."
+  },
+  {
+    "code": "CRS",
+    "name": "Crossing",
+    "effect": "rolls separate attacks against two different creatures in Reach within 15 ft of each other. Roll one die per hit and add your CE modifier to just one hit."
+  },
+  {
+    "code": "MRC",
+    "name": "Merciful",
+    "effect": "moves one willing creature in Reach up to 20 ft, no roll or damage. Stop safely before a collision."
+  }
 ];
+
+
+
+
+
+
+
+
+
+
+
 function guanyinDie(){ var l=char.level||1; return l>=20?'d12':l>=11?'d10':l>=6?'d8':'d6'; }
 function guanyinReach(){ var l=char.level||1; return l>=20?600:l>=11?300:l>=6?120:60; }
 function guanyinState(st){ if(!st.guanyin) st.guanyin={vector:null,intention:null,second:null,names:{},reactions:0}; return st.guanyin; }
@@ -5609,7 +5833,8 @@ function guanyinCardHTML(st){
   var maxR=(char.level||1)>=18?pb(char.level):1;
   var html='<div class="tracker-title"><span>Hundredfold Matrix</span><span>100-Type Guanyin Bodhisattva</span></div>';
   html+='<p class="small">Prayer Die <b>'+die+'</b> · Palm Reach <b>'+reach+' ft</b> · CE mod <b>'+(cem>=0?'+':'')+cem+'</b> · Technique DC <b>'+dc+'</b></p>';
-  html+='<p class="small">Reactions this round: <b>'+(g.reactions||0)+' / '+maxR+'</b> <button type="button" class="btn" id="trkGuaReact">Use reaction</button> <button type="button" class="btn" id="trkGuaRound">New round</button></p>';
+  html+='<p class="small">Reactions this round: <b>'+(g.reactions||0)+' / '+maxR+'</b> <button type="button" class="btn" id="trkGuaReact">Other reaction</button> <button type="button" class="btn" id="trkGuaRound">Start my turn</button></p>';
+  html+='<button type="button" class="btn" id="guaNextTurn">Next creature’s turn</button>';
   html+='<div style="overflow-x:auto"><table class="guanyin-grid"><thead><tr><th></th>'+GUANYIN_INTENTIONS.map(function(it){ return '<th title="'+esc(it.name)+'">'+it.code+'</th>'; }).join('')+'</tr></thead><tbody>';
   GUANYIN_VECTORS.forEach(function(v){
     html+='<tr><th>'+esc(v)+'</th>';
@@ -5625,56 +5850,89 @@ function guanyinCardHTML(st){
   html+=guanyinNamedHTML();
   return html;
 }
-function guanyinDetailHTML(st, die, reach, cem){
+function guanyinDetailHTML(st,die,reach,cem){
   var g=guanyinState(st);
-  if(!g.vector || !g.intention) return '<div id="trkGuaDetail"><p class="small">Pick a vector and an intention above — the hand\'s cost, damage, and effect appear here.</p></div>';
-  var it=null, second=null;
-  for(var i=0;i<GUANYIN_INTENTIONS.length;i++){ if(GUANYIN_INTENTIONS[i].name===g.intention) it=GUANYIN_INTENTIONS[i]; }
-  if(g.second){ for(var j=0;j<GUANYIN_INTENTIONS.length;j++){ if(GUANYIN_INTENTIONS[j].name===g.second) second=GUANYIN_INTENTIONS[j]; } }
-  var key=g.vector+'|'+g.intention;
-  var name=((g.names||{})[key])||'';
-  var isGuard=g.intention==='Guarding' || (second && second.name==='Guarding');
-  var firstIsGuard=g.intention==='Guarding';
-  var merciful=g.intention==='Merciful' || (second && second.name==='Merciful');
-  var cost=second?2:1;
-  var lvl=char.level||1;
-  var h='<div id="trkGuaDetail"><h4 id="trkGuaTitle">'+esc(g.vector+' '+g.intention+' Palm'+(name?' — “'+name+'”':''))+'</h4>';
-  h+='<p>'+(firstIsGuard?'Reaction · '+cost+' CE · when you or a creature in Reach takes damage.':'Attack action (replace one attack) · '+cost+' CE · ranged CE attack within '+reach+' ft.')+'</p>';
-  if(firstIsGuard){
-    h+='<p>Reduction: <b>'+die+' + '+(cem>=0?'+':'')+cem+'</b>'+(lvl>=18?'. Then move a willing protected creature 10 ft along a vector; reduction minimum 0.':'.')+'</p>';
-  } else if(!merciful){
-    h+='<p>Damage: <b>'+die+' + '+(cem>=0?'+':'')+cem+'</b> force/radiant.</p>';
-  } else if(second){
-    h+='<p>No damage (Merciful in the combination).</p>';
+  if(!g.vector||!g.intention)return '<p>Choose a vector and an intention to price a Palm. Each ordinary Palm costs 1 CE.</p>';
+  var a=GUANYIN_INTENTIONS.find(function(z){return z.name===g.intention});
+  var pair=g.pair||[],allow=char.level>=11&&hasFeatNamed('The Hundredth Name');
+  var second=allow&&pair.includes(g.intention)?pair.find(function(n){return n!==g.intention}):null;
+  var name=(g.names||{})[g.vector+'|'+g.intention]||'';
+  var h='<div class="path21"><h4 id="trkGuaTitle">'+esc(g.vector+' · '+g.intention)+(name?' · '+esc(name):'')+'</h4>'+
+    '<p>'+esc(a.name+' '+a.effect)+'</p>';
+  if(a.name!=='Guarding'&&a.name!=='Merciful')h+='<p>Ordinary hit · '+(a.name==='Focused'?'2':'1')+die+' '+(cem<0?'−':'+')+' '+Math.abs(cem)+' force or radiant. Apply only the chosen intention’s exceptions.</p>';
+  var guarding=a.name==='Guarding', hostile=!guarding&&a.name!=='Merciful';
+  var button=function(id,text,disabled){return '<button type="button" data-palm="'+id+'"'+(disabled?' disabled':'')+'>'+text+'</button>'};
+  h+='<label>Prayer name <input id="trkGuaName" maxlength="80" value="'+esc(name)+'"></label>';
+  h+='<div class="path-actions">';
+  if(!guarding)h+=button('ordinary','Attack replacement · 1 CE');
+  if(guarding)h+=button('guard','Guarding · reaction · 1 CE');
+  if(hostile&&char.level>=3)h+=button('interrupt','Before Violence · reaction · 2 CE');
+  if(!guarding&&char.level>=6)h+=button('speed','After qualifying Attack · bonus action · 1 CE',g.speed);
+  if(!guarding&&char.level>=20)h+=button('start','Start of your own turn · 1 CE',g.start);
+  if(!guarding&&char.level>=18)h+=button('inside','In your Temple · own turn · 1 CE',g.inside);
+  if(allow&&!pair.length){
+    h+='<label>Permanent second intention <select id="palmPair">'+GUANYIN_INTENTIONS.filter(x=>x.name!==a.name).map(x=>'<option>'+esc(x.name)+'</option>').join('')+'</select></label>'+button('pair','Name the pair');
+  }else if(allow){
+    h+='<p>The Hundredth Name · '+esc(pair.join(' + '))+'</p>';
+    if(second)h+=button('combined','Combined Palm · 2 CE');
   }
-  h+='<p>Effect: '+esc(it.effect)+'</p>';
-  if(second) h+='<p>Combined (Hundredth Name): '+esc(second.effect)+'</p>';
-  var moves=['Open','Driving','Merciful'];
-  if(moves.indexOf(g.intention)>=0 || (second && moves.indexOf(second.name)>=0) || (isGuard && lvl>=18)){
-    h+='<p class="small">Forced movement follows the vector in a straight legal path, no opportunity attacks; if blocked, ends at the nearest legal space; each 10 ft prevented by solid terrain deals 1d6 bludgeoning (max PBd6).</p>';
-  }
-  h+='<label class="small"><input type="checkbox" id="trkGuaCombine"'+(second?' checked':'')+'> Combine (Hundredth Name feat, 1 CE per intention)</label> '+
-    '<select id="trkGuaSecond" aria-label="Second intention"'+(second?'':' disabled')+'>'+GUANYIN_INTENTIONS.map(function(x){ return '<option value="'+esc(x.name)+'"'+(g.second===x.name?' selected':'')+'>'+esc(x.name)+'</option>'; }).join('')+'</select>';
-  h+='<div class="tracker-controls" style="margin-top:8px"><label class="small">Name this hand: <input id="trkGuaName" type="text" value="'+esc(name)+'" placeholder="Your tradition\'s record" style="flex:1"></label> '+
-    '<button type="button" class="btn" id="trkGuaPalm">'+(firstIsGuard?'Guard — spend '+cost+' CE':'Palm — spend '+cost+' CE')+'</button></div>';
-  h+='</div>';
+  h+='</div><p>Use one Guanyin reaction per creature’s turn. Only the first reaction each round may be unrelated to Guanyin.</p></div>';
   return h;
 }
 function guanyinNamedHTML(){
-  return '<div style="margin-top:12px"><h4>Named hands</h4><ul class="small" style="line-height:1.5">'+
-  '<li><b>First Hand: Heaven\'s Descent</b> — 2 CE, replaces one attack: manifest above a creature in Reach; on hit 2 Prayer Dice + CE mod, driven 20 ft straight down; grounded target falls prone, no reactions until start of its next turn.</li>'+
-  '<li><b>Third Hand: Converging Mercy</b> — action, 3 CE: two ranged CE attacks vs one creature; each hit Prayer Dice + move 10 ft; both hit: restrained until start of your next turn (escape: action, Athletics/Acrobatics/CE-ability vs CE save DC).</li>'+
-  '<li><b>Ninety-Ninth Hand: Endless Litany</b> — action, CE = PB: 2×PB ranged CE attacks in Reach, distributable; each hit 2 Prayer Dice + move target 5 ft along any vector.</li>'+
-  '<li><b>Hundred-and-First Hand: Lotus Prison</b> (feat) — action, 4 CE: three ranged CE attacks vs one creature; each hit 2 Prayer Dice; CE mod to one hit only; ≥2 hits: restrained until end of your next turn (prison AC = CE save DC, HP = 10×PB).</li>'+
-  '<li><b>Zero Hand: Final Gratitude</b> (Maximum) — full-turn, spend all CE (min 15): one perceived creature within 600 ft, Dex save vs CE save DC: (CE spent + 2×PB)d12 + CE mod force/radiant, half on success; ignores resistance/immunity; 20-ft sphere of unattended objects/structures/barriers takes max damage. Afterwards: CE 0, 2 exhaustion. Can\'t crit or Black Flash.</li>'+
-  '<li><b>Domain: Temple of Ten Thousand Gratitudes</b> — full turn, 20 CE: sure-hit at initiative 20, each chosen hostile, no roll: 2×PB Prayer Dice + CE mod, grasped (restrained until next initiative 20; grasping hand AC = CE save DC, HP = 5×PB; destroying it ends that restraint); once per turn one ordinary Palm for 1 CE, no action; Palm Reach covers the whole domain, origins ignore cover, no hand or audible prayer needed.</li>'+
-  '</ul><h4>Feats</h4><ul class="small" style="line-height:1.5">'+
-  '<li><b>Unbroken Mudra</b> — when a Palm misses, make a second Palm vs a different creature within 15 ft of the original target as part of the same Palm, 1 CE for the echo; if the echo misses, the gesture ends.</li>'+
-  '<li><b>Great Compassion</b> — when Merciful Palm moves a willing creature, spend 1 CE to move a second willing creature within 15 ft of the first the same distance along the same vector; when Guarding Palm shields a willing creature, spend 1 CE to extend its reduction to a second willing creature adjacent to the first.</li>'+
-  '<li><b>Opening Salutation</b> — immediately after initiative is rolled, once per combat, one Merciful Palm on yourself or a willing creature in Reach for 1 CE, no action or reaction, resolved before the first turn; cannot target an unwilling creature.</li>'+
-  '<li><b>The Hundredth Name</b> — combine two intentions into a single Palm, 1 CE per intention (use the Combine control above).</li>'+
-  '</ul><p class="small">Table calls (dossier leaves open): Focused\'s damage bonus · Sweeping\'s save resolution · Crossing\'s roll count.</p></div>';
+  var levels=window.DOSSIER_LEVELS.e042||[];
+  return '<details class="ten-section"><summary>Named hands at this level</summary><div class="ten-inner">'+levels.filter(function(x){return libLevelActive('e042',x,char.level)&&/First Hand|Third Hand|Ninety-Ninth|Zero Hand|Temple of/.test(x.title)}).map(function(x){return '<p><b>'+esc(x.title)+'</b> · '+esc(x.rules)+'</p>'}).join('')+'</div></details>';
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ── Crazy Slots wheel (e514) ──
    Renders only for characters with e514 (hasCrazy gate at the call
    site, same pattern as the Siphon/Guanyin trackers). The wheel deals
@@ -5689,9 +5947,9 @@ var CRAZY_WEAPONS=[
   {n:1, name:'The Daggers', line:'Pair of returning throwing daggers · light, finesse, thrown 60 ft · 1d6 + mod each', use:'Each dagger drew blood', pips:2},
   {n:2, name:'The Scythe', line:'Two-handed, heavy, reach 10 ft · 2d10 slashing · utterly silent', use:'Reap (a creature to 0 HP) or 3 hits', pips:3, instant:'Reaped a creature'},
   {n:3, name:'The Bow', line:'Longbow, conjures its own arrows · two-handed, ammunition · 1d8 piercing · 150/600', use:'3 arrows loosed', pips:3},
-  {n:4, name:'The Hammer', line:'Two-handed · 2d6 bludgeoning', use:'Sunder or 2 hits on a creature', pips:2, instant:'Sundered an object or shield'},
+  {n:4, name:'The Hammer', line:'Two-handed · 2d6 bludgeoning', use:'Sunder or 2 hits on a creature', pips:2, instant:'Destroyed a mundane object or shield'},
   {n:5, name:'The Gun', line:'Rifle, 3 shots · two-handed · 3d10 piercing · 100/300 · thunderously loud', use:'All 3 shots fired', pips:3},
-  {n:6, name:'The Shield', line:'Tower shield · +3 AC while wielded', use:'Interpose, then it shatters', pips:0, instant:'Interposed'},
+  {n:6, name:'The Shield', line:'Tower shield · +3 AC while wielded', use:'Reaction to stop a hit on yourself or an ally within 5 ft', pips:0, instant:'Interposed'},
   {n:7, name:'The Whip', line:'Chain whip · one-handed, 15-ft reach · 1d8 slashing · on hit, may grapple as part of the attack (escape DC = CE save DC)', use:'Bind (grapple or disarm)', pips:0, instant:'Bound a creature'},
   {n:8, name:'The Mace', line:'One-handed · 2d8 bludgeoning · on hit, may push 10 ft + prone (Str save vs CE save DC negates prone)', use:'2 solid hits', pips:2}
 ];
@@ -5717,7 +5975,7 @@ function crazyCardHTML(st){
   var html='<div class="tracker-title"><span>Crazy Slots</span><span>The clown deals</span></div>';
   html+='<p class="small">CE mod <b>'+(cem>=0?'+':'')+cem+'</b> · Technique DC <b>'+dc+'</b> · Conjured weapons use your CE ability modifier.</p>';
   html+=crazyWheelHTML(c);
-  if(c.fullHouse){
+  if(c.fullHouse && !c.survivorHeld){
     html+='<div class="crazy-held"><b>Full House (Maximum)</b><br><span class="small">All nine at your command, interchangeable as part of your Attack action. The can\'t-dismiss restriction is suspended.</span><br><span class="small">1 Daggers · 2 Scythe · 3 Bow · 4 Hammer · 5 Gun · 6 Shield · 7 Whip · 8 Mace · 9 Survivor</span><div class="tracker-controls" style="margin-top:6px"><button type="button" class="btn" id="crazy-fullhouse-end">End Full House (+1 exhaustion)</button></div></div>';
   } else if(c.survivorHeld){
     html+='<div class="crazy-held"><b>9 — The Survivor</b><br><span class="small">One-handed, 2d8 slashing, CE mod · double damage dice vs the creature that brought you down (laughing skull, only you see).</span><br><span class="small">Cannot be dismissed until that creature falls or you finish a short rest.</span><div class="tracker-controls" style="margin-top:6px"><button type="button" class="btn" id="crazy-survivor-fell">Bringer fell — dismiss</button><button type="button" class="btn" id="crazy-survivor-rest">Short rest — dismiss</button></div></div>';
@@ -5729,6 +5987,13 @@ function crazyCardHTML(st){
   } else if(!c.fullHouse && !c.survivorHeld && c.held.length>0){
     var allUsed=c.held.every(function(h){ return crazyHeldUsed(h); });
     html+='<p class="small">'+(allUsed?'Weapon used — dismiss it to spin again.':'A weapon is drawn — use it, then dismiss it, before the clown deals again.')+'</p>';
+  }
+  if(lvl>=20 && !c.survivor && !c.survivorHeld)html+='<div class="tracker-controls"><button type="button" class="btn" id="crazy-number">Avert death · Survivor · 3 CE</button></div>';
+  if(lvl>=18&&!c.fullHouse&&!c.survivorHeld)html+='<div class="tracker-controls"><button type="button" class="btn" id="crazy-fullhouse">Full House · action · 5 CE</button></div>';
+  if(lvl>=3&&!c.secondSpin&&!c.fullHouse&&!c.survivorHeld&&c.held.length===1){
+    var current=c.held[0];
+    if(current.ordinary&&!current.used&&!current.progress&&current.canReroll)html+='<button type="button" class="btn" id="crazy-spin-second">Second Spin · immediate reroll · no extra CE</button>';
+    if(current.ordinary&&!crazyHeldUsed(current))html+='<button type="button" class="btn" id="crazy-bad">Bad review · spend Second Spin and 2 CE</button><p class="small">At the end of a hostile encounter only. You must have carried this ordinary draw through at least one turn.</p>';
   }
   if(lvl>=18){
     html+='<div class="tracker-controls" style="margin-top:8px"><button type="button" class="btn" id="crazy-domain-deal">Deal to a hostile (Domain)</button></div><p class="small">Domain deal: d9, a 9 deals the Mace — the house never deals the hidden number.</p>';
@@ -5756,12 +6021,12 @@ function crazyResultHTML(c){
   if(c.lastMode==='double'){
     var names=c.held.map(function(h){ var w=crazyWeapon(h.n); return w?w.name:'?'; }).join(' and ');
     var out='<p class="small"><b>Double Feature: rolls '+c.lastRolls.join(', ')+' — the clown deals both: '+esc(names)+'.</b>';
-    if(c.lastRolls.length>2) out+=' Doubles! The clown laughs and rolls a third time.';
+    if(c.lastRolls.length>2) out+=' Doubles! Complete the first use condition twice. The second weapon is always different.';
     return out+'</p>';
   }
   var w2=crazyWeapon(c.lastTake);
   if(c.lastMode==='second') return '<p class="small"><b>Second Spin: first roll '+c.lastRolls[0]+' — the clown\'s mulligan. You must take the second: '+c.lastTake+' — '+esc(w2.name)+'.</b> '+esc(w2.line)+'</p>';
-  if(c.lastMode==='encore') return '<p class="small"><b>Encore!</b> The clown deals '+c.lastTake+' — '+esc(w2.name)+'. '+esc(w2.line)+'</p>';
+  if(c.lastMode==='encore') return '<p class="small"><b>No Dead Air</b> The clown deals '+c.lastTake+' — '+esc(w2.name)+'. '+esc(w2.line)+'</p>';
   if(c.lastMode==='contract') return '<p class="small"><b>Contract ('+esc(c.lastKind)+', '+esc(c.lastPrice)+'): rolls '+c.lastRolls.join(' and ')+' — takes '+c.lastTake+' — '+esc(w2.name)+ (c.lastTie?' (both fit the kind alike, or neither did — the clown keeps the first).':'.')+'</b> '+esc(w2.line)+'</p>';
   return '<p class="small"><b>The clown deals '+c.lastTake+' — '+esc(w2.name)+'.</b> '+esc(w2.line)+'</p>';
 }
@@ -5772,7 +6037,8 @@ function crazyHeldHTML(c){
     var w=crazyWeapon(h.n);
     var used=crazyHeldUsed(h);
     html+='<div class="crazy-held"><b>'+w.n+' — '+esc(w.name)+'</b><br><span class="small">'+esc(w.line)+'</span><br><span class="small">Use: '+esc(w.use)+'</span>';
-    if(w.pips>0) html+=' <span class="small">Progress: '+(h.progress||0)+' / '+w.pips+'</span> <button type="button" class="btn" data-crazy-hit="'+idx+'">Mark hit/use</button>';
+    if(h.doubled)html+='<div class="small">Doubled obligation · '+(h.firstDone?'second':'first')+' of two uses. The weapon reforms or reloads between uses.</div>';
+    if(w.pips>0 && !used) html+=' <span class="small">Progress: '+(h.progress||0)+' / '+w.pips+'</span> <button type="button" class="btn" data-crazy-hit="'+idx+'">Mark hit/use</button>';
     if(w.instant && !used) html+=' <button type="button" class="btn" data-crazy-instant="'+idx+'">'+esc(w.instant)+'</button>';
     if(used) html+=' <button type="button" class="btn" data-crazy-dismiss="'+idx+'">Dismiss weapon</button>';
     else html+=' <span class="small">Not used yet — the clown waits.</span>';
@@ -5782,8 +6048,8 @@ function crazyHeldHTML(c){
 }
 function crazyModesHTML(c, lvl){
   var html='<div class="tracker-controls"><button type="button" class="btn" id="crazy-spin-normal">Spin (action, 2 CE)</button>';
-  if(lvl>=3 && !c.secondSpin) html+='<button type="button" class="btn" id="crazy-spin-second">Second Spin (L3, 2 CE)</button>';
-  if(lvl>=6 && c.encoreReady && !c.encore) html+='<button type="button" class="btn" id="crazy-spin-encore">Encore Spin (bonus action, 2 CE)</button>';
+
+  if(lvl>=6 && c.encoreReady && !c.encore) html+='<button type="button" class="btn" id="crazy-spin-encore">No Dead Air (bonus action, 2 CE)</button>';
   if(lvl>=11 && !c.double) html+='<button type="button" class="btn" id="crazy-spin-double">Double Feature (L11, 2 CE)</button>';
   html+='</div>';
   if(lvl>=18){
@@ -5791,8 +6057,8 @@ function crazyModesHTML(c, lvl){
     '<label class="small">Kind: <select id="crazy-contract-kind"><option value="melee">Melee</option><option value="ranged">Ranged</option><option value="defensive">Defensive</option></select></label> '+
     '<button type="button" class="btn" id="crazy-spin-contract">Spin under Contract (2 CE)</button></div>';
   }
-  if(lvl>=20 && !c.survivor) html+='<div class="tracker-controls" style="margin-top:6px"><button type="button" class="btn" id="crazy-number">The Number You Never Rolled (L20, 3 CE)</button></div>';
-  if(lvl>=18 && !c.fullHouse) html+='<div class="tracker-controls" style="margin-top:6px"><button type="button" class="btn" id="crazy-fullhouse">Full House (Maximum, 5 CE)</button></div>';
+
+
   html+='<p class="small">The clown never deals 9 on a spin — the hidden number comes only at 0 HP (L20).</p>';
   return html;
 }
@@ -6034,6 +6300,8 @@ function adaptiveState(st){
   if(!st.adaptive) st.adaptive={tags:[], slots:[], tempSlots:[], encounterInstall:null, round:1, regenRound:0, lentRound:0, hostileRound:0, keterRound:0, termination:false, maximum:false, recordBlocked:false, keterArmed:null, replaceTarget:null, feats:{lent:false, hostile:false, keter:false, rebuild:false}};
   var lvl=char.level||1, base=adaptSlotCount(lvl);
   while(st.adaptive.slots.length<base) st.adaptive.slots.push(null);
+  var af=st.adaptive;
+  af.feats={lent:hasFeatNamed('Lent Loathing'),hostile:char.level>=6&&hasFeatNamed('Hostile Evolution'),keter:char.level>=6&&hasFeatNamed('Keter Genome'),rebuild:char.level>=11&&hasFeatNamed('Consume and Rebuild')};
   return st.adaptive;
 }
 function adaptEffectText(tag, inst){
@@ -6087,19 +6355,28 @@ function adaptiveCardHTML(st){
   var f=adaptiveState(st);
   var lvl=char.level||1, die=adaptDie(lvl);
   var h='<div class="tracker-title">Adaptive Hatred · Ledger</div>';
-  h+='<div class="small">Adaptation Die: d'+die+' · Round: '+f.round+' <button id="adapt-next-round">Next round</button>'+(f.recordBlocked?' · Recording blocked until the next round (Maximum cost).':'')+'</div>';
+  h+='<div class="small">Adaptation Die: d'+die+' · Round: '+f.round+' <button id="adapt-next-round">Next round</button>'+(f.recordBlocked?' · Recording blocked through the end of your next ordinary turn.':'')+'</div>';
   h+='<div style="margin-top:8px">New Threat Tag: <input id="adapt-new-name" placeholder="e.g. Fire damage, Restrained, vacuum" size="24"> <select id="adapt-new-kind"><option value="damage">Damage type</option><option value="condition">Condition</option><option value="environmental">Environmental hazard</option></select> <button id="adapt-add-tag">Add Tag</button></div>';
   h+='<div class="small">Tags must be exact — "Fire damage", "Restrained", "vacuum" are valid; "this enemy" is not. Data lasts until your next long rest.</div>';
+  h+='<p class="small">Mark the wound even if you decline to Record. A second exposure to the same Tag in a later round forces a response. Record also marks the wound when needed. Only harmful exposures count.</p>';
+  if(f.response)h+='<div class="adapt-slot"><b>'+esc(f.response)+'</b> · '+esc(f.source||'')+'<div class="small">'+esc(f.responseText)+'</div></div>';
+  h+='<div class="tracker-controls"><button id="adapt-end-turn">End next ordinary turn</button> <button id="adapt-encounter-end">End encounter</button></div>';
   if(f.replaceTarget!=null) h+='<div class="small" style="margin-top:6px">Replace armed for Slot '+(f.replaceTarget+1)+' — pick a Tag to install there. <button id="adapt-cancel-replace">Cancel</button></div>';
   if(f.keterArmed!=null && f.tags[f.keterArmed]) h+='<div class="small" style="margin-top:6px">Keter Genome armed for "'+esc(f.tags[f.keterArmed].name)+'" — pick a Slot to replace (no Data spent). <button id="adapt-cancel-keter">Cancel</button></div>';
   f.tags.forEach(function(t, ti){
     var pips=''; for(var p=0;p<3;p++) pips+= p<t.data?'●':'○';
     var canRecord=t.data<3 && t.lastRound!==f.round && !f.recordBlocked;
     var slotFree=f.replaceTarget!=null || f.slots.some(function(s){ return !s; });
-    h+='<div class="adapt-tag"><b>'+esc(t.name)+'</b> <span class="small">('+t.kind+')</span> <span>'+pips+'</span> <span class="small">'+t.data+' Data</span>';
+    var existing=f.slots.findIndex(function(s){return s&&s.tag===ti});
+    var basic=existing>=0&&!f.slots[existing].hardened;
+    var canUpgrade=basic||(slotFree&&!adaptSlotHasTag(f,ti));
+    h+='<div class="adapt-tag"><b>'+esc(t.name)+'</b> <span class="small">('+esc(t.kind)+')</span> <span>'+pips+'</span> <span class="small">'+t.data+' Data</span>';
+    h+='<span class="small">'+(t.scar?' · Open scar':'')+'</span> <button data-scar="'+ti+'"'+(t.scarRound===f.round?' disabled':'')+'>Mark wound</button>';
+    if(f.mutation===ti)h+='<div><label>Source <input id="adapt-source" maxlength="80" placeholder="Creature or hazard"></label><button data-response="Pursuit">Pursuit</button> <button data-response="Carapace">Carapace</button></div>';
+
     h+=' <button data-adapt-record="'+ti+'"'+(canRecord?'':' disabled')+'>Record exposure (1 CE)</button>';
-    h+=' <button data-adapt-install="'+ti+'"'+(t.data>=1 && slotFree?'':' disabled')+'>Install (1 Data, 1 CE)</button>';
-    if(lvl>=11 && t.kind!=='environmental') h+=' <button data-adapt-hardened="'+ti+'"'+(t.data>=2 && slotFree?'':' disabled')+'>Hardened (2 Data, 1 CE)</button>';
+    h+=' <button data-adapt-install="'+ti+'"'+(t.data>=1 && slotFree && !adaptSlotHasTag(f,ti)?'':' disabled')+'>Install (1 Data, 1 CE)</button>';
+    if(lvl>=11 && t.kind!=='environmental') h+=' <button data-adapt-hardened="'+ti+'"'+(t.data>=2 && canUpgrade?'':' disabled')+'>Hardened (2 Data, 1 CE)</button>';
     if(f.feats.keter && t.data>=1 && !adaptSlotHasTag(f, ti) && f.keterRound!==f.round) h+=' <button data-adapt-keter="'+ti+'">Keter swap (1 CE)</button>';
     if(!f.maximum && lvl>=18 && t.data>0) h+=' <label><input type="checkbox" data-adapt-maxcheck="'+ti+'"'+((f.maxSel||[]).indexOf(ti)>=0?' checked':'')+'> Maximum</label>';
     h+='</div>';
@@ -6112,34 +6389,39 @@ function adaptiveCardHTML(st){
     else h+=adaptSlotCardHTML(f, s, 'Slot '+(si+1), 's'+si, lvl, true);
   });
   f.tempSlots.forEach(function(s, si){
-    h+=adaptSlotCardHTML(f, s, 'Temporary Slot '+(si+1), 't'+si, lvl, false);
+    if(f.slots.some(function(a){return a&&a.tag===s.tag;})||(f.encounterInstall&&f.encounterInstall.tag===s.tag))
+      h+='<p class="small">'+esc(f.tags[s.tag].name)+' · dormant temporary slot while another answer is installed.</p>';
+    else h+=adaptSlotCardHTML(f,s,'Temporary slot '+(si+1),'t'+si,lvl,false);
   });
   if(f.encounterInstall){
-    h+=adaptSlotCardHTML(f, f.encounterInstall, 'Termination install (no Slot, until encounter ends)', 'e', lvl, false);
-    h+='<div style="margin-top:4px"><button id="adapt-encounter-end">Encounter ended — clear install</button></div>';
+    h+='<div class="adapt-slot">Termination Failure · Hardened until encounter end. '+esc(adaptEffectText(f.tags[f.encounterInstall.tag],f.encounterInstall))+' An existing answer to this Tag is covered, never doubled.</div>';
+
   }
   if(lvl>=3){
     var hasDmg=false;
     [f.slots, f.tempSlots].forEach(function(list){ (list||[]).forEach(function(s){ if(s && f.tags[s.tag] && f.tags[s.tag].kind==='damage') hasDmg=true; }); });
     if(f.encounterInstall && f.tags[f.encounterInstall.tag] && f.tags[f.encounterInstall.tag].kind==='damage') hasDmg=true;
-    h+='<div style="margin-top:8px"><b>Regenerative Hate</b> <span class="small">(once/round, below half HP, damage matching an installed damage Adaptation; healing marked in the HP tracker)</span> <button id="adapt-regen"'+(hasDmg && f.regenRound!==f.round?'':' disabled')+'>Regenerate (d'+die+' + CE mod)</button></div>';
+    h+='<div style="margin-top:8px"><b>Regenerative Hate</b><p class="small">After actual damage matching a previously installed damage Tag, schedule once per round. Resolve at your next turn start if alive above 0 HP.</p>';
+    if(!f.regenPending)h+='<button id="adapt-schedule"'+(hasDmg&&f.regenRound!==f.round?'':' disabled')+'>Schedule healing</button>';
+    else h+='<button id="adapt-regen">Resolve at turn start · d'+die+' + CE modifier</button>';
+    h+='</div>';
   }
   if(lvl>=18 && !f.termination){
     h+='<div style="margin-top:8px"><b>Termination Failure</b> <span class="small">(once/long rest, when damage would reduce you to 0 HP — remain at 1 HP, heal 4 Adaptation Dice + CE mod, gain 3 Data in the triggering Tag, Hardened install without a Slot)</span><div>Triggering Tag: <select id="adapt-term-tag"><option value="">— pick an existing Tag —</option>';
-    f.tags.forEach(function(t, ti){ h+='<option value="'+ti+'">'+esc(t.name)+'</option>'; });
-    h+='</select> or new: <input id="adapt-term-new" placeholder="Tag name" size="18"> <select id="adapt-term-kind"><option value="damage">Damage type</option><option value="condition">Condition</option><option value="environmental">Environmental hazard</option></select> <button id="adapt-term">Termination Failure</button></div></div>';
+    f.tags.forEach(function(t, ti){ if(t.kind==='damage')h+='<option value="'+ti+'">'+esc(t.name)+'</option>'; });
+    h+='</select> or new: <input id="adapt-term-new" placeholder="Tag name" size="18"> <select id="adapt-term-kind"><option value="damage">Damage type</option></select> <button id="adapt-term">Termination Failure</button></div></div>';
   }
   if(lvl>=18){
     if(!f.maximum){
-      h+='<div style="margin-top:8px"><b>Maximum — Abhorrent Evolution</b> <span class="small">(bonus action, 10 CE, 1 min — consumes exactly two Tags\' Data; Large if space permits, +10 ft speed, unarmed strikes +1 Adaptation Die; when it ends, +1 exhaustion and no Data recording until the end of your next turn)</span><div style="margin-top:4px"><button id="adapt-max"'+((f.maxSel||[]).length===2?'':' disabled')+'>Consume &amp; Evolve (10 CE)</button></div></div>';
+      h+='<div style="margin-top:8px"><b>Maximum — Abhorrent Evolution</b> <span class="small">(bonus action, 10 CE, 1 min — consumes exactly two Tags\' Data; Large if space permits, +10 ft speed, unarmed strikes +3 Adaptation Dice; when it ends, +1 exhaustion and no Data recording until the end of your next turn)</span><div style="margin-top:4px"><button id="adapt-max"'+((f.maxSel||[]).length===2?'':' disabled')+'>Consume &amp; Evolve (10 CE)</button></div></div>';
     } else {
-      h+='<div class="adapt-slot"><b>Maximum active — Abhorrent Evolution</b><div class="small">Large if space permits, +10 ft speed, unarmed strikes +1 Adaptation Die. Two temporary Slots filled.</div><div style="margin-top:4px"><button id="adapt-max-end">End Maximum</button></div></div>';
+      h+='<div class="adapt-slot"><b>Maximum active — Abhorrent Evolution</b><div class="small">Large if space permits, +10 ft speed, unarmed strikes +3 Adaptation Dice. Two temporary Slots filled.</div><div style="margin-top:4px"><button id="adapt-max-end">End Maximum</button></div></div>';
     }
   }
   if(f.feats.rebuild){
-    h+='<div style="margin-top:8px"><b>Consume and Rebuild</b> <span class="small">(during rest — regain PB Adaptation Dice HP, gain 1 Data for one environmental or material Tag the consumed matter demonstrates; GM adjudicates)</span><div>Tag: <input id="adapt-rebuild-name" placeholder="Tag name" size="18"> <select id="adapt-rebuild-kind"><option value="damage">Damage type</option><option value="condition">Condition</option><option value="environmental">Environmental hazard</option></select> <button id="adapt-rebuild">Consume &amp; Rebuild</button></div></div>';
+    h+='<div style="margin-top:8px"><b>Consume and Rebuild</b> <span class="small">(during rest — regain PB Adaptation Dice HP, gain 1 Data for one environmental or material Tag the consumed matter demonstrates; GM adjudicates)</span><div>Tag: <input id="adapt-rebuild-name" placeholder="Tag name" size="18"> <select id="adapt-rebuild-kind"><option value="damage">Damage type</option><option value="environmental">Environmental hazard</option></select> <button id="adapt-rebuild">Consume &amp; Rebuild</button></div></div>';
   }
-  h+='<div class="small" style="margin-top:8px">Feats: <label><input type="checkbox" id="adapt-feat-lent"'+(f.feats.lent?' checked':'')+'> Lent Loathing</label> <label><input type="checkbox" id="adapt-feat-hostile"'+(f.feats.hostile?' checked':'')+'> Hostile Evolution</label> <label><input type="checkbox" id="adapt-feat-keter"'+(f.feats.keter?' checked':'')+'> Keter Genome</label> <label><input type="checkbox" id="adapt-feat-rebuild"'+(f.feats.rebuild?' checked':'')+'> Consume and Rebuild</label></div>';
+  h+='<p class="small">Purchased feats here · '+esc(['Lent Loathing','Hostile Evolution','Keter Genome','Consume and Rebuild'].filter(function(n){return hasFeatNamed(n)}).join(', ')||'None')+'</p>';
   return h;
 }
 /* ── Shared small-meter helpers ── */
@@ -6147,10 +6429,11 @@ function pbFor(lvl){ return Math.floor(((lvl||1)-1)/4)+2; }
 function ceModEff(){ return ceModNow()+hrCEModBonus(); }
 /* ── Full Counter revenge bank (e560) ── */
 function hasRevenge(){
-  return (char.techniques||[]).some(function(t){ return t && t.id==='e560'; });
+  return char.level>=6 && (char.techniques||[]).some(function(t){ return t && t.id==='e560'; });
 }
 function revengeState(st){
   if(!st.revenge) st.revenge={total:0, interest:false};
+  st.revenge.interest=char.level>=6&&hasFeatNamed('Interest on Pain');
   return st.revenge;
 }
 function revengeCardHTML(st){
@@ -6163,10 +6446,10 @@ function revengeCardHTML(st){
   h+='<div class="bank-num">'+f.total+'</div><div class="small">Revenge total · Threshold '+threshold+' (level × '+(f.interest?'15 (Interest on Pain)':'10')+')'+(f.total>=50 && f.interest?' · Speed +10 ft (total 50+)':'')+'</div>';
   if(backlash>0) h+='<div class="small">Release backlash: '+backlash+' force damage (half the excess)'+(backlash>=30?' — <b>THE ARM BREAKS</b>: disadvantage with that arm, no Full Counter or Counter Vanish until RCT Output or a long rest.':'')+'</div>';
   h+='<div style="margin-top:8px">Damage taken: <input id="revenge-amt" type="number" min="0" value="" placeholder="0" style="width:80px"> <button id="revenge-bank">Bank it</button></div>';
-  h+='<div class="small">Whenever you take damage from a hostile creature\'s attack or effect you could perceive. No Revenge from your own attacks, returned attacks, effects, or backlash damage. No maximum.</div>';
-  h+='<div style="margin-top:8px"><button id="revenge-release">Release (action, '+(f.interest?'2':'3')+' CE)</button> <label><input type="checkbox" id="revenge-interest"'+(f.interest?' checked':'')+'> Interest on Pain (feat)</label></div>';
+  h+='<p class="small">Bank only actual damage from perceived hostile attacks or effects. Record the application only. Exclude ongoing ticks, self-damage, friendly damage, payments, backlash and prevented damage.</p>';
+  h+='<div style="margin-top:8px"><button id="revenge-release">Release · action · '+(f.interest?'2':'3')+' CE</button>'+(f.interest?' Interest on Pain active.':'')+'</div>';
   h+='<div class="small">Release: melee weapon or melee CE attack in reach; on a hit, normal damage + force equal to the Revenge total. Hit or miss, the total becomes 0. With Interest on Pain, release costs 1 less CE (minimum 1).</div>';
-  h+='<div class="small" style="margin-top:6px">Second Helping (L3): once per round (twice at L11), Full Counter again without the reaction. Captain\'s Counter (L11): counter for allies within 30 ft; amplification 1d12; beat-by-10 doubles the return. Absolute Counter (L18, 15 CE, 1/long rest, 1 min): Full Counter 1 CE, no reaction needed, advantage, amplification threshold 2×PB, Counter Vanish 1 CE.</div>';
+  h+='<p class="small">Second Helping follows the first reaction on a distinct event. '+(lvl>=11?'Two extra attempts.':'One extra attempt.')+' Each requires its own payment and roll.</p>';
   return h;
 }
 /* ── Pain Packer heat bank (e512) ── */
@@ -6187,12 +6470,12 @@ function painCardHTML(st){
     h+='<div style="margin-top:8px"><button id="pain-conjure">Conjure armor (action, 1 CE)</button></div>';
   } else {
     h+='<div style="margin-top:8px">Damage taken: <input id="pain-amt" type="number" min="0" value="" placeholder="0" style="width:80px"> <button id="pain-bank">Bank it</button>';
-    if(lvl>=20) h+=' <button id="pain-bank2">Bank ×2 (Solar Core, first damage this round)</button>';
+    if(lvl>=20)h+=' <button id="pain-new">New round</button><span class="small">'+(f.doubled?' First loss already doubled.':' Double the first actual loss automatically.')+'</span>';
     h+=' <button id="pain-dismiss">Dismiss armor</button></div>';
     h+='<div class="small">While armored you are immune to fire and bank every point of damage taken (after reductions).</div>';
   }
   h+='<div style="margin-top:8px"><button id="pain-vent">Vent burst ('+(lvl>=18?'bonus action':'action')+', 2 CE)</button>';
-  if(lvl>=6) h+=' <span style="white-space:nowrap">Vent <input id="pain-back-amt" type="number" min="0" max="30" value="30" style="width:60px"> <button id="pain-backdraft">Backdraft (reaction, 1 CE)</button></span>';
+  if(lvl>=6) h+=' <span style="white-space:nowrap">Vent <input id="pain-back-amt" type="number" min="10" max="30" step="10" value="30" style="width:60px"> <button id="pain-backdraft">Backdraft (reaction, 1 CE)</button></span>';
   if(lvl>=11 && !f.aura) h+=' <button id="pain-aura">Slow Burn aura (2 CE, 1 min)</button>';
   h+='</div>';
   h+='<div class="small">Burst: 15-ft radius, Dex save, 1d8 fire per 10 Pain banked (rounded down, minimum 1d8), half on success; bank empties. Backdraft (L6): on a melee hit against you, vent up to 30 Pain: attacker takes 1d6 fire per 10 vented (Dex save for half).</div>';
@@ -6218,32 +6501,53 @@ function jinState(st){
   return st.jin;
 }
 function jinCardHTML(st){
-  var f=jinState(st);
-  var lvl=char.level||1, pb=pbFor(lvl);
-  var cap=pb+lvl;
-  var h='<div class="tracker-title">Fa Jin · Jin Charges</div>';
-  if(f.domain){
-    h+='<div class="bank-num">∞</div><div class="small">Hall of Divine Bagua active — unlimited Jin charges. Initiative 20: all creatures gain a permanent negative Jin charge (−1d6 damage on their next attack or technique per charge; gone when the Domain ends).</div><div style="margin-top:8px"><button id="jin-domain-end">End Domain</button></div>';
-    return h;
-  }
-  h+='<div class="bank-num">'+f.charges+' <span class="small">/ '+cap+'</span></div><div class="small">Jin charges · Cap PB + level ('+pb+' + '+lvl+') · Spend up to PB ('+pb+') at once, declared before the roll; spent charges lost on a miss; all charges lost on a long rest.</div>';
-  h+='<div style="margin-top:8px"><button id="jin-miss">Missed a melee attack (+1)</button>';
-  if(lvl>=3) h+=' <button id="jin-forgo">Start of turn: forgo movement (+1)</button> <button id="jin-buy">Spend 1 CE for '+(lvl>=11?'2 charges':'1 charge')+'</button>';
-  h+='</div>';
-  h+='<div style="margin-top:8px">Spend <input id="jin-amt" type="number" min="1" value="1" style="width:60px"> charges: <button id="jin-roll">+2/charge to a melee or CE attack roll</button> <button id="jin-die">+1 damage die/charge</button>';
-  if(lvl>=3) h+=' <button id="jin-stride">Stride (1 charge: +10 speed, triple jump)</button> <button id="jin-blink">Blink (10 ft/charge, reaction)</button>';
-  h+='</div>';
-  if(lvl>=6){
-    h+='<div style="margin-top:8px">Fist of Explosive Power (action, 3 CE): <select id="jin-blast-form"><option value="bludgeoning">Unarmed/bludgeoning — 15-ft cone, Con save</option><option value="slashing">Slashing/piercing — 30-ft line, Dex save</option></select> with <input id="jin-blast-amt" type="number" min="1" value="1" style="width:60px"> charges <button id="jin-blast">Blast</button></div>';
-    h+='<div class="small">2d6 bludgeoning per charge (prone on fail) or 2d10 slashing per charge.'+(lvl>=11?' With ≥3 charges: range +30 ft, deals thunder.':'')+'</div>';
-  }
-  if(lvl>=11){
-    h+='<div style="margin-top:8px">Give <input id="jin-give-amt" type="number" min="1" value="1" style="width:60px"> charges to a touched creature (up to CE mod '+ceModEff()+') <button id="jin-give">Give charges</button></div>';
-    h+='<div class="small">Keep up to CE mod charges when you miss an enhanced attack. CE spent for a charge now grants 2 charges.</div>';
-  }
-  if(lvl>=18) h+='<div style="margin-top:8px"><button id="jin-domain">Hall of Divine Bagua — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
-  return h;
+  const f=jinState(st), lv=char.level, P=pb(lv),max=lv+P;
+  const btn=(key,label,off=false)=>'<button type="button" data-jin="'+key+'"'+(off?' disabled':'')+'>'+label+'</button>';
+  const field=(id,label,n,m)=>'<label>'+label+' <input id="jin-'+id+'" type="number" min="0" max="'+m+'" value="'+n+'"></label>';
+  let html='<div class="path21"><h4>Fa Jin · '+f.charges+' / '+max+' real Jin</h4><p>Declare before the roll. Maximum '+P+' units in a single purchase. Only a qualifying melee miss earns Jin. The Hall never increases the bank.</p>';
+  html+='<div class="path-actions">'+btn('next','Start turn')+btn('miss','Other melee miss · +1',!!f.attack);
+  if(lv>=3)html+=btn('still','Forgo movement · +1',f.start)+btn('buy','Spend 1 CE · +'+(lv>=11?2:1),f.start);
+  html+='</div><p>Repeat one exercise on consecutive turns using your object interaction. Mark an existing Jin. This never produces a free charge.</p><div class="path-actions">'+
+    btn('mark',f.marked?'Drill marked':'Mark one real Jin',f.marked||!f.charges)+btn('unmark','End drill',!f.marked)+'</div>';
+  if(f.attack)html+='<p>Reserved '+f.attack.total+' units. Spent '+f.attack.paid+' actual Jin. '+esc(f.attack.line)+'</p><div class="path-actions">'+btn('hit','Hit')+btn('lost','Melee miss')+btn('failed','Other miss')+'</div>';
+  else html+='<h5>Augment one attack</h5><div class="path-actions">'+field('accuracy','+2 units',1,P)+field('dice','Base dice',0,P)+field('ce','Pay with CE',0,P)+btn('roll','Commit before rolling')+'</div>';
+  html+='<h5>Movement and techniques</h5><div class="path-actions">'+field('amt','Jin to spend',1,max);
+  if(f.marked)html+='<label><input type="checkbox" id="jin-use"> Include the marked charge</label>';
+  if(lv>=3)html+=btn('move','Stride · 10 ft each',f.forfeit)+btn('react','Reaction · 10 ft each');
+  if(lv>=6)html+=btn('cone','Cone · 3 CE')+btn('line','Line · 3 CE');
+  if(lv>=11)html+=btn('gift','Give real Jin');
+  if(lv>=18)html+=btn('maximum',f.maximum?'Destructive Release armed':'Arm Maximum · 2 CE',f.maximum)+
+    btn('hall',f.domain?'End Hall':'Open Hall · '+domainCost()+' CE');
+  if(f.domain)html+='<p>Hall active. Personal purchases use virtual Jin first. At count 20 give every other unprotected creature one negative Jin, allies included. Track their penalties on the worksheet.</p>';
+  return html+'</div><p role="status">'+esc(f.last||'')+'</p></div>';
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ── Miracle pool (e274) ── */
 function hasMiracle(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e274'; });
@@ -6323,68 +6627,120 @@ function hasHakoware(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e058'; });
 }
 function hakowareState(st){
-  if(!st.hakoware) st.hakoware={loans:[], bailoutUsed:false, predatory:false};
-  return st.hakoware;
+  const f=st.hakoware=st.hakoware||{loans:[],bailoutUsed:false,predatory:false};
+  for(const l of f.loans){
+    if(l.pending){l.debt+=l.pending;l.pending=0}
+    if(l.debt>l.maxCE)l.bankrupt=true;
+    if(l.rate==null)l.rate=f.predatory?115:110;
+  }
+  return f;
 }
-function roundsToBankruptcy(debt, maxCE, rate){
-  if(debt<=0) return null;
-  if(debt>maxCE) return 0;
-  var r=rate||1.10;
-  var d=debt, n=0;
-  while(d<=maxCE && n<200){ d=Math.floor(d*r); n++; }
-  return n>=200?null:n;
+function roundsToBankruptcy(debt,maxCE,percent){
+  let n=0;
+  while(debt<=maxCE&&n<200){
+    const next=Math.floor(debt*percent/100);
+    if(next===debt)return null;
+    debt=next;n++;
+  }
+  return n;
 }
 function hakowareCardHTML(st){
-  var f=hakowareState(st);
-  var lvl=char.level||1;
-  var principal=lvl>=18?3*lvl:2*lvl;
-  var cap=lvl>=6?2:1;
-  var active=f.loans.filter(function(l){ return !l.bankrupt; }).length;
-  var h='<div class="tracker-title">Hakoware · A.P.R. Ledger</div>';
-  h+='<div class="small">Principal '+principal+' (2×level'+(lvl>=18?', 3× at L18':'')+') added to the debtor\'s current and max CE on latching. One loan at a time'+(lvl>=6?', two at L6+':'')+'. Potclean can\'t be damaged while a loan is active.</div>';
-  h+='<div style="margin-top:6px"><label><input type="checkbox" id="hak-pred"'+(f.predatory?' checked':'')+'> Predatory Lending feat — interest 15%/round (compounds on debt + pending)</label></div>';
-  if(active<cap){
-    h+='<div style="margin-top:8px">Debtor: <input id="hak-name" type="text" placeholder="Name" style="width:110px"> Max CE (after principal): <input id="hak-max" type="number" min="0" value="" placeholder="0" style="width:70px"> <button id="hak-new">Conjure Potclean (action, 2 CE)</button></div>';
-  } else {
-    h+='<div class="small" style="margin-top:8px">Loan capacity reached ('+cap+').</div>';
-  }
-  f.loans.forEach(function(l, idx){
-    var eff=l.debt+l.pending;
-    var rate=f.predatory?1.15:1.10;
-    var rtb=roundsToBankruptcy(l.debt+l.pending, l.maxCE, rate);
-    h+='<div class="adapt-slot"><b>'+l.name+'</b>'+(l.bankrupt?' — <b>BANKRUPT</b>':(l.debt>l.maxCE?' — <b>BANKRUPT</b>':''));
-    h+='<div class="bank-num">'+l.debt+' <span class="small">debt · Max CE '+l.maxCE+' · Pending damage '+l.pending+' · Effective '+(eff)+'</span></div>';
-    if(lvl>=3 && !l.bankrupt) h+='<div class="small">Audit: rounds until bankruptcy at '+(rate===1.15?'15% (Predatory Lending)':'10%')+'/round (no new damage): '+(rtb==null?'—':rtb)+'</div>';
-    if(l.bankrupt){
-      h+='<div class="small">Bankrupt: debtor can\'t spend CE until a long rest; Potclean has returned.</div>';
-      h+='<div style="margin-top:6px"><button data-hak-clear="'+idx+'">Clear loan</button></div>';
-    } else {
-      h+='<div style="margin-top:6px">Damage dealt: <input data-hak-dmg="'+idx+'" type="number" min="0" value="" placeholder="0" style="width:70px"> <button data-hak-add="'+idx+'">Add damage</button> · Debtor hit me: <input data-hak-shr="'+idx+'" type="number" min="0" value="" placeholder="0" style="width:70px"> <button data-hak-shr-btn="'+idx+'">Shrink debt</button></div>';
-      h+='<div style="margin-top:6px"><button data-hak-tick="'+idx+'">Tick (start of debtor\'s turn)</button>';
-      if(lvl>=11) h+=' · Debtor spent CE: <input data-hak-gar="'+idx+'" type="number" min="0" value="" placeholder="0" style="width:70px"> <button data-hak-gar-btn="'+idx+'"'+(l.garnishUsed?' disabled':'')+'>Garnish</button>';
-      if(lvl>=20) h+=' <button data-hak-bail="'+idx+'"'+(f.bailoutUsed?' disabled':'')+'>Bailout (forgive, 1/long rest)</button>';
-      h+=' <button data-hak-clear="'+idx+'">Clear loan</button></div>';
-      h+='<div class="small">Tick: new debt = (old debt + damage since last tick) × 1.10, rounded down. Bankruptcy when debt exceeds max CE.'+(lvl>=11?' Garnish (L11): first CE spend each round grows the debt by the amount spent.':'')+'</div>';
+  const f=hakowareState(st),lv=char.level,p=lv*(lv>=18?3:2),cap=lv>=6?2:1;
+  const room=f.loans.filter(x=>!x.bankrupt).length<cap;
+  let h='<div class="path21"><h4>Hakoware · A.P.R.</h4><p>Pay 2 CE to attack. On a hit, add '+p+' to both current and maximum CE. Enter the original maximum below. Damage and repayments post immediately. Default occurs only above the increased maximum.</p>';
+  h+='<div class="path-actions"><label>Debtor <input type="text" id="hak-name" maxlength="90"></label><label>Original maximum CE <input type="number" min="0" max="99999" id="hak-max"></label>';
+  if(hasFeatNamed('Predatory Lending'))h+='<label><input type="checkbox" id="hak-pred"'+(f.predatory?' checked':'')+'> Predatory Lending · lock this loan for 1 minute, 15% interest</label>';
+  if(room)h+='<button id="hak-open">Attack hit · 2 CE</button><button id="hak-miss">Miss · 2 CE</button>';
+  if(lv>=18||techGrant('e058','early:Domain Expansion: Ledger of Ruin'))h+='<button id="hak-law">Ledger of Ruin · initiative 20</button>';
+  h+='</div>';
+  f.loans.forEach((l,j)=>{
+    const forecast=roundsToBankruptcy(l.debt,l.maxCE,l.rate);
+    const btn=(id,name,off)=>'<button data-evt="'+id+'" data-loan="'+j+'"'+(off?' disabled':'')+'>'+name+'</button>';
+    h+='<div class="adapt-slot"><b>'+esc(l.name)+'</b> · '+l.debt+' debt / '+l.maxCE+' CE · '+(l.rate-100)+'%';
+    if(l.bankrupt)h+='<p>Default · subtract '+(l.principal||'the original principal')+' from current and maximum CE, floor 0. No CE spending'+(lv>=18?' or recovery':'')+' until the debtor’s long rest.</p>'+btn('close','Debtor rested');
+    else{
+      if(lv>=3)h+='<p>Audit · '+(forecast==null?'No default at this balance.':forecast+' turn starts until default with no new entries.')+'</p>';
+      h+='<div class="path-actions"><label>Amount <input id="hak-amt-'+j+'" type="number" min="0" max="99999"></label>'+
+        btn('hit','Damage dealt')+btn('paid','Debtor hit me')+btn('interest','Start debtor turn');
+      if(hasFeatNamed('Payment Plan'))h+=btn('plan','Payment Plan');
+      if(lv>=11)h+=btn('garnish','First CE spend',l.garnishUsed);
+      if(hasFeatNamed('Cursed Technique Reversal'))h+=btn('reverse','Repossession · 2 CE');
+      if(lv>=20)h+=btn('bail','Bailout · 1/long rest',f.bailoutUsed||l.locked);
+      if(l.locked)h+=btn('unlock','Minute elapsed');
+      h+='</div>';
     }
     h+='</div>';
   });
-  h+='<div style="margin-top:8px"><button id="hak-round">New round</button></div>';
-  h+='<div class="small">New round clears Garnish flags. Damage the debtor deals to you shrinks the debt. Bailout (L20): forgive a loan, regain CE equal to half the forgiven debt (up to your max).</div>';
-  return h;
+  return h+'<div class="path-actions"><button id="hak-round">New round</button><button id="hak-dismiss"'+(f.loans.some(l=>l.locked&&!l.bankrupt)?' disabled':'')+'>Dismiss all live loans</button></div><p>On closure subtract the principal once from current and maximum CE, minimum zero. A binding vow prevents early dismissal.</p><p role="status">'+esc(f.last||'')+'</p></div>';
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ── Style Devil rank, styles, guards, gauge (e110) ── */
 var STYLE_RANKS=['D','C','B','A','S','SS','SSS'];
 var STYLE_INFO={
   Swordmaster:'+1 weapon die once/turn'+' (two dice at rank B+)',
   Gunslinger:'+30 ranged range, ignore half cover',
   Trickster:'+10 speed, Disengage',
-  Royalguard:'Reaction · 1 CE: reduce damage by 1d10 + level (2d10 + level at rank B+); each reduction stores 1 Guard (max PB)'
+  Royalguard:'Reaction · 1 CE: reduce damage by 1d10 + level (2d10 + level at rank B+); preventing damage banks one Guard (max PB)'
 };
 function hasStyle(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e110'; });
 }
 function styleState(st){
   if(!st.style) st.style={style:'Swordmaster', rankIdx:0, riseUsed:false, aIgnoreUsed:false, guards:0, secondStyle:'', trigger:false, danteUsed:false, gauge:false, sinTrigger:false, sinRounds:0, quadUsed:false};
+  var f=st.style;
+  if(char.level>=20 && f.rankIdx<2)f.rankIdx=2;
+  if(!Object.prototype.hasOwnProperty.call(STYLE_INFO,f.style))f.style='Swordmaster';
+  if(char.level<13 || f.rankIdx<5 || f.secondStyle===f.style || !Object.prototype.hasOwnProperty.call(STYLE_INFO,f.secondStyle))f.secondStyle='';
+  f.perfect=char.level>=11?Math.min(pbFor(char.level),Math.max(0,Number(f.perfect)||0)):0;
   return st.style;
 }
 function styleCardHTML(st){
@@ -6395,7 +6751,7 @@ function styleCardHTML(st){
   h+='<div class="bank-num">'+rank+' <span class="small">Style Rank · Style: '+f.style+(f.secondStyle?' + '+f.secondStyle+' (two Styles, SS+)':'')+'</span></div>';
   h+='<div class="small">D→C→B→A→S→SS→SSS, start D. Rise once/turn for landing a different named attack or style interaction than the last qualifying action. Heavy damage (single instance ≥25% max HP, minimum 20) drops one rank; repeating the same action three turns running cannot raise it. Riders — C: +5 ft speed. B: style riders that roll dice gain one extra die. A: once per combat, ignore one rank drop from heavy damage.</div>';
   h+='<div style="margin-top:8px"><button id="style-rise"'+(f.riseUsed || f.rankIdx>=6?' disabled':'')+'>Rise one rank</button> <button id="style-drop">Drop one rank (heavy damage)</button> <button id="style-turn">New turn</button> <button id="style-combat">New combat</button></div>';
-  h+='<div style="margin-top:8px">Style (bonus action): ';
+  h+='<div style="margin-top:8px">Style ('+(lvl>=13?'one free switch per turn':'bonus action')+'): ';
   ['Swordmaster','Gunslinger','Trickster','Royalguard'].forEach(function(s){
     h+='<button data-style-pick="'+s+'"'+(f.style===s?' disabled':'')+'>'+s+'</button> ';
   });
@@ -6404,8 +6760,19 @@ function styleCardHTML(st){
     h+='<div style="margin-top:6px">Second Style (SS+, Quadruple Style): <select id="style-second"><option value="">— none —</option>'+['Swordmaster','Gunslinger','Trickster','Royalguard'].map(function(s){ return '<option value="'+s+'"'+(f.secondStyle===s?' selected':'')+'>'+s+'</option>'; }).join('')+'</select></div>';
     if(f.secondStyle) h+='<div class="small">'+f.secondStyle+': '+STYLE_INFO[f.secondStyle]+'</div>';
   }
-  h+='<div style="margin-top:8px">Guards: <b>'+f.guards+' / '+pb+'</b> <button id="style-guard">Royalguard reduction (reaction, 1 CE)</button> <span style="white-space:nowrap">Spend <input id="style-guard-amt" type="number" min="1" value="1" style="width:50px"> <button id="style-guard-ac">for +AC (reaction)</button> <button id="style-guard-hit">on a melee hit (+1d10 force each)</button></span></div>';
-  h+='<div class="small">Each Royalguard reduction stores 1 Guard (max PB). Spend any Guard as a reaction: +1 AC per Guard (cap PB, 2×PB at L11+) until the start of your next turn; on a melee hit, spend any Guard for +1d10 force each.</div>';
+  var guardOn=f.style==='Royalguard'||f.secondStyle==='Royalguard'||(lvl>=20&&f.rankIdx>=6);
+  h+='<div style="margin-top:8px">Guard <b>'+f.guards+' / '+pb+'</b>'+(lvl>=11?' · Perfect Guard <b>'+f.perfect+' / '+pb+'</b>':'')+'</div>';
+  if(guardOn)h+='<label>Incoming damage <input id="style-incoming" type="number" min="1" style="width:76px"></label> <button id="style-guard">Royalguard · reaction · 1 CE</button>';
+  else h+='<p class="small">Choose Royalguard to use the reduction.</p>';
+  if(lvl>=11&&guardOn)h+='<label class="small"><input id="style-hostile" type="checkbox" checked> Hostile attack eligible for a Perfect Guard if fully blocked</label>';
+  if(f.blockNote)h+='<p class="small">'+esc(f.blockNote)+'</p>';
+  h+='<div class="tracker-controls"><label>Guard <input id="style-guard-amt" type="number" min="0" max="'+pb+'" value="'+(f.guards?1:0)+'" style="width:65px"></label>';
+  if(lvl>=11)h+='<label>Perfect <input id="style-perfect-amt" type="number" min="0" max="'+pb+'" value="0" style="width:65px"></label>';
+  h+=' <button id="style-guard-ac">Spend for AC · reaction</button>';
+  if(lvl>=6)h+=' <button id="style-guard-hit">Royal Release · ordinary only</button>';
+  if(hasFeatNamed('Royal Guard Savant'))h+=' <button id="style-savant">Savant · 2 ordinary · reaction</button>';
+  h+='</div><p class="small">Each point spent on AC adds +1 until your next turn starts. One reaction per choice. '+(lvl>=11?'Perfect Guard expires at combat end.':'')+'</p>';
+
   if(lvl>=9 && !f.trigger){
     h+='<div style="margin-top:8px"><button id="style-trigger">Devil Trigger (action, '+(f.rankIdx>=4?'3':'4')+' CE, 1 min)</button></div>';
     h+='<div class="small">30-ft fly, heal PB HP/turn, resistance to bludgeoning/piercing/slashing, attacks +1d8. Cost 3 CE at S rank.</div>';
@@ -6430,7 +6797,7 @@ function styleCardHTML(st){
     h+='<div style="margin-top:8px"><button id="style-quad">Quadruple S (SSS, 1/short rest: Sin Devil Trigger 1 round, gauge kept)</button></div>';
   }
   if(lvl>=18) h+='<div style="margin-top:6px"><button id="style-shortrest">Short rest</button></div>';
-  if(lvl>=20) h+='<div class="small" style="margin-top:6px">Legendary Dark Knight: Style cannot fall below B while conscious; first Style switch each round is free; at SSS all four Styles function simultaneously.</div>';
+  if(lvl>=20)h+='<div class="small">While conscious keep rank B or higher. At SSS all Styles function. Once per round when your Guard AC turns a hostile hit into a miss, switch Styles and move up to 10 ft without provoking. This costs no further reaction.</div>';
   return h;
 }
 /* ── Kinetic Imbuement loaded objects (e040) ── */
@@ -6736,148 +7103,156 @@ var TEN_SHIKIGAMI=[
 function hasTen(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e035'; });
 }
-function tenState(st){
-  if(!st.ten) st.ten={roster:{dogW:{tamed:true},dogB:{tamed:true}}, manifested:[], fusions:[], worn:null, wheel:{active:false,used:false,tracks:[],advanceUsed:false,edgeUsed:false,quickUsed:0}, domain:{active:false,clones:0,copyUsed:false}, storage:[], mahoragaLR:0, rabbitFreeUsed:false, wheelLockout:false};
-  if(!st.ten.roster) st.ten.roster={dogW:{tamed:true},dogB:{tamed:true}};
-  if(!st.ten.wheel) st.ten.wheel={active:false,used:false,tracks:[],advanceUsed:false,edgeUsed:false,quickUsed:0};
-  if(!st.ten.domain) st.ten.domain={active:false,clones:0,copyUsed:false};
-  if(st.ten.wheelLockout==null) st.ten.wheelLockout=false;
-  return st.ten;
+function tenState(st){return TenShadows.state(st)}
+function tenSettings(){
+  return {lv:char.level||1,pb:pbFor(char.level||1),mod:ceModEff(),score:ceScoreNow(),specs:TEN_SHIKIGAMI,
+    feat:hasFeatNamed,action:domainAction(),price:domainCost(),url:dossierBase()+'e035.html',
+    burnout:refinementPts()>=1000?3:refinementPts()>=500?5:10,
+    shikigami:classLevelCount('Shikigami User',char.level)>0,garden:techGrant('e035','early:Chimera Shadow Garden')};
 }
-function tenRosterEntry(f, key){
-  if(!f.roster[key]) f.roster[key]={};
-  return f.roster[key];
-}
-function tenSpec(key){
-  for(var i=0;i<TEN_SHIKIGAMI.length;i++) if(TEN_SHIKIGAMI[i].key===key) return TEN_SHIKIGAMI[i];
-  return null;
-}
-function tenMaxHp(f, key, lvl, pb){
-  var r=tenRosterEntry(f, key);
-  if(r.totality && r.totalityMax) return r.totalityMax;
-  var spec=tenSpec(key);
-  return spec?spec.hp(lvl, pb):0;
-}
-function tenCost(f, key){
-  var r=tenRosterEntry(f, key);
-  if(r.totality && r.totalityCost) return r.totalityCost;
-  var spec=tenSpec(key);
-  return spec?spec.cost:0;
-}
-function tenCapacity(lvl){ return lvl>=11?3:lvl>=3?2:1; }
-function tenSlotsUsed(f){
-  var m=f.manifested.filter(function(e){ return !e.copy; }), slots=0;
-  var hasDog=m.some(function(e){ return e.key==='dogW'||e.key==='dogB'; });
-  var hasGama=m.some(function(e){ return e.key==='gama'; });
-  if(hasDog) slots++;
-  if(hasGama) slots++;
-  m.forEach(function(e){ if(e.key!=='dogW'&&e.key!=='dogB'&&e.key!=='gama'&&e.key!=='mahoraga') slots++; });
-  if(m.some(function(e){ return e.key==='mahoraga'; })) slots=tenCapacity(char.level||1);
-  return slots+f.fusions.length;
-}
-function tenIsFused(f, key){
-  if(key==='gama') return false;
-  return f.fusions.some(function(fu){ return fu.compA.key===key || fu.compB.key===key; });
-}
-function tenCardHTML(st){
-  var f=tenState(st);
-  var lvl=char.level||1, pb=pbFor(lvl), cem=ceModEff();
-  var cap=tenCapacity(lvl);
-  var used=tenSlotsUsed(f);
-  var h='<div class="tracker-title">Ten Shadows · Roster &amp; Wheel</div>';
-  h+='<div class="small">Manifestations: '+used+' / '+cap+' (1 at L1, 2 at L3, 3 at L11). Divine Dogs pair = 1 slot; all Gama = 1 slot; Mahoraga consumes ALL slots; each fusion = 1 slot. A shikigami at 0 HP dies permanently — no long-rest recovery.</div>';
-  TEN_SHIKIGAMI.forEach(function(spec){
-    var r=tenRosterEntry(f, spec.key);
-    var maxHp=tenMaxHp(f, spec.key, lvl, pb);
-    var cost=tenCost(f, spec.key);
-    var manCount=f.manifested.filter(function(e){ return e.key===spec.key; }).length;
-    var status=r.passedOn?('Passed into '+(tenSpec(r.passedInto)?tenSpec(r.passedInto).name:r.passedInto)+' (Totality)'):r.destroyed?('DESTROYED'+((spec.key==='rabbit'||spec.key==='mahoraga')?' (permanent)':' — qualifies for Totality')):(r.totality?'Totality · ':'')+(f.worn===spec.key?'Worn · ':'')+(manCount>0?('Manifested ×'+manCount+' · '):'')+(r.tamed?'Tamed':'Untamed');
-    var canManifest=r.tamed && !r.destroyed && !r.passedOn && f.worn!==spec.key && !tenIsFused(f, spec.key);
-    var mahoragaBlocked=spec.key==='mahoraga' && used>0;
-    var slotBlocked=spec.key!=='mahoraga' && f.manifested.some(function(e){ return e.key==='mahoraga'; });
-    var pairFree=(spec.key==='dogW'||spec.key==='dogB') && f.manifested.some(function(e){ return e.key==='dogW'||e.key==='dogB'; });
-    var gamaFree=spec.key==='gama' && f.manifested.some(function(e){ return e.key==='gama'; });
-    var manifestOk=canManifest && !mahoragaBlocked && !slotBlocked && (used<cap || pairFree || gamaFree) && !(spec.key==='mahoraga' && f.wheelLockout);
-    h+='<div class="adapt-slot"><b>'+spec.name+'</b> — '+cost+' CE · HP '+maxHp+' · AC '+spec.ac+' · '+status;
-    h+='<div class="small">'+spec.note+'</div>';
-    h+='<div style="margin-top:4px">';
-    if(!r.tamed && !r.destroyed && !r.passedOn) h+='<button data-ten-tame="'+spec.key+'">Mark tamed (ritual succeeded)</button> ';
-    if(canManifest){
-      if(spec.key==='gama') h+='Manifest <input data-ten-gama-count type="number" min="1" max="4" value="1" style="width:45px"> toads ';
-      h+='<button data-ten-manifest="'+spec.key+'"'+(manifestOk?'':' disabled')+'>Manifest ('+(f.domain.active?'0':(spec.key==='gama'?'1 CE each':cost+' CE'))+')</button> ';
-    }
-    if(lvl>=8 && r.tamed && !r.destroyed && !r.passedOn && manCount===0 && !tenIsFused(f, spec.key) && !f.wheelLockout) h+='<button data-ten-wear="'+spec.key+'">Wear shadow ('+Math.max(1, Math.ceil(cost/2))+' CE, 1 min)</button>';
-    if(spec.key==='rabbit' && r.tamed && !r.destroyed && !r.passedOn) h+=' <button data-ten-rabbit="'+spec.key+'">Singular rabbit (1 CE / free 1/long rest)</button>';
-    h+='</div></div>';
-  });
-  if(f.manifested.length>0 || f.fusions.length>0){
-    h+='<div class="small" style="margin-top:10px"><b>Manifested</b></div>';
-    f.manifested.forEach(function(e, idx){
-      var spec=tenSpec(e.key);
-      h+='<div class="adapt-slot"><b>'+spec.name+'</b>'+(e.copy?' (COPY — vanishes when the Domain ends)':'')+(e.totality?' (Totality)':'')+' — HP '+e.hp+' / '+e.maxHp+(e.duringDomain?' · Manifested in the Domain (free, vanishes at Domain end)':'')+'</div>';
-      h+='<div style="margin-top:4px">Damage: <input data-ten-dmg="'+idx+'" type="number" min="0" value="" placeholder="0" style="width:70px"> <button data-ten-hit="'+idx+'">Damage</button> <button data-ten-dismiss="'+idx+'">Dismiss</button>';
-      if(e.key==='nue') h+=' <span style="white-space:nowrap">Boost <input data-ten-boost="'+idx+'" type="number" min="1" max="'+pb+'" value="1" style="width:45px"> <button data-ten-boost-btn="'+idx+'">Cursed Energy Boost</button></span>';
-      if(e.key==='mahoraga'){
-        h+=' <button data-ten-regen="'+idx+'">Regenerate +40 (start of turn)</button> <button data-ten-lr="'+idx+'"'+(f.mahoragaLR>=3?' disabled':'')+'>Legendary Resistance ('+(3-f.mahoragaLR)+' left)</button>';
-      }
-      if(f.domain.active && e.key!=='mahoraga' && !e.copy) h+=' <button data-ten-copy="'+idx+'"'+(f.domain.copyUsed?' disabled':'')+'>Copy (free, 1/round)</button>';
-      h+='</div>';
-    });
-    f.fusions.forEach(function(fu, idx){
-      h+='<div class="adapt-slot"><b>'+fu.name+' (Fusion)</b> — HP '+fu.hp+' / '+fu.maxHp+' · From: '+tenSpec(fu.compA.key).name+' + '+tenSpec(fu.compB.key).name+'</div>';
-      h+='<div style="margin-top:4px">Damage: <input data-ten-fdmg="'+idx+'" type="number" min="0" value="" placeholder="0" style="width:70px"> <button data-ten-fhit="'+idx+'">Damage fusion</button> <button data-ten-fundo="'+idx+'">Undo fusion (bonus action)</button></div>';
-    });
-  }
-  if(f.worn){
-    var wspec=tenSpec(f.worn);
-    h+='<div class="fifty-panel"><b>Shadow Wearing: '+wspec.name+' (1 min)</b><div class="small">Attacks use your CE attack bonus; saves use your CE save DC; uses your action economy. An expended once-per-activation ability returns only on a new activation. Not a second creature or separate HP pool. Ends early: unconscious, dismissed, or another form.</div><div style="margin-top:6px"><button id="ten-worn-end">End wearing</button></div></div>';
-  }
-  if(lvl>=11 && !f.wheelLockout && f.manifested.filter(function(e){ return !e.copy; }).length>=2){
-    h+='<div style="margin-top:8px">Fuse (action, no extra CE): <select id="ten-fuse-a">'+f.manifested.filter(function(e){ return !e.copy; }).map(function(e, i){ return '<option value="'+i+'">'+tenSpec(e.key).name+'</option>'; }).join('')+'</select> + <select id="ten-fuse-b">'+f.manifested.filter(function(e){ return !e.copy; }).map(function(e, i){ return '<option value="'+i+'">'+tenSpec(e.key).name+'</option>'; }).join('')+'</select> as <input id="ten-fuse-name" type="text" placeholder="Fusion name (from the catalog)" style="width:150px"> HP <input id="ten-fuse-hp" type="number" min="1" value="" placeholder="0" style="width:70px"> <button id="ten-fuse">Fuse</button></div>';
-    h+='<div class="small">Wells Unknown Abyss: one of fifteen predetermined recipes. Fusion occupies one slot; components can\'t exist separately. Undo as a bonus action (no HP regained). If the fusion reaches 0 HP, both components die permanently and qualify for Totality.</div>';
-  }
-  var donors=TEN_SHIKIGAMI.filter(function(s){ var r=tenRosterEntry(f, s.key); return r.destroyed && !r.passedOn && s.key!=='rabbit' && s.key!=='mahoraga'; });
-  var recipients=TEN_SHIKIGAMI.filter(function(s){ var r=tenRosterEntry(f, s.key); return r.tamed && !r.destroyed && !r.passedOn && !r.totality && s.key!=='rabbit' && s.key!=='mahoraga'; });
-  if(donors.length>0 && recipients.length>0){
-    h+='<div style="margin-top:8px">Totality (1 hour ritual, during a rest): <select id="ten-donor">'+donors.map(function(s){ return '<option value="'+s.key+'">'+s.name+'</option>'; }).join('')+'</select> into <select id="ten-recipient">'+recipients.map(function(s){ return '<option value="'+s.key+'">'+s.name+'</option>'; }).join('')+'</select> <button id="ten-totality">Perform Totality</button></div>';
-    h+='<div class="small">The recipient gains all features of both; HP maximums add; cost = higher + half the lower. A Totality cannot receive another Totality. Rabbit Escape and Mahoraga cannot take part either way.</div>';
-  }
-  if(lvl>=17){
-    var mah=tenRosterEntry(f, 'mahoraga');
-    var mahBusy=f.manifested.some(function(e){ return e.key==='mahoraga'; }) || tenIsFused(f, 'mahoraga') || f.worn==='mahoraga';
-    if(!f.wheel.active){
-      h+='<div style="margin-top:8px"><button id="ten-wheel"'+(mah.tamed && !mah.destroyed && !mah.passedOn && !f.wheel.used && !mahBusy && !f.wheelLockout?'':' disabled')+'>Wheel Wearing — wear Mahoraga\'s shadow (bonus action, 10 CE, 1/long rest)</button></div>';
-      if(f.wheelLockout) h+='<div class="fifty-panel"><b>Wheel-end lockout active:</b> no Shadow Wearing, Mahoraga, or fusions until the end of your next turn. <button id="ten-lockout-clear">Lockout ended</button></div>';
-      h+='<div class="small">Prerequisite: Mahoraga tamed and available. 1 minute. Locks Mahoraga as source.</div>';
-    } else {
-      h+='<div class="fifty-panel"><b>Wheel Wearing active (1 min)</b><div class="small">Tracks maintained: '+f.wheel.tracks.length+' / '+pb+'. At end of your turn, advance one exposed track one turn (max once per round). 1 turn: advantage on saves/checks vs that effect. 2 turns: resistance, or advantage + limited removal. 3 turns: immunity (or ignore/counter) for the rest of Wheel Wearing. Quick Adaptation: reaction, 3 CE, advance one existing track immediately ('+pb+' per long rest).</div>';
-      h+='<div style="margin-top:6px">Phenomenon: <input id="ten-track-name" type="text" placeholder="Damage type or phenomenon" style="width:160px"> <button id="ten-track-open">Open track (on damage / failed save)</button></div>';
-      f.wheel.tracks.forEach(function(t, idx){
-        var stage=t.turns===0?'Exposed':t.turns===1?'Advantage':t.turns===2?'Resistance':'Immunity';
-        h+='<div style="margin-top:4px"><b>'+t.name+'</b> — '+t.turns+' turn'+(t.turns!==1?'s':'')+' ('+stage+') <button data-ten-advance="'+idx+'"'+(f.wheel.advanceUsed?' disabled':'')+'>Advance (end of turn)</button> <button data-ten-quick="'+idx+'"'+(f.wheel.quickUsed>=pb?' disabled':'')+'>Quick Adapt (reaction, 3 CE)</button></div>';
-      });
-      h+='<div style="margin-top:6px"><button id="ten-recovery">General\'s Recovery (start of turn: regain '+(pb+cem)+' HP)</button> <button id="ten-edge"'+(f.wheel.edgeUsed?' disabled':'')+'>Executioner\'s Edge (once/turn: +3d12 radiant vs cursed spirit/undead)</button> <button data-ten-round>New round</button> <button id="ten-wheel-end">End Wheel Wearing</button></div></div>';
-    }
-  }
-  if(lvl>=18){
-    if(!f.domain.active){
-      h+='<div style="margin-top:8px"><button id="ten-domain">Chimera Shadow Garden — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
-      h+='<div class="small">Interior becomes a fluid-shadow garden: difficult terrain for creatures of your choice; you gain freedom of movement benefits. Sure-hit: at initiative 20, chosen hostile creatures touching the Domain\'s surfaces are automatically restrained until the next initiative 20 (protected creature: Strength save; restrained creature may use its action for a Strength check vs your CE save DC to end early).</div>';
-    } else {
-      h+='<div class="fifty-panel"><b>Chimera Shadow Garden active</b><div class="small">Shikigami manifest for 0 CE; once per round when manifesting a non-Mahoraga shikigami, create one perfect temporary copy free. Free manifestations and copies vanish when the Domain ends. Shadow Clones: bonus action, spend up to CE modifier ('+cem+') CE for that many clones (your AC, 1 HP, your speed, no attacks or class features). Reaction before damage: swap with a clone within 60 ft, making it the target.</div>';
-      h+='<div style="margin-top:6px">Clones: <b>'+f.domain.clones+'</b> · Spend <input id="ten-clone-amt" type="number" min="1" max="'+cem+'" value="1" style="width:50px"> <button id="ten-clone">Create clones (bonus action, CE = clones)</button> <button id="ten-swap"'+(f.domain.clones<=0?' disabled':'')+'>Swap with clone (reaction)</button> <button data-ten-round>New round</button> <button id="ten-domain-end">End Domain</button></div></div>';
-    }
-  }
-  if(lvl>=6){
-    h+='<div style="margin-top:8px">Shadow Storage: <input id="ten-store-name" type="text" placeholder="Object you carry" style="width:150px"> <button id="ten-store">Store (object interaction)</button></div>';
-    f.storage.forEach(function(name, idx){
-      h+='<div style="margin-top:4px">'+name+' <button data-ten-retrieve="'+idx+'">Retrieve (1 CE)</button></div>';
-    });
-    h+='<div class="small">Store or retrieve one carried object (weight still counts; must fit a 5-ft opening; can\'t be worn/carried by an unwilling creature). Retrieve as a reaction for 1 CE, or emerge it from a visible shadow within 30 ft.</div>';
-  }
-  h+='<div class="small" style="margin-top:8px">Taming ritual (L3+): challenge any untamed shadow on the roster (no higher level gate; listed CE cost, no-outside-aid rule, and the waiting creature are the gates). It appears at full HP within 30 ft, treats you as its primary enemy; reduce it to 0 HP without outside aid to tame it permanently. CE is spent even if the ritual fails. Mahoraga uses its complete CR 25 stat block during and after taming.</div>';
-  return h;
-}
+function tenCardHTML(st){return TenShadows.html(st,tenSettings())}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function siphonCardHTML(st){
   var sp=siphonState(st), th=siphonThreshold(), cap=siphonTempCap(), P=pb(char.level);
   var fav=siphonFavor(sp.pool);
@@ -6887,23 +7262,36 @@ function siphonCardHTML(st){
     '<button type="button" class="btn" id="trkSiphHit">＋ Hit</button>'+
     '<button type="button" class="btn" id="trkSiphMiss">Miss (reset)</button>'+
     '<button type="button" class="btn" id="trkSiphReset">Reset</button></div>';
+  if(char.level>=3)html+='<button type="button" class="btn" id="siphMark">Hit Single Combat mark · threshold '+Math.max(1,th-1)+'</button>';
+  if(hasFeatNamed('Early Trigger'))html+='<button type="button" class="btn" id="siphEarly">Early Trigger · bonus action</button>';
+  html+='<p class="small">Qualifying weapon, cursed tool or unarmed hits share one counter. A miss, unconsciousness or ending your turn without an attempt breaks the chain. A dry target still resets it.</p>';
   if(sp.pendingDrain){
     html+='<div class="tracker-controls" style="margin-top:6px"><span class="small">SIPHON TRIGGERS — target lost (max '+P+' CE):</span>'+
       '<input id="trkSiphDrainAmt" type="number" min="0" max="'+P+'" value="'+P+'" style="width:56px">'+
       '<button type="button" class="btn" id="trkSiphDrain">Drain → Temp CE</button></div>';
   }
+  if(sp.pendingDrain&&sp.arena&&char.level<18)html+='<label class="small"><input id="siphPayPool" type="checkbox"> Send this drain to the Colosseum Pool</label>';
   html+='<div class="tracker-title" style="margin-top:8px"><span>Temporary CE</span><span>'+sp.tempCE+' / '+cap+'</span></div>'+
     '<div class="tracker-controls"><input id="trkSiphTempAmt" type="number" min="1" value="1" style="width:56px">'+
     '<button type="button" class="btn" id="trkSiphTempAdd">Add</button>'+
     '<button type="button" class="btn" id="trkSiphTempSpend">Spend</button>'+
     '<button type="button" class="btn" id="trkSiphTap">Siphon Tap</button></div>'+
     '<p class="small" style="margin:4px 0 0">Tap: spend up to '+Math.floor(cap/2)+' Temp CE → +1d6 force per 2 spent, until end of turn.</p>';
+  if(sp.lastArena)html+='<p class="small">'+esc(sp.lastArena)+'</p>';
+  html+='<p class="small">Ordinary costs can use both reserves. Temporary CE is spent first by default. <label>Temporary CE to use next <input id="siphPart" type="number" min="0" max="'+sp.tempCE+'" placeholder="Auto" style="width:82px"></label> Use 0 to start with native CE. A shortfall uses the other reserve.</p>';
+  if(char.level<6)return html;
+  var q=opening21('e036',char.level),gate=char.level>=18?3:char.level>=11?4:5;
+  if(!sp.arena)html+='<p><button type="button" class="btn" id="siphOpen">Open arena · '+q.price+' CE</button> Requires '+gate+' temporary CE before paying. '+q.radius+' ft.</p>';
+  else html+='<p><b>Arena active</b> · '+(char.level>=18?3:char.level>=11?2:1)+' CE per pulse. <button id="siphEnd" type="button" class="btn">End without victory</button></p>';
   html+='<div class="tracker-title" style="margin-top:8px"><span>Colosseum Pool</span><span>Favor +'+fav+'</span></div>'+
+
     '<div class="tracker-num"><b>'+sp.pool+'</b><span> Pool</span></div>'+
     '<div class="tracker-controls"><input id="trkSiphPoolAmt" type="number" min="1" value="1" style="width:56px">'+
     '<button type="button" class="btn" id="trkSiphPoolAdd">Add</button>'+
     '<button type="button" class="btn" id="trkSiphPoolSpend">Spend</button>'+
-    '<button type="button" class="btn" id="trkSiphCashout">🏆 Victory Cashout</button></div>';
+    '<button type="button" class="btn" id="trkSiphCashout"'+(sp.arena?'':' disabled')+'>🏆 Victory Cashout</button></div>';
+  if(sp.arena)html+='<div class="tracker-controls"><label>Hostile CE actually contributed <input id="siphEnemies" min="0" type="number" value="0" style="width:70px"></label><button type="button" class="btn" id="siphPulse">Initiative 20 · pay and post pulse</button></div><p class="small">Enter the combined hostile CE after protection and saves. Your own contribution is automatic. Each shortfall costs that competitor one Gladiator HP per CE.</p>';
+  if(sp.arena&&char.level>=18)html+='<p class="small">Imperial Tribute puts the actual drain in both your temporary reserve and the Pool. Apply the temporary cap after the drain.</p>';
   if(sp.momentum>=0){
     var m=SIPHON_MOMENTUM[sp.momentum];
     html+='<div class="tracker-title" style="margin-top:8px"><span>Momentum: '+esc(m.title)+'</span><button type="button" class="btn" id="trkSiphMomClear" style="padding:2px 8px;font-size:.75rem">Clear</button></div>'+
@@ -7039,16 +7427,16 @@ function bindSiphonWheel(ctx){
 }
 /* Combat Quick Reference: fixed-cost CE spend buttons (screen only, hidden on print).
    Top-level for testability; called from bindTrackers which owns st/spendCe/save/toast. */
-function bindQrSpendButtons(st, ceMaxV, spendCe, save, toast){
+function bindQrSpendButtons(st, ceMaxV, spendCe, save, toast, availableCe21){
   Array.prototype.forEach.call(document.querySelectorAll('#printSheet [data-qr-spend]'),function(btn){
     btn.addEventListener('click',function(){
       var amt=parseInt(btn.getAttribute('data-qr-spend'),10)||0;
       var nm=btn.getAttribute('data-qr-name')||'Ability';
       if(ceMaxV==null||amt<1) return;
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<amt){ toast('Not enough CE — '+cur+' left.'); return; }
       spendCe(amt); save();
-      toast('⚡ '+nm+': spent '+amt+' CE ('+(st.ce==null?ceMaxV:st.ce)+' left).');
+      toast('⚡ '+nm+': spent '+amt+' CE ('+(availableCe21())+' left).');
     });
   });
 }
@@ -7083,16 +7471,16 @@ function bindTrackers(hpMaxV, ceMaxV){
     function setCe(v){ st.ce=Math.max(0,Math.min(ceMaxV,v)); $('trkCe').value=st.ce; save(); }
     $('trkCe').addEventListener('change',function(e){ setCe(parseInt(e.target.value,10)||0); });
     $('trkCeSpend').addEventListener('click',function(){
-      var amt=Math.max(1,parseInt($('trkCeAmt').value,10)||0), cur=st.ce==null?ceMaxV:st.ce;
+      var amt=Math.max(1,parseInt($('trkCeAmt').value,10)||0), cur=availableCe21();
       if(cur<amt){ toast('Not enough CE.'); return; }
-      setCe(cur-amt); toast('Spent '+amt+' CE.');
+      spendCe(amt);save(); toast('Spent '+amt+' CE.');
     });
     $('trkCeRecover').addEventListener('click',function(){
       var amt=Math.max(1,parseInt($('trkCeAmt').value,10)||0), cur=st.ce==null?ceMaxV:st.ce;
       setCe(cur+amt); toast('Recovered '+amt+' CE.');
     });
     /* Combat Quick Reference: fixed-cost CE spend buttons (screen only, hidden on print) */
-    bindQrSpendButtons(st, ceMaxV, spendCe, save, toast);
+    bindQrSpendButtons(st, ceMaxV, spendCe, save, toast, availableCe21);
   }
   /* use-trackers */
   function bindUsePips(){
@@ -7126,6 +7514,9 @@ function bindTrackers(hpMaxV, ceMaxV){
   $('trkShortRest').addEventListener('click',function(){
     (char.trackers||[]).forEach(function(t){ if(t.rest==='short') st.uses[t.id]=0; });
     if(st.gear) gearRestReset(st.gear);
+    if(st.crazy&&st.crazy.survivorHeld){st.crazy.survivorHeld=false;st.crazy.lastMode=st.crazy.fullHouse?'fullhouse':'';st.crazy.lastTake=0;renderCrazy()}
+    if(st.style){st.style.quadUsed=false;st.style.perfect=0;renderStyle()}
+    CampaignTrackers.rest(st,recordContext21(),false);renderRecords21();
     save(); refreshUses(); renderGear(); toast('Short rest — short-rest uses restored.');
   });
   $('trkLongRest').addEventListener('click',function(){
@@ -7137,23 +7528,24 @@ function bindTrackers(hpMaxV, ceMaxV){
     st.exhaustion=Math.max(0,(st.exhaustion||0)-1);
     st.zoneRounds=0; st.zoneStacks=0; st.jugReinf=0; st.warStrike=0; st.posPool=null;
     st.siphon={counter:0,tempCE:0,pool:0,momentum:-1,spoil:0,spoil2:0,pendingDrain:false};
-    if(st.guanyin) st.guanyin.reactions=0;
-    if(st.crazy){ var cz=st.crazy; cz.secondSpin=false; cz.encore=false; cz.encoreReady=false; cz.double=false; cz.survivor=false; cz.fullHouse=false; }
+    if(st.guanyin)Object.assign(st.guanyin,{reactions:0,start:false,inside:false,speed:false,thisTurn:false});
+    if(st.crazy){ var cz=st.crazy; cz.survivorHeld=false; if(cz.fullHouse)cz.held=[]; (cz.held||[]).forEach(function(w){w.canReroll=false}); cz.lastTake=0;cz.lastMode='';cz.secondSpin=false; cz.encore=false; cz.encoreReady=false; cz.double=false; cz.survivor=false; cz.fullHouse=false; }
     if(st.fiftytwo){ st.fiftytwo.river=false; st.fiftytwo.sleight=false; st.fiftytwo.endArmed=false; }
-    if(st.adaptive){ var ad=st.adaptive; ad.tags=[]; ad.slots=[]; ad.tempSlots=[]; ad.encounterInstall=null; ad.round=1; ad.regenRound=0; ad.lentRound=0; ad.hostileRound=0; ad.keterRound=0; ad.termination=false; ad.maximum=false; ad.recordBlocked=false; ad.keterArmed=null; ad.replaceTarget=null; ad.maxSel=[]; }
+    if(st.adaptive){ var ad=st.adaptive; ad.tags=[];ad.responseRound=0;ad.response="";ad.mutation=null;ad.regenPending=false; ad.slots=[]; ad.tempSlots=[]; ad.encounterInstall=null; ad.round=1; ad.regenRound=0; ad.lentRound=0; ad.hostileRound=0; ad.keterRound=0; ad.termination=false; ad.maximum=false; ad.recordBlocked=false; ad.keterArmed=null; ad.replaceTarget=null; ad.maxSel=[]; }
     if(st.revenge) st.revenge.total=0;
-    if(st.pain){ st.pain.armor=false; st.pain.aura=false; st.pain.sun=false; }
-    if(st.jin){ st.jin.charges=0; st.jin.domain=false; }
+    if(st.pain)Object.assign(st.pain,{bank:0,armor:false,aura:false,sun:false,doubled:false});
+    if(st.jin)st.jin={charges:0,domain:false};
     if(st.miracle){ st.miracle.blindUsed=false; st.miracle.domain=false; }
     if(st.visitors){ var vs=st.visitors; vs.swarm=false; vs.swarmHp=null; vs.dispersed=false; vs.freeReformUsed=false; vs.pileFreeUsed=false; vs.maxActive=false; }
-    if(st.hakoware){ var hk=st.hakoware; hk.loans=hk.loans.filter(function(l){ return !l.bankrupt; }); hk.loans.forEach(function(l){ l.garnishUsed=false; }); hk.bailoutUsed=false; }
-    if(st.style){ var sy=st.style; sy.rankIdx=(char.level>=20?2:0); sy.riseUsed=false; sy.aIgnoreUsed=false; sy.trigger=false; sy.danteUsed=false; sy.sinTrigger=false; sy.sinRounds=0; sy.quadUsed=false; }
+    if(st.hakoware){st.hakoware.bailoutUsed=false;st.hakoware.loans.forEach(function(l){l.garnishUsed=false})}
+    if(st.style){ var sy=st.style; sy.perfect=0;sy.guards=0;sy.secondStyle='';sy.blockNote='';sy.rankIdx=(char.level>=20?2:0); sy.riseUsed=false; sy.aIgnoreUsed=false; sy.trigger=false; sy.danteUsed=false; sy.sinTrigger=false; sy.sinRounds=0; sy.quadUsed=false; }
     if(st.kinetic) st.kinetic.objects=[];
     if(st.overdue){ st.overdue.books=[]; st.overdue.deniedUsed=false; st.overdue.specialUsed=false; }
     if(st.hunter) st.hunter.invoked=0;
     if(st.game){ var gm=st.game; gm.blocked=[]; gm.moves=0; gm.tempoUsed=false; gm.domain=false; }
     if(st.gear) gearRestReset(st.gear);
-    if(st.ten){ var tn=st.ten; tn.worn=null; tn.wheel.active=false; tn.wheel.used=false; tn.wheel.tracks=[]; tn.wheel.advanceUsed=false; tn.wheel.edgeUsed=false; tn.wheel.quickUsed=0; tn.domain.active=false; tn.domain.clones=0; tn.domain.copyUsed=false; tn.manifested=tn.manifested.filter(function(e){ return !e.duringDomain && !e.copy; }); tn.mahoragaLR=0; tn.rabbitFreeUsed=false; }
+    if(st.ten)TenShadows.model(st,tenSettings()).rest();
+    CampaignTrackers.rest(st,recordContext21(),true);renderRecords21();
     save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderGear(); renderTen();
     var _ri=$('trkRct'); if(_ri&&_rm!=null) _ri.value=_rm;
     toast('Long rest — HP, CE, RCT pool, and uses restored; \u22121 exhaustion.');
@@ -7165,21 +7557,43 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(btn.getAttribute('data-armed')!=='1'){
       btn.setAttribute('data-armed','1');
       btn.textContent='⚠ Confirm Reset';
-      toast('Click Reset Trackers again to confirm.');
+      toast('Confirm to clear temporary trackers. Keep your Ten Shadows roster, character ledgers and ongoing obligations.');
       var armToken=Date.now(); btn.setAttribute('data-armtok',String(armToken));
       setTimeout(function(){ var b=$('trkReset'); if(b && b.getAttribute('data-armtok')===String(armToken)){ b.removeAttribute('data-armed'); b.removeAttribute('data-armtok'); b.textContent='Reset Trackers'; toast('Reset cancelled — click twice to confirm.'); } },4000);
       return;
     }
     btn.removeAttribute('data-armed'); btn.removeAttribute('data-armtok'); btn.textContent='Reset Trackers';
+    var retained={ten:st.ten,ledgers:st.ledgers,crazy:st.crazy};
+    var campaignRecord={ten:st.ten,beforeTen21:st.beforeTen21};
     try{ localStorage.removeItem(trackerKey()); }catch(e){}
-    st=trackerState(); st.hp=hpMaxV; if(ceMaxV!=null) st.ce=ceMaxV;
+    Object.keys(st).forEach(function(key){delete st[key]});Object.assign(st,trackerState()); st.hp=hpMaxV; if(ceMaxV!=null) st.ce=ceMaxV;
+    if(campaignRecord.ten){Object.assign(st,campaignRecord);TenShadows.model(st,tenSettings()).rest();}
+    Object.assign(st,retained);
     $('trkHp').value=hpMaxV; $('trkTemp').value=0;
     if(ceMaxV!=null) $('trkCe').value=ceMaxV;
+    renderRecords21();
     save(); refreshUses(); renderRct(); renderBt(); renderExh(); renderInj(); renderSus(); renderSiphon(); renderGuanyin(); renderCrazy(); renderFiftytwo(); renderAdaptive(); renderRevenge(); renderPain(); renderJin(); renderMiracle(); renderVisitors(); renderHakoware(); renderStyle(); renderKinetic(); renderOverdue(); renderHunter(); renderGame(); renderGear(); renderTen(); toast('Trackers reset.');
   });
 
   /* ── shared mini-helpers for the new cards ── */
-  function spendCe(amt){ if(ceMaxV==null) return; var cur=st.ce==null?ceMaxV:st.ce; st.ce=Math.max(0,Math.min(ceMaxV,cur-amt)); var i=$('trkCe'); if(i) i.value=st.ce; }
+  function availableCe21(){
+    var native=Math.max(0,Math.min(ceMaxV||0,st.ce==null?ceMaxV:st.ce));
+    return native+(hasSiphon()?Math.min(siphonTempCap(),siphonState(st).tempCE||0):0);
+  }
+  function spendCe(amt){
+    if(ceMaxV==null || amt<0 || availableCe21()<amt)return false;
+    var cur=Math.min(ceMaxV,st.ce==null?ceMaxV:st.ce);
+    if(hasSiphon()){
+      var sp=siphonState(st),pick=$('siphPart');
+      var preferred=pick&&pick.value!==''?Math.max(0,parseInt(pick.value,10)||0):amt;
+      var use=Math.min(sp.tempCE,siphonTempCap(),amt,Math.max(amt-cur,preferred));
+      sp.tempCE-=use;amt-=use;
+    }
+    st.ce=Math.max(0,cur-amt);
+    if($('trkCe'))$('trkCe').value=st.ce;
+    if(hasSiphon())renderSiphon();
+    return true;
+  }
   /* ── RCT pool ── */
   function renderRct(){ var b=$('trkRctBody'); if(!b) return; b.innerHTML=rctCardHTML(st); bindRct(); }
   function bindRct(){
@@ -7190,7 +7604,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     $('trkRct').addEventListener('change',function(e){ setRct(parseInt(e.target.value,10)||0); });
     $('trkRctHeal').addEventListener('click',function(){
       var ceAmt=Math.max(1,parseInt($('trkRctCe').value,10)||0), per=rctPerCE();
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<ceAmt){ toast('Not enough CE.'); return; }
       var pool=st.rct==null?m:st.rct;
       if(pool<=0){ toast('RCT pool is empty \u2014 burnout. It refills on a long rest.'); return; }
@@ -7233,7 +7647,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       var tier=ceManipTier(); if(tier<1) return;
       var P=pb(char.level), cm=ceModNow();
       var amt=Math.max(1,parseInt($('trkStrikeCe').value,10)||0);
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<amt){ toast('Not enough CE.'); return; }
       var dn=tier===1?amt:2*amt, ds=tier===1?10:tier===2?6:8, dice=dn+'d'+ds;
       var roll=smallRoll(dice), extra='';
@@ -7252,7 +7666,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       var tier=ceManipTier(); if(tier<1) return;
       var P=pb(char.level), cm=ceModNow();
       var amt=Math.max(1,parseInt($('trkReinfCe').value,10)||0);
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<amt){ toast('Not enough CE.'); return; }
       var perHp=5, note='';
       if(char.classUnderstanding==='Juggernaut'){
@@ -7290,20 +7704,60 @@ function bindTrackers(hpMaxV, ceMaxV){
   function bindSiphon(){
     var sp=siphonState(st), th=siphonThreshold(), cap=siphonTempCap(), P=pb(char.level);
     function refresh(){ save(); renderSiphon(); }
-    function num(id,def){ var el=$(id); return el?parseInt(el.value,10)||def:def; }
+    function num(id,def){ var el=$(id); return el&&el.value!==''&&Number.isFinite(+el.value)?Math.trunc(+el.value):def; }
     var hit=$('trkSiphHit');
     if(hit) hit.addEventListener('click',function(){
+    if(sp.pendingDrain)return toast('Resolve the pending drain first.');
       sp.counter++;
       if(sp.counter>=th){ sp.pendingDrain=true; toast('SIPHON TRIGGERS — enter the CE the target lost.'); }
       refresh();
     });
+    if($('siphMark'))$('siphMark').onclick=function(){
+      if(sp.pendingDrain)return;
+      sp.counter++;sp.pendingDrain=sp.counter>=Math.max(1,th-1);refresh();
+    };
+    if($('siphEarly'))$('siphEarly').onclick=function(){
+      if(sp.pendingDrain)return;
+      sp.pendingDrain=sp.counter>=th-1;sp.counter=0;refresh();
+    };
+    if($('siphOpen'))$('siphOpen').onclick=function(){
+      var gate=char.level>=18?3:char.level>=11?4:5, price=opening21('e036',char.level).price;
+      if(sp.tempCE<gate)return toast('Hold '+gate+' temporary CE before payment.');
+      if(!spendCe(price))return toast('Not enough total CE.');
+      var encore=sp.momentum>=0&&char.level>=11;
+      sp.arena=true;sp.pool=encore?(char.level>=18?10+(sp.previousFavor||0):5):0;
+      sp.lastArena=(encore?'Encore':'Arena')+' opened. Spent '+price+' CE. Initial Pool '+sp.pool+'.';
+      refresh();toast(sp.lastArena);
+    };
+    if($('siphEnd'))$('siphEnd').onclick=function(){
+      sp.arena=false;sp.pool=0;sp.lastArena='Closed without victory.';st.exhaustion=Math.min(6,(st.exhaustion||0)+2);refresh();renderExh();toast('Arena closed. Apply Burnout.');
+    };
+    if($('siphPulse'))$('siphPulse').onclick=function(){
+      var enemies=Number($('siphEnemies').value);
+      if(!Number.isSafeInteger(enemies)||enemies<0)return toast('Enter the actual hostile CE contributed.');
+      var rate=char.level>=18?3:char.level>=11?2:1,own=Math.min(rate,availableCe21());
+      if(own&&!spendCe(own))return;
+      sp.pool+=enemies+own;
+      sp.lastArena='Pulse · you '+own+' CE, opponents '+enemies+' CE. You lose '+(rate-own)+' Gladiator HP.';
+      refresh();toast(sp.lastArena);
+    };
     var miss=$('trkSiphMiss');
     if(miss) miss.addEventListener('click',function(){ sp.counter=0; sp.pendingDrain=false; refresh(); toast('Chain broken — counter reset.'); });
     var rst=$('trkSiphReset');
     if(rst) rst.addEventListener('click',function(){ sp.counter=0; sp.pendingDrain=false; refresh(); toast('Counter reset.'); });
     var dr=$('trkSiphDrain');
     if(dr) dr.addEventListener('click',function(){
-      var amt=Math.max(0,Math.min(P, num('trkSiphDrainAmt',P)));
+      if(!sp.pendingDrain)return;
+      var amt=Math.max(0,Math.min(P,num('trkSiphDrainAmt',P)));
+      if(sp.arena&&char.level>=18){
+        sp.pool+=amt;
+        sp.lastArena='Imperial Tribute · '+amt+' CE to the Pool and up to '+amt+' temporary CE.';
+      }else if(sp.arena&&$('siphPayPool')?.checked){
+        var extra=char.level>=11?Math.max(1,siphonFavor(sp.pool)):0;
+        sp.pool+=amt+extra;
+        sp.lastArena='Arena Tribute · '+amt+' stolen and '+extra+' bonus CE to the Pool. '+(amt?'Remove '+Math.ceil(amt/2)+' Gladiator HP.':'If the target started empty, remove '+P+' Gladiator HP.');
+        sp.counter=0;sp.pendingDrain=false;refresh();toast(sp.lastArena);return;
+      }
       var room=Math.max(0, cap-sp.tempCE);
       var gained=Math.min(amt, room);
       sp.tempCE+=gained; sp.counter=0; sp.pendingDrain=false;
@@ -7343,7 +7797,9 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     var co=$('trkSiphCashout');
     if(co) co.addEventListener('click',function(){
+    if(!sp.arena)return;sp.arena=false;
       var score=sp.pool;
+      sp.previousFavor=siphonFavor(score);sp.lastArena='Victory · Cashout Score '+score+' · final Favor '+sp.previousFavor+'.';
       var mi=siphonMomentumFor(score);
       var room=Math.max(0, cap-sp.tempCE);
       var absorbed=Math.min(score, room);
@@ -7386,48 +7842,87 @@ function bindTrackers(hpMaxV, ceMaxV){
         refresh();
       });
     });
-    var ru=$('trkGuaReact');
-    if(ru) ru.addEventListener('click',function(){
-      var maxR=(char.level||1)>=18?pb(char.level):1;
-      if((g.reactions||0)<maxR){ g.reactions=(g.reactions||0)+1; refresh(); toast('Guanyin reaction used ('+g.reactions+' / '+maxR+').'); }
-      else toast('No Guanyin reactions left this round.');
-    });
     var nr=$('trkGuaRound');
-    if(nr) nr.addEventListener('click',function(){ g.reactions=0; refresh(); toast('New round — Guanyin reactions reset.'); });
-    var cb=$('trkGuaCombine');
-    if(cb) cb.addEventListener('change',function(){
-      if(cb.checked){
-        var sel=$('trkGuaSecond');
-        var v=sel?sel.value:null;
-        if(!v || v===g.intention){
-          for(var k=0;k<GUANYIN_INTENTIONS.length;k++){ if(GUANYIN_INTENTIONS[k].name!==g.intention){ v=GUANYIN_INTENTIONS[k].name; break; } }
-        }
-        g.second=v;
-      } else g.second=null;
-      refresh();
-    });
-    var sel2=$('trkGuaSecond');
-    if(sel2) sel2.addEventListener('change',function(){ if(g.second!=null){ g.second=sel2.value; refresh(); } });
+    nr.onclick=function(){
+      Object.assign(g,{start:false,inside:false,speed:false,reactions:0,usedTurns:[],thisTurn:false});
+      refresh();toast('Your turn starts. Reactions and both Palm windows refresh.');
+    };
+    b.querySelector('#guaNextTurn').onclick=function(){g.thisTurn=false;refresh()};
     var nm=$('trkGuaName');
-    if(nm) nm.addEventListener('change',function(){
-      var key=g.vector+'|'+g.intention;
-      if(!g.names) g.names={};
-      var v=nm.value.trim();
-      if(v) g.names[key]=v; else delete g.names[key];
-      save();
-      var t=$('trkGuaTitle');
-      if(t) t.textContent=g.vector+' '+g.intention+' Palm'+(v?' — “'+v+'”':'');
-    });
-    var palm=$('trkGuaPalm');
-    if(palm) palm.addEventListener('click',function(){
-      if(ceMaxV==null){ toast('No CE pool.'); return; }
-      var cost=g.second?2:1;
-      var cur=st.ce==null?ceMaxV:st.ce;
-      if(cur<cost){ toast('Not enough CE.'); return; }
-      spendCe(cost); save();
-      toast('Palm spent '+cost+' CE.');
+    if(nm)nm.onchange=function(){
+      g.names=g.names||{};g.names[g.vector+'|'+g.intention]=nm.value.trim();save();
+      $('trkGuaTitle').textContent=g.vector+' · '+g.intention+(nm.value.trim()?' · '+nm.value.trim():'');
+    };
+    function react(){
+      var cap=char.level>=18?pb(char.level):1;
+      if(g.thisTurn||g.reactions>=cap){toast('No legal reaction in this window.');return false}
+      g.thisTurn=true;g.reactions++;return true;
+    }
+    var other=$('trkGuaReact');
+    other.onclick=function(){
+      if(g.reactions){toast('Only the first reaction may be unrestricted.');return}
+      g.reactions=1;refresh();
+    };
+    b.querySelectorAll('[data-palm]').forEach(function(el){
+      el.onclick=function(){
+        var action=el.dataset.palm;
+        if(action==='pair'){
+          var next=$('palmPair').value;
+          if(confirm('Permanently name '+g.intention+' and '+next+' as your two compatible intentions?')){g.pair=[g.intention,next];refresh()}
+          return;
+        }
+        var price=action==='combined'||action==='interrupt'?2:1;
+        if(availableCe21()<price){toast('Not enough CE.');return}
+        if(action==='guard'||action==='interrupt'||(action==='combined'&&g.pair.includes('Guarding'))){
+          if(!react())return;
+        }
+        if(['speed','start','inside'].includes(action))g[action]=true;
+        spendCe(price);refresh();toast('Paid '+price+' CE.');
+      }
     });
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   bindGuanyin();
   /* ── Crazy Slots wheel (e514) ── */
   function renderCrazy(){ var b=$('trkCrazyBody'); if(!b) return; b.innerHTML=crazyCardHTML(st); bindCrazy(); }
@@ -7438,33 +7933,41 @@ function bindTrackers(hpMaxV, ceMaxV){
     function spinning(){ var wheel=$('crazy-wheel'); return !!(wheel && wheel._spinning); }
     function animate(take){
       var wheel=$('crazy-wheel'); if(!wheel) return;
-      wheel._spinning=true;
-      wheel.style.transition='transform '+CRAZY_SPIN_MS+'ms cubic-bezier(.15,.9,.25,1)';
-      wheel.style.transform='rotate('+(360*5+((360-(((take-0.5)*45)%360))%360))+'deg)';
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      var angle=360*4+((360-(((take-0.5)*45)%360))%360);
+      if(wheel.animate)wheel.animate([{transform:'rotate(0)'},{transform:'rotate('+angle+'deg)'}],{duration:900,easing:'cubic-bezier(.15,.9,.25,1)',fill:'forwards'});
+
+
     }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
     function doSpin(mode){
       if(spinning()) return;
-      if(!spendOrToast(2)) return;
-      var r1=Math.floor(Math.random()*8)+1, r2=r1;
-      if(mode==='second') r2=Math.floor(Math.random()*8)+1;
-      var take=(mode==='second')?r2:r1;
-      animate(take);
-      setTimeout(function(){
-        c.held=[{n:take,progress:0,used:false}];
+      if(mode==='second'&&(!c.held[0]||!c.held[0].canReroll||c.secondSpin))return;
+      if(mode!=='second'&&!spendOrToast(2)) return;
+      var r1=mode==='second'?c.held[0].n:Math.floor(Math.random()*8)+1;
+      var r2=mode==='second'?Math.floor(Math.random()*8)+1:r1;
+      var take=r2;
+
+
+
+
+
+
+        c.held=[{n:take,progress:0,used:false,ordinary:true,canReroll:mode!=='second'}];
         c.lastRolls=(mode==='second')?[r1,r2]:[r1];
         c.lastMode=mode; c.lastTake=take;
         if(mode==='second') c.secondSpin=true;
         if(mode==='encore') c.encore=true;
         c.encoreReady=false;
         refresh();
+      animate(take);
         toast('The clown deals '+take+' — '+crazyWeapon(take).name+'.');
-      }, CRAZY_SPIN_MS+50);
+
     }
     function doDouble(){
       if(spinning()) return;
@@ -7472,16 +7975,20 @@ function bindTrackers(hpMaxV, ceMaxV){
       var r1=Math.floor(Math.random()*8)+1, r2=Math.floor(Math.random()*8)+1, rolls=[r1,r2], held=[];
       if(r1!==r2){ held=[{n:r1,progress:0,used:false},{n:r2,progress:0,used:false}]; }
       else {
-        var r3=Math.floor(Math.random()*8)+1; rolls.push(r3);
-        held=(r3===r1)?[{n:r1,progress:0,used:false}]:[{n:r1,progress:0,used:false},{n:r3,progress:0,used:false}];
+        var other=Math.floor(Math.random()*7)+1;
+        if(other>=r1)other++;
+        rolls.push(other);
+        held=[{n:r1,progress:0,used:false,doubled:true},{n:other,progress:0,used:false}];
+
       }
       var take=rolls[rolls.length-1];
-      animate(take);
-      setTimeout(function(){
+
+
         c.held=held; c.lastRolls=rolls; c.lastMode='double'; c.lastTake=take; c.double=true; c.encoreReady=false;
         refresh();
+      animate(take);
         toast('Double Feature: '+held.map(function(h){ return crazyWeapon(h.n).name; }).join(' and ')+'.');
-      }, CRAZY_SPIN_MS+50);
+
     }
     function doContract(){
       if(spinning()) return;
@@ -7500,17 +8007,23 @@ function bindTrackers(hpMaxV, ceMaxV){
       } else {
         cutMsg=' Reaction forfeited until the start of your next turn.';
       }
-      animate(take);
-      setTimeout(function(){
+
+
         c.held=[{n:take,progress:0,used:false}]; c.lastRolls=[r1,r2]; c.lastMode='contract'; c.lastTake=take; c.lastKind=kind; c.lastPrice=(price==='psychic'?'2d6 psychic':'forfeit reaction'); c.lastTie=tie; c.encoreReady=false;
         refresh();
+      animate(take);
         toast('Contract deals '+take+' — '+crazyWeapon(take).name+'.'+cutMsg);
-      }, CRAZY_SPIN_MS+50);
+
     }
     var spN=$('crazy-spin-normal');
     if(spN) spN.addEventListener('click',function(){ doSpin('normal'); });
     var spS=$('crazy-spin-second');
     if(spS) spS.addEventListener('click',function(){ doSpin('second'); });
+    if($('crazy-bad'))$('crazy-bad').onclick=function(){
+      if(c.held.length!==1||c.secondSpin||!c.held[0].ordinary||crazyHeldUsed(c.held[0])||!spendOrToast(2))return;
+      c.held=[];c.secondSpin=true;c.encoreReady=false;c.lastMode='';c.lastRolls=[];c.lastTake=0;
+      refresh();toast('Bad review dismissed the unfinished draw. No replacement spin.');
+    };
     var spE=$('crazy-spin-encore');
     if(spE) spE.addEventListener('click',function(){ doSpin('encore'); });
     var spD=$('crazy-spin-double');
@@ -7520,45 +8033,51 @@ function bindTrackers(hpMaxV, ceMaxV){
     var num=$('crazy-number');
     if(num) num.addEventListener('click',function(){
       if(!spendOrToast(3)) return;
-      c.survivor=true; c.survivorHeld=true; c.lastMode='number'; c.lastRolls=[]; c.lastTake=9; c.encoreReady=false;
+      if(c.held[0])c.held[0].canReroll=false;c.survivor=true; c.survivorHeld=true; c.lastMode='number'; c.lastRolls=[]; c.lastTake=9; c.encoreReady=false;
       refresh();
-      toast('The Number You Never Rolled — regain half your max HP. The Survivor is yours until the bringer falls or you finish a short rest.');
+      toast('The Number You Never Rolled — set HP to '+Math.max(1,Math.floor(hpMaxV/2))+' on the HP tracker. The Survivor is yours until the bringer falls or you finish a short rest.');
     });
     var fh=$('crazy-fullhouse');
     if(fh) fh.addEventListener('click',function(){
       if(!spendOrToast(5)) return;
-      c.fullHouse=true; c.held=[]; c.lastMode='fullhouse'; c.encoreReady=false;
+      c.fullHouse=true; if(c.held[0])c.held[0].canReroll=false; c.lastMode='fullhouse'; c.encoreReady=false;
       refresh();
       toast('Full House — all nine at your command for 1 minute.');
     });
     var fhEnd=$('crazy-fullhouse-end');
     if(fhEnd) fhEnd.addEventListener('click',function(){
-      c.fullHouse=false;
+      c.fullHouse=false;c.held=[];c.lastMode='';c.lastTake=0;
       st.exhaustion=(st.exhaustion||0)+1;
       save(); renderCrazy(); renderExh();
       toast('Full House ends — every weapon vanishes. +1 exhaustion.');
     });
     var svF=$('crazy-survivor-fell');
-    if(svF) svF.addEventListener('click',function(){ c.survivorHeld=false; refresh(); toast('The bringer fell — the Survivor is dismissed.'); });
+    if(svF) svF.addEventListener('click',function(){ c.survivorHeld=false;c.lastMode=c.fullHouse?'fullhouse':'';c.lastTake=0; refresh(); toast('The bringer fell — the Survivor is dismissed.'); });
     var svR=$('crazy-survivor-rest');
-    if(svR) svR.addEventListener('click',function(){ c.survivorHeld=false; refresh(); toast('Short rest — the Survivor is dismissed.'); });
+    if(svR) svR.addEventListener('click',function(){ c.survivorHeld=false;c.lastMode=c.fullHouse?'fullhouse':'';c.lastTake=0; refresh(); toast('Short rest — the Survivor is dismissed.'); });
     var dom=$('crazy-domain-deal');
     if(dom) dom.addEventListener('click',function(){
       if(spinning()) return;
       var r=Math.floor(Math.random()*9)+1, dealt=(r===9)?8:r;
-      animate(dealt);
-      setTimeout(function(){
+
+
         c.lastRolls=[r]; c.lastMode='domain'; c.lastTake=dealt;
         refresh();
+      animate(dealt);
         toast('Domain deal: '+dealt+' — '+crazyWeapon(dealt).name+'.');
-      }, CRAZY_SPIN_MS+50);
+
     });
+    function checkUse(h){
+      h.canReroll=false;
+      if(h.doubled&&!h.firstDone&&crazyHeldUsed(h)){h.firstDone=true;h.progress=0;h.used=false;toast('First use complete. Repeat the condition once.');}
+    }
     b.querySelectorAll('[data-crazy-hit]').forEach(function(btn){
       btn.addEventListener('click',function(){
         var h=c.held[parseInt(btn.getAttribute('data-crazy-hit'),10)];
         if(!h) return;
         var w=crazyWeapon(h.n);
         h.progress=Math.min(w.pips,(h.progress||0)+1);
+        checkUse(h);
         refresh();
       });
     });
@@ -7566,7 +8085,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       btn.addEventListener('click',function(){
         var h=c.held[parseInt(btn.getAttribute('data-crazy-instant'),10)];
         if(!h) return;
-        h.used=true; refresh(); toast(crazyWeapon(h.n).name+' used.');
+        h.used=true;checkUse(h);refresh();if(h.used)toast(crazyWeapon(h.n).name+' used.');
       });
     });
     b.querySelectorAll('[data-crazy-dismiss]').forEach(function(btn){
@@ -7591,7 +8110,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderFiftytwo(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -7844,7 +8363,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderAdaptive(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -7871,7 +8390,34 @@ function bindTrackers(hpMaxV, ceMaxV){
     }
     function slotFree(){ return f.replaceTarget!=null || f.slots.some(function(s){ return !s; }); }
     var nr=$('adapt-next-round');
-    if(nr) nr.addEventListener('click',function(){ f.round++; f.recordBlocked=false; refresh(); });
+    if(nr)nr.onclick=function(){
+      if(f.mutation!=null){toast('Choose the compulsory response first.');return}
+      f.round++;refresh();
+    };
+    function wound(ti){
+      var t=f.tags[ti];if(!t||t.scarRound===f.round)return;
+      t.scarRound=f.round;
+      if(!t.scar)t.scar=true;
+      else if(f.responseRound!==f.round){
+        t.scar=false;f.mutation=ti;f.responseRound=f.round;
+        f.response='';f.responseText='';f.source='';
+      }
+    }
+    b.querySelectorAll('[data-scar]').forEach(function(btn){btn.onclick=function(){wound(+btn.dataset.scar);refresh()}});
+    b.querySelectorAll('[data-response]').forEach(function(btn){btn.onclick=function(){
+      var source=$('adapt-source').value.trim();
+      if(!source){toast('Name the source of this exposure.');return}
+      f.source=source;
+      f.response=btn.dataset.response;
+      f.responseText=f.response==='Pursuit'?'Next turn move 15 ft toward the source or out of the hazard. One normal unarmed attack can use the 10-ft CE strike. −2 AC against everyone except the source.':
+        'Gain '+(rollDie()+pb(char.level))+' temporary HP. Halve speeds. No Dash. Replace an attack with a 5-ft body check against STR for a 10-ft push or prone.';
+      f.mutation=null;refresh();
+    }});
+    $('adapt-end-turn').onclick=function(){
+      if(f.mutation!=null){toast('Choose the compulsory response first.');return}
+      f.response='';f.source='';f.responseText='';f.recordBlocked=false;refresh();
+    };
+    if($('adapt-schedule'))$('adapt-schedule').onclick=function(){f.regenRound=f.round;f.regenPending=true;refresh()};
     var at=$('adapt-add-tag');
     if(at) at.addEventListener('click',function(){
       var nameEl=$('adapt-new-name'), kindEl=$('adapt-new-kind');
@@ -7890,6 +8436,7 @@ function bindTrackers(hpMaxV, ceMaxV){
         var t=f.tags[parseInt(btn.getAttribute('data-adapt-record'),10)]; if(!t) return;
         if(t.data>=3 || t.lastRound===f.round || f.recordBlocked) return;
         if(!spendOrToast(1)) return;
+      wound(parseInt(btn.getAttribute('data-adapt-record'),10));
         t.data++; t.lastRound=f.round;
         refresh(); toast('Recorded: '+t.name+' — '+t.data+' Data.');
       });
@@ -7897,7 +8444,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     b.querySelectorAll('[data-adapt-install]').forEach(function(btn){
       btn.addEventListener('click',function(){
         var ti=parseInt(btn.getAttribute('data-adapt-install'),10);
-        var t=f.tags[ti]; if(!t || t.data<1 || !slotFree()) return;
+        var t=f.tags[ti]; if(!t || t.data<1 || !slotFree() || adaptSlotHasTag(f,ti)) return;
         if(!spendOrToast(1)) return;
         installInto(ti, false, 1);
         refresh(); toast('Installed Adaptation: '+t.name+'.');
@@ -7906,8 +8453,10 @@ function bindTrackers(hpMaxV, ceMaxV){
     b.querySelectorAll('[data-adapt-hardened]').forEach(function(btn){
       btn.addEventListener('click',function(){
         var ti=parseInt(btn.getAttribute('data-adapt-hardened'),10);
-        var t=f.tags[ti]; if(!t || t.data<2 || t.kind==='environmental' || !slotFree()) return;
+        var t=f.tags[ti],old=f.slots.findIndex(function(s){return s&&s.tag===ti});
+        if(!t||t.data<2||t.kind==='environmental'||(old>=0?f.slots[old].hardened:(!slotFree()||adaptSlotHasTag(f,ti))))return;
         if(!spendOrToast(1)) return;
+        if(old>=0)f.replaceTarget=old;
         installInto(ti, true, 2);
         refresh(); toast('Installed Hardened Adaptation: '+t.name+'.');
       });
@@ -7977,15 +8526,23 @@ function bindTrackers(hpMaxV, ceMaxV){
       });
     });
     var ee=$('adapt-encounter-end');
-    if(ee) ee.addEventListener('click',function(){ f.encounterInstall=null; refresh(); });
+    if(ee)ee.onclick=function(){
+      f.encounterInstall=null;f.mutation=null;f.response='';f.source='';f.responseText='';f.responseRound=0;
+      f.tags.forEach(function(t){t.scar=false;t.scarRound=0});
+      f.round++;refresh();
+    };
     var rg=$('adapt-regen');
     if(rg) rg.addEventListener('click',function(){
-      if(f.regenRound===f.round) return;
+      if(!f.regenPending)return;f.regenPending=false;
       var cur=st.hp==null?hpMaxV:st.hp;
-      if(hpMaxV==null || cur>=hpMaxV/2){ toast('Regenerative Hate needs you below half HP.'); return; }
-      var roll=rollDie(), heal=roll+cem();
-      f.regenRound=f.round;
-      refresh(); toast('Regenerative Hate: '+roll+' + '+cem()+' = '+heal+' HP (mark it in the HP tracker).');
+      if(cur<=0){refresh();toast('Healing lost at 0 HP.');return}
+      var roll=rollDie(), heal=Math.max(0,roll+cem());
+      refresh();toast('Regenerative Hate · regain '+heal+' HP. Mark it on your HP tracker.');
+
+
+
+
+
     });
     var tm=$('adapt-term');
     if(tm) tm.addEventListener('click',function(){
@@ -8000,6 +8557,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       } else {
         toast('Pick or name a triggering Tag.'); return;
       }
+      if(!f.tags[ti]||f.tags[ti].kind!=='damage'){toast('Choose an exact damage type.');return}
       var rolls=0;
       for(var i=0;i<4;i++) rolls+=rollDie();
       var heal=rolls+cem();
@@ -8011,7 +8569,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     var mx=$('adapt-max');
     if(mx) mx.addEventListener('click',function(){
       var sel=f.maxSel||[];
-      if(sel.length!==2) return;
+      if(sel.length!==2 || sel[0]===sel[1] || !sel.every(function(i){return f.tags[i]&&f.tags[i].data>0})) return;
       if(!spendOrToast(10)) return;
       sel.forEach(function(ti){ f.tags[ti].data=0; });
       f.tempSlots=sel.map(function(ti){ return {tag:ti, hardened:false, morph:null}; });
@@ -8037,10 +8595,10 @@ function bindTrackers(hpMaxV, ceMaxV){
       else f.tags[ti].data=Math.min(3, f.tags[ti].data+1);
       refresh(); toast('Consume and Rebuild: regain '+total+' HP (mark it) + 1 Data in '+name.trim()+'.');
     });
-    [['lent','adapt-feat-lent'],['hostile','adapt-feat-hostile'],['keter','adapt-feat-keter'],['rebuild','adapt-feat-rebuild']].forEach(function(pair){
-      var el=$(pair[1]);
-      if(el) el.addEventListener('change',function(){ f.feats[pair[0]]=el.checked; refresh(); });
-    });
+
+
+
+
   }
   bindAdaptive();
   /* ── Full Counter revenge bank (e560) ── */
@@ -8052,7 +8610,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderRevenge(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8074,7 +8632,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       var total=f.total;
       f.total=0;
       refresh();
-      toast('Revenge released: '+total+' force damage on a hit.'+(backlash>0?' Backlash '+backlash+' force damage (mark it).':'')+(backlash>=30?' THE ARM BREAKS — disadvantage with that arm, no Full Counter or Counter Vanish until RCT Output or a long rest.':''));
+      toast('Revenge released: '+total+' extra force on a hit. Clear the bank even if you miss.'+(backlash>0?' Backlash '+backlash+' force damage (mark it).':'')+(backlash>=30?' THE ARM BREAKS — disadvantage with that arm, no Full Counter or Counter Vanish until RCT Output or a long rest.':''));
     });
     var it=$('revenge-interest');
     if(it) it.addEventListener('change',function(){ f.interest=it.checked; refresh(); });
@@ -8090,7 +8648,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderPain(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8098,6 +8656,7 @@ function bindTrackers(hpMaxV, ceMaxV){
       var amtEl=$('pain-amt');
       var amt=amtEl?parseInt(amtEl.value,10):NaN;
       if(isNaN(amt) || amt<=0){ toast('Enter the damage taken.'); return; }
+    if(lvl>=20){mult=f.doubled?1:2;f.doubled=true;}
       var add=Math.min(amt*mult, cap-f.bank);
       if(add<=0){ toast('Bank full at '+cap+'.'); return; }
       f.bank+=add;
@@ -8113,36 +8672,40 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(dm) dm.addEventListener('click',function(){ f.armor=false; refresh(); });
     var pb=$('pain-bank');
     if(pb) pb.addEventListener('click',function(){ bankAmt(1); });
-    var pb2=$('pain-bank2');
-    if(pb2) pb2.addEventListener('click',function(){ bankAmt(2); });
+    if($('pain-new'))$('pain-new').onclick=function(){f.doubled=false;refresh()};
+
     var vt=$('pain-vent');
     if(vt) vt.addEventListener('click',function(){
       if(f.bank<=0){ toast('Bank empty.'); return; }
       if(!spendOrToast(2)) return;
       var dice=Math.max(1, Math.floor(f.bank/10));
-      f.bank=0;
+      f.bank=0; f.aura=false;
       refresh(); toast('Vent burst: '+dice+'d8 fire (Dex save for half) in 15 ft. Bank emptied.');
     });
     var bd=$('pain-backdraft');
     if(bd) bd.addEventListener('click',function(){
-      if(f.bank<=0){ toast('Bank empty.'); return; }
-      if(!spendOrToast(1)) return;
-      var amtEl=$('pain-back-amt');
-      var want=amtEl?parseInt(amtEl.value,10):30;
-      if(isNaN(want) || want<=0) want=30;
-      var vented=Math.min(want, 30, f.bank);
+      var vented=Number($('pain-back-amt').value);
+      if(![10,20,30].includes(vented)||f.bank<vented){toast('Choose 10, 20 or 30 available Pain.');return}
+      if(!spendOrToast(1))return;
+
+
+
+
+
       var dice=Math.max(0, Math.floor(vented/10));
       f.bank-=vented;
+      if(f.bank<20)f.aura=false;
       refresh(); toast(dice>0?('Backdraft: vented '+vented+' Pain → '+dice+'d6 fire (Dex save for half). Bank '+f.bank+'.'):('Backdraft: vented '+vented+' Pain — under 10, so no damage dice (the dossier sets no minimum). Bank '+f.bank+'.'));
     });
     var au=$('pain-aura');
     if(au) au.addEventListener('click',function(){
-      if(f.bank<=0){ toast('Bank empty.'); return; }
+      if(f.bank<20||f.aura){toast('Need 20 Pain and no active aura.');return;}
       if(!spendOrToast(2)) return;
       f.aura=true; refresh(); toast('Slow Burn aura released (1 min, no concentration).');
     });
     var tk=$('pain-tick');
     if(tk) tk.addEventListener('click',function(){
+      if(!f.aura||f.bank<20){f.aura=false;refresh();return}
       var dice=Math.max(1, Math.floor(f.bank/20));
       f.bank=Math.max(0, f.bank-20);
       if(f.bank<20) f.aura=false;
@@ -8154,7 +8717,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(sn) sn.addEventListener('click',function(){
       if(!spendOrToast(5)) return;
       var dice=Math.max(3, Math.floor(f.bank/10));
-      f.bank=0; f.sun=true;
+      f.bank=0; f.aura=false; f.sun=true;
       refresh(); toast('Rising Sun: '+dice+'d10 fire (Dex save for half) in 60 ft; sun lingers 1 minute (2d10 per turn inside). Bank emptied.');
     });
     var se=$('pain-sun-end');
@@ -8164,90 +8727,145 @@ function bindTrackers(hpMaxV, ceMaxV){
   /* ── Fa Jin charge pool (e266) ── */
   function renderJin(){ var b=$('trkJinBody'); if(!b) return; b.innerHTML=jinCardHTML(st); bindJin(); }
   function bindJin(){
-    var b=$('trkJinBody'); if(!b) return;
-    var f=jinState(st);
-    var lvl=char.level||1, pb=pbFor(lvl), cap=pb+lvl;
-    function refresh(){ save(); renderJin(); }
-    function spendOrToast(cost){
-      if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
-      if(cur<cost){ toast('Not enough CE.'); return false; }
-      spendCe(cost); return true;
-    }
-    function gain(n){
-      var add=Math.min(n, cap-f.charges);
-      if(add<=0){ toast('Jin pool full at '+cap+'.'); return; }
-      f.charges+=add; refresh(); toast('+'+add+' Jin charge'+(add>1?'s':'')+' ('+f.charges+' / '+cap+').');
-    }
-    function spendAmt(){
-      var el=$('jin-amt');
-      var n=el?parseInt(el.value,10):NaN;
-      if(isNaN(n) || n<=0){ toast('Enter charges to spend.'); return 0; }
-      if(n>f.charges){ toast('Only '+f.charges+' charges held.'); return 0; }
-      return n;
-    }
-    var ms=$('jin-miss');
-    if(ms) ms.addEventListener('click',function(){ gain(1); });
-    var fg=$('jin-forgo');
-    if(fg) fg.addEventListener('click',function(){ gain(1); });
-    var by=$('jin-buy');
-    if(by) by.addEventListener('click',function(){
-      if(f.charges>=cap){ toast('Jin pool full at '+cap+'.'); return; }
-      if(!spendOrToast(1)) return;
-      gain(lvl>=11?2:1);
-    });
-    var rl=$('jin-roll');
-    if(rl) rl.addEventListener('click',function(){
-      var n=spendAmt(); if(!n) return;
-      if(n>pb){ toast('At most PB ('+pb+') charges at once.'); return; }
-      f.charges-=n; refresh(); toast('Spent '+n+' charges: +'+(2*n)+' to a melee or CE attack roll.');
-    });
-    var di=$('jin-die');
-    if(di) di.addEventListener('click',function(){
-      var n=spendAmt(); if(!n) return;
-      if(n>pb){ toast('At most PB ('+pb+') charges at once.'); return; }
-      f.charges-=n; refresh(); toast('Spent '+n+' charges: +'+n+' damage die (first damage die listed).');
-    });
-    var st1=$('jin-stride');
-    if(st1) st1.addEventListener('click',function(){
-      if(f.charges<1){ toast('No charges held.'); return; }
-      f.charges-=1; refresh(); toast('Stride: speed +10 ft, triple jump distance to end of turn.');
-    });
-    var bl=$('jin-blink');
-    if(bl) bl.addEventListener('click',function(){
-      var n=spendAmt(); if(!n) return;
-      f.charges-=n; refresh(); toast('Blink: instantly move '+(10*n)+' ft in any direction, no opportunity attacks.');
-    });
-    var bt=$('jin-blast');
-    if(bt) bt.addEventListener('click',function(){
-      var amtEl=$('jin-blast-amt');
-      var n=amtEl?parseInt(amtEl.value,10):NaN;
-      if(isNaN(n) || n<=0){ toast('Enter charges to fuel the blast.'); return; }
-      if(n>f.charges){ toast('Only '+f.charges+' charges held.'); return; }
-      if(!spendOrToast(3)) return;
-      var formEl=$('jin-blast-form');
-      var form=formEl?formEl.value:'bludgeoning';
-      f.charges-=n;
-      var extra=(lvl>=11 && n>=3)?' Range +30 ft, deals thunder.':'';
-      refresh();
-      if(form==='bludgeoning') toast('Explosive Power: 15-ft cone, Con save, 2d6 bludgeoning per charge ('+(2*n)+'d6 total for '+n+' charges), prone on fail.'+extra);
-      else toast('Explosive Power: 30-ft line, Dex save, 2d10 slashing per charge ('+(2*n)+'d10 total for '+n+' charges).'+extra);
-    });
-    var gv=$('jin-give');
-    if(gv) gv.addEventListener('click',function(){
-      var amtEl=$('jin-give-amt');
-      var n=amtEl?parseInt(amtEl.value,10):NaN;
-      var cem=ceModEff();
-      if(isNaN(n) || n<=0){ toast('Enter charges to give.'); return; }
-      if(n>cem){ toast('At most CE mod ('+cem+') charges.'); return; }
-      if(n>f.charges){ toast('Only '+f.charges+' charges held.'); return; }
-      f.charges-=n; refresh(); toast('Gave '+n+' Jin charges to a touched creature.');
-    });
-    var dm=$('jin-domain');
-    if(dm) dm.addEventListener('click',function(){ var cost=domainCost(); if(!spendOrToast(cost)) return; f.domain=true; refresh(); toast('Hall of Divine Bagua — unlimited Jin charges inside ('+cost+' CE).'); });
-    var de=$('jin-domain-end');
-    if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
+    const b=$('trkJinBody');if(!b)return;
+    const f=jinState(st),lv=char.level,P=pb(lv),limit=P+lv;
+    const val=k=>Math.max(0,Math.trunc(+$('jin-'+k).value||0));
+    const done=msg=>{f.last=msg;save();renderJin();toast(msg)};
+    const gain=n=>f.charges=Math.min(limit,f.charges+n);
+    b.onclick=function(e){
+      const key=e.target.closest('[data-jin]')?.dataset.jin;if(!key)return;
+      if(key==='next'){f.start=f.maximum=f.forfeit=false;return done('New turn. Make one start choice.')}
+      if(key==='mark'&&f.charges){f.marked=true;return done('One existing charge marked.')}
+      if(key==='unmark'){f.marked=false;return done('Mark cleared.')}
+      if(key==='miss'){gain(1);return done('One qualifying miss.')}
+      if(key==='still'||key==='buy'){
+        if(f.start||f.charges>=limit)return toast('Already chose or the pool is full.');
+        if(key==='buy'&&!spendCe(1))return toast('Insufficient CE.');
+        f.start=true;f.forfeit=key==='still';gain(lv>=11&&!f.forfeit?2:1);return done(f.forfeit?'Normal movement is zero. Paid reactions remain available.':'Turn-start purchase complete.');
+      }
+      if(key==='maximum'){if(!spendCe(2))return toast('Insufficient CE.');f.maximum=true;return done('Use your action and 3 CE to blast this turn.')}
+      if(key==='hall'){
+        if(!f.domain&&!spendCe(domainCost()))return toast('Insufficient CE.');
+        f.domain=!f.domain;
+        if(!f.domain){st.exhaustion=Math.min(6,(st.exhaustion||0)+2);renderExh()}
+        return done(f.domain?'Hall opened.':'Virtual charges ended. Apply Burnout.');
+      }
+      if(['hit','lost','failed'].includes(key)&&f.attack){
+        if(key!=='hit'&&lv>=11)gain(Math.min(f.attack.paid,Math.max(0,ceModEff())));
+        if(key==='lost')gain(1);
+        f.attack=null;return done('Attack resolved. The CE payment is final.');
+      }
+      let n=val('amt'),ce=0,accuracy=0,dice=0;
+      if(key==='roll'){
+        if(f.attack)return;
+        accuracy=val('accuracy');dice=val('dice');n=accuracy+dice;ce=val('ce');
+        if(ce>n)return toast('Use no more CE than purchased units.');
+      }
+      if(n<1||(key!=='gift'&&n>P)||(key==='gift'&&n>Math.max(0,ceModEff())))return toast('Outside the legal purchase limit.');
+      const useMark=!!$('jin-use')?.checked;
+      if(useMark&&n-ce<1)return toast('Use an actual Jin for the drill.');
+      const paid=f.domain&&key!=='gift'?(useMark?1:0):n-ce;
+      if(f.charges<paid)return toast('Insufficient actual Jin.');
+      if((key==='line'||key==='cone')&&!spendCe(3))return toast('Insufficient CE.');
+      if(ce&&!spendCe(ce))return toast('Insufficient CE.');
+      f.charges-=paid;if(useMark||!f.charges)f.marked=false;
+      if(key==='roll'){
+        const line='+'+(2*accuracy)+' to hit and '+dice+' extra base dice. No rider dice.';
+        f.attack={total:n,paid,line};return done(line);
+      }
+      if(key==='line'||key==='cone'){
+        const mx=f.maximum;f.maximum=false;
+        return done((key==='line'?'30-ft line, DEX, ':'15-ft cone, CON, ')+(n*(mx?3:2))+(key==='line'?'d10':'d6')+' · half on success.'+(mx?' −3 to the save. Launch 10 ft on failure.':'')+(lv>=11&&n>=3?' May extend 30 ft and use thunder.':''));
+      }
+      if(key==='gift')return done('Gave '+n+' actual Jin. Basic augmentation only.');
+      done(key==='react'?'Move '+10*n+' ft without provoking.':'Add '+10*n+' ft of speed. Triple jump distance once.');
+    };
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   bindJin();
   /* ── Miracle pool (e274) ── */
   function renderMiracle(){ var b=$('trkMiracleBody'); if(!b) return; b.innerHTML=miracleCardHTML(st); bindMiracle(); }
@@ -8259,7 +8877,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderMiracle(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8359,7 +8977,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderVisitors(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8429,108 +9047,155 @@ function bindTrackers(hpMaxV, ceMaxV){
   /* ── Hakoware A.P.R. ledger (e058) ── */
   function renderHakoware(){ var b=$('trkHakowareBody'); if(!b) return; b.innerHTML=hakowareCardHTML(st); bindHakoware(); }
   function bindHakoware(){
-    var b=$('trkHakowareBody'); if(!b) return;
-    var f=hakowareState(st);
-    var lvl=char.level||1;
-    function refresh(){ save(); renderHakoware(); }
-    function spendOrToast(cost){
-      if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
-      if(cur<cost){ toast('Not enough CE.'); return false; }
-      spendCe(cost); return true;
+    const root=$('trkHakowareBody');if(!root)return;
+    const f=hakowareState(st),lv=char.level,p=lv*(lv>=18?3:2);
+    function pay(){if(!spendCe(2)){toast('Not enough CE.');return false}return true}
+    function finish(msg){f.last=msg;save();renderHakoware();toast(msg)}
+    function recover(amount){
+      const n=st.ce??ceMaxV;st.ce=Math.min(ceMaxV,n+amount);$('trkCe').value=st.ce;return st.ce-n
     }
-    function numFrom(sel){
-      var el=b.querySelector(sel);
-      var n=el?parseInt(el.value,10):NaN;
-      return isNaN(n)?0:n;
-    }
-    var nw=$('hak-new');
-    if(nw) nw.addEventListener('click',function(){
-      var nameEl=$('hak-name');
-      var name=nameEl?nameEl.value.trim():'';
-      var maxCE=numFrom('#hak-max');
-      if(!name){ toast('Enter the debtor\'s name.'); return; }
-      if(maxCE<=0){ toast('Enter the debtor\'s max CE (after the principal boost).'); return; }
-      if(!spendOrToast(2)) return;
-      f.loans.push({name:name, maxCE:maxCE, debt:0, pending:0, bankrupt:false, garnishUsed:false});
-      refresh(); toast('Potclean latched onto '+name+' (max CE '+maxCE+' after principal).');
-    });
-    b.querySelectorAll('[data-hak-add]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var l=f.loans[+el.getAttribute('data-hak-add')];
-        var amt=numFrom('[data-hak-dmg="'+el.getAttribute('data-hak-add')+'"]');
-        if(amt<=0){ toast('Enter damage dealt.'); return; }
-        l.pending+=amt; refresh(); toast('Damage since last tick: '+l.pending+' (debt '+l.debt+').');
-      });
-    });
-    b.querySelectorAll('[data-hak-shr-btn]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=el.getAttribute('data-hak-shr-btn');
-        var l=f.loans[+idx];
-        var amt=numFrom('[data-hak-shr="'+idx+'"]');
-        if(amt<=0){ toast('Enter damage the debtor dealt to you.'); return; }
-        var fromPending=Math.min(amt, l.pending);
-        l.pending-=fromPending;
-        l.debt=Math.max(0, l.debt-(amt-fromPending));
-        refresh(); toast('Debt shrunk: debt '+l.debt+', pending '+l.pending+'.');
-      });
-    });
-    b.querySelectorAll('[data-hak-tick]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var l=f.loans[+el.getAttribute('data-hak-tick')];
-        var rate=f.predatory?1.15:1.10;
-        l.debt=Math.floor((l.debt+l.pending)*rate);
-        l.pending=0;
-        var bankrupted=l.debt>l.maxCE;
-        if(bankrupted) l.bankrupt=true;
-        refresh();
-        toast(bankrupted?'BANKRUPTCY — '+l.name+' can\'t spend CE until a long rest; Potclean has returned.':'Tick ('+(f.predatory?'15%':'10%')+'): debt '+l.debt+' (max CE '+l.maxCE+').');
-      });
-    });
-    b.querySelectorAll('[data-hak-gar-btn]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=el.getAttribute('data-hak-gar-btn');
-        var l=f.loans[+idx];
-        if(l.garnishUsed) return;
-        var amt=numFrom('[data-hak-gar="'+idx+'"]');
-        if(amt<=0){ toast('Enter CE the debtor spent.'); return; }
-        l.debt+=amt; l.garnishUsed=true;
-        if(l.debt>l.maxCE) l.bankrupt=true;
-        refresh(); toast('Garnished: debt '+l.debt+'.'+(l.bankrupt?' BANKRUPTCY.':''));
-      });
-    });
-    b.querySelectorAll('[data-hak-bail]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-hak-bail');
-        var l=f.loans[idx];
-        if(f.bailoutUsed) return;
-        var forgiven=l.debt+l.pending;
-        var gain=0;
-        if(ceMaxV!=null){
-          var cur=st.ce==null?ceMaxV:st.ce;
-          gain=Math.min(Math.floor(forgiven/2), ceMaxV-cur);
-          if(st.ce!=null) st.ce=cur+gain;
-          var ceEl=$('trkCe'); if(ceEl) ceEl.value=st.ce==null?ceMaxV:st.ce;
-        }
-        f.loans.splice(idx, 1);
-        f.bailoutUsed=true;
-        refresh(); toast('Bailout: '+l.name+' freed; you regain '+gain+' CE (half the forgiven debt '+forgiven+').');
-      });
-    });
-    b.querySelectorAll('[data-hak-clear]').forEach(function(el){
-      el.addEventListener('click',function(){
-        f.loans.splice(+el.getAttribute('data-hak-clear'), 1);
-        refresh();
-      });
-    });
-    var nr=$('hak-round');
-    if(nr) nr.addEventListener('click',function(){
-      f.loans.forEach(function(l){ l.garnishUsed=false; });
-      refresh();
-    });
-    var pr=$('hak-pred');
-    if(pr) pr.addEventListener('change',function(){ f.predatory=pr.checked; refresh(); });
+    root.onclick=function(e){
+      const el=e.target.closest('button');if(!el||el.disabled)return;
+      const id=el.id||el.dataset.evt;
+      if(id==='hak-miss'){if(pay())finish('Miss. No account opened.');return}
+      if(id==='hak-open'||id==='hak-law'){
+        const name=$('hak-name').value.trim(),orig=$('hak-max').value;
+        if(!name||!orig||!Number.isInteger(+orig)||+orig<0||+orig>99999)return toast('Enter a debtor and an original maximum.');
+        if(f.loans.some(l=>l.name.toLowerCase()===name.toLowerCase()))return toast('This debtor already has a record.');
+        if(id==='hak-open'&&!pay())return;
+        const vow=!!$('hak-pred')?.checked;
+        f.predatory=vow;f.loans.push({name,maxCE:+orig+p,principal:p,rate:vow?115:110,locked:vow,domain:id==='hak-law',debt:0,garnishUsed:false});
+        return finish('Loan opened. Add '+p+' CE to current and maximum.');
+      }
+      if(id==='hak-round'){f.loans.forEach(l=>l.garnishUsed=false);return finish('Garnish refreshed.')}
+      if(id==='hak-dismiss'){f.loans=f.loans.filter(l=>l.bankrupt);return finish('Live loans dismissed. Remove each original principal.')}
+      const j=+el.dataset.loan,l=f.loans[j];if(!l)return;
+      if(id==='close'){f.loans.splice(j,1);return finish('Debtor rested. Default cleared.')}
+      if(id==='unlock'){l.locked=false;return finish('Vow duration met.')}
+      if(l.bankrupt)return;
+      if(id==='reverse'){
+        if(!pay())return;
+        const amount=Math.floor(l.debt/10);
+        return finish('Repossession · '+amount+' psychic damage, '+recover(Math.floor(amount/2))+' CE recovered. Debt unchanged.');
+      }
+      if(id==='bail'){
+        if(l.locked||f.bailoutUsed)return;
+        f.bailoutUsed=true;f.loans.splice(j,1);return finish('Forgiven. Recover '+recover(Math.floor(l.debt/2))+' CE and remove the principal.');
+      }
+      const amt=Math.min(99999,Math.max(0,Math.floor(+$('hak-amt-'+j).value||0)));
+      if(id==='interest')l.debt=Math.floor(l.debt*l.rate/100);
+      else if(!amt)return toast('Enter an amount.');
+      else if(id==='paid'||id==='plan')l.debt=Math.max(0,l.debt-amt);
+      else if(id==='hit')l.debt+=amt;
+      else if(id==='garnish'&&!l.garnishUsed){l.debt+=amt;l.garnishUsed=true}
+      else return;
+      l.bankrupt=l.debt>l.maxCE;
+      finish(l.bankrupt?'Default. The triggering event resolves first.':'Current debt · '+l.debt);
+    };
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   bindHakoware();
   /* ── Style Devil rank, styles, guards, gauge (e110) ── */
   function renderStyle(){ var b=$('trkStyleBody'); if(!b) return; b.innerHTML=styleCardHTML(st); bindStyle(); }
@@ -8541,7 +9206,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderStyle(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8571,7 +9236,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     var nt=$('style-turn');
     if(nt) nt.addEventListener('click',function(){ f.riseUsed=false; f.danteUsed=false; refresh(); });
     var nc=$('style-combat');
-    if(nc) nc.addEventListener('click',function(){ f.aIgnoreUsed=false; refresh(); });
+    if(nc) nc.addEventListener('click',function(){ f.aIgnoreUsed=false; f.perfect=0; f.riseUsed=false; f.danteUsed=false; f.blockNote=''; refresh(); });
     b.querySelectorAll('[data-style-pick]').forEach(function(el){
       el.addEventListener('click',function(){
         f.style=el.getAttribute('data-style-pick');
@@ -8582,22 +9247,32 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(ss) ss.addEventListener('change',function(){ f.secondStyle=ss.value; refresh(); });
     var gr=$('style-guard');
     if(gr) gr.addEventListener('click',function(){
-      if(f.guards>=pb){ toast('Guards full at PB ('+pb+').'); return; }
-      if(!spendOrToast(1)) return;
-      var dice=f.rankIdx>=2?2:1;
-      var red=rollDice(dice, 10)+lvl;
-      f.guards++;
-      refresh(); toast('Royalguard reduction: damage reduced by '+red+' ('+dice+'d10 + '+lvl+'). Guard stored ('+f.guards+' / '+pb+').');
+      var incoming=Number($('style-incoming').value);
+      if(!Number.isSafeInteger(incoming)||incoming<1){toast('Enter positive incoming damage first.');return;}
+      if(!spendOrToast(1))return;
+      var dice=f.rankIdx>=2?2:1,red=rollDice(dice,10)+lvl;
+      f.guards=Math.min(pb,f.guards+1);
+      if(lvl>=11&&red>=incoming&&$('style-hostile').checked)f.perfect=Math.min(pb,f.perfect+1);
+      f.blockNote='Rolled '+red+' reduction. Prevented '+Math.min(red,incoming)+'. Take '+Math.max(0,incoming-red)+' damage on the HP tracker.';
+      refresh();toast(f.blockNote);
+
+
+
+
+
     });
     var ga=$('style-guard-ac');
     if(ga) ga.addEventListener('click',function(){
-      var amtEl=$('style-guard-amt');
-      var n=amtEl?parseInt(amtEl.value,10):NaN;
-      if(isNaN(n) || n<=0){ toast('Enter Guards to spend.'); return; }
-      if(n>f.guards){ toast('Only '+f.guards+' Guards stored.'); return; }
-      var cap=lvl>=11?2*pb:pb;
-      var spent=Math.min(n, cap);
-      f.guards-=spent; refresh(); toast('Spent '+spent+' Guard'+(spent>1?'s':'')+': +'+spent+' AC until the start of your next turn.'+(n>cap?' (AC capped at '+(lvl>=11?'2×PB':'PB')+'.)':''));
+      var n=Number($('style-guard-amt').value),p=lvl>=11?Number($('style-perfect-amt').value):0;
+      if(!Number.isInteger(n)||!Number.isInteger(p)||n<0||p<0||n+p<1||n>f.guards||p>f.perfect){toast('Choose available Guard points.');return;}
+      f.guards-=n;f.perfect-=p;
+      refresh(); toast('Guard grants +'+(n+p)+' AC until the start of your next turn.');
+
+
+
+
+
+
     });
     var gh=$('style-guard-hit');
     if(gh) gh.addEventListener('click',function(){
@@ -8607,6 +9282,11 @@ function bindTrackers(hpMaxV, ceMaxV){
       if(n>f.guards){ toast('Only '+f.guards+' Guards stored.'); return; }
       f.guards-=n; refresh(); toast('Royal Release: +'+n+'d10 force on the melee hit.');
     });
+    if($('style-savant'))$('style-savant').onclick=function(){
+      if(f.guards<2){toast('Requires 2 ordinary Guard.');return;}
+      f.guards-=2;var red=rollDice(f.rankIdx>=2?2:1,10)+lvl;
+      refresh();toast('Take the ally’s damage, reduced by '+red+'.');
+    };
     var tr=$('style-trigger');
     if(tr) tr.addEventListener('click',function(){
       if(!spendOrToast(f.rankIdx>=4?3:4)) return;
@@ -8669,7 +9349,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderKinetic(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8763,7 +9443,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderOverdue(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8878,7 +9558,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderHunter(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -8942,7 +9622,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function refresh(){ save(); renderGame(); }
     function spendOrToast(cost){
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -9044,7 +9724,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     function spendOrToast(cost){
       if(cost<=0) return true;
       if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
+      var cur=availableCe21();
       if(cur<cost){ toast('Not enough CE.'); return false; }
       spendCe(cost); return true;
     }
@@ -9222,327 +9902,358 @@ function bindTrackers(hpMaxV, ceMaxV){
   }
   bindGear();
   /* ── Ten Shadows roster + Wheel (e035) ── */
-  function renderTen(){ var b=$('trkTenBody'); if(!b) return; b.innerHTML=tenCardHTML(st); bindTen(); }
+  function renderTen(){
+    var b=$('trkTenBody');if(!b)return;
+    var expanded=Array.from(b.querySelectorAll('.ten-section[open]')).map(function(s){return s.querySelector('summary').textContent});
+    var anchor=b.getBoundingClientRect().top;
+    b.innerHTML=tenCardHTML(st);
+    b.querySelectorAll('.ten-section').forEach(function(s){
+      var label=s.querySelector('summary').textContent;
+      if(expanded.indexOf(label)>=0)s.open=true;
+    });
+    if(anchor<0 && b.getBoundingClientRect().bottom<0)b.scrollIntoView({block:'start'});
+    bindTen();
+  }
   function bindTen(){
-    var b=$('trkTenBody'); if(!b) return;
-    var f=tenState(st);
-    var lvl=char.level||1, pb=pbFor(lvl), cem=ceModEff();
-    var cap=tenCapacity(lvl);
-    function refresh(){ save(); renderTen(); }
-    function spendOrToast(cost){
-      if(cost<=0) return true;
-      if(ceMaxV==null){ toast('No CE pool.'); return false; }
-      var cur=st.ce==null?ceMaxV:st.ce;
-      if(cur<cost){ toast('Not enough CE.'); return false; }
-      spendCe(cost); return true;
-    }
-    function destroyEntry(idx){
-      var e=f.manifested[idx];
-      if(!e) return;
-      var r=tenRosterEntry(f, e.key);
-      f.manifested.splice(idx, 1);
-      if(!e.copy){
-        r.destroyed=true;
-        toast(tenSpec(e.key).name+' destroyed — permanent.'+((e.key==='rabbit'||e.key==='mahoraga')?'':' It qualifies for the Totality ritual.'));
-      }
-      refresh();
-    }
-    b.querySelectorAll('[data-ten-tame]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var r=tenRosterEntry(f, el.getAttribute('data-ten-tame'));
-        r.tamed=true;
-        refresh(); toast('Tamed (ritual succeeded; CE was spent at the table).');
-      });
-    });
-    b.querySelectorAll('[data-ten-manifest]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var key=el.getAttribute('data-ten-manifest');
-        var r=tenRosterEntry(f, key);
-        if(!r.tamed || r.destroyed || r.passedOn || f.worn===key || tenIsFused(f, key)) return;
-        if(f.manifested.some(function(e){ return e.key==='mahoraga'; })) return;
-        var used=tenSlotsUsed(f);
-        var pairFree=(key==='dogW'||key==='dogB') && f.manifested.some(function(e){ return e.key==='dogW'||e.key==='dogB'; });
-        var gamaFree=key==='gama' && f.manifested.some(function(e){ return e.key==='gama'; });
-        if(key==='mahoraga' && used>0){ toast('Mahoraga consumes all manifestation slots — dismiss everything first.'); return; }
-        if(key!=='mahoraga' && used>=cap && !pairFree && !gamaFree){ toast('Manifestation capacity reached ('+cap+').'); return; }
-        var count=1;
-        if(key==='gama'){
-          var countEl=b.querySelector('[data-ten-gama-count]');
-          count=countEl?parseInt(countEl.value,10):1;
-          if(isNaN(count) || count<1) count=1;
-          if(count>4) count=4;
-        }
-        var unitCost=f.domain.active?0:tenCost(f, key);
-        var totalCost=key==='gama'?unitCost*count:unitCost;
-        if(!spendOrToast(totalCost)) return;
-        var maxHp=tenMaxHp(f, key, lvl, pb);
-        for(var i=0;i<count;i++) f.manifested.push({key:key, hp:maxHp, maxHp:maxHp, copy:false, duringDomain:f.domain.active, totality:!!r.totality});
-        refresh(); toast('Manifested '+tenSpec(key).name+(key==='gama'?' ×'+count:'')+'.');
-      });
-    });
-    b.querySelectorAll('[data-ten-wear]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var key=el.getAttribute('data-ten-wear');
-        var cost=Math.max(1, Math.ceil(tenCost(f, key)/2));
-        if(!spendOrToast(cost)) return;
-        var prev=f.worn;
-        f.worn=key;
-        refresh(); toast('Wearing '+tenSpec(key).name+'\'s shadow (1 min).'+(prev && prev!==key?' Previous wearing ended.':''));
-      });
-    });
-    var we=$('ten-worn-end');
-    if(we) we.addEventListener('click',function(){ f.worn=null; refresh(); });
-    b.querySelectorAll('[data-ten-rabbit]').forEach(function(el){
-      el.addEventListener('click',function(){
-        if(f.rabbitFreeUsed){
-          if(!spendOrToast(1)) return;
-        } else f.rabbitFreeUsed=true;
-        refresh(); toast('Singular rabbit summoned (Find Familiar, 8 hours).');
-      });
-    });
-    b.querySelectorAll('[data-ten-hit]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-hit');
-        var e=f.manifested[idx];
-        if(!e) return;
-        var dmgEl=b.querySelector('[data-ten-dmg="'+idx+'"]');
-        var amt=dmgEl?parseInt(dmgEl.value,10):NaN;
-        if(isNaN(amt) || amt<=0){ toast('Enter damage.'); return; }
-        e.hp-=amt;
-        if(e.hp<=0) destroyEntry(idx);
-        else refresh();
-      });
-    });
-    b.querySelectorAll('[data-ten-dismiss]').forEach(function(el){
-      el.addEventListener('click',function(){
-        f.manifested.splice(+el.getAttribute('data-ten-dismiss'), 1);
-        refresh();
-      });
-    });
-    b.querySelectorAll('[data-ten-boost-btn]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-boost-btn');
-        var e=f.manifested[idx];
-        if(!e || e.key!=='nue') return;
-        var amtEl=b.querySelector('[data-ten-boost="'+idx+'"]');
-        var amt=amtEl?parseInt(amtEl.value,10):NaN;
-        if(isNaN(amt) || amt<1) amt=1;
-        if(amt>pb) amt=pb;
-        if(!spendOrToast(amt)) return;
-        refresh(); toast('Nue Cursed Energy Boost: +'+amt+'d8 lightning, save DC +'+amt+(amt>=3?' (failed save: also stunned until the start of Nue\'s next turn)':'')+'.');
-      });
-    });
-    b.querySelectorAll('[data-ten-regen]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var e=f.manifested[+el.getAttribute('data-ten-regen')];
-        if(!e || e.key!=='mahoraga') return;
-        e.hp=Math.min(e.maxHp, e.hp+40);
-        refresh(); toast('Mahoraga regenerates +40 HP (now '+e.hp+' / '+e.maxHp+').');
-      });
-    });
-    b.querySelectorAll('[data-ten-lr]').forEach(function(el){
-      el.addEventListener('click',function(){
-        if(f.mahoragaLR>=3) return;
-        f.mahoragaLR++;
-        refresh(); toast('Mahoraga uses Legendary Resistance ('+(3-f.mahoragaLR)+' left today).');
-      });
-    });
-    b.querySelectorAll('[data-ten-copy]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-copy');
-        var e=f.manifested[idx];
-        if(!e || e.key==='mahoraga' || e.copy || f.domain.copyUsed) return;
-        f.domain.copyUsed=true;
-        f.manifested.push({key:e.key, hp:e.maxHp, maxHp:e.maxHp, copy:true, duringDomain:true, totality:!!e.totality});
-        refresh(); toast('Perfect temporary copy of '+tenSpec(e.key).name+' created (free; vanishes when the Domain ends).');
-      });
-    });
-    b.querySelectorAll('[data-ten-fhit]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-fhit');
-        var fu=f.fusions[idx];
-        if(!fu) return;
-        var dmgEl=b.querySelector('[data-ten-fdmg="'+idx+'"]');
-        var amt=dmgEl?parseInt(dmgEl.value,10):NaN;
-        if(isNaN(amt) || amt<=0){ toast('Enter damage.'); return; }
-        fu.hp-=amt;
-        if(fu.hp<=0){
-          [fu.compA, fu.compB].forEach(function(c){
-            var r=tenRosterEntry(f, c.key);
-            r.destroyed=true;
-          });
-          f.fusions.splice(idx, 1);
-          refresh(); toast('Fusion destroyed — both components die permanently and qualify for Totality.');
-        } else refresh();
-      });
-    });
-    b.querySelectorAll('[data-ten-fundo]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-fundo');
-        var fu=f.fusions[idx];
-        if(!fu) return;
-        f.fusions.splice(idx, 1);
-        [fu.compA, fu.compB].forEach(function(c){
-          f.manifested.push({key:c.key, hp:c.hp, maxHp:c.maxHp, copy:false, duringDomain:!!c.duringDomain, totality:!!c.totality});
-        });
-        refresh();
-        var over=tenSlotsUsed(f)>cap;
-        toast('Fusion undone — components return at their pre-fusion HP (no HP regained).'+(over?' Slots over capacity — dismiss something.':''));
-      });
-    });
-    var fs=$('ten-fuse');
-    if(fs) fs.addEventListener('click',function(){
-      var aEl=$('ten-fuse-a'), bEl=$('ten-fuse-b');
-      var avail=f.manifested.filter(function(e){ return !e.copy; });
-      var a=avail[aEl?parseInt(aEl.value,10):0], b2=avail[bEl?parseInt(bEl.value,10):0];
-      if(!a || !b2 || a===b2){ toast('Choose two different manifested shikigami.'); return; }
-      var nameEl=$('ten-fuse-name');
-      var name=nameEl?nameEl.value.trim():'';
-      var hpEl=$('ten-fuse-hp');
-      var hp=hpEl?parseInt(hpEl.value,10):NaN;
-      if(!name){ toast('Enter the fusion\'s name (from the catalog).'); return; }
-      if(isNaN(hp) || hp<1){ toast('Enter the fusion\'s HP (from the catalog).'); return; }
-      f.manifested=f.manifested.filter(function(e){ return e!==a && e!==b2; });
-      f.fusions.push({name:name, hp:hp, maxHp:hp, compA:{key:a.key, hp:a.hp, maxHp:a.maxHp, totality:!!a.totality, duringDomain:!!a.duringDomain}, compB:{key:b2.key, hp:b2.hp, maxHp:b2.maxHp, totality:!!b2.totality, duringDomain:!!b2.duringDomain}});
-      refresh(); toast('Fused into '+name+' (1 slot).');
-    });
-    var tt=$('ten-totality');
-    if(tt) tt.addEventListener('click',function(){
-      var donorEl=$('ten-donor'), recipEl=$('ten-recipient');
-      var donorKey=donorEl?donorEl.value:null, recipKey=recipEl?recipEl.value:null;
-      if(!donorKey || !recipKey || donorKey===recipKey) return;
-      var donor=tenRosterEntry(f, donorKey), recip=tenRosterEntry(f, recipKey);
-      if(!donor.destroyed || donor.passedOn || recip.destroyed || recip.passedOn || recip.totality) return;
-      var donorMax=tenMaxHp(f, donorKey, lvl, pb);
-      var recipMax=tenMaxHp(f, recipKey, lvl, pb);
-      var donorCost=tenCost(f, donorKey), recipCost=tenCost(f, recipKey);
-      recip.totality=true;
-      recip.totalityMax=recipMax+donorMax;
-      recip.totalityCost=Math.max(donorCost, recipCost)+Math.floor(Math.min(donorCost, recipCost)/2);
-      donor.passedOn=true;
-      donor.passedInto=recipKey;
-      f.manifested.forEach(function(e){
-        if(e.key===recipKey){ e.maxHp=recip.totalityMax; e.hp+=donorMax; e.totality=true; }
-      });
-      refresh(); toast('Totality: '+tenSpec(recipKey).name+' inherits '+tenSpec(donorKey).name+' (max HP '+recip.totalityMax+', cost '+recip.totalityCost+' CE).');
-    });
-    var wh=$('ten-wheel');
-    if(wh) wh.addEventListener('click',function(){
-      var mah=tenRosterEntry(f, 'mahoraga');
-      if(!mah.tamed || mah.destroyed || mah.passedOn || f.wheel.used || f.wheelLockout) return;
-      if(f.manifested.some(function(e){ return e.key==='mahoraga'; }) || tenIsFused(f, 'mahoraga') || f.worn==='mahoraga'){ toast('Mahoraga is already manifested, fused, or worn.'); return; }
-      if(!spendOrToast(10)) return;
-      f.wheel.active=true; f.wheel.used=true; f.wheel.tracks=[]; f.wheel.advanceUsed=false; f.wheel.edgeUsed=false; f.wheel.quickUsed=0;
-      refresh(); toast('Wheel Wearing: Mahoraga\'s shadow worn (1 min).');
-    });
-    var to=$('ten-track-open');
-    if(to) to.addEventListener('click',function(){
-      var nameEl=$('ten-track-name');
-      var name=nameEl?nameEl.value.trim():'';
-      if(!name){ toast('Enter the phenomenon.'); return; }
-      if(f.wheel.tracks.length>=pb){ toast('Track capacity reached (PB).'); return; }
-      f.wheel.tracks.push({name:name, turns:0});
-      refresh(); toast('Adaptation track opened: '+name+'.');
-    });
-    b.querySelectorAll('[data-ten-advance]').forEach(function(el){
-      el.addEventListener('click',function(){
-        if(f.wheel.advanceUsed) return;
-        var t=f.wheel.tracks[+el.getAttribute('data-ten-advance')];
-        if(!t) return;
-        t.turns=Math.min(3, t.turns+1);
-        f.wheel.advanceUsed=true;
-        refresh(); toast(t.name+' advanced to '+(t.turns===1?'Advantage':t.turns===2?'Resistance':'Immunity')+'.');
-      });
-    });
-    b.querySelectorAll('[data-ten-quick]').forEach(function(el){
-      el.addEventListener('click',function(){
-        if(f.wheel.quickUsed>=pb) return;
-        var t=f.wheel.tracks[+el.getAttribute('data-ten-quick')];
-        if(!t) return;
-        if(!spendOrToast(3)) return;
-        t.turns=Math.min(3, t.turns+1);
-        f.wheel.quickUsed++;
-        refresh(); toast('Quick Adaptation: '+t.name+' advanced immediately.');
-      });
-    });
-    var rc=$('ten-recovery');
-    if(rc) rc.addEventListener('click',function(){
-      refresh(); toast('General\'s Recovery: regain '+(pb+cem)+' HP at the start of your turn (mark it).');
-    });
-    var eg=$('ten-edge');
-    if(eg) eg.addEventListener('click',function(){
-      if(f.wheel.edgeUsed) return;
-      f.wheel.edgeUsed=true;
-      refresh(); toast('Executioner\'s Edge: +3d12 radiant on a melee hit vs a cursed spirit or undead.');
-    });
-    b.querySelectorAll('[data-ten-round]').forEach(function(el){
-      el.addEventListener('click',function(){
-        f.wheel.advanceUsed=false; f.wheel.edgeUsed=false; f.domain.copyUsed=false;
-        refresh();
-      });
-    });
-    var wend=$('ten-wheel-end');
-    if(wend) wend.addEventListener('click',function(){
-      var completed=f.wheel.tracks.filter(function(t){ return t.turns>=3; }).length;
-      f.wheel.active=false; f.wheel.tracks=[]; f.wheelLockout=true;
-      var exh='';
-      if(completed>=3){
-        st.exhaustion=(st.exhaustion||0)+1;
-        exh=' 3+ completed tracks: +1 exhaustion applied.';
-        save(); renderExh();
-      }
-      refresh(); toast('Wheel Wearing ends. No Shadow Wearing, Mahoraga, or fusions until the end of your next turn.'+exh);
-    });
-    var lc=$('ten-lockout-clear');
-    if(lc) lc.addEventListener('click',function(){ f.wheelLockout=false; refresh(); toast('Wheel-end lockout lifted.'); });
-    var dm=$('ten-domain');
-    if(dm) dm.addEventListener('click',function(){
-      var cost=domainCost();
-      if(!spendOrToast(cost)) return;
-      f.domain.active=true;
-      refresh(); toast('Chimera Shadow Garden expanded ('+cost+' CE).');
-    });
-    var cl=$('ten-clone');
-    if(cl) cl.addEventListener('click',function(){
-      var amtEl=$('ten-clone-amt');
-      var amt=amtEl?parseInt(amtEl.value,10):NaN;
-      if(isNaN(amt) || amt<1) amt=1;
-      if(amt>cem){ toast('At most CE modifier ('+cem+') clones.'); return; }
-      if(!spendOrToast(amt)) return;
-      f.domain.clones+=amt;
-      refresh(); toast('Created '+amt+' shadow clone'+(amt>1?'s':'')+' (total '+f.domain.clones+').');
-    });
-    var sw=$('ten-swap');
-    if(sw) sw.addEventListener('click',function(){
-      if(f.domain.clones<=0) return;
-      f.domain.clones--;
-      refresh(); toast('Swapped with a clone — the clone becomes the target.');
-    });
-    var dend=$('ten-domain-end');
-    if(dend) dend.addEventListener('click',function(){
-      f.manifested=f.manifested.filter(function(e){ return !e.duringDomain && !e.copy; });
-      f.domain.active=false; f.domain.clones=0; f.domain.copyUsed=false;
-      refresh(); toast('Domain ends — free manifestations and copies vanish.');
-    });
-    var st1=$('ten-store');
-    if(st1) st1.addEventListener('click',function(){
-      var nameEl=$('ten-store-name');
-      var name=nameEl?nameEl.value.trim():'';
-      if(!name){ toast('Enter the object.'); return; }
-      f.storage.push(name);
-      refresh(); toast('Stored '+name+' in shadow.');
-    });
-    b.querySelectorAll('[data-ten-retrieve]').forEach(function(el){
-      el.addEventListener('click',function(){
-        var idx=+el.getAttribute('data-ten-retrieve');
-        var name=f.storage[idx];
-        if(!spendOrToast(1)) return;
-        f.storage.splice(idx, 1);
-        refresh(); toast('Retrieved '+name+' from shadow.');
-      });
+    var b=$('trkTenBody');if(!b)return;
+    TenShadows.bind(b,st,tenSettings(),{save:save,toast:toast,paint:renderTen,
+      pay:function(n){
+        if(n<=0)return true;
+        if(ceMaxV==null||(availableCe21())<n){toast('Not enough CE. No roster change.');return false}
+        spendCe(n);return true;
+      },
+      heal:function(n){setHp((st.hp==null?hpMaxV:st.hp)+n)},
+      exhaust:function(n){st.exhaustion=Math.min(6,(st.exhaustion||0)+n);renderExh()}
     });
   }
   bindTen();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  function recordContext21(){
+    return {level:char.level,pb:pb(char.level),mod:ceModEff(),has:hasFeatNamed,spend:spendCe,save:save,toast:toast,
+      paths:getTechniques().filter(function(e){return e&&e.revision===21}).map(function(e){return {id:e.id,url:tHref(e)}})};
+  }
+  function renderRecords21(){CampaignTrackers.mount($('pathLedgers'),st,recordContext21())}
+  renderRecords21();
   function renderExh(){ var b=$('trkExhBody'); if(!b) return; b.innerHTML=exhCardHTML(st); bindExh(); }
   function bindExh(){
     var b=$('trkExhBody'); if(!b) return;
@@ -9708,13 +10419,15 @@ function sheetHTML(){
   /* technique */
   html+='<div class="sheet-sec"><h3><span class="orn">❖</span> Cursed Technique'+(getTechniques().length>1?'s':'')+'</h3>';
   var techEntries=getTechniques();
+  html+=migration21(true);
   if(!hasCEPool()) html+='<p class="small">None — '+(hrV()==='limited-ce'?'Limited Cursed Energy (no CE use)':'Pure Body')+'.</p>';
   else if(hrV()==='rce'){
     if(!techEntries.length) html+='<p class="small">No technique recorded.</p>';
     else techEntries.forEach(function(entry,i){
       if(i>0) html+='<div style="border-top:1px solid var(--line);margin:14px 0;"></div>';
       html+='<p style="font-family:var(--serif);font-size:1.5rem;font-weight:bold;margin:0">'+esc(tName(entry))+' — Reversal</p>'+
-        '<p class="small">You manifest the <b>Reversal</b> of this technique instead of its normal features. Reversal rendering is GM-adjudicated until codex reversal content exists.</p>';
+        '<p class="small">You manifest the <b>Reversal</b> of this technique instead of its normal features. Use the listed inversion when available. Agree on any other inversion with the GM.</p>';
+      ((window.DOSSIER_LEVELS||{})[entry.id]||[]).filter(function(l){return (reversal21(l)||/^Reversal\b/.test(l.title))&&l.level<=char.level}).forEach(function(l){html+=libLevelHTML(l,true)});
     });
   }
   else if(char.techniqueless) html+='<p class="small"><b>Techniqueless (V6 §7.7).</b> No innate technique — compensating ASI or feat at 1st, 3rd, 6th, 11th, and 18th level (total character level).</p>'+techniquelessSheetGrantsHTML();
@@ -9746,7 +10459,7 @@ function sheetHTML(){
   html+='<div class="sheet-sec"><h3><span class="orn">❖</span> Details</h3>';
   html+='<p class="small" style="margin:0 0 4px;letter-spacing:2px;text-transform:uppercase">Feats</p>'+
     (function(){
-      var featNote=function(name){ var fi=featInfo(name); return fi&&fi.prereq?' <span class="small">'+esc(fi.prereq)+'</span>':''; };
+      var featNote=function(name){ var fi=featInfo(name); if(oldFeat21(name))return ' <span class="small">'+esc(oldFeat21(name))+'</span>';return fi&&fi.prereq?' <span class="small">'+esc(fi.prereq)+'</span>':''; };
       /* Hoverable feat name: full feat text in a tooltip; plain name when
          no feat record exists (e.g. variant auto-grants without a dossier). */
       var featTip=function(name){

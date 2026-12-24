@@ -219,7 +219,14 @@ b.k{font-family:var(--serif)}
   .plate{margin-bottom:20px}
 }
 </style>
-</head>
+<style>
+.layout>*,.layout .sec-body{min-width:0;max-width:100%}
+.layout :is(p,li,h2,h3){overflow-wrap:anywhere}
+.layout table{max-width:100%}
+.edition-index{color:#ffe8ad;text-shadow:0 2px 3px #130a05;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin:1.1rem auto 0;font:600 .9rem/1.5 system-ui,sans-serif}
+.edition-index a{text-shadow:none;border-radius:4px;padding:.5rem .9rem;background:#f3d589;color:#241708!important;text-decoration:none;border:1px solid #a5853c}
+.edition-index a:is(:hover,:focus){background:#fff2be;text-decoration:underline}
+</style></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -234,6 +241,7 @@ b.k{font-family:var(--serif)}
   <div class="eyebrow"><span class="orn">❖</span> Illustrated · IL-RA-02 · Player Reference <span class="orn">❖</span></div>
   <h1>Field Guide <span class="amp">·</span> Rules</h1>
   <p class="lede">You already know Dungeons &amp; Dragons 5th Edition. This manual teaches only the adaptation layer — the sorcery. Cursed energy, innate techniques, binding vows, domains, reverse cursed technique, Black Flash, clashes, and attunement: everything a sorcerer needs at the table, and nothing else.</p>
+  <p class="edition-index"><a href="revisions.html">Browse the 189 updated records →</a> <span>188 playable paths · One Ten Shadows conversion guide</span></p>
   <div class="statstrip">
     <div class="stat"><b>7</b><span>reserve dice</span></div>
     <div class="stat"><b>6</b><span>core advanced systems</span></div>
@@ -621,16 +629,17 @@ b.k{font-family:var(--serif)}
   <p class="deck">Some techniques are entire subsystems unto themselves. The rules below are the load-bearing pillars; the full dossiers live in the library.</p>
 </div>
 <div class="sec-body">
-<h3>Ten Shadows Technique</h3>
+<h3 id="ten-shadows">Ten Shadows Technique</h3>
+<p>Use the <a href="dossiers/e035.html">expanded Ten Shadows dossier</a> for all characters. You begin with the White and Black Divine Dogs tamed.</p>
 <ul>
-<li><b>Subjugation from level 1.</b> Every subjugation ritual may be attempted from level 1 — including the taming of the strongest shadows — provided you can pay the listed CE cost. There is no artificial roster gate.</li>
-<li><b>Mahoraga stays unreasonable.</b> It uses the complete CR 25 profile before and after taming, with legendary actions and no reduced player version. Its taming ritual is the balancing event: outside help may keep you alive but <b>invalidates the taming result</b>.</li>
-<li><b>Manifestation capacity:</b> one at level 1, two at level 3, three at level 11. The Divine Dogs together count as one; all active Gama count as one; a fusion counts as one; Mahoraga consumes the entire normal capacity.</li>
-<li>Manifest as an action at the listed cost. A manifestation acts immediately after you; one bonus action commands one manifestation, and uncommanded ones Dodge. A shadow reduced to 0 disperses until the next long rest.</li>
-<li>Fusions use the fifteen prebuilt <b>Wells Unknown Abyss</b> recipes (or Chimera rules: one intact base plus up to three donors). <b>Shadow Wearing</b> (level 8) and the <b>Wheel Wearing</b> capstone (level 17, once per long rest) follow their own entries.</li>
+<li><b>Solo trials from level 1.</b> As an action, pay the listed summon cost and challenge one untamed entry within 30 ft. Outside interference invalidates the victory. The CE stays spent. This includes the full CR 25 Mahoraga.</li>
+<li><b>Manifestations.</b> Spend an action and each body’s listed CE. You have one slot at level 1, two at 3 and three at 11. The Dogs share a slot and the Gama share a slot. Each group shares one action, bonus action and reaction. Track movement and HP per body. A fusion uses one slot. Mahoraga takes all normal slots.</li>
+<li><b>Independent turns.</b> Set an objective on manifestation. Each manifestation acts immediately after you in your chosen order, following its orders until complete, then protecting you. Within 120 ft use an action, bonus action or a triggered reaction to redirect one. At level 11 direction becomes free. An order grants no extra turns or attacks.</li>
+<li><b>Permanent loss.</b> Resolve any valid prevention first. An original that reaches 0 HP is lost forever, even inside the Garden. A long rest restores survivors. Record each Dog and Gama separately. A one-hour Totality rite during a rest can pass an eligible loss once to a living, tamed recipient. The Dogs’ joint inheritance needs its own feat.</li>
+<li><b>Expanded forms.</b> Shadow Wearing at 8, the fifteen Wells recipes at 11 and Wheel Wearing at 17 each use their own requirements. Apply the Chimerafication feat when building a Chimera. Lock every component, record current HP and follow the split or death procedure in the manual.</li>
 </ul>
-<p>Full dossiers: <a href="library/ten_shadows_technique_guide.html">Technique Guide</a> · <a href="library/ten_shadows_shikigami_guide.html">Shikigami Roster</a> · <a href="library/wells_unknown_abyss_fusion_guide.html">Fusion Catalog</a> · <a href="library/ten_shadows_shadow_wearing_guide.html">Shadow Wearing</a>.</p>
-<div class="canon-note"><div class="cn-head">❖ Canon note</div><div class="cn-body"><p>The old guide's Ten Shadows entry lists the ritual under its level-3 feature ("challenge any untamed shadow"). The campaign canon is that <b>every</b> subjugation ritual is attemptable from level 1 — Mahoraga included — with the ritual's own danger, not a level gate, as the price of ambition.</p></div></div>
+<p><a href="dossiers/e035.html#manual">Field manual</a> · <a href="dossiers/e035.html#wear">Wearing</a> · <a href="dossiers/e035.html#wells">Wells fusions</a> · <a href="dossiers/e035.html#chimera">Chimeras</a> · <a href="builder.html?technique=e035">Open in builder</a></p>
+<div class="canon-note"><div class="cn-head">❖ Earlier characters</div><div class="cn-body"><p>The <a href="dossiers/e290.html">former Ten Shadows entry</a> remains available for conversion. Keep the character’s history, including losses. Use the expanded path for play.</p></div></div>
 <h3>Other special systems</h3>
 <ul>
 <li><b>Nine Tails transformation</b> exists as a standalone subsystem — a once-ever transformation with an existential cost. See its technique record in the <a href="codex.html">Codex</a>.</li>
@@ -708,7 +717,7 @@ b.k{font-family:var(--serif)}
 <h3>Damage-type chooser</h3>
 <p>When an ability lists two damage types — <i>fire/force</i>, <i>slashing/necrotic</i>, and the like — the user <b>chooses which of the two applies at the moment the damage is dealt</b>. The choice is made per damage instance, so resistance, immunity, and vulnerability interact with whichever type was actually delivered.</p>
 <h3>Minor, Major, and True Techniques — design labels</h3>
-<p>Creeps and Curses labels a technique by scope, not power. A <b>Minor Technique</b> is a single feature — it can still be impactful, but it is simple to manage — and may take the form of a Cursed Feat. A <b>Major Technique</b> is an encompassing ability set: the sorcerer's main gimmick, several actions and abilities under one name. A <b>True Technique</b> is the entire technique and its progression in full — every feature it can ever offer, like all of New Shadow Style's forms — though not all at once. A Minor can grow into a Major and then a True. Source examples: <b>Cursed Lotus</b> is a Minor Technique; <b>Falling Blossom Emotion</b> and <b>Blazing Courage</b> are Major Techniques. <i>(Unrelated to the cursed-tool grade table's "minor/par/major technique item" tiers in Section X, which grade tools, not techniques.)</i></p>
+<p>Creeps and Curses labels a technique by scope, not power. A <b>Minor Technique</b> is a single feature — it can still be impactful, but it is simple to manage — and may take the form of a Cursed Feat. A <b>Major Technique</b> is an encompassing ability set: the sorcerer's main gimmick, several actions and abilities under one name. A <b>True Technique</b> is the entire technique and its progression in full — every feature it can ever offer, like all of New Shadow Style's forms — though not all at once. A Minor can grow into a Major and then a True. For this campaign <a href="dossiers/e483.html">Cursed Lotus</a> and <a href="dossiers/e484.html">Flow</a> are full main paths only. Neither is available as a single secondary move. <i>(Unrelated to the cursed-tool grade table's "minor/par/major technique item" tiers in Section X, which grade tools, not techniques.)</i></p>
 </div>
 </section>
 

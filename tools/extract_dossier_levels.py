@@ -151,6 +151,7 @@ def extract_ids(ids):
     return out, problems
 
 def main():
+    import os
     args = sys.argv[1:]
     dry = '--dry-run' in args
     refresh = []
@@ -158,16 +159,23 @@ def main():
         refresh = [a for a in args[args.index('--refresh') + 1:] if not a.startswith('--')]
     files = sorted(glob.glob('dossiers/e*.html'))
     # only actual techniques get progression data (tools/spirits/djinn/primers don't have it)
-    tech_ids = set()
+    tech_ids, reviewed = set(), set()
     try:
         lib_src = open('data/library.js', encoding='utf-8').read()
+        # These dossiers carry separate timing, kind, and prerequisite fields.
+        # The legacy HTML parser cannot round-trip them safely.
+        library = json.JSONDecoder().raw_decode(lib_src.split('window.LIBRARY_ENTRIES = ', 1)[1].lstrip())[0]
+        reviewed = {e['id'] for e in library if e.get('revision') == 21}
         for m in re.finditer(r'\{"id":\s*"(e\d+)"[^}]*?"kind":\s*"([^"]*)"', lib_src):
             if 'technique' in m.group(2).lower():
                 tech_ids.add(m.group(1))
-    except OSError:
-        pass
+    except (OSError, ValueError, IndexError) as exc:
+        raise SystemExit("Cannot identify reviewed records in library.js: " + str(exc))
     src, spans, end = load_existing()
-    all_ids = [f.split('/')[-1][:-5] for f in files]
+    for did in sorted(reviewed.intersection(refresh)):
+        print('Keeping reviewed progression:', did)
+    refresh = [d for d in refresh if d not in reviewed]
+    all_ids = [os.path.basename(f)[:-5] for f in files]
     missing = [d for d in all_ids if d not in spans and (not tech_ids or d in tech_ids)]
     new, problems = extract_ids(missing)
     upd, p2 = extract_ids([d for d in refresh if d in spans])
