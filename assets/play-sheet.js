@@ -250,6 +250,39 @@
       for(const k of result)timingSet.add(k);
       return [...result].join(' ');
     }
+    // Keep paying for activation separate from rolling on a hit. A multi-part
+    // rule exposes its individual dice so optional riders are never automatic.
+    function diceForRule(row,a,detail){
+      const text=detail?.rules||a.one||'';
+      const choices=new Set();
+      const bar=panel('rs-rule-rolls no-print');
+      const modifier=d.ceAttack==null?0:d.ceAttack-d.proficiency;
+      const letters={};for(const stat of d.ability)letters[stat.key]=stat.modifier;
+      const pattern=/\b(\d{1,2})?d(100|20|12|10|8|6|4)\b(?:\s*\+\s*(?:(CE|CHA|WIS|INT|DEX|STR|CON)\s+(?:modifier|mod)\b|(PB)\b|(\d{1,2})(?![\w])))?/gi;
+      for(const m of text.matchAll(pattern)){
+        const pre=text.slice(Math.max(0,m.index-65),m.index);
+        const tail=text.slice(m.index+m[0].length,m.index+m[0].length+85);
+        const kind=tail.match(/^\s*(?:points? of )?(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder|damage|healing|HP)\b/i)?.[1]||'';
+        if(!kind&&!/\b(?:deals?|takes?|taking|inflicts?|damage|hit for|heals?|restores?|absorbs?|add|extra|one more)\b[^.!?\n]{0,38}$/i.test(pre)&&!/\bdamage\b/i.test(tail.split(/[.;\n]/)[0]))continue;
+        if(!kind&&m[2]==='20'||/\b(?:roll|check|on a|natural|table|save)\s*$/i.test(pre)&&!kind)continue;
+        if(/(?:×|\*|per)\s*$/i.test(pre)&&!m[1])continue;
+        const qty=Number(m[1]||1),sides=Number(m[2]),stat=m[3]?.toUpperCase();
+        const bonus=stat==='CE'?modifier:stat?letters[stat]:m[4]?d.proficiency:Number(m[5]||0);
+        if(!qty||!Number.isFinite(bonus))continue;
+        const label=qty+'d'+sides+(bonus?' '+sgn(bonus):'')+(kind?' '+kind:/one more\s*$/i.test(pre)?' extra':'');
+        if(choices.has(label))continue;
+        choices.add(label);
+        const button=panel('rs-rule-die',icon('dices',15)+' Roll '+esc(label),'button');
+        button.type='button';button.title=pre.slice(-42)+m[0]+tail.slice(0,44)+' · Roll only, no CE spent';
+        button.onclick=()=>roll(a.name+' · '+label,qty,sides,bonus);
+        bar.append(button);
+      }
+      if(choices.size){
+        if(choices.size>1)bar.append(panel('rs-parts','Separate rolls · use only the applicable dice','small'));
+        row.append(bar);
+      }
+    }
+
     const buckets=els('.qr-bucket',quick);
     for(const [i,bucket] of buckets.entries()){
       const key=bucketKeys[i];if(!key)continue;
@@ -267,6 +300,7 @@
           const tag=panel('rs-cost no-print',esc(price));query('.qr-name',row)?.after(tag);
         }
         row.dataset.search=ra.norm([a.name,a.src,price,a.one,detail?.rules].join(' '));
+        diceForRule(row,a,detail);
         if(detail?.rules&&detail.rules!==a.one){
           const more=panel('rs-ability-text no-print','<summary>Full rule</summary><p></p><a href="'+esc(detail.url)+'" target="_blank" rel="noopener">Dossier ↗</a>','details');
           const p=query('p',more),s=detail.rules;

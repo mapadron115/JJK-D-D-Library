@@ -313,3 +313,10 @@
  #rs-paper .rp-write{min-height:15pt;border-bottom:.6pt solid #bcaf96;font-size:9pt}
  #rs-paper footer{margin:11pt 0 0;border-top:1pt solid #655e50;padding-top:6pt;font:480 8.4pt/1.25 var(--ra-sans);text-align:center;color:#504738}
 }
+
+@media screen{
+ .rs-live .rs-rule-rolls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 3px}
+ .rs-live .rs-rule-rolls .rs-rule-die{display:inline-flex;align-items:center;gap:6px;border:1px solid #b8995e;color:#603a10;background:#fff5dc;padding:7px 10px;border-radius:5px;cursor:pointer;box-shadow:none;font:640 .84rem/1.4 var(--ra-sans);text-transform:none;letter-spacing:0}
+ .rs-live .rs-rule-rolls .rs-rule-die:hover{background:#f5deab;color:#41270a}
+ .rs-live .rs-rule-rolls .rs-parts{font-size:.77rem;color:#665844}
+}
