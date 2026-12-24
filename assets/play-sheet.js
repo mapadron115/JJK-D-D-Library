@@ -230,17 +230,39 @@
     };
     w.addEventListener('afterprint',clearPaper,opts);
 
+    // A single rule can give several legal timings. Keep one spend button,
+    // one favorite and one printed entry. Filter by all explicit alternatives.
+    const timingSet=new Set(bucketKeys);
+    function timings(primary,price,rules){
+      const result=new Set([primary]);
+      const plain=String(price||'').toLowerCase();
+      const clauses=plain.replace(/\b(?:no|without (?:an?|using (?:an?|your))) (?:additional |extra )?(?:bonus action|action|reaction)\b/g,'');
+      if(/\bbonus action\b/.test(clauses))result.add('bonus');
+      if(/\b(?:triggered )?reaction\b/.test(clauses))result.add('reaction');
+      if(/^(?:movement)\b/.test(clauses))result.add('movement');
+      if(/\battack replacement\b|\breplaces? (?:one|an?) (?:\w+ )?attack\b/.test(clauses))result.add('action');
+      const ordinary=clauses.replace(/\b(?:bonus|full[ -]turn|enemy|additional|extra|same|attack) action\b/g,'');
+      if(/(?:^|[·:,]\s*|\bor |\bemp )action\b/.test(ordinary))result.add('action');
+      // Named submoves in longer records sometimes carry their own price.
+      for(const m of String(rules||'').matchAll(/(?:^|[.\n]\s*)(bonus action|action|reaction),\s*(?:\d+|PB|X)\s*CE\b/gi)){
+        result.add(m[1].toLowerCase().split(' ')[0]);
+      }
+      for(const k of result)timingSet.add(k);
+      return [...result].join(' ');
+    }
     const buckets=els('.qr-bucket',quick);
     for(const [i,bucket] of buckets.entries()){
       const key=bucketKeys[i];if(!key)continue;
       bucket.dataset.timing=key;
-      $('rs-kind').add(new Option(bucketNames[key],key));
+      const also=panel('rs-alternate no-print','','span');
+      also.hidden=true;query('h4',bucket)?.prepend(also);
       const entries=els('.qr-entry,.qr-plist li',bucket);
       for(const [j,row] of entries.entries()){
         const a=d.actions[key][j];if(!a)continue;
         makeFavorite(row,a,key);
         const detail=activeRules.get(a.src+'|'+a.name);
         const price=a.cost&&!a.cost.startsWith('Req: ')?a.cost:'';
+        row.dataset.rsTimings=timings(key,price,detail?.rules);
         if(price&&!query('.qr-spend',row)&&!a.one?.startsWith(price)){
           const tag=panel('rs-cost no-print',esc(price));query('.qr-name',row)?.after(tag);
         }
@@ -258,6 +280,7 @@
         }
       }
     }
+    for(const key of Object.keys(bucketNames))if(timingSet.has(key))$('rs-kind').add(new Option(bucketNames[key],key));
     const trackButtons=panel('rs-tracker-nav no-print');
     for(const card of els('.tracker-grid>.tracker-card',trackers)){
       const key=query('#trkHp,#trkCe,#trkUses',card)?'resources':query('#trkInjBody,#trkSusBody,#trkExhBody',card)?'conditions':
@@ -279,9 +302,12 @@
         const ok=session.actionFilter==='all'||session.actionFilter===bucket.dataset.timing;
         let count=0;
         for(const row of els('.qr-entry,.qr-plist li',bucket)){
-          const show=ok&&(!session.onlyStars||stars.has(row.dataset.rsItem))&&words.every(word=>(row.dataset.search||ra.norm(row.textContent)).includes(word));
+          const matches=ok||(row.dataset.rsTimings||'').split(' ').includes(session.actionFilter);
+          const show=matches&&(!session.onlyStars||stars.has(row.dataset.rsItem))&&words.every(word=>(row.dataset.search||ra.norm(row.textContent)).includes(word));
           row.classList.toggle('rs-off',!show);if(show)count++;
         }
+        const also=query('.rs-alternate',bucket);
+        if(also){also.hidden=ok;also.textContent=ok?'':bucketNames[session.actionFilter]+' option · also under ';}
         if(query('.qr-n',bucket))query('.qr-n',bucket).textContent=String(count);
         bucket.classList.toggle('rs-off',!count);visible+=count;
       }
