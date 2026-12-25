@@ -261,6 +261,8 @@
   }
   tabBtns.domain.addEventListener('click', function () { showTab('domain'); });
   tabBtns.weapon.addEventListener('click', function () { showTab('weapon'); });
+  // The Combat Guide links directly to the reaction calculator.
+  if (location.hash === '#tabWeapon') showTab('weapon');
 
   /* ── weapon-clash reaction calculator (V6 §7.7) ──
      Canon note: the rule grants uses equal to proficiency bonus per long rest

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ritual Archive illustrated edition: the player-facing rulebook for the JJK 5e homebrew — cursed energy, techniques, vows, domains, RCT, Black Flash, clashes, attunement.">
+<meta name="description" content="Ritual Archive’s JJK 5e Field Guide covers cursed energy, techniques, vows, Domains and combat, with worked turns for sorcerers and Heavenly Restriction.">
 <title>Field Guide · Rules — Ritual Archive</title>
 <style>
 :root{
@@ -226,7 +226,7 @@ b.k{font-family:var(--serif)}
 .edition-index{color:#ffe8ad;text-shadow:0 2px 3px #130a05;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;margin:1.1rem auto 0;font:600 .9rem/1.5 system-ui,sans-serif}
 .edition-index a{text-shadow:none;border-radius:4px;padding:.5rem .9rem;background:#f3d589;color:#241708!important;text-decoration:none;border:1px solid #a5853c}
 .edition-index a:is(:hover,:focus){background:#fff2be;text-decoration:underline}
-</style><link rel="stylesheet" href="assets/field-guide.css?v=r22"><script defer src="assets/field-guide.js?v=r22"></script><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="guide"></script></head>
+</style><link rel="stylesheet" href="assets/field-guide.css?v=r23"><script defer src="assets/field-guide.js?v=r23"></script><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="guide"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -238,7 +238,7 @@ b.k{font-family:var(--serif)}
 <main>
 <section class="fg-title shell">
   <div><span class="fg-label">Jujutsu Kaisen · 5e</span><h1>Field Guide</h1></div>
-  <div class="fg-links"><a href="revisions.html">Technique updates</a><a href="#cheat">Quick reference <span aria-hidden="true">↓</span></a></div>
+  <div class="fg-links"><a href="#combat-guide">Combat Guide</a><a href="revisions.html">Technique updates</a><a href="#cheat">Quick reference <span aria-hidden="true">↓</span></a></div>
 </section>
 <div id="fg-tools" hidden>
   <div class="shell fg-tools">
@@ -268,6 +268,7 @@ b.k{font-family:var(--serif)}
     <li><a href="#errata"><span class="n">XI</span>Shared Conventions</a></li>
     <li><a href="#rules-of-thumb"><span class="n">XII</span>Rules of Thumb &amp; Campaign Options</a></li>
     <li><a href="#feats"><span class="n">XIII</span>General Feats</a></li>
+    <li><a href="#combat-guide"><span class="n">XIV</span>Combat Guide</a></li>
     <li><a href="#cheat"><span class="n">❖</span>Quick Reference</a></li>
   </ol>
 </nav>
@@ -305,6 +306,7 @@ b.k{font-family:var(--serif)}
 <p>Multiclassing never creates several independent CE pools. Use the <b>maximum Reserve Die of your starting class</b> at character level 1; every later character level adds the Reserve roll or fixed gain of the class taken at that level. Add the CE ability modifier once to the combined reserve — a new class never adds it again, and never grants a second CE ability. Total character level sets your proficiency bonus; each class's features still advance on that class's levels.</p>
 <p><i>Example — Warrior 5 / Support Specialist 3, +4 CE modifier, fixed gains:</i> 6 (starting d6) + 16 (four later Warrior levels × 4) + 15 (three Support levels × 5) + 4 (modifier once) = <b>41 maximum CE</b>.</p>
 <h3 id="ce-attack-save-dc-and-spending">Attack, save DC, and spending</h3>
+<p>For a turn at the table, see the <a href="#combat-guide">Combat Guide</a>, including <a href="#combat-reinforcement">Cursed Strike and Cursed Reinforcement</a>.</p>
 <ul>
 <li><b>CE attack modifier</b> = proficiency bonus + CE ability modifier.</li>
 <li><b>CE save DC</b> = 8 + proficiency bonus + CE ability modifier.</li>
@@ -1008,11 +1010,296 @@ b.k{font-family:var(--serif)}
 </div>
 </section>
 
+<!-- ═══════════ XIV. COMBAT GUIDE ═══════════ -->
+<section class="rule-sec" id="combat-guide">
+<div class="plate" aria-hidden="true"><img src="assets/img/divider-maki-blades.jpg" width="1002" height="629" alt="" loading="lazy"></div>
+<div class="sec-head">
+  <span class="sec-kicker">Section XIV</span>
+  <h2>Combat Guide</h2>
+  <p class="deck">A curse is racing down the platform. The train doors are still open. Do you hit it, get the passengers clear, or buy your team one round? Start with what has to happen before the curse acts.</p>
+</div>
+<div class="sec-body">
+<nav class="combat-nav" aria-label="Combat Guide">
+  <div class="combat-topics">
+    <a href="#combat-turn">Your turn</a><a href="#combat-actions">Actions</a><a href="#combat-rolls">Rolls</a><a href="#combat-budget">CE budget</a><a href="#combat-reinforcement">Reinforcement</a><a href="#combat-clash">Weapon clash</a><a href="#combat-healing">Healing</a><a href="#combat-flash">Black Flash</a><a href="#combat-chanting">Chanting</a><a href="#combat-domains">Domains</a>
+  </div>
+  <span class="combat-label">Examples by level</span>
+  <div class="combat-levels">
+    <a href="#combat-sorcerers">Sorcerer turns</a>
+    <a href="#combat-sorcerer-1" aria-label="Level 1 sorcerer, Warrior">1</a>
+    <a href="#combat-sorcerer-3" aria-label="Level 3 sorcerer, Scout">3</a>
+    <a href="#combat-sorcerer-6" aria-label="Level 6 sorcerer, Juggernaut">6</a>
+    <a href="#combat-sorcerer-11" aria-label="Level 11 sorcerer, Shikigami User">11</a>
+    <a href="#combat-sorcerer-18" aria-label="Level 18 sorcerer, Support Specialist">18</a>
+    <a href="#combat-sorcerer-20" aria-label="Level 20 sorcerer, Strategist">20</a>
+  </div>
+  <div class="combat-levels">
+    <a href="#combat-heavenly-restriction">Heavenly Restriction</a>
+    <a href="#combat-hr-1" aria-label="Level 1 Heavenly Restriction">1</a>
+    <a href="#combat-hr-3" aria-label="Level 3 Heavenly Restriction">3</a>
+    <a href="#combat-hr-6" aria-label="Level 6 Heavenly Restriction">6</a>
+    <a href="#combat-hr-11" aria-label="Level 11 Heavenly Restriction">11</a>
+    <a href="#combat-hr-18" aria-label="Level 18 Heavenly Restriction">18</a>
+    <a href="#combat-hr-20" aria-label="Level 20 Heavenly Restriction">20</a>
+  </div>
+</nav>
+
+<h3 id="combat-turn">Your first round and the action economy</h3>
+<blockquote class="combat-call">“I move 15 feet to the turnstile, draw my cursed sword and attack the runner. If it runs past me, I want my reaction for an opportunity attack.”</blockquote>
+<p>That’s a whole turn. You used movement, one object interaction and one action. You still have your reaction. Saying what you might do with it commits nothing. <b>Ready</b> is a different choice that spends your action now.</p>
+<p><b>First time playing?</b> Keep your speed, Armor Class (AC), attack bonus and damage dice in view. A d20 is a twenty-sided die. For 2d6 + 3, roll two six-sided dice, add them together, then add 3 once. If you’re unsure what to do, get beside an ally and Help, or take cover and Dodge.</p>
+<ol class="combat-steps">
+  <li><b>Roll initiative.</b> Roll a d20 and add Dexterity’s modifier and any initiative bonuses. Play high to low. A round lasts about six seconds. If surprised, you normally lose movement and actions on your first turn and can’t react until it ends.</li>
+  <li><b>Start your turn.</b> Refresh your reaction, resolve start effects and cross off anything that ends now. Check hit points (HP), current cursed energy (CE), what you’re sustaining and how far you can move.</li>
+  <li><b>Move and act.</b> Split your speed around actions or between attacks. Draw one weapon or open one door along the way. A second interaction normally takes your action. You can speak briefly. Use one bonus action only if something grants a use for it.</li>
+  <li><b>Finish the turn.</b> Make end saves, mark durations, announce where you stop and resolve any companions that act after you. Track what you spent. Between turns, listen for the exact trigger of your reaction.</li>
+</ol>
+<p><b>Full-turn action.</b> Start before doing anything else. It takes all movement, your action, bonus action and object interaction. You keep your reaction unless the feature says otherwise. A “full action” alone means an ordinary action. A free action still needs its trigger, cost and legal target.</p>
+<p><b>Before declaring a technique,</b> find its level and prerequisites, check its action and CE cost, then check range, targets, free hands, signs and line of sight. Name the roll and what happens on success. A second technique shares the same turn, pool, reaction and Focus. If the action is missing from an older Maximum or tool Release, use the <a href="#errata-activation-action-default">activation defaults</a>.</p>
+<p><b>Read the clock.</b> Once per turn can trigger on another creature’s turn too. Once on your turn can’t. Once per round refreshes at the start of your next turn. A minute is ten rounds. <a href="tools/initiative.html">Track initiative</a> · <a href="library/player-guide.html#actions">Timing glossary</a></p>
+
+<h3 id="combat-actions">Actions you can take at 0 CE</h3>
+<p>Start with the problem in front of you. A class feature can change the timing below. Check the <a href="builder.html">actions on your sheet</a> for your own shortcuts.</p>
+<dl class="combat-choices">
+  <dt>Hurt it or hold it</dt>
+  <dd><b>Attack</b> with a weapon or an unarmed strike. Extra Attack gives more swings in that action. An action-cost technique takes the action itself. Only “as an attack” or an explicit replacement fits into one swing. “On a hit” adds to a hit you already scored.</dd>
+  <dt>Stop a runner</dt>
+  <dd>Trade one Attack action attack for a <b>grapple</b> (use a free hand to set the target’s speed to 0) or <b>shove</b> (prone or 5 ft away). Reach a target at most one size larger. Beat its Athletics or Acrobatics, its choice, with Strength (Athletics). It can spend an action to escape by winning that contest. Dragging it usually halves your speed.</dd>
+  <dt>Reach safety</dt>
+  <dd><b>Dash</b> adds your speed in movement. <b>Disengage</b> prevents opportunity attacks from your movement this turn. <b>Dodge</b> gives visible attackers disadvantage and you advantage on Dexterity saves until your next turn starts. Incapacitation or speed 0 ends that protection.</dd>
+  <dt>Set up a teammate</dt>
+  <dd><b>Help</b> with a check, or distract an enemy within 5 ft of you so your ally has advantage on their first attack against it before your next turn. <b>Ready</b> an action or movement with a perceivable trigger. “When the door opens, I shoot.” Use your reaction just after the trigger, before your next turn, or let it go.</dd>
+  <dt>Change the scene</dt>
+  <dd><b>Hide</b> with Stealth if you can avoid observation. <b>Search</b> with Perception or Investigation. <b>Use an Object</b> to work the emergency brake. Describe an improvised plan to the GM. A cursed tool’s own activation still applies.</dd>
+</dl>
+<p><b>Count your attacks.</b> A Warrior makes 2, 3, 4, then 5 attacks at class levels 5, 11, 17 and 20. Heavenly Restriction reaches those counts at 5, 11, 18 and 20. Scouts and Juggernauts get two at 5. Other classes start with one unless a feature adds more. A qualifying bonus strike costs the bonus action even if every earlier swing missed.</p>
+<p><b>One attack or one action?</b> A level 6 Warrior can swing twice or fire one Granite Blast. With the specific <a href="dossiers/e007.html#feats">Croquembouche feat</a>, one swing can become a 5-ft Granite Blast for 1 CE. The second stays a normal attack.</p>
+<p>With two light melee weapons, attack with one in the Attack action to earn a bonus attack with the other. Normally omit a positive ability modifier from that second weapon’s damage. You can also knock a creature unconscious and stable when a melee attack drops it to 0 HP.</p>
+
+<h3 id="combat-rolls">Attack rolls, saves and positioning</h3>
+<p>Use the proficiency bonus (PB) for your <b>total</b> level. It’s +2 at 1–4, +3 at 5–8, +4 at 9–12, +5 at 13–16 and +6 at 17–20. Your CE modifier comes from your chosen CE ability, usually Wisdom or Charisma.</p>
+<ul>
+  <li><b>Attack.</b> Roll d20 + the relevant ability modifier + PB if proficient. Meet or beat AC. For a typical melee hit roll weapon dice + your Strength modifier. For a bow use Dexterity. PB normally helps you hit only. A natural 1 misses and a natural 20 hits critically.</li>
+  <li><b>CE attack.</b> Roll d20 + PB + CE modifier against AC. Use the feature’s damage line. With PB +3 and CE modifier +4, a 9 becomes 16. A hit against AC 16 deals the listed dice, with no extra +4 unless printed.</li>
+  <li><b>Saving throw.</b> Tell the GM which ability to roll and your difficulty class (DC). Your CE DC here is 8 + 3 + 4 = <b>15</b>. A total of 15 saves. Follow the success line. A save alone can’t crit. For a direct <a href="#errata-opposed-technique-checks">technique contest</a>, both roll d20 + PB + CE modifier and the instigator wins a tie.</li>
+</ul>
+<p><b>Damage.</b> On an ordinary critical, roll the attack’s damage dice twice and add flat bonuses once. Declare eligible riders before damage. Apply resistance (half), immunity (none) or vulnerability (double) to the relevant damage type. Two sources of the same resistance still halve it just once.</p>
+<p><b>Position before rolling.</b> Advantage takes the higher of two d20s, disadvantage the lower. They cancel. Standing from prone costs half your speed. Difficult terrain usually costs double. Against a prone foe you have advantage within 5 ft and disadvantage farther away. Tell the archer before you shove.</p>
+<p>At long range or with an active enemy within 5 ft who can see you, ranged attacks have disadvantage. Beyond long range you can’t shoot. Half or three-quarters cover adds +2 or +5 to AC and Dexterity saves. Total cover blocks direct targeting. Step sideways to find a clear line before spending CE.</p>
+<p><b>Check the table’s options.</b> Ask before using <a href="#rules-of-thumb-flanking">flanking</a>, <a href="#rules-of-thumb-calling-shots">called shots</a> or <a href="#rules-of-thumb-take-the-hit">Take the Hit</a>. That last reaction lets you move to take another creature’s hit within your speed, but you take double damage. <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat">Standard 5e combat</a> fills gaps after the campaign rules and your specific dossier.</p>
+
+<h3 id="combat-budget">Resource management and Technique Focus</h3>
+<p><b>Budget backward.</b> Pick one response you need to keep available, then price your turn. With 6 CE left and the Hollow Wicker Basket feat, saving 4 CE leaves 2 to spend. A 3 CE move is legal, but it gives up that defense. If you also spend your reaction, even 4 CE won’t let you react.</p>
+<fieldset class="combat-budget" id="combat-planner" hidden>
+  <legend>Try a CE budget</legend>
+  <div class="combat-costs">
+    <label>CE left<input type="number" inputmode="decimal" min="0" step="any" value="6" id="combat-available"></label>
+    <label>Spend now<input type="number" inputmode="decimal" min="0" step="any" value="3" id="combat-spend"></label>
+    <label>Keep for later<input type="number" inputmode="decimal" min="0" step="any" value="4" id="combat-keep"></label>
+  </div>
+  <output for="combat-available combat-spend combat-keep" aria-live="polite"></output>
+  <small>Use final costs in CE. This checks the arithmetic only and leaves your sheet untouched.</small>
+</fieldset>
+<ul>
+  <li><b>Pay once.</b> Start with the <a href="#ce">printed cost</a>. Choose variable input, extras and targets first. Apply reductions only to the base, round halved costs up, then add surcharges. Spend temporary CE first. Check the total before committing. A miss, a save or broken Focus gives no refund. Pay an on-hit cost only after hitting.</li>
+  <li><b>Hold one effect.</b> You get one <a href="#techniques-technique-focus">Technique Focus</a> even with two techniques. Starting another ends the first. Each time you take damage, make a Constitution save against 10 or half that damage, whichever is higher. Take 26 in one hit and the DC is 13. Fail, become incapacitated, die or drop it voluntarily and Focus ends.</li>
+  <li><b>Track separately.</b> Keep current/max CE, temporary CE, HP, temporary HP, healing, class uses, tool charges, summons and technique counters on separate lines. One payment can change several lines. Count turns until each effect ends and record who repeats a save.</li>
+  <li><b>Plan the next fight.</b> A long rest normally refills CE. A short rest needs a specific recovery feature. A Strategist’s Quick Recovery has its own pool of half their class level rounded up per long rest. From level 15, Sorcerous Restoration also returns 4 CE on a short rest.</li>
+</ul>
+<h4 id="combat-loadout">What does your build add?</h4>
+<p><b>Tools, feats and manuscripts.</b> Check a <a href="#attunement">cursed tool’s attunement</a>, charges and activation. You have PB tool slots. A <a href="dossiers/e400.html">basic cursed weapon</a> can hurt spirits even when you’re dry. With <a href="#feats-cursed-energy-feats">Cursed Enhancement</a>, touch a weapon and spend a bonus action and 1 CE for +1 to hit and damage for an hour. It won’t stack with an existing bonus. If you learned <a href="manuscripts/spinjitzu.html">Spinjitzu</a>, a bonus action and 2 CE let you move without provoking for a minute. You need speed above 0 and can’t wear heavy armor. Choose which to start this turn.</p>
+<p><b>Companions.</b> For a regular Shikigami User, summoning the class companion takes an action, free once per long rest and 3 CE after that. It acts after you and normally Dodges unless you command it with your bonus action. From 5, Coordinated Blow can include the command in your Attack action. Other summons follow <a href="library/player-guide.html#summons">their command rules</a>. <a href="#combat-sorcerer-11">Ten Shadows</a> changes this routine.</p>
+<p><b>Binding Vows.</b> Agree on the restriction, gain and breach penalty with the GM before counting the benefit. Remember the <a href="#vows">standing penalty</a> for breaking one. Temporary CE can’t cover a permanent cost.</p>
+
+<h3 id="combat-reinforcement">Cursed Strike and Cursed Energy Reinforcement</h3>
+<p><b>On offense, wait for a hit.</b> With control of CE, <a href="library/player-guide.html#cursed-strike">basic Cursed Strike</a> adds 1d6 necrotic per CE to an unarmed or melee weapon hit. Spend up to PB unless a feature changes that cap. With PB +2, a miss costs nothing and a hit lets you choose 0, 1 or 2 CE. A ranged CE attack alone doesn’t qualify.</p>
+<p><b>On defense, check your breakthroughs.</b> The numbers beside the tiers count breakthroughs from Black Flashes and Reverse Cursed Technique (RCT) awakenings. With a CE ability <em>score</em> of 16 or more, use the best row you’ve earned. Having 16 unspent CE doesn’t unlock a row.</p>
+<div class="table-wrap"><table class="rtable">
+  <thead><tr><th scope="col">Control</th><th scope="col">Strike per CE</th><th scope="col">Cursed Reinforcement</th></tr></thead>
+  <tbody>
+    <tr><td>Basic</td><td>1d6</td><td>Requires an unlock</td></tr>
+    <tr><td>Skilled · 1</td><td>1d10</td><td>Action</td></tr>
+    <tr><td>Advanced · 4</td><td>2d6</td><td>Action, bonus action or reaction</td></tr>
+    <tr><td>Mastered · 8</td><td>2d8</td><td>Same timing as Advanced</td></tr>
+  </tbody>
+</table></div>
+<p><b>Level 3 Scout with Skilled control.</b> With 8 CE left you need to get out of a crowd. Take your action to reinforce for <b>5 temporary HP per CE</b>. Spend 2 CE for 10 and use Swift Movement to Disengage as a bonus action. Move behind cover. You have 6 CE and a reaction left. If you already had 4 temporary HP, keep 4 or replace them with 10. With 10, a 13-damage blow costs 3 real HP. Reinforcement can buffer you at full health. It can’t wake a fallen ally or heal a wound.</p>
+<p>Advanced and Mastered reduce base technique costs by 1 and 2 respectively, minimum 1. Mastered also allows CE toward an attack roll. The optional <a href="#rules-of-thumb-class-specific-understandings">class understanding</a> needs two breakthroughs. A Juggernaut who chose Skilled Cursed Reinforcement can get 10 temporary HP per CE up to PB times a day.</p>
+
+<h3 id="combat-clash">Weapon clash or opportunity attack?</h3>
+<p><b>Clash when the hit matters.</b> Anyone, including Heavenly Restriction, can use a reaction against an attack or damaging effect directed at them. Spend one of <b>PB uses per long rest</b> and roll the damage of a melee weapon attack you could make. No attack roll or CE payment. Psychic damage requires a feature that deals psychic damage.</p>
+<dl class="combat-choices">
+  <dt>You roll 9 against 14</dt>
+  <dd>Reduce the damage to 5. If you rolled exactly 14, neither side would take damage from the exchange.</dd>
+  <dt>You roll 9 against 6</dt>
+  <dd>You take 0. Against an attack from a foe in range, the extra 3 goes back to the attacker. A distant shooter out of reach takes nothing.</dd>
+  <dt>The foe tries to flee</dt>
+  <dd>If you kept your reaction, make one melee attack just before a visible enemy leaves your reach. Disengage, teleportation or being pushed away without using its movement, action or reaction normally prevents this.</dd>
+</dl>
+<p>Once you’ve reacted, cross it off until your turn starts. Even with Clash uses left you’ll need an extra reaction feature to respond again. Check <a href="#clashes-weapon-clash-the-reaction-not-a-domain-clash">the Clash rule</a> or <a href="tools/clash.html#tabWeapon">roll a weapon clash</a>.</p>
+
+<h3 id="combat-healing">Reverse Cursed Technique and 0 HP</h3>
+<p><b>Still standing?</b> If you’ve learned <a href="#rct">Reverse Cursed Technique (RCT)</a>, self-heal while conscious as a bonus action or a reaction immediately after damage. You can use both if available and pay separately. Your Healing Reserve starts at level × (10 + CE modifier) and normally refills on a long rest.</p>
+<p>At the normal 10 HP per CE, missing 13 HP with 18 in reserve, spend 2 CE to heal 13. Mark <b>5 left in reserve</b>. You can’t save the unused 7 healing for later. Healing someone else normally requires RCT Output, touch and an action at 2 CE per 10 HP. Use class exceptions when granted.</p>
+<p><b>Support Specialist, level 6.</b> With CE modifier +4, start with 84 healing and 37 CE at full resources. You’re missing 17 HP. Spend 2 CE and your action on Barrier Technique for a 20 HP barrier, then 1 CE as a bonus action to heal 17 at your class rate of up to 20. Finish with 34 CE and 67 healing. If a friend is dying, spend that action stabilizing them instead. Your successful Medicine check also restores 1 HP.</p>
+<p><b>Which reaction?</b> At 8 HP, an incoming hit for 11 will knock you out before you can heal. If a Clash reduces it by 6, you take 5 and stay conscious at 3. The Clash spent your reaction. You can still use a bonus action to heal on your turn if you make it there.</p>
+<p><b>Down at 0?</b> Check for instant death (leftover damage at least your maximum HP) or a feature that keeps you at 1. Otherwise you usually fall unconscious and lose Focus. Start each turn at 0 while unstable with a death save. A 10+ succeeds. Three successes stabilize you, three failures kill you. A natural 1 costs two failures and a natural 20 restores 1 HP. Damage at 0 costs a failure, two on a critical. Healing or stabilizing clears the marks.</p>
+<p>An ally can use an action and a DC 10 Wisdom (Medicine) check to stabilize you. You remain unconscious at 0 unless healed. Check the optional <a href="#rules-of-thumb-fight-for-your-life">Fight for your Life</a> rule before trading exhaustion for advantage.</p>
+
+<h3 id="combat-flash">Critical hits, Black Flash and the Zone</h3>
+<p><b>Roll before damage.</b> If you can use CE and score a qualifying attack critical, roll a second unmodified d20. Normally only a natural 20 confirms <a href="#blackflash">Black Flash</a> outside the Zone. If it fails you still have the critical. Every eligible critical gets a check. Saves, automatic damage, summons and sure-hit events normally don’t.</p>
+<p><b>Warrior with <a href="dossiers/e026.html#l3-1">Ratio Technique</a>, level 3.</b> A normal longsword hit lands. Before damage you pay 1 CE for a d10 and roll 7. That makes it critical, as would a 3. Confirm Flash now. Roll the one-handed sword’s 2d8 critical dice, Ratio’s two extra base dice and your +3 once. If 4d8 + 3 totals 21, a confirmed Flash deals <b>63</b>, ignoring resistance. Immunity still applies. Effects triggered after damage stay separate.</p>
+<p>A Black Flash restores CE equal to PB, up to your maximum. A natural Flash starts or refreshes one minute in <a href="#blackflash-the-zone">the Zone</a>. The first widens both critical and confirmation ranges to 19–20. Further natural Flashes widen each by 1, down to 15–20. You gain advantage and +1d4 on CE attacks, CE checks, Focus and Domain Stability saves. Entering the Zone clears Burnout and refills your RCT pool. Exhaustion stays. Forced Flashes and RCT awakenings can start or refresh the Zone without increasing the chain.</p>
+
+<h3 id="combat-chanting">Chanting, Maximum Output or a named Maximum?</h3>
+<p>A named Maximum is a specific move you learn from your path. Maximum Output boosts an eligible ordinary move. Check your dossier for unlocks. Here’s how the choice plays out with <a href="dossiers/e007.html#l1-1">Cursed Cannon</a>. At level 11 a regular Granite Blast takes your action and 1 CE. Roll a ranged CE attack for 10d8 force on a hit. A miss still spends the CE.</p>
+<dl class="combat-choices">
+  <dt>Hit harder now</dt>
+  <dd><b>Maximum Output</b> needs a CE score of 20 and an unlock, normally at 11+. Declare Power as a bonus action and pay the 2 CE minimum surcharge. Fire for 1 CE this turn. Power adds half the original dice rounded up, so you roll <b>15d8 for 3 CE</b> on a hit. Skip the shot and lose the surcharge.</dd>
+  <dt>Cover an area next turn</dt>
+  <dd><b><a href="dossiers/e007.html#l11-1">Nuclear Shell</a></b> uses Maximum limits. Take an action and 1 CE to charge. Warn allies, then spend next turn’s action to release a 150-ft cone. With +5 CE modifier, roll 15d8 once. Everyone caught saves Dexterity for half, including friends. There’s no attack roll or additional base cost. If the lane never clears, let the charge lapse.</dd>
+  <dt>Get a clear shot next turn</dt>
+  <dd><b>Chanting</b> requires the <a href="#feats-cursed-energy-feats">level-12 feat</a>. With that feat at level 12, dedicate this full turn to the recitation for Granite Blast. Concentrate until release. Next turn use the normal action and 1 CE for the shot. Roll with advantage for <b>20d8</b> on a hit. Stay behind cover while chanting. Broken concentration wastes spent CE.</dd>
+</dl>
+<p>A chanted damaging feature doubles damage dice, ignores resistance and treats immunity as resistance. Use advantage on the attack or disadvantage on the target’s save. Only the first roll benefits on a multi-attack or multi-save feature. For a non-damaging feature choose double range, extra targets equal to your CE modifier or double duration. You can’t use Maximum Output or Domain Expansion while chanting.</p>
+<p><a href="#blackflash-maximum-output-overcharge-one-dimension">Maximum Output</a> changes one thing. Reach extends one measurement by 50%, Duration adds half again to an eligible duration, and Pressure gives +2 to the attack or +1 to the DC. The surcharge uses the printed base (minimum 2) or chosen X for a variable move. Pay add-ons once. Keep it separate from named Maximums, Domains, RCT, anti-domain defenses, vows and Black Flash. <a href="tools/maximum-output.html">Compare Output options</a>.</p>
+
+<h3 id="combat-domains">Surviving a Domain and fighting through Burnout</h3>
+<ol class="combat-steps">
+  <li><b>Ask what it targets.</b> Is this a continuous law or an event? For a standard <a href="#domains">Domain</a>, spend 20 CE and a full turn making the required signs. It replaces your Focus, encloses a 30-ft radius and lasts up to one minute. Choose perceived creatures to keep inside. Earned <a href="#domains-refinement-benefits">refinement</a> changes these numbers independently of level.</li>
+  <li><b>Choose a response.</b> If trained, use <a href="#feats-barrier-feats">Simple Domain or Hollow Wicker Basket</a> on the appropriate trigger. For example, react to an opening or sure-hit with the Basket for 4 CE. Keep both hands on the sign and move at most half speed. Its 15-ft protection suppresses the guarantee locally. Check the Domain’s fallback roll. Terrain and ordinary attacks can still hurt you.</li>
+  <li><b>Counter-expand if eligible.</b> When you perceive a Domain opening within 120 ft, you may spend your reaction and your own opening cost. <a href="tools/clash.html">Compare refinement</a>. At 300 vs 210 the 90-point gap leaves both up, with guarantees suppressed in the overlap. At 300 vs 200 the weaker one immediately collapses. The winner’s event resumes at the next initiative 20.</li>
+  <li><b>Watch the initiative order.</b> Standard lethal events resolve once at count 20 after clashes, losing ties. Open at 14 and you usually wait until the next round. Ordinary attacks still roll. Continuous laws use their own triggers instead.</li>
+  <li><b>Break it.</b> Pressure the caster. One source dealing at least a fifth of their maximum HP forces Domain Stability, a Constitution save against DC 10 or half the damage, whichever is higher. Failure collapses the Domain. You can also attack the <a href="#domains-barriers-stability-and-collapse">barrier or open anchor</a>. From inside, use an action and beat or meet the creator’s CE DC with Wisdom (Perception) to expose a weak point.</li>
+</ol>
+<p><b>Example at level 18.</b> With +5 CE modifier and 300 refinement, <a href="dossiers/e007.html#l18-1">Il Gran Dolce</a> costs an action and 20 CE, radius 60 ft. At count 20 pick up to three different eligible targets. Roll 12d10 + 2d10 + 5d10 force separately for each. No initial save for an unprotected target. A protected target can save Dexterity against DC 19 for half. You can’t give one enemy all three blasts.</p>
+<p><b>Have an exit plan.</b> When your Domain ends, take two exhaustion levels and mark <a href="#domains-technique-burnout">Technique Burnout</a> for 10 rounds below 500 refinement, 5 at 500–999 or 3 at 1,000. Your innate techniques, Reversal, Maximums, Output and Domains go offline. Move, fight with weapons, command surviving summons, use independent class features or use unlocked reinforcement, anti-domain defenses and RCT. If you have RCT and 750+ points, check the risks of Burnout Recovery before spending your reaction and 4 CE.</p>
+
+<h3 id="combat-sorcerers">Sorcerer examples by level</h3>
+<p>Each scene follows a different single-class character on the same platform. Use your own modifiers, current resources and unlocks. The examples use <a href="#ce-reserve-dice-by-class">fixed CE gains</a> with no permanent pool bonuses. A character’s total level sets technique milestones. Class levels set class features. Check your dossier for its actual progression and any extra prerequisites.</p>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-1">Level 1 · Warrior with Divergent Fist</h4>
+  <p class="combat-call">“I’ll tag the guard before our medic runs past him.”</p>
+  <p><b>Move and Attack.</b> With Strength and CE modifiers of +3, you have 6 + 3 = 9 CE. Move 15 ft to reach the guard. Roll 11 + 2 PB + 3 Strength = 16 against AC 15. Your punch hits. Before damage, pay 1 CE for <a href="dossiers/e014.html#l1-1">Divergent Flow</a>. A 4 on your d6 plus 3 deals 7 after defenses. Apply 4 now and mark 3 force for the start of his next turn.</p>
+  <p><b>Bonus action.</b> Combat Prowess gives you an unarmed strike or grapple after that Attack action. If the first punch missed, you could still punch again and buy Flow on that hit. Once it lands you’ve used Flow for the turn.</p>
+  <p><b>When the medic passes,</b> the guard can decline his reaction. If he commits, the echo hits early. If still able, he must pass a DC 13 Constitution save to react. Erase the echo either way once paid out. Warn the medic that he might succeed.</p>
+  <p class="combat-end"><b>8 CE left · Reaction available</b><span><a href="#combat-hr-1">Heavenly Restriction at 1</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-3">Level 3 · Scout with Boogie Woogie</h4>
+  <p class="combat-call">“I clap to put the runner next to me and our Juggernaut at the exit.”</p>
+  <p><b>Bonus action.</b> The runner is 25 ft away. The willing Juggernaut is beside you. You can perceive both and each space fits. Pay 1 of your 17 CE for <a href="dossiers/e005.html">Woogie</a>. With CE modifier +3, the runner saves Charisma against DC 13. The ally doesn’t need to roll.</p>
+  <p><b>On a failure,</b> they trade places without provoking. The runner loses its reaction until its next turn starts. Attack once with your shortsword, then move clear of that runner. Keep an eye on other foes’ reach.</p>
+  <p><b>On a success,</b> nobody moves and the runner resists further unwilling swaps from you until your next turn. Use your speed to pursue and Dash with your action if needed. Your clap already used the bonus action that Swift Movement, Sharp Eyes or a follow-up punch would need.</p>
+  <p class="combat-end"><b>16 CE left either way · Reaction available</b><span><a href="#combat-hr-3">Heavenly Restriction at 3</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-6">Level 6 · Juggernaut with Star Rage</h4>
+  <p class="combat-call">“I’ll stay beside the conductor. If the blade comes down, I’ll catch it.”</p>
+  <p><b>Bonus action.</b> You have 9 of 23 CE left, Strength +4 and CE modifier +4. Buy 4 mass for 4 CE with <a href="dossiers/e030.html#l1-1">Virtual Mass Increase</a>. Mark eight rounds. You can’t also start Juggernaut Focus this turn. That class stance is a separate bonus action and gives resistance to bludgeoning, piercing and slashing without heavy armor.</p>
+  <p><b>Attack.</b> Move beside the conductor and make two unarmed attacks at +7. With 4 mass your d8 rises two steps to a d12. Each ordinary hit deals 1d12 + 4 Strength + 4 mass. If you choose Reckless Blows on the first attack, you gain advantage on Strength melee weapon attacks this turn, but attacks against you have advantage until your next turn.</p>
+  <p><b>Reaction.</b> You see the blade hit the conductor within 5 ft for 15 slashing damage. After the damage roll, spend 2 mass to <a href="dossiers/e030.html#l6-1">intercept</a>. Roll 5 + 4 on 2d8, add PB 3 and prevent 12. The conductor takes 3. Your next punch at 2 mass deals 1d10 + 6. You can’t renew mass early.</p>
+  <p class="combat-end"><b>5 CE · 2 mass · Reaction spent</b><span><a href="#combat-hr-6">Heavenly Restriction at 6</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-11">Level 11 · Shikigami User with Ten Shadows</h4>
+  <p class="combat-call">“White, get behind the curse. Black, bring it down before it reaches the doors.”</p>
+  <p><b>Action.</b> With +4 CE modifier, pay 2 of 50 CE to manifest <a href="dossiers/e035.html#l1-1">both Divine Dogs</a> in open spaces within 5 ft. They replace the usual class companion. You chose them as your Bonded Shadow at your last long rest. Set the objective now. Both Dogs take just one of your three slots.</p>
+  <p><b>Immediately after you,</b> move them separately up to 40 ft each. Put White within 5 ft of the curse first. With that ally able to act, Black uses Pack Tactics to Bite with advantage at +8. On a hit deal 2d4 + 4 piercing. A Large or smaller target saves Strength against DC 16 or falls prone. The pair shares one action, bonus action and reaction. White gets no second Bite.</p>
+  <p><b>Next turn,</b> <a href="dossiers/e035.html#l11-1">redirect for free</a> within 120 ft. Move in and take your Attack action. With the bonded Dog beside the target, United Front can add 1d8 necrotic after your attack once per turn. Coordinated Blow grants no extra Dog attack. Track 55 HP per Dog and dismiss an endangered survivor on your turn between events. An original lost at 0 HP stays lost.</p>
+  <p class="combat-end"><b>48 CE · 1 of 3 slots occupied · Reaction available</b><span><a href="#combat-hr-11">Heavenly Restriction at 11</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-18">Level 18 · Support Specialist with Prayer Song</h4>
+  <p class="combat-call">“I’ll keep the pursuer here. Get the passengers onto the train.”</p>
+  <p><b>Before moving,</b> check the pursuer is inside 30 ft and you can make the signs. At 1 refinement, spend your entire turn and 20 of your remaining 26 CE on <a href="dossiers/e023.html#l18-1">Dance Dance Revolution</a>. Keep the pursuer inside and leave the passengers outside. This Domain takes Focus and starts at beat 10 without paying to start Prayer separately.</p>
+  <p><b>On the pursuer’s turn,</b> apply the continuous law. With +5 CE modifier, your DC is 19. Their Wisdom save totals 22, then the beat’s −5 takes it to 17. They can choose just movement, one action or one bonus action and have no reactions during that turn. A protected partner ignores the penalties and restriction. There’s no initiative-20 pulse.</p>
+  <p><b>Reaction.</b> If the pursuer attacks, <a href="dossiers/e023.html#l6-1">Caesura</a> can force a reroll after the attack roll but before the result applies. Pay 2 CE and accept the replacement. If the Domain drops, cover the exit with your independent class barrier and mark Burnout.</p>
+  <p class="combat-end"><b>4 CE after Caesura · Reaction spent · Focus on the Domain</b><span><a href="#combat-hr-18">Heavenly Restriction at 18</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-sorcerer-20">Level 20 · Strategist with Cursed Cannon</h4>
+  <p class="combat-call">“I’ll get the fallen passenger breathing and still take the shot.”</p>
+  <p><b>Move and stabilize.</b> You have 6 CE left. Reach the passenger and use your action for a DC 10 Wisdom (Medicine) check to stabilize them. Clear a firing line with your remaining movement. Check for adjacent threats and cover.</p>
+  <p><b>Bonus action.</b> You chose <a href="dossiers/e007.html#l1-1">Granite Blast</a> as Signature Move and learned Quickened Technique. The base shot is free at minimum input. Pay 2 CE to make it a bonus action. Against a foe 80 ft away, roll d20 + 6 PB + 5 CE modifier. A 7 gives 18.</p>
+  <p><b>Before the result is announced,</b> you could pay for <a href="dossiers/e007.html#l6-1">Guided Shell</a>. Spending 2 more would bring 18 to 20, leaving only 2 CE. If you’re saving 4 for a defense, keep the 18. Against AC 18 it hits for 12d10 force. A miss loses the Quickened cost too. Signature Move never gives a free action.</p>
+  <p class="combat-end"><b>4 CE without guidance · Reaction available</b><span><a href="#combat-hr-20">Heavenly Restriction at 20</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<h3 id="combat-heavenly-restriction">Heavenly Restriction combat guide</h3>
+<p>These are separate <a href="library/player-guide.html#pure-body">Pure Body</a> builds. You can perceive curses through Supernatural Vision, but have no CE reserve, Cursed Strike, reinforcement, innate technique, RCT, Black Flash, Maximum Output or Domain. Keep a cursed weapon ready. Passive properties work. A CE-powered property needs an independent charge from the tool itself.</p>
+<p><b>What to track instead.</b> Write down speed, reach, free hands, reactions, Clash uses, tool charges and your Ideal’s uses. From class level 2 your Body Points equal your class level. Spend them permanently on improvements you qualify for. Pick <b>Prideful or Vengeful</b> at 3. The two paths below show different characters.</p>
+<p>Martial Arts lets you use Dexterity for unarmed strikes and martial weapons. The replacement die is d6 at 1, d8 at 5, d10 at 11 and d12 at 17 before special improvements. On your turn an Attack action using an unarmed strike or martial weapon can earn <b>one</b> bonus unarmed strike or weapon attack. Spending your bonus action on something else closes that option.</p>
+
+<article class="combat-example">
+  <h4 id="combat-hr-1">Level 1 · Heavenly Restriction at the turnstile</h4>
+  <p class="combat-call">“I can reach it without Dashing. I draw my cursed shortsword on the way.”</p>
+  <p><b>Move.</b> A base speed of 30 ft becomes 50 ft without armor or a shield. Cover 45 ft to reach a curse 50 ft away. You can cross a wall or liquid during the move, but finish on solid footing. Your <a href="dossiers/e400.html">Grade 4 basic cursed weapon</a> can hurt it and needs no attunement.</p>
+  <p><b>Attack.</b> With Dexterity +4, a proficient shortsword attack rolls 10 + 4 + 2 = 16. That hits AC 16 for 1d6 + 4. Use Martial Arts for a second sword attack as a bonus action. If the curse retaliates, a Clash roll of 5 + 4 stops 9 of an incoming 12. Take 3.</p>
+  <p class="combat-end"><b>1 of 2 Clashes left · Reaction spent</b><span><a href="#combat-sorcerer-1">Warrior at 1</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-hr-3">Level 3 · Heavenly Restriction as a sorcerer hunter</h4>
+  <p class="combat-call">“I sprint past the ticket booths and stay within five feet of the caster.”</p>
+  <p><b>Prideful.</b> With Dexterity 15+, you spent 1 Body Point on Sonic Speed. It doubles your speed and unlocks a bonus-action Dash. Use it to reach a caster beyond your normal move, then Attack once. You’ve spent the bonus action needed for a Martial Arts follow-up.</p>
+  <p><b>Reaction.</b> When they use a cursed technique within 5 ft, Sorcerer Hunter lets you make a melee weapon attack. Damaging a concentrating caster gives them disadvantage on the save to maintain concentration. You don’t automatically cancel the cast. If the incoming hit worries you more, keep the reaction to Clash instead.</p>
+  <p class="combat-end"><b>One reaction choice · No Clash use spent if you attack</b><span><a href="#combat-sorcerer-3">Scout at 3</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-hr-6">Level 6 · Heavenly Restriction holding the stairs</h4>
+  <p class="combat-call">“I put the runner on the floor so the team can get past.”</p>
+  <p><b>Vengeful.</b> Without heavy armor, spend your bonus action and one of three uses on Vengeful Fury. For up to a minute, reduce bludgeoning, piercing or slashing damage by PB. A 12-point slash becomes 9. Keep attacking hostiles or taking damage to sustain Fury. It ends if you fall unconscious.</p>
+  <p><b>Two attacks.</b> Keep one hand free. Grapple a same-size foe with Athletics. If you win, use the second attack to shove them prone. Their speed is 0, so they can’t stand until they escape or the grapple ends. If the first contest fails, try again or swing your weapon. Fury used the bonus action.</p>
+  <p><b>Guard an ally.</b> If you took the Interception fighting style and have a sword in your other hand, react when an attacker you see hits an ally within 5 ft of you. Reduce the damage by 1d10 + 3. Save Clash for damage directed at you.</p>
+  <p class="combat-end"><b>2 Fury uses left until a short or long rest · Reaction spent if you intercept</b><span><a href="#combat-sorcerer-6">Juggernaut at 6</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-hr-11">Level 11 · Heavenly Restriction inside a Domain</h4>
+  <p class="combat-call">“What exactly does the sure-hit target? I want to get through the barrier to the caster.”</p>
+  <p><b>Check the wording.</b> A CE-only target list misses Pure Body. <a href="dossiers/e027.html">Malevolent Shrine</a> still threatens you. Cleave selects CE-bearing targets, but Dismantle cuts everything, including objects and creatures without CE. Ordinary attacks and hazards remain dangerous.</p>
+  <p><b>Move and Attack.</b> Celestial Body, gained at 10, lets you <a href="library/player-guide.html#pass-do-not-dispel">cross a magical barrier</a> without dispelling it. The concrete wall beside it still matters. Your allies can’t follow through your crossing. Reach the caster and take three attacks, plus a Martial Arts bonus strike if eligible.</p>
+  <p><b>Pressure Stability.</b> Against a caster with 100 maximum HP, one 24-damage hit forces a DC 12 Stability save. Two separate 12-damage hits don’t add together for that threshold.</p>
+  <p><b>Two threats.</b> With Dexterity 15+ and 1 Body Point invested in Supersonic Reflexes, you have an extra reaction each round. You could Clash a strike, then make an opportunity attack when a different enemy runs. The extra reaction adds no Clash uses.</p>
+  <p class="combat-end"><b>3 attacks · Up to 1 bonus strike · 4 Clashes per long rest</b><span><a href="#combat-sorcerer-11">Shikigami User at 11</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-hr-18">Level 18 · Heavenly Restriction breaking the guard</h4>
+  <p class="combat-call">“I’ll spend one burst now. If the guard falls, I’ll use the extra action to get the doors open.”</p>
+  <p><b>Prideful.</b> Take four attacks. Fighter’s Drive gives you another action once this turn, twice per long rest at 18. If you need another Attack action, that’s four more swings. If the guard falls early, work the jammed doors instead. You haven’t earned a second bonus action.</p>
+  <p><b>Pick the hit.</b> Your level-17 Ideal lets you choose critical damage on a hit once per round across both actions. Weapon Specialist adds three weapon dice to a melee critical at this level. Even a natural 20 gets no Black Flash. Reducing a creature to 0 grants 18 temporary HP. Replace a smaller buffer if you have one.</p>
+  <p class="combat-end"><b>1 Drive left · 4 or 8 Attack action swings</b><span><a href="#combat-sorcerer-18">Support Specialist at 18</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<article class="combat-example">
+  <h4 id="combat-hr-20">Level 20 · Heavenly Restriction and God of War</h4>
+  <p class="combat-call">“I’m the last one between the curse and the train. I stay.”</p>
+  <p><b>Survive the hit.</b> If the curse drops you to 0, Inevitable Triumph can leave you at 1 HP once per long rest. Record it now. God of War grants immunity to nonmagical bludgeoning, piercing and slashing and resistance to other nonmagical damage. A cursed attack can still be lethal.</p>
+  <p><b>On your turn,</b> if the threat must go down, make five attacks with a cursed martial weapon and one Martial Arts bonus attack. Check after every hit. If the doors are clear, Disengage and get out instead. You can still use a reaction to Clash if you have uses left.</p>
+  <p><b>With a special tool,</b> read the passive line first. If you’re proficient with <a href="dossiers/e471.html">Playful Cloud</a> and have a Strength modifier of +10, its +4 makes your attack bonus +20 including PB +6. A hit adds 3 × 20 = 60 bonus damage on top of the staff’s ordinary damage, with no CE spent.</p>
+  <p class="combat-end"><b>Triumph spent · Up to 6 Clashes per long rest</b><span><a href="#combat-sorcerer-20">Strategist at 20</a> · <a href="#combat-guide">All levels ↑</a></span></p>
+</article>
+
+<h4 id="combat-variants">Playing another Heavenly Restriction?</h4>
+<p>Read your <a href="#rules-of-thumb-seven-heavenly-restriction-variants-choose-in-the-builder-s-cla">chosen pact</a> before borrowing a Pure Body turn. Reverse Cursed Energy Generation can spend 1 RCE on a qualifying hit for 2d6 radiant. With Healing Incompatibility, warn the medic that technique healing hurts you and ask for mundane aid. Limited Cursed Energy depends on the rows you took. Check mobility for Limited Physical Potential, nearby spirits for Overgeneration and your current stage for Evolutionary Constraint.</p>
+<p class="combat-return"><a href="#combat-guide">↑ Combat Guide and levels</a> · <a href="#cheat">Quick reference</a> · <a href="builder.html">Character sheet</a></p>
+</div>
+</section>
+
 <!-- ═══════════ CHEAT SHEET ═══════════ -->
 <section class="cheat" id="cheat">
 <div class="plate" aria-hidden="true"><img src="assets/img/panel-cursed-spirits.jpg" alt="" loading="lazy"></div>
 <h2>❖ Quick Reference</h2>
-<p class="sub">Cut this out. Tape it to your character sheet.</p>
+<p class="sub">Cut this out. Tape it to your character sheet. <a href="#combat-guide">See worked turns in the Combat Guide</a>.</p>
 <div class="cheat-grid">
 <div class="cheat-card"><h4 id="cheat-cursed-energy">Cursed Energy</h4><ul>
 <li>Max CE = die max (L1) + later gains + CE mod <b>once</b> + permanent bonuses</li>

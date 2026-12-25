@@ -16,9 +16,7 @@ document.addEventListener('DOMContentLoaded',function(){
   jump.add(new Option('Chapters',''));
   for(const chapter of chapters){
     const title=text(chapter.querySelector('h2'));
-    const narrow=matchMedia('(max-width:690px)');
-  function compact(){field.placeholder=narrow.matches?'Find a rule':'Search rules, tables and feats';jump.value=narrow.matches?'':active?.id||''}
-  jump.add(new Option(title,chapter.id));
+    jump.add(new Option(title,chapter.id));
     let row;
     for(const el of chapter.querySelectorAll('h2,h3[id],h4[id],p,li,tr,dt,dd,blockquote')){
       if(el.matches('h2,h3,h4')){
@@ -39,8 +37,39 @@ document.addEventListener('DOMContentLoaded',function(){
     controls.className='fg-actions';
     controls.innerHTML=saveButton('rule-'+row.id,!chapter)+'<button type="button" class="fg-copy" aria-label="Copy link to '+esc(row.label)+'" title="Copy link" data-ra-copy="rules.html#'+esc(row.id)+'">'+icon('link',16)+(chapter?' Copy link':'')+'</button>';
     const name=controls.querySelector('[data-ra-save]');name.setAttribute('aria-label','Save '+row.label);
+    if(row.id==='combat-guide'){
+      const print=document.createElement('button');
+      print.type='button';
+      print.innerHTML=icon('printer',16)+' Print chapter';
+      print.addEventListener('click',()=>{
+        document.body.classList.add('print-combat');
+        window.addEventListener('afterprint',()=>document.body.classList.remove('print-combat'),{once:true});
+        window.print();
+      });
+      controls.append(print);
+    }
     if(chapter)row.el.after(controls);
     else row.el.append(controls);
+  }
+
+  // A practice budget, deliberately independent of saved characters.
+  const planner=$('#combat-planner');
+  if(planner){
+    const fields=[...planner.querySelectorAll('input')],out=planner.querySelector('output');
+    function budget(){
+      const [have,spend,keep]=fields.map(field=>field.valueAsNumber);
+      if(fields.some(field=>!Number.isFinite(field.valueAsNumber)||!field.validity.valid)){
+        out.textContent='Enter a number of zero or more in each field.';
+        return;
+      }
+      const left=+(have-spend).toFixed(6),margin=+(left-keep).toFixed(6);
+      if(left<0)out.textContent='You need '+(-left)+' more CE to make this move.';
+      else if(margin<0)out.textContent=left+' CE left. You’ll be '+(-margin)+' CE short of your plan.';
+      else out.textContent=left+' CE left. '+(margin?'You have '+margin+' CE beyond your reserve.':'You kept exactly what you planned.');
+    }
+    planner.addEventListener('input',budget);
+    planner.hidden=false;
+    budget();
   }
   tools.hidden=false;document.body.classList.add('fg-active');
   const meter=$('.fg-meter');

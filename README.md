@@ -7,6 +7,7 @@ A GitHub Pages-ready static library for the complete Jujutsu Kaisen D&D 5e homeb
 - **449 library entries** across techniques, equipment and primers. The Codex also has **94 distinct figure paths** across both figure files, plus seven aliases that link to existing library paths.
 - [Technique updates](revisions.html) lists **189 reviewed records** across 21 batches. There are 188 playable revisions and one historical conversion guide. The character builder offers 357 choices across the full archive. The Codex also contains reference entries and NPC material.
 - A Field Guide (`rules.html`), a character builder (`builder.html`) and a codex browser (`codex.html`).
+- The [Combat Guide](https://mapadron115.github.io/JJK-D-D-Library/rules.html#combat-guide) in Field Guide §XIV covers turn order, CE spending and defenses. It has printable examples for sorcerers and Heavenly Restriction at levels 1, 3, 6, 11, 18 and 20.
 - Canon JJK technique revisions, original/crossover codices, 28 Djinn, Sacred Treasures, One For All, Elden/Nen, anime/manga, video games, Marvel/DC and MTG.
 - [Expanded Ten Shadows](dossiers/e035.html) is the sole playable version. Paid solo trials begin at level 1. Originals lost at 0 HP remain lost. The roster, Shadow Wearing, 15 Wells recipes and Chimeras share one field manual. [Earlier characters](dossiers/e290.html) retain a conversion page.
 - **Omnitrix: Codon Archive**, including all 19 original-series forms in the guide and genome subjugation rituals.

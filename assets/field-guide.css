@@ -39,7 +39,9 @@ body.fg-active .layout{display:grid;grid-template-columns:265px minmax(0,1fr);ga
 .fg-active .toc a[aria-current]{font-weight:650}
 .fg-active .toc a .n{font:500 .78rem/1.7 var(--ra-serif);min-width:24px;margin-right:0}
 body.fg-active .layout :is(.rule-sec,.cheat){border:1px solid var(--ra-line);background:var(--ra-sheet);box-shadow:none;border-radius:8px}
-body.fg-active .layout :is(.rule-sec,.cheat,h3,h4,p,li,dt,dd,tr,blockquote){scroll-margin-top:calc(var(--ra-nh) + 88px)}
+/* archive.css already reserves the header with scroll-padding. Reserve the
+   rules toolbar once for both native anchors and jumps made by search. */
+body.fg-active[data-archive] .layout :is(.rule-sec,.cheat,h3,h4,p,li,dt,dd,tr,blockquote){scroll-margin-top:73px}
 .fg-active .plate{box-shadow:none;border:0;border-radius:7px 7px 0 0;margin:0;height:clamp(112px,12vw,164px)}
 .fg-active .plate::after{display:none}
 .fg-active .layout .sec-head{padding:28px 32px 0}
@@ -67,7 +69,7 @@ body.fg-active .layout :is(.rule-sec,.cheat,h3,h4,p,li,dt,dd,tr,blockquote){scro
 @media(max-width:690px){
  .fg-title{align-items:flex-start;flex-direction:column;gap:8px}
  .fg-label{font-size:.68rem;margin-bottom:6px}
- .fg-links{display:flex;gap:16px;flex-direction:row-reverse}
+ .fg-links{gap:6px 12px;flex-wrap:wrap}
  .fg-links a{font-size:.85rem}.fg-links a:last-child{padding:7px 11px}
  .fg-tools{gap:7px;padding-block:7px 10px}
  .fg-lookup{gap:6px;padding:0 9px}.fg-lookup>span svg{width:17px}
@@ -80,6 +82,98 @@ body.fg-active .layout :is(.rule-sec,.cheat,h3,h4,p,li,dt,dd,tr,blockquote){scro
  #fg-list a{padding:12px;font-size:.94rem}
  #fg-list small{display:block;padding:3px 0 0}
  .fg-active .plate{height:104px}
+}
+@media(max-width:445px){
+ .fg-links{width:100%;justify-content:space-between}
+ .fg-links a{font-size:.81rem}
+ .fg-links a:last-child{padding:7px 8px}
+ .fg-links a:last-child span{display:none}
+}
+/* Section XIV. Keep every worked turn in the document for search, links and print. */
+.combat-nav{margin:12px 0 30px;padding:15px 20px 18px;background:#f6f1e5;border-block:1px solid var(--ra-line)}
+.combat-topics{display:grid;grid-template-columns:repeat(5,auto);gap:3px 12px;border-bottom:1px solid var(--ra-line);padding-bottom:12px;margin-bottom:14px}
+.combat-nav a,.combat-end a,.combat-return a{color:#862b21;font-size:.94rem;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
+.combat-topics a{display:flex;align-items:center;min-height:32px}
+.combat-label{display:block;color:var(--ra-muted);font:700 .72rem/1.5 var(--ra-sans);letter-spacing:.13em;text-transform:uppercase}
+.combat-levels{display:grid;grid-template-columns:minmax(170px,1.6fr) repeat(6,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px}
+.combat-levels a:first-child{color:var(--ra-ink);text-decoration:none}
+.combat-levels a:first-child:hover{text-decoration:underline}
+.combat-levels a:not(:first-child){display:grid;place-items:center;min-height:40px;background:var(--ra-sheet);border:1px solid #cdbfa8;border-radius:5px;text-decoration:none;font-variant-numeric:tabular-nums}
+.combat-levels a:not(:first-child):is(:hover,:focus-visible){background:var(--ra-accent);border-color:var(--ra-accent);color:white}
+#combat-guide .sec-head .fg-actions{flex-wrap:wrap}
+#combat-guide h3{margin:34px 0 12px;padding-top:21px;border-top:1px solid var(--ra-line);font-size:clamp(1.48rem,2.3vw,1.72rem)}
+#combat-guide h3:first-of-type{margin-top:20px;padding-top:0;border:0}
+#combat-guide :is(ul,ol){padding-inline-start:1.35em}
+#combat-guide li{padding-left:3px;margin:.55em 0}
+#combat-guide li::marker{font-weight:700;color:var(--ra-accent)}
+.combat-call{font:italic 520 1.2rem/1.38 var(--ra-serif);color:var(--red-deep);border-left:3px solid var(--ra-accent);padding:.13em 0 .13em .8em;margin:1em 0}
+#combat-guide .combat-choices{margin:16px 0}
+#combat-guide .combat-choices dt{font-size:1.1rem;margin:12px 0 0}
+#combat-guide .combat-choices dd{margin:0;color:#3c372f}
+.combat-budget{min-width:0;margin:20px 0;padding:8px 18px 16px;border:1px solid #cdbfa8;background:#f6f1e5;border-radius:6px}
+.combat-budget legend{padding:0 6px;font:650 1.2rem/1.4 var(--ra-serif)}
+.combat-costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.combat-costs label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.88rem;font-weight:650;line-height:1.3}
+.combat-costs input{width:100%;min-width:0;min-height:42px;background:white;color:var(--ra-ink);border:1px solid #afa28d;border-radius:4px;font:inherit;font-size:1.05rem;padding:6px 10px}
+.combat-budget output{display:block;margin-top:12px;font-weight:650;color:#783223;line-height:1.45}
+.combat-budget small{display:block;color:var(--ra-muted);margin-top:4px;font-size:.85rem}
+#combat-guide .rtable{line-height:1.4}
+#combat-guide .rtable th{letter-spacing:.07em}
+.combat-example{border-top:3px double #cdbfa8;margin:25px 0 0;padding:20px 0 0}
+#combat-guide .combat-example h4{font-size:1.36rem;line-height:1.25;margin:0}
+#combat-guide .combat-end{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font-size:.92rem;margin:15px 0 0;padding:11px 15px;color:#46472f;background:#f0efdf;line-height:1.45}
+.combat-end a{font-size:.89rem}
+.combat-end span{display:flex;flex-wrap:wrap;align-items:center;gap:.35em}
+@media(max-width:690px){
+ .combat-nav{padding:12px;margin:9px 0 22px}
+ .combat-topics{display:flex;flex-wrap:wrap;gap:3px 14px}
+ .combat-levels{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:10px}
+ .combat-levels a:first-child{grid-column:1/-1}
+ .combat-budget{padding-inline:10px}.combat-costs{gap:7px}.combat-costs input{padding:4px}
+ #combat-guide .rtable :is(th,td){font-size:.85rem;padding:8px 6px;overflow-wrap:anywhere}
+ #combat-guide .rtable th{letter-spacing:.02em;font-size:.69rem}
+ #combat-guide .combat-example h4{font-size:1.25rem}
+}
+@media(max-width:430px){
+ .combat-topics a{font-size:.86rem;min-height:34px}
+ #combat-guide .sec-head .fg-actions{clear:both;gap:5px}
+ #combat-guide .sec-head .fg-actions button{font-size:.79rem;padding:6px 8px;gap:4px}
+ .combat-levels{gap:4px}
+}
+@media(max-width:370px){
+ #combat-guide .plate{display:none}
+ #combat-guide .sec-head .fg-actions button{padding:6px}
+ #combat-guide .sec-head .fg-actions button svg{display:none}
+ #combat-guide .rtable td{font-size:.8rem}
+}
+@page combat{
+ margin:16mm 16mm 17mm;
+ @top-left{content:"RITUAL ARCHIVE     /     FIELD GUIDE";font:700 8pt Arial;letter-spacing:1.2pt;color:#7c3026}
+ @top-right{content:"SECTION XIV";font:700 8pt Arial;letter-spacing:1.2pt;color:#615747}
+ @bottom-left{content:"Combat Guide";font:italic 11pt Georgia;color:#615747}
+ @bottom-right{content:counter(page) "   /   " counter(pages);font:700 9pt Arial;color:#7c3026}
+}
+@media print{
+ .print-combat .fg-title,.print-combat .content>:not(#combat-guide),.print-combat .footer,
+ .combat-return,.combat-nav,.combat-budget,.combat-end span{display:none!important}
+ body.print-combat[data-archive] main .shell,.print-combat .layout #combat-guide :is(.sec-body,.sec-head){padding:0}
+ .print-combat #combat-guide{page:combat;margin:0;border:none;background:white}
+ #combat-guide{font-size:10.5pt;line-height:1.36}
+ #combat-guide h3{font-size:17pt;margin:15pt 0 7pt;padding-top:12pt}
+ #combat-guide .combat-example h4{font-size:15pt}
+ #combat-guide .combat-call{font-size:13pt}
+ #combat-guide .combat-choices dt{font-size:12pt}
+ #combat-guide .rtable{font-size:10pt;margin:8pt 0}
+ #combat-guide .rtable :is(th,td){padding:5pt 8pt}
+ #combat-guide .table-wrap{overflow:visible}
+ .print-combat #combat-guide :is(#combat-actions,#combat-rolls,#combat-budget,#combat-reinforcement,#combat-healing,#combat-chanting,#combat-domains,#combat-sorcerers,#combat-heavenly-restriction),
+ .print-combat .combat-example:has(:is(#combat-sorcerer-6,#combat-sorcerer-18,#combat-hr-6,#combat-hr-18)){break-before:page;margin-top:0}
+ #combat-guide :is(h2,h3,h4,dt,.combat-call){break-after:avoid}
+ #combat-guide :is(p,li,dd){orphans:3;widows:3}
+ #combat-guide :is(.combat-example,.rtable){break-inside:avoid}
+ #combat-guide .combat-example{padding-top:12pt;margin-top:15pt}
+ #combat-guide .combat-end{font-size:10pt;padding:4pt 0;margin-top:6pt;background:none}
+ #combat-guide :is(h3,h4):target{background:none!important;box-shadow:none!important}
 }
 @media print{
  #fg-tools,.fg-active .toc,.fg-actions,.fg-links,.fg-active .plate{display:none!important}
