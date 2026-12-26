@@ -23,6 +23,9 @@
     const rows=w.DOSSIER_LEVELS=w.DOSSIER_LEVELS||{};
     figures().filter(e=>e.revision===21).forEach(e=>{rows[e.id]=progression(e)});
   }
+  function tenShadowLimits(level) {
+    return {slots:level>=11?3:level>=3?2:1,freeCommands:level>=11?2:level>=6?1:0};
+  }
   function opening(id,lv,ordinary,radius) {
     let cost=ordinary, note='',manual=false;
     if (['e146','e147','e151','e153'].includes(id)) cost-=10;
@@ -114,5 +117,5 @@
     if(pending.size)c.retrainFeats=[...pending];
     return c;
   }
-  w.RitualTechniques={resolve,figures,progression,registerFigures,opening,migrate};
+  w.RitualTechniques={resolve,figures,progression,registerFigures,opening,migrate,tenShadowLimits};
 })(window);

@@ -54,6 +54,22 @@ for(level=1;level<=20;level++){
   same(result.conditional.length,count?2:1,'form availability');
   if(count)assert.ok(result.conditional.some(s=>s.includes('+'+count+' natural')));
 }
+for(level=1;level<=20;level++){
+  const expected=level<6?0:level<11?1:2;
+  const limits=context.rules21.tenShadowLimits(level);
+  same(limits.freeCommands,expected,'Ten Shadows free commands at '+level);
+  same(limits.slots,level<3?1:level<11?2:3,'Ten Shadows slots at '+level);
+  const entries=[];
+  for(const row of context.window.DOSSIER_LEVELS.e035.filter(r=>r.level<=level)){
+    context.collect21((bucket,name,src,cost,one,meta)=>entries.push({bucket,name,meta}),{id:'e035'},row,'Ten Shadows');
+  }
+  const orders=entries.filter(e=>e.name==='Command a shadow');
+  assert.deepEqual(orders.map(e=>e.bucket),['action','bonus','reaction']);
+  const free=entries.filter(e=>/free command/i.test(e.name));
+  same(free.length,expected?1:0,'One shared command allowance at '+level);
+  if(expected)same(free[0].bucket,'free','Command timing at '+level);
+  assert([...orders,...free].every(e=>e.meta==null),'Ordering a shadow must not spend CE');
+}
 level=20;
 function quote(id,title){
   techniques=[id];

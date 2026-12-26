@@ -98,7 +98,8 @@
     const hp=k=>Math.min(max(k),r(k).hp??max(k));
     const group=k=>r(k)?.totality?k:dogs.includes(k)?'dogs':toads.includes(k)?'toads':k;
     const cat=k=>r(k).namedDog?named:r(k).totality?'inherited':dogs.includes(k)?'dog':toads.includes(k)?'gama':k;
-    const capacity=lv>=11?3:lv>=3?2:1;
+    const {slots:capacity,freeCommands}=w.RitualTechniques.tenShadowLimits(lv);
+    f.commandsUsed=int(f.commandsUsed,0,freeCommands);
     const alive=k=>!!r(k)?.tamed&&!r(k).destroyed&&!r(k).passedOn;
     const active=k=>rows.some(a=>!a.copy&&a.key===k);
     const fused=k=>f.fusions.some(u=>u.members.some(a=>a.key===k||(toads.includes(k)&&toads.includes(a.key)&&!r(k).totality)));
@@ -150,7 +151,7 @@
         r(k).hp=max(k);delete r(k).daily;
       }
       for(const e of rows){e.hp=hp(e.key);e.maxHp=max(e.key)}
-      Object.assign(f,{worn:null,embodied:null,wheelLockout:false,mahoragaLR:0,rabbitFreeUsed:false,
+      Object.assign(f,{commandsUsed:0,worn:null,embodied:null,wheelLockout:false,mahoragaLR:0,rabbitFreeUsed:false,
         wheel:{tracks:[],quickUsed:0},deerSpent:0,agitoSpent:0,submerged:false,legendary:0,trial:null});
     }
     function canMerge(recipe){
@@ -161,7 +162,7 @@
     }
     const canChimera=lv>=11&&score>=20&&feat('Chimerafication');
     const deerMax=lv*Math.max(0,10+mod),agitoMax=pb*score;
-    return {f,r,label,max,hp,cost,alive,group,cat,active,fused,worn,used,available,slots,capacity,
+    return {f,r,label,max,hp,cost,alive,group,cat,active,fused,worn,used,available,slots,capacity,freeCommands,
       remove,lose,body,dismiss,unpack,close,rest,canMerge,canChimera,deerMax,agitoMax};
   }
   const button=(id,title,arg='',off=false)=>'<button type="button" data-ten="'+id+'" data-key="'+safe(arg)+'"'+(off?' disabled':'')+'>'+safe(title)+'</button>';
@@ -171,13 +172,16 @@
   const choose=(id,label,options)=>'<label>'+safe(label)+'<select id="ten-'+id+'">'+options+'</select></label>';
   const panel=(title,body,open=false)=>'<details class="ten-section"'+(open?' open':'')+'><summary>'+safe(title)+'</summary><div class="ten-inner">'+body+'</div></details>';
   function html(st,ctx){
-    const {f,r,label,max,hp,cost,alive,active,fused,worn,available,slots,capacity,canMerge,canChimera,deerMax,agitoMax,group,cat}=model(st,ctx);
+    const {f,r,label,max,hp,cost,alive,active,fused,worn,available,slots,capacity,freeCommands,canMerge,canChimera,deerMax,agitoMax,group,cat}=model(st,ctx);
     const {lv,pb,mod,feat}=ctx,G=f.domain,W=f.wheel,free=G.active;
-    const action=lv>=11?'Redirect each for free at a decision, even off-turn.':'Redirect one with an action, bonus action or a triggered reaction.';
     const availableText=k=>label(k)+' · '+cost(k)+' CE';
     let h='<div class="ten21"><h4>Ten Shadows · '+slots()+' / '+capacity+' slots</h4>'+
-      '<p>Each manifestation takes its own turn after yours. Set its first objective for free. '+action+' Within 120 ft. Dogs share a turn, as do the Gama. Keep movement and HP separate.</p>'+
-      '<div class="ten-bar"><a target="_blank" rel="noopener" href="'+safe(ctx.url)+'#manual">All 40 profiles ↗</a>'+button('turn','Start my next turn')+button('round','New round')+'</div>';
+      '<p>Shadows act independently after you, even without orders. Set an initial objective at no extra cost. Within 120 ft, redirect one manifestation with your action, bonus action or triggered reaction. An order never grants extra actions. The Dogs share a turn, as do the Gama.</p>';
+    if(freeCommands)h+='<div class="ten-bar"><strong aria-live="polite">Free commands left on your turn · '+(freeCommands-f.commandsUsed)+' / '+freeCommands+'</strong>'+
+      button('command','Use free command','',!slots()||f.commandsUsed>=freeCommands)+button('undoCommand','Undo command','',!f.commandsUsed)+'</div>';
+    if(freeCommands)h+='<p class="small">Use these only on your turn. Off your turn, redirect with a triggered reaction.</p>';
+    if(feat('Shikigami Specialist'))h+='<p>Shikigami Specialist has its own once-per-turn command on your turn. Track it separately.</p>';
+    h+='<div class="ten-bar"><a target="_blank" rel="noopener" href="'+safe(ctx.url)+'#l1-2">Command rules ↗</a><a target="_blank" rel="noopener" href="'+safe(ctx.url)+'#manual">All 40 profiles ↗</a>'+button('turn','Start my next turn')+button('round','New round')+'</div>';
     if(st.beforeTen21&&!f.checked)h+='<p>Earlier roster converted. Check individual Gama and ended fusions against your notes. The earlier record is retained.</p>'+button('checked','Roster checked');
     if(f.trial){
       const t=f.trial;
@@ -192,7 +196,7 @@
       activeList+='<div class="ten-row"><b>'+safe(label(k))+(o.copy?' · copy':o.duringDomain?' · Garden':'')+'</b>'+
         val('hp-'+j,'HP / '+limit,Math.min(o.hp,limit),0,limit)+button('hp','Set HP',j)+button('dismiss','Dismiss',j);
       if(!o.copy && f.manifested.findIndex(c=>!c.copy&&group(c.key)===group(k))===j)
-        activeList+=field('order-'+k,'Objective',f.orders[group(k)])+button('order','Record order',k);
+        activeList+=field('order-'+k,'Objective',f.orders[group(k)])+button('order','Save objective',k);
       activeList+='</div>';
     }
     for(const [j,u] of f.fusions.entries()){
@@ -303,7 +307,7 @@
     const q=k=>root.querySelector('#ten-'+k),val=k=>q(k)?.value.trim()||'';
     root.onclick=function(event){
       const btn=event.target.closest('button[data-ten]');if(!btn||btn.disabled)return;
-      const {f,r,label,max,hp,cost,alive,active,available,group,slots,capacity,body,dismiss,lose,unpack,close,canMerge,canChimera,cat,agitoMax,deerMax}=model(st,ctx);
+      const {f,r,label,max,hp,cost,alive,active,available,group,slots,capacity,freeCommands,body,dismiss,lose,unpack,close,canMerge,canChimera,cat,agitoMax,deerMax}=model(st,ctx);
       const {lv,pb,score,mod,feat}=ctx, W=f.wheel, G=f.domain, rows=f.manifested;
       const id=btn.dataset.ten, k=btn.dataset.key,j=+k,o=rows[j];
       const alert=ui.toast;
@@ -357,8 +361,17 @@
           rows.push({...body(list[0],true),copy:true});G.copyUsed=true;
         }
         msg+=' Initial objective is free.';
+      }else if(id==='command'){
+        if(!slots()||f.commandsUsed>=freeCommands)return;
+        f.commandsUsed++;
+        msg='Free command used. The shadow acts at its next legal opportunity.';
+      }else if(id==='undoCommand'){
+        if(!f.commandsUsed)return;
+        f.commandsUsed--;
+        msg='Restored one free command.';
       }else if(id==='order'){
-        f.orders[group(k)]=val('order-'+k);msg=lv>=11?'Redirected for free.':'First objective free. A change costs an action, bonus action or triggered reaction.';
+        f.orders[group(k)]=val('order-'+k);
+        msg='Objective saved.'+(freeCommands?' Track free commands separately above.':' The first objective on manifestation is free.');
       }else if(id==='hp'&&o){
         const v=val('hp-'+j);if(!v)return;
         const now=int(v,0,max(o.key));
@@ -417,7 +430,7 @@
       }else if(id==='split'||id==='drop')unpack(j,id==='split');
 
       else if(id==='round'){G.copyUsed=false;W.advanceUsed=false;msg='Copy and advancement limits refreshed.'}
-      else if(id==='turn'){W.healed=false;W.edgeUsed=false;W.tracks.forEach(t=>{t.fresh=false;t.repeat=false});msg='Turn started. Recheck exposed tracks before advancing.'}
+      else if(id==='turn'){f.commandsUsed=0;W.healed=false;W.edgeUsed=false;W.tracks.forEach(t=>{t.fresh=false;t.repeat=false});msg='Turn started.'+(freeCommands?' Free commands refreshed.':'')+(W.active?' Recheck exposed tracks before advancing.':'')}
       else if(id==='wheel'&&lv>=17&&available('mahoraga')&&!W.used&&!f.embodied){
         if(!pay(10))return;
         f.worn=null;Object.assign(W,{active:true,used:true,tracks:[],healed:false,edgeUsed:false,advanceUsed:false});

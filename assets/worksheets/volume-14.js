@@ -189,12 +189,16 @@ tool('e035',[
  C('lost','Source is dead or already committed'),C('outside','Outside help in trial'),C('garden','Garden already active'),C('wheel','Wheel Wearing already spent'),
  C('special','Shikigami Specialist'),C('class5','Coordinated Blow with this bond')
 ],p=>{
- let [id,title,price,ac,hp]=roster[p.who],slots=lv>=11?3:lv>=3?2:1,q=p.qty;
+ const {slots,freeCommands}=window.RitualTechniques.tenShadowLimits(lv);
+ let [id,title,price,ac,hp]=roster[p.who],q=p.qty;
  let info=metrics(['Armor Class',ac+pb],['Max HP each',hp(lv,pb)],['Normal slots',slots],['Listed CE',price])+'<p><a href="#stat-'+id+'" data-roster="'+id+'">Open '+title+' profile ↓</a></p>';
  if(p.lost)return info+warn('Source unavailable','Resolve the lock first. A dead original cannot be reclaimed.');
  if(p.occupied>slots)return info+warn('Excess slots','Your normal capacity is '+slots+'.');
  if(p.garden&&lv<18)return info+lock(18,'Garden');
- let cmd=lv>=11?'Free redirection for each manifestation.':p.special?'One free command on your turn with Specialist.':lv>=5&&p.class5?'On the Attack action, redirect the bond via Coordinated Blow.':'Redirect with an action, bonus action or a triggered reaction.';
+ let cmd='Tamed shadows act independently after you. Set the initial objective at no extra cost. Within 120 ft, redirect one manifestation with an action, bonus action or triggered reaction. Orders never grant extra actions.';
+ if(freeCommands)cmd+=' On your turn, the roster shares '+(freeCommands===1?'one free command.':'two free commands total.');
+ if(p.special)cmd+=' Specialist has its own once-per-turn command on your turn.';
+ if(lv>=5&&p.class5)cmd+=' Coordinated Blow lets you direct the bonded shadow as part of your Attack action.';
  if(p.action===0){
   if(!p.who||p.who===10)return info+box('No trial','The Dogs start tamed. Their inherited form needs the feat and a fallen partner.');
   if(ce<price)return info+pay(price);

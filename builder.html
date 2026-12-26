@@ -612,14 +612,14 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=20261224r21"></script>
 <script src="data/library.js?v=20261224r21"></script>
-<script src="data/dossier_levels.js?v=20261224r21"></script>
+<script src="data/dossier_levels.js?v=20261226ts"></script>
 <script src="data/technique_feats.js?v=20261224r21"></script>
 <script src="data/codex_feats.js?v=20261224r21"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
-<script src="assets/technique-rules.js?v=20261224r21"></script>
-<script src="assets/ten-shadows.js?v=20261224r21"></script>
+<script src="assets/technique-rules.js?v=20261226ts"></script>
+<script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/technique-trackers.js?v=20261224r21"></script>
 <script src="data/class_features.js?v=20260926a"></script>
 <script src="data/class_choices.js?v=20260926a"></script>
@@ -743,6 +743,17 @@ function intro21(){
 function collect21(add,entry,l,tn){
   var cost=String(l.cost_line||''), rules=l.rules||'';
   var narrative=cost&&rules.startsWith(cost+' · ')?rules.slice(cost.length+3):rules;
+  if(entry.id==='e035'){
+    var limits=rules21.tenShadowLimits(char.level);
+    if(l.title==='Independent turns and commands'){
+      var order='Redirect one manifestation within 120 ft. It acts independently after you. No extra actions.';
+      add('action','Command a shadow',tn,'Action',order);
+      add('bonus','Command a shadow',tn,'Bonus action',order);
+      add('reaction','Command a shadow',tn,'Reaction','Redirect one within 120 ft after a perceived creature finishes a move or action, or when a standing order becomes impossible.');
+      return;
+    }
+    if(l.title==='One free command' && limits.freeCommands===2)return;
+  }
   var bucket=qrBucket(cost), amount=null, discount=true;
   if(l.kind==='domain'){
     var q=opening21(entry.id,char.level);
@@ -5040,7 +5051,10 @@ function classFeaturesSheetHTML(){
     feats.forEach(function(f){ if((f.level||1)>cl){ (locked[f.level]=locked[f.level]||[]).push(f); } });
     if(active.length){
       html+='<span class="gate-label active">✓ Active</span>'+active.map(function(f){
-        return '<div class="feat"><h5>'+esc(f.name)+'</h5><div class="feat-text">'+esc(f.text)+'</div>'+
+        var text=c==='Shikigami User'&&f.name==='Shikigami Companion'&&hasTen()
+          ?'Your Divine Dogs replace the class companion. Choose one available manifestation as your Bonded Shadow at each long rest. The Ten Shadows command rules apply. Even without orders your shadows act independently after you.'
+          :f.text;
+        return '<div class="feat"><h5>'+esc(f.name)+'</h5><div class="feat-text">'+esc(text)+'</div>'+
           classChoiceSheetFor(c,cl,f.name||'')+'</div>';
       }).join('');
     }else{
@@ -5245,6 +5259,11 @@ function shikigamiSheetHTML(){
   if(!isShikigamiUser()&&!char.shikigami) return '';
   var html='<div class="sheet-sec" id="shikSec"><h3><span class="orn">\u2756</span> Shikigami Companion</h3>';
   var s=char.shikigami;
+  if(isShikigamiUser()&&hasTen()){
+    html+='<p class="small">Use the Ten Shadows tracker for your Bonded Shadow. The Divine Dogs replace the ordinary companion. <a href="'+esc(dossierBase())+'e035.html#l1-2">Command rules</a></p>';
+    if(!s)return html+'</div>';
+    html+='<p class="small">Your earlier companion record is preserved below. It grants no extra summon.</p>';
+  }
   if(!s){ html+='<p class="small">No companion recorded.</p><button type="button" class="btn no-print" id="shikNew">\uFF0B New companion</button></div>'; return html; }
   var st=trackerState(), hp=st.shikHp==null?s.hpMax:Math.min(st.shikHp,s.hpMax);
   html+='<div class="shik-card"><p style="font-family:var(--serif);font-weight:bold;font-size:1.1rem;margin:0">'+esc(s.name||'Unnamed companion')+'</p>'+
@@ -5477,6 +5496,7 @@ function qrCollect(){
     (CF[c]||[]).forEach(function(f){
       var nm=String(f.name||'');
       if(/^(innate technique( feature)?|ability score improvement)$/i.test(nm)) return;
+      if(c==='Shikigami User'&&nm==='Shikigami Companion'&&hasTen())return;
       if((f.level||1)>cl) return;
       var b=qrInfer(nm,f.text);
       if(b==='passive'){ B.passive.push({name:nm,src:c,cost:'',one:qrOneLiner(f.text)}); return; }
@@ -7689,6 +7709,7 @@ function bindTrackers(hpMaxV, ceMaxV){
   /* rests */
   $('trkShortRest').addEventListener('click',function(){
     (char.trackers||[]).forEach(function(t){ if(t.rest==='short') st.uses[t.id]=0; });
+    if(st.ten&&st.ten.commandsUsed){st.ten.commandsUsed=0;renderTen()}
     if(st.gear) gearRestReset(st.gear);
     if(st.crazy&&st.crazy.survivorHeld){st.crazy.survivorHeld=false;st.crazy.lastMode=st.crazy.fullHouse?'fullhouse':'';st.crazy.lastTake=0;renderCrazy()}
     if(st.style){st.style.quadUsed=false;st.style.perfect=0;renderStyle()}
