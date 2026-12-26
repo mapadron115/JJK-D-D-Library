@@ -16,7 +16,7 @@ const context=vm.createContext({
   hasCEPool:()=>true,hasSiphon:()=>techniques.includes('e036'),martialDieFor:()=>null,
   refinementPts:()=>refinement
 });
-for(const f of ['data/class_features.js','data/dossier_levels.js','assets/technique-rules.js']){
+for(const f of ['data/class_features.js','data/dossier_levels.js','assets/technique-rules.js','assets/false-dawn.js']){
   vm.runInContext(read(f),context,{filename:f});
 }
 for(const name of ['qrBucket','qrInfer','qrFixedCE','qrOneLiner','qrAttackStats','collect21','domainAction','domainRadius','domainBaseCost','opening21']){
@@ -92,4 +92,44 @@ for(refinement of [0,199,200,299,300,600,699,700,900,999,1000]){
   assert.deepEqual(quote('e046',title),[refinement<200?'fullturn':refinement<1000?'action':'bonus',refinement<700?20:refinement<1000?15:9]);
   same(context.domainRadius(),refinement<300?30:refinement<600?60:refinement<900?90:120,'Domain radius');
 }
-console.log(checks+' builder cases passed. Class attacks, conditional attacks, timing, costs and Refinement verified.');
+// Exercise the same False Dawn decisions used in the sheet and in the dossier.
+const trial=context.window.FalseDawn, caster={level:18,pb:6,mod:5,refinement:500};
+const act=(f,action,inputs={},invalid=false)=>{
+  let error='';
+  trial.run(f,caster,{action,value:k=>String(inputs[k]??''),get:k=>({checked:!!inputs[k]}),
+    finish:msg=>{f.last=msg},fail:msg=>{error=msg}});
+  if(invalid)assert(error,'Expected input validation for '+action);
+  else assert.equal(error,'');
+};
+const f=trial.blank(),other=trial.blank();
+act(f,'roost');act(other,'flight');
+same(trial.html(f,caster),trial.html(other,caster),'Private predictions share the same public view');
+act(f,'reveal',{travel:5,dark:6},true);
+act(f,'reveal',{travel:15,dark:15},true);
+same(f.watches.length,0,'Invalid distance and missing save do not score');
+act(f,'reveal',{travel:15,dark:15,save:17});
+same(trial.score(f).night,1,'Failed save overrides a wrong prediction');
+act(f,'flight');act(f,'guard');act(f,'reveal',{travel:0});
+same(trial.score(f).dawn,1,'Guard and stay still against Flight');
+act(f,'roost');act(f,'guard');
+same(f.guard,false,'Guard is spent');
+act(f,'reveal',{travel:5,dark:5});
+same(trial.score(f).stage,'hunt','Exactly five feet is Roost without a save');
+act(f,'undo');act(f,'reveal',{travel:10,dark:10,save:20});
+same(trial.score(f).stage,'dawn','Meeting the save DC avoids the penalty');
+act(f,'undo');act(f,'reveal',{travel:5,dark:5});
+act(f,'swoop');act(f,'skip');act(f,'swoop');act(f,'swoop');
+same(trial.score(f).stage,'complete','A skipped opportunity counts');
+same(f.hunt.length,3,'No fourth hunt turn');
+trial.rest(f,caster,true);
+same(f.watches.length,0,'Rest clears the cave');
+act(f,'roost');act(f,'guard');act(f,'reveal',{travel:0,signal:true});
+same(trial.score(f).dawn,1,'The guarded flame can signal Flight');
+act(f,'missed');
+same(trial.score(f).stage,'dawn','Missing the window concedes that watch');
+act(f,'new');act(f,'flight');act(f,'reveal',{travel:10,dark:10,save:19});
+same(trial.score(f).night,1,'Correct prediction and failed save give a single point');
+act(f,'stop');act(f,'roost');
+same(trial.score(f).stage,'interrupted','Early collapse stops the trial');
+same(f.prediction,'','No prediction after collapse');
+console.log(checks+' builder cases passed. Class attacks, timing, costs, Refinement, Ten Shadows and False Dawn verified.');

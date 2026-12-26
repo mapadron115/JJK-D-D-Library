@@ -120,7 +120,9 @@
     ]);
     if (get('rival').value!=='') {
       const gap=r-value('rival'), p=document.createElement('p');
-      p.textContent='Clash gap '+Math.abs(gap)+' · '+(gap>=100?'Rival collapses. Resume the sure-hit at the next initiative 20.':gap<=-100?'Your Domain collapses. Pay the opening cost and apply Burnout.':'Suppress guarantees in the overlap until the clash resolves.');
+      const victory=path==='e198'?'Rival collapses. Continue the trial or hunt.':'Rival collapses. Resume the sure-hit at the next initiative 20.';
+      const tie=path==='e198'?'Continue the trial or hunt. Do not count travel in the overlap toward the darkness penalty.':'Suppress guarantees in the overlap until the clash resolves.';
+      p.textContent='Clash gap '+Math.abs(gap)+' · '+(gap>=100?victory:gap<=-100?'Your Domain collapses. Pay the opening cost and apply Burnout.':tie);
       out.append(p);
     }
     filter();

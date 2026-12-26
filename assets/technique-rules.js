@@ -40,6 +40,7 @@
       radius=Math.max(radius,lv>=18?120:lv>=11?90:0);
     }
     if(id==='e182') radius=Math.max(90,radius);
+    if(id==='e198') note='False Dawn is a rules Domain. Pick one eligible watcher. Two Dawn points end the cave. Two Night points begin a three-turn hunt. No sure-hit.';
     if(id==='e012') {note='Two standard openings free per long rest. Pay the listed price after both.';manual=true}
     if(id==='e052') {note='Requires at least one lifetime Bloom.';manual=true}
     if(id==='e037') {note='Meet the open-barrier prerequisite. Follow First Ignition for the initial reaction.';manual=true}

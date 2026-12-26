@@ -89,6 +89,8 @@ for(const e of [...w.LIBRARY_ENTRIES,...figures]){
      const title=plain(m[2]);direct.push([title,m[1]]);seen.add(title)
    }
    for(const f of feats)if(f)direct.push([f,'feats']);
+   if(id==='e198')direct.push(['House Where Dawn Was Tested','l18-1'],['False Dawn','l18-1'],
+     ['Guard the Light','l18-1'],['False Dawn tracker','false-dawn'],['Run False Dawn','false-dawn']);
  }
  words.push(...features.filter(t=>!seen.has(t)),...(!direct.length?feats:[]));
  add(id,kind,title,detail,href,Array.from(new Set(words.filter(Boolean))).join(' '),direct);

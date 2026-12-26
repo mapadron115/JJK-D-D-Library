@@ -17,7 +17,7 @@
     let list='';
     st.ledgers=st.ledgers||{};
     for(const path of ctx.paths){
-      const rule=handlers[path.id]; if(!rule||ctx.level<(rule.level||1))continue;
+      const rule=handlers[path.id]; if(!rule||ctx.level<(rule.level||1)&&!rule.early?.(ctx))continue;
       const f=st.ledgers[path.id]||(st.ledgers[path.id]=rule.blank(ctx));
       list+='<div class="tracker-card"><div class="path21 campaign-ledger" data-book="'+safe(path.id)+'">'+
         '<h4>'+safe(rule.title)+'</h4>'+rule.html(f,ctx)+help(f,path.url)+'</div></div>';
@@ -50,6 +50,7 @@
     for(const [id,f] of Object.entries(st.ledgers||{}))handlers[id]?.rest?.(f,ctx,long);
   }
 
+  handlers.e198=w.FalseDawn;
   handlers.e004={
     title:'Skill Theft · Donor catalogue',level:3,
     blank:()=>({library:[],prepared:[],open:true}),

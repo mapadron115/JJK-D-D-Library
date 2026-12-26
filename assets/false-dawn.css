@@ -1,0 +1,46 @@
+/* False Dawn, shared by the technique page and the saved character sheet. */
+.dawn-board {min-width:0;color:var(--ink);line-height:1.55}
+.dawn-board .dawn-points {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.9rem 0}
+.dawn-points>div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .85rem;padding:12px 16px;border:1px solid #403956;border-radius:5px;background:#262039;color:#fdf6df}
+.dawn-points>div+div {border-color:#c6a367;background:#f9e6ba;color:#5c301c}
+.dawn-points strong {font:700 1.25rem var(--serif);color:inherit}
+.dawn-points b {font-variant-numeric:tabular-nums;color:inherit}
+.dawn-points span {font:1.2rem/1 Arial,sans-serif;white-space:nowrap}
+.dawn-board p {margin:.6rem 0;max-width:80ch}
+.dawn-buttons,.dawn-fields {display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:.75rem 0}
+.dawn-buttons button {max-width:100%;height:auto;white-space:normal;line-height:1.35}
+.dawn-buttons span,.dawn-board .small,.dawn-log {font-size:.88rem}
+.dawn-fields label {display:flex;flex-direction:column;align-items:stretch;flex:1 1 145px;min-width:0;gap:4px;font-size:.9rem;font-weight:650}
+.dawn-fields label.dawn-signal {flex-direction:row;align-items:center;gap:8px}
+.dawn-fields input[type=number],#trackerSec .path21 .dawn-fields input[type=number] {width:100%;min-height:42px;font-size:1rem;box-sizing:border-box}
+.dawn-log {padding:.45rem .65rem .45rem 2rem;background:#f1eadb;color:#453a2c;border-left:3px solid #80649a}
+.dawn-board .dawn-log li {padding:.12rem 0;margin:0}
+@media(max-width:620px) {
+  .dawn-board .dawn-points {gap:6px}
+  .dawn-points>div {padding:10px;gap:.25rem}
+  .dawn-points strong {width:100%}
+  .dawn-board .dawn-points span {font-size:1rem}
+  .dawn-board .dawn-buttons button {min-height:42px;flex:1 1 auto}
+}
+.dawn-paper {display:none}
+@page dawn {margin:12mm 13mm}
+@media print {
+  body.print-dawn>:not(.dawn-paper) {display:none!important}
+  body.print-dawn {padding:0;margin:0}
+  .dawn-paper {display:block;page:dawn;color:#211e24;font:10pt/1.25 Arial,sans-serif}
+  .dawn-paper h1 {margin:8pt 0 2pt;color:#241936;font:700 24pt/1.1 Georgia,serif}
+  .dawn-kicker,.dawn-footer,.dawn-blanks {display:flex;justify-content:space-between;align-items:center;gap:6pt}
+  .dawn-kicker {font:700 8pt Arial,sans-serif;color:#743820;letter-spacing:1.2pt;text-transform:uppercase;border-bottom:1.5pt solid #735273;padding-bottom:5pt}
+  .dawn-motto {color:#624328;font:italic 11pt/1.3 Georgia,serif}
+  .dawn-blanks {margin:12pt 0 9pt;font-weight:bold}
+  .dawn-blanks i {flex:1;min-width:24pt;border-bottom:.6pt solid #887358;height:11pt}
+  .dawn-blanks i:first-child {flex:3}
+  .dawn-columns {display:grid;grid-template-columns:1fr 1fr;gap:17pt;margin-bottom:7pt}
+  .dawn-paper .dawn-columns p {font:inherit;line-height:inherit;margin:0 0 6pt;padding:0;color:inherit;border:0;background:none}
+  .dawn-paper .rules-line::before {content:none}
+  .dawn-columns strong {color:#482957}
+  .dawn-paper table {width:100%;font:9pt Arial,sans-serif;border-collapse:collapse;margin:6pt 0 7pt}
+  .dawn-paper th,.dawn-paper td {border:.6pt solid #998870;color:#312438;background:white;padding:5.5pt 3pt;text-align:center}
+  .dawn-footer {font-size:9pt}
+  .dawn-reminder {margin-top:7pt;border-top:.65pt solid #998870;padding-top:6pt;font:9pt/1.45 Arial,sans-serif}
+}

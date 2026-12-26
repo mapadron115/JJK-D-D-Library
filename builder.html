@@ -606,21 +606,23 @@ img{max-width:100%;height:auto}
 </div></footer>
 
 <link rel="stylesheet" href="assets/builder-techniques.css?v=r22">
+<link rel="stylesheet" href="assets/false-dawn.css?v=20261226">
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
 
 <script src="data/codex.js?v=20261224r21"></script>
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=20261224r21"></script>
-<script src="data/library.js?v=20261224r21"></script>
-<script src="data/dossier_levels.js?v=20261226ts"></script>
+<script src="data/library.js?v=20261226bat"></script>
+<script src="data/dossier_levels.js?v=20261226bat"></script>
 <script src="data/technique_feats.js?v=20261224r21"></script>
 <script src="data/codex_feats.js?v=20261224r21"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
-<script src="assets/technique-rules.js?v=20261226ts"></script>
+<script src="assets/technique-rules.js?v=20261226bat"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
-<script src="assets/technique-trackers.js?v=20261224r21"></script>
+<script src="assets/false-dawn.js?v=20261226"></script>
+<script src="assets/technique-trackers.js?v=20261226bat"></script>
 <script src="data/class_features.js?v=20260926a"></script>
 <script src="data/class_choices.js?v=20260926a"></script>
 <script src="data/backgrounds.js?v=20260913a"></script>
@@ -10448,6 +10450,7 @@ function bindTrackers(hpMaxV, ceMaxV){
 
   function recordContext21(){
     return {level:char.level,pb:pb(char.level),mod:ceModEff(),has:hasFeatNamed,spend:spendCe,save:save,toast:toast,
+      refinement:refinementPts(),grant:techGrant,
       paths:getTechniques().filter(function(e){return e&&e.revision===21}).map(function(e){return {id:e.id,url:tHref(e)}})};
   }
   function renderRecords21(){CampaignTrackers.mount($('pathLedgers'),st,recordContext21())}
