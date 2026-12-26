@@ -251,14 +251,23 @@ if(current==='e033'){
 let seals=[null,null],sealHistory=[];
 const nowWar=()=>num('sealDay')*1440+num('sealHour')*60+num('sealMinute'),blocked=i=>seals[i]!==null&&nowWar()>=seals[i]&&nowWar()<seals[i]+10080,forms=['Unblockable Blows','Energy Blast','Defensive Form'];
 function stamp(t){return 'Day '+Math.floor(t/1440)+' · '+String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
-tool('e033',[N('hp','HP before I',70,1,99999),S('a','Core II',forms,0),S('b','Core III',forms,1),S('move','Test',['Insurance','Energy Blast','Defensive Form','Unblockable Blows','Rule of Three']),N('pay','Variable X',3,1,30),N('amount','Damage before Blows',20),S('def','Enemy defense',['Ordinary','Resistance','Immunity','Already vulnerable']),C('react','Reaction available',true),C('dead','Killed outright'),C('domain','Already in Rule of Three')],p=>{
+tool('e033',[N('hp','HP before I',70,1,99999),S('a','Core II',forms,0),S('b','Core III',forms,1),S('move','Test',['Insurance','Energy Blast','Defensive Form','Unblockable Blows','Rule of Three']),N('pay','Variable X',3,1,30),N('amount','Damage before Blows',20),S('def','Enemy defense',['Ordinary','Resistance','Immunity','Already vulnerable']),C('react','Reaction available',true),C('dead','Killed outright'),C('domain','Already in Rule of Three'),S('lead','Lead core',['I · Keeper','II · Hunter','III · Lookout']),C('guard','Target has sure-hit protection')],p=>{
+ for(const input of ['lead','guard'])$('e033-'+input).closest('label').hidden=p.move!==4;
  const hp=p.hp+lv,dupe=lv>=6&&p.a===p.b,ready=[lv>=3&&!blocked(0),lv>=6&&!blocked(1)],active=[p.a,p.b].filter((_,i)=>ready[i]);
  for(const [i,k]of ['e033-a','e033-b'].entries())$(k).disabled=lv<(i?6:3)||blocked(i);
  let s=metrics(['Max HP',hp],['First Core',sign(lv)],['Trained & ready',active.length],['At 0 HP',lv>=11&&p.react&&!p.dead&&active.length&&!dupe?Math.floor(hp/2)+' HP':'No rescue']);
  if(dupe)return s+warn('Choose two distinct forms');
  if(p.domain&&lv<18)return s+lock(18,'Rule of Three');
  if(!p.move)return s+(lv<11?lock(11,'Insurance'):active.length&&p.react&&!p.dead?box('Return to '+Math.floor(hp/2)+' HP','Spend the reaction and seal one of these in the calendar · '+active.map(i=>forms[i]).join(' or ')+'.'):warn('No Insurance','Check the reaction, lethal damage and seals.'));
- if(p.move===4)return s+(lv<18?lock(18,'Domain'):pay(p.domain?0:fee)+box('Continuous law','First Core'+(active.length?' plus '+active.map(i=>forms[i]).join(' and '):' only')+'. Ordinary prices still apply.'));
+ if(p.move===4){
+  if(lv<18)return s+lock(18,'Domain');
+  if(p.lead&&!ready[p.lead-1])return s+warn('That core is sealed. Choose another lead.');
+  const price=p.domain?0:fee;
+  if(price>ce)return s+pay(price);
+  const rider=['Reduce the first damage dealt to your side by '+(2*pb)+'.','Pull up to 15 feet and halve speed.','Know the target’s position and deny reactions.'][p.lead];
+  return s+pay(price)+box('Three voices · Count 20 · '+(2*(active.length+1)+dice)+'d8 force',
+   (p.guard?'CON DC '+ddc+' for half damage and no rider. ':'One exposed enemy. No initial save. ')+rider+' Keep normal costs for forms.');
+ }
  if(!active.includes([0,1,2,0][p.move]))return s+warn('Unavailable form','Choose a trained and unsealed option.');
  if(p.move!==3&&p.pay>pb)return s+warn('X is limited to '+pb);
  if(p.move===3)return s+pay(1)+(ce?box('Adjusted hit · '+Math.floor(p.amount*[2,1,.5,2][p.def]),'One defense step. No second vulnerability. Assume no Flash.'):'');

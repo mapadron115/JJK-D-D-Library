@@ -214,6 +214,16 @@ h1 .amp{color:var(--red)}
 .cost{font-size:.74rem;letter-spacing:1px;color:var(--ink2);text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 2px;margin:8px 0 10px}
 .feat-text{color:var(--ink);font-size:.94rem}
 .feat-text p{margin:.6em 0}
+.feat .domain-copy p{white-space:pre-line}
+.dg-board{margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}
+.dg-board .dg-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dg-board .dg-buttons button{cursor:pointer;min-height:44px;white-space:normal;border:1px solid #99aa95;border-radius:5px;background:#fbfdf6;color:#214b42;font:600 .86rem/1.35 var(--sans);padding:8px 11px}
+.dg-board .dg-buttons button:hover{border-color:#214b42;background:#e5eee5}
+.dg-board .dg-buttons button:focus-visible{outline:3px solid #936b22;outline-offset:3px}
+.dg-board .dg-tally{font:700 1.15rem/1.45 var(--serif)}
+.dg-board p{line-height:1.55;font-size:.91rem;margin:.4em 0}
+.dg-board .dg-status,.dg-report{font-weight:600}
+@media print{.dg-board{display:none}}
 .rules-toggle{background:none;border:none;color:var(--red-deep,#a02020);font-size:.8rem;cursor:pointer;padding:2px 0;text-decoration:underline;font-family:inherit}
 .feat-text ul{margin:.6em 0;padding-left:1.4em}
 .feat-text li{margin:.3em 0}
@@ -609,19 +619,20 @@ img{max-width:100%;height:auto}
 <link rel="stylesheet" href="assets/false-dawn.css?v=20261226">
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
 
-<script src="data/codex.js?v=20261224r21"></script>
+<script src="data/codex.js?v=20261226dg"></script>
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
-<script src="data/codex_inner_circle.js?v=20261224r21"></script>
-<script src="data/library.js?v=20261226bat"></script>
-<script src="data/dossier_levels.js?v=20261226bat"></script>
+<script src="data/codex_inner_circle.js?v=20261226dg"></script>
+<script src="data/library.js?v=20261226dg"></script>
+<script src="data/dossier_levels.js?v=20261226dg"></script>
 <script src="data/technique_feats.js?v=20261224r21"></script>
-<script src="data/codex_feats.js?v=20261224r21"></script>
+<script src="data/codex_feats.js?v=20261226dg"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
-<script src="assets/technique-rules.js?v=20261226bat"></script>
+<script src="assets/technique-rules.js?v=20261226dg"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/false-dawn.js?v=20261226"></script>
+<script src="assets/domain-guide.js?v=1"></script>
 <script src="assets/technique-trackers.js?v=20261226bat"></script>
 <script src="data/class_features.js?v=20260926a"></script>
 <script src="data/class_choices.js?v=20260926a"></script>
@@ -759,7 +770,7 @@ function collect21(add,entry,l,tn){
   var bucket=qrBucket(cost), amount=null, discount=true;
   if(l.kind==='domain'){
     var q=opening21(entry.id,char.level);
-    cost=domainAction()+' · '+q.price+' CE · '+q.radius+' ft';
+    cost=domainAction()+' · '+q.price+(entry.id==='e274'?' + 2d20 − 20 CE (minimum 1)':' CE')+' · '+q.radius+' ft';
     if(q.note)cost+=' · '+q.note;
     amount=q.manual?null:q.price;
     discount=false;
@@ -4534,7 +4545,12 @@ function techCard(e,catalog){
 /* Inline level progression for Original Library techniques, extracted from the
    dossier pages into data/dossier_levels.js and rendered in the Ritual Archive
    aesthetic (mirrors the figure inspector's active/roadmap split). */
-function libLevelHTML(l, full, extra){
+function domainRulesLink(entry,l){
+  if(!entry||!l.domain_anchor)return '';
+  var target=tHref(entry)||dossierBase()+'fig-'+entry.id+'.html';
+  return '<a class="no-print small" href="'+esc(target)+'#'+esc(l.domain_anchor)+'" target="_blank" rel="noopener">Domain rules and example ↗</a>';
+}
+function libLevelHTML(l, full, extra, entry){
   var rules=l.rules||'';
   var body;
   if(rules.length>600 && !full){
@@ -4548,6 +4564,7 @@ function libLevelHTML(l, full, extra){
   }else{
     body='<div class="feat-text"><p>'+esc(rules)+'</p></div>';
   }
+  if(l.domain_anchor)body='<div class="domain-copy">'+body+domainRulesLink(entry,l)+'</div>';
   return '<div class="lvl"><span class="lvl-chip">'+(l.level>0?'Level '+l.level:'Feature')+'</span></div>'+
     '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+(extra||'')+'</div>';
 }
@@ -4561,7 +4578,7 @@ function libProgressionHTML(id, level, full){
   var found=findTechEntry(id); if(found && found.e.revision===21) html+=roadmap21(found.e);
   if(active.length){
     html+='<span class="gate-label active">✓ Active at your level ('+lvl+') — ('+active.length+' feature'+(active.length===1?'':'s')+')</span>';
-    html+=active.map(function(l){ return libLevelHTML(l, full, l.level>lvl?earlyToggleHTML(id, l):''); }).join('');
+    html+=active.map(function(l){ return libLevelHTML(l, full, l.level>lvl?earlyToggleHTML(id, l):'',found&&found.e); }).join('');
   }
   if(locked.length){
     html+='<span class="gate-label locked">🔒 Unlocks as you level — your roadmap</span><ul class="locked-list">';
@@ -4608,7 +4625,7 @@ function roadmapHTML(entry, level){
   var tid=entry.id||'';
   var maxOpen=techGrant(tid,'maximum'), domOpen=techGrant(tid,'domain'), l20Open=lvl>=20||techGrant(tid,'l20');
   if(entry.maximum) html+='<div class="callout callout-maximum'+(maxOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(maxOpen?'✓ Maximum Technique — granted by your GM':'🔒 Maximum Technique — unlocks with CE ability 20 + a Maximum Output breakthrough (confirm with GM)')+'</span><h4>'+esc(entry.maximum.name||'Maximum')+'</h4></div>'+(entry.maximum.cost_line?'<div class="cost">'+esc(entry.maximum.cost_line)+'</div>':'')+(maxOpen&&entry.maximum.text?'<div class="body"><div class="feat-text">'+md(entry.maximum.text)+'</div></div>':'')+grantToggleHTML(tid,'maximum')+'</div>';
-  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">'+(domOpen?esc(domainCostText()):'Activation and CE cost from your refinement points')+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+grantToggleHTML(tid,'domain')+(domOpen?' '+refinementInputHTML():'')+'</div>';
+  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">'+(domOpen?esc(domainCostText()):'Activation and CE cost from your refinement points')+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+domainRulesLink(entry,entry.domain)+' '+grantToggleHTML(tid,'domain')+(domOpen?' '+refinementInputHTML():'')+'</div>';
   if(entry.l20){
     html+='<div class="callout'+(l20Open?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(l20Open?(lvl>=20?'✓ Level 20 capstone — unlocked':'✓ Level 20 capstone — granted early by your GM'):'🔒 Level 20 capstone')+'</span><h4>'+esc(entry.l20.name||'L20 Capstone')+'</h4></div>'+(entry.l20.cost_line?'<div class="cost">'+esc(entry.l20.cost_line)+'</div>':'')+(l20Open&&entry.l20.text?'<div class="body"><div class="feat-text">'+md(entry.l20.text)+'</div></div>':'')+grantToggleHTML(tid,'l20')+'</div>';
   }
@@ -5482,7 +5499,15 @@ function qrCollect(){
       levels.forEach(function(l){
         if(!libLevelActive(entry.id, l, char.level)) return;
         added=true;
-        if(entry.revision===21){collect21(add,entry,l,tn);return;}
+        if(l.domain_anchor && !l.kind){
+          // A mixed level retains the passive and its separate pinnacle.
+          var parts=l.title.split(' / Domain Expansion, ');
+          add('passive',parts[0],tn,'',qrOneLiner(l.rules.split('\n\n')[0]));
+          collect21(add,entry,{kind:'domain',title:parts[1],rules:l.rules.split('Domain Expansion · ').pop()},tn);
+          if(entry.id==='e541')add('action','Royal Flush',tn,'Action · 10 CE','Use a full Shuffled royal hand in the deck tracker.');
+          return;
+        }
+        if(entry.revision===21||l.domain_anchor){collect21(add,entry,l,tn);return;}
         var ce=qrFixedCE(l.rules);
         add(qrBucket(l.rules),l.title||'Feature',tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
       });
@@ -6292,6 +6317,15 @@ function fiftyShuffle(deck){
   }
   return deck;
 }
+function domainTableHTML(f,id){
+  // An encounter saved before the procedure was added starts at the first choice.
+  var games=window.RitualDomainGames, table=f.table||(f.table=games.create(id));
+  var duration=table.duration?'<p>Duration limit · '+table.duration+' min</p>':'';
+  return '<div class="dg-board">'+duration+games.panel(id,table,{pool:f.pool})+'</div>';
+}
+function domainTableReport(f){
+  return !f.domain&&f.table&&f.table.done?'<p class="small dg-report" role="status">'+esc(f.table.last)+'</p>':'';
+}
 function fiftyState(st){
   if(!st.fiftytwo) st.fiftytwo={deck:[], hand:[], discard:[], decl:null, coldDeck:false, marked:false, river:false, sleight:false, domain:false, feats:{counter:false, marked:false, sleight:false, river:false, redblack:false}, mode:'normal', sel:[], keepSel:[], drawPending:0, drawPurpose:'', peek:null, pickN:0, endArmed:false, newArmed:false, newArmedTok:0};
   return st.fiftytwo;
@@ -6366,7 +6400,7 @@ function fiftyCardHTML(st){
   var f=fiftyState(st);
   var lvl=char.level||1;
   var h='<div class="tracker-title">The Fifty-Two · Deck</div>';
-  var declTxt=!f.decl?'No declaration yet':(f.decl==='stacked'?'Stacked (numbers halved, rounded down)':'Shuffled (numbers +'+(f.domain?4:2)+')');
+  var declTxt=!f.decl?'No declaration yet':(f.decl==='stacked'?(f.domain?'Stacked (full value)':'Stacked (numbers halved, rounded down)'):'Shuffled (numbers +'+(f.domain?4:2)+')');
   h+='<div class="small">Declaration: '+declTxt+' · Deck: '+f.deck.length+' · Discard: '+f.discard.length+' · Hand: '+f.hand.length+(f.domain?' · Domain active (Rigged Deck)':'')+'</div>';
   if(!f.decl){
     h+='<div style="margin-top:8px"><button id="fifty-declare-stacked">Declare Stacked — draw 5</button> <button id="fifty-declare-shuffled">Declare Shuffled — draw 5</button></div>';
@@ -6465,10 +6499,11 @@ function fiftyCardHTML(st){
       }
       // Domain (L18)
       if(lvl>=18){
+        h+=domainTableReport(f);
         if(!f.domain){
           h+='<div style="margin-top:8px"><button id="fifty-domain">The House Always Wins — Domain ('+domainAction()+', '+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
         } else {
-          h+='<div class="fifty-panel"><b>Domain active — The House Always Wins</b><div class="small">Rigged Deck: shuffled draws +4, stacked draws unpenalized, Spade bonuses doubled. At the start of each hostile turn inside: they draw (2–14), you reveal your house card; higher wins, ties go to the House.</div><div style="margin-top:6px"><button id="fifty-hostile-draw">Hostile draws</button> <button id="fifty-domain-end">End Domain</button></div></div>';
+          h+='<div class="fifty-panel"><b>The House Always Wins</b><div class="small">Shuffled +4, Stacked at full value and doubled Spades. Use separate cards for the table.</div>'+domainTableHTML(f,'e541')+'<button id="fifty-domain-end">End Domain</button></div>';
         }
       }
       // Feats row
@@ -6774,11 +6809,12 @@ function miracleCardHTML(st){
   h+='<div style="margin-top:8px"><button id="mir-blessing"'+(f.pool>=1?'':' disabled')+'>Blessing of Fortune (reaction, 1 Miracle + 1 CE)</button></div>';
   h+='<div class="small">When you or a creature you can see fails a death saving throw: the roll is now considered a natural 20. No breakthrough, no Miracle gained this way.</div>';
   if(lvl>=18){
+    h+=domainTableReport(f);
     if(!f.domain){
-      h+='<div style="margin-top:8px"><button id="mir-domain">Luck of the Draw — Domain ('+domainAction()+', '+(domainBaseCost()>=20?'2d20':'2d20 − '+(20-domainBaseCost()))+' CE)</button> <button id="mir-domain-react">Expand, reaction ('+domainCost()+' CE)</button>'+' '+refinementInputHTML()+'</div>';
-      h+='<div class="small">Lasts 1d4 minutes. Initiative 20: gain 3 Miracles with no maximum. Inside: spend a Miracle on yourself or another creature attacking/using a technique to grant the guaranteed hit.</div>';
+      h+='<div style="margin-top:8px"><button id="mir-domain">Luck of the Draw ('+domainAction()+' or counter, '+domainBaseCost()+' + 2d20 − 20 CE, minimum 1)</button> <button id="mir-domain-react">Counter at fixed price ('+domainCost()+' CE)</button> '+refinementInputHTML()+'</div>';
+      h+='<div class="small">Pick an opponent. Each uncontested count gives 3 Miracles. A missed call lets you buy one hit before the next count.</div>';
     } else {
-      h+='<div class="fifty-panel"><b>Luck of the Draw active</b><div class="small">Initiative 20: gain 3 Miracles with no maximum. Inside: spend a Miracle to grant a guaranteed hit.</div><div style="margin-top:6px"><button id="mir-init20">Initiative 20 (+3 Miracles)</button> <button id="mir-hit"'+(f.pool>=1?'':' disabled')+'>Guaranteed hit (1 Miracle)</button> <button id="mir-domain-end">End Domain</button></div></div>';
+      h+='<div class="fifty-panel"><b>Luck of the Draw active</b>'+domainTableHTML(f,'e274')+'<button id="mir-domain-end">End Domain</button></div>';
     }
   }
   return h;
@@ -7730,12 +7766,12 @@ function bindTrackers(hpMaxV, ceMaxV){
     st.siphon={counter:0,tempCE:0,pool:0,momentum:-1,spoil:0,spoil2:0,pendingDrain:false};
     if(st.guanyin)Object.assign(st.guanyin,{reactions:0,start:false,inside:false,speed:false,thisTurn:false});
     if(st.crazy){ var cz=st.crazy; cz.survivorHeld=false; if(cz.fullHouse)cz.held=[]; (cz.held||[]).forEach(function(w){w.canReroll=false}); cz.lastTake=0;cz.lastMode='';cz.secondSpin=false; cz.encore=false; cz.encoreReady=false; cz.double=false; cz.survivor=false; cz.fullHouse=false; }
-    if(st.fiftytwo){ st.fiftytwo.river=false; st.fiftytwo.sleight=false; st.fiftytwo.endArmed=false; }
+    if(st.fiftytwo){ st.fiftytwo.river=false; st.fiftytwo.sleight=false; st.fiftytwo.endArmed=false; st.fiftytwo.domain=false; delete st.fiftytwo.table; }
     if(st.adaptive){ var ad=st.adaptive; ad.tags=[];ad.responseRound=0;ad.response="";ad.mutation=null;ad.regenPending=false; ad.slots=[]; ad.tempSlots=[]; ad.encounterInstall=null; ad.round=1; ad.regenRound=0; ad.lentRound=0; ad.hostileRound=0; ad.keterRound=0; ad.termination=false; ad.maximum=false; ad.recordBlocked=false; ad.keterArmed=null; ad.replaceTarget=null; ad.maxSel=[]; }
     if(st.revenge) st.revenge.total=0;
     if(st.pain)Object.assign(st.pain,{bank:0,armor:false,aura:false,sun:false,doubled:false});
     if(st.jin)st.jin={charges:0,domain:false};
-    if(st.miracle){ st.miracle.blindUsed=false; st.miracle.domain=false; }
+    if(st.miracle){ st.miracle.blindUsed=false; st.miracle.domain=false; st.miracle.pool=Math.min(6,st.miracle.pool); delete st.miracle.table; }
     if(st.visitors){ var vs=st.visitors; vs.swarm=false; vs.swarmHp=null; vs.dispersed=false; vs.freeReformUsed=false; vs.pileFreeUsed=false; vs.maxActive=false; }
     if(st.hakoware){st.hakoware.bailoutUsed=false;st.hakoware.loans.forEach(function(l){l.garnishUsed=false})}
     if(st.style){ var sy=st.style; sy.perfect=0;sy.guards=0;sy.secondStyle='';sy.blockNote='';sy.rankIdx=(char.level>=20?2:0); sy.riseUsed=false; sy.aIgnoreUsed=false; sy.trigger=false; sy.danteUsed=false; sy.sinTrigger=false; sy.sinRounds=0; sy.quadUsed=false; }
@@ -8302,6 +8338,27 @@ function bindTrackers(hpMaxV, ceMaxV){
   }
   bindCrazy();
   /* ── Fifty-Two deck (e541) ── */
+  function bindDomainTable(body,f,id,refresh){
+    body.querySelectorAll('button[data-dg]').forEach(function(button){
+      button.addEventListener('click',function(){
+        if(!f.domain||!body.contains(button))return;
+        var result=window.RitualDomainGames.play(id,f.table,button.dataset.dg,{pool:f.pool});
+        if(!result)return;
+        if(result.miracles)f.pool+=result.miracles;
+        if(result.ce&&ceMaxV!=null){
+          st.ce=Math.min(ceMaxV,(st.ce==null?ceMaxV:st.ce)+result.ce);
+          var el=$('trkCe'); if(el)el.value=st.ce;
+        }
+        if(f.table.done){
+          f.domain=false;
+          if(id==='e274')f.pool=Math.min(6,f.pool);
+        }
+        refresh();
+        var next=body.querySelector('button[data-dg]');
+        if(next)next.focus({preventScroll:true});
+      });
+    });
+  }
   function renderFiftytwo(){ var b=$('trkFiftyBody'); if(!b) return; b.innerHTML=fiftyCardHTML(st); bindFiftytwo(); }
   function bindFiftytwo(){
     var b=$('trkFiftyBody'); if(!b) return;
@@ -8496,7 +8553,7 @@ function bindTrackers(hpMaxV, ceMaxV){
         setTimeout(function(){ if(f.newArmedTok===tok){ f.newArmed=false; renderFiftytwo(); } }, 4000);
         refresh(); return;
       }
-      f.deck=[]; f.hand=[]; f.discard=[]; f.decl=null; f.coldDeck=false; f.marked=false; f.sleight=false; f.domain=false; f.mode='normal'; f.sel=[]; f.keepSel=[]; f.selCard=null; f.drawPending=0; f.peek=null; f.pickN=0; f.endArmed=false; f.newArmed=false; f.newArmedTok=0;
+      f.deck=[]; f.hand=[]; f.discard=[]; f.decl=null; f.coldDeck=false; f.marked=false; f.sleight=false; f.domain=false; delete f.table; f.mode='normal'; f.sel=[]; f.keepSel=[]; f.selCard=null; f.drawPending=0; f.peek=null; f.pickN=0; f.endArmed=false; f.newArmed=false; f.newArmedTok=0;
       refresh(); toast('New encounter — deck reset.');
     });
     var ry=$('fifty-royal');
@@ -8533,21 +8590,11 @@ function bindTrackers(hpMaxV, ceMaxV){
     var dm=$('fifty-domain');
     if(dm) dm.addEventListener('click',function(){
       if(!spendOrToast(domainCost())) return;
-      f.domain=true; refresh(); toast('The House Always Wins — the casino floor is yours.');
+      f.domain=true; f.table=window.RitualDomainGames.create('e541'); refresh(); toast('The House Always Wins — the casino floor is yours.');
     });
     var de=$('fifty-domain-end');
-    if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
-    var hd=$('fifty-hostile-draw');
-    if(hd) hd.addEventListener('click',function(){
-      var hostile=Math.floor(Math.random()*13)+2, house=Math.floor(Math.random()*13)+2;
-      if(house>=hostile){
-        toast('House collects: hostile drew '+hostile+', house '+house+' — stunted (action or bonus action, not both, movement halved).');
-      } else {
-        var cur=st.ce==null?ceMaxV:st.ce;
-        if(ceMaxV!=null){ st.ce=Math.min(ceMaxV, cur+3); save(); var ceEl=$('trkCe'); if(ceEl) ceEl.value=st.ce; }
-        toast('House rakes: hostile drew '+hostile+', house '+house+' — they act normally, you gain 3 CE.');
-      }
-    });
+    if(de) de.addEventListener('click',function(){ f.domain=false; delete f.table; refresh(); });
+    bindDomainTable(b,f,'e541',refresh);
     [['counter','fifty-feat-counter'],['marked','fifty-feat-marked'],['sleight','fifty-feat-sleight'],['river','fifty-feat-river'],['redblack','fifty-feat-redblack']].forEach(function(pair){
       var el=$(pair[1]);
       if(el) el.addEventListener('change',function(){ f.feats[pair[0]]=el.checked; refresh(); });
@@ -9138,33 +9185,20 @@ function bindTrackers(hpMaxV, ceMaxV){
       f.pool--;
       refresh(); toast('Blessing of Fortune: the failed death save is now a natural 20.');
     });
-    var dm=$('mir-domain');
-    if(dm) dm.addEventListener('click',function(){
-      var cost=Math.max(1, domainBaseCost()+rollDice(2, 20)-20); /* refinement cost + 2d20 − 20 */
-      if(!spendOrToast(cost)) return;
-      var dur=Math.floor(Math.random()*4)+1;
+    function openLuck(counter){
+      var cost=counter?domainCost():Math.max(1,domainBaseCost()+rollDice(2,20)-20);
+      if(f.domain||!spendOrToast(cost)) return;
       f.domain=true;
-      refresh(); toast('Luck of the Draw expands for '+cost+' CE, lasts '+dur+' minutes.');
-    });
-    var dr=$('mir-domain-react');
-    if(dr) dr.addEventListener('click',function(){
-      var cost=domainCost();
-      if(!spendOrToast(cost)) return;
-      var dur=Math.floor(Math.random()*4)+1;
-      f.domain=true;
-      refresh(); toast('Luck of the Draw expands (reaction) for '+cost+' CE, lasts '+dur+' minutes.');
-    });
-    var i20=$('mir-init20');
-    if(i20) i20.addEventListener('click',function(){
-      f.pool+=3; refresh(); toast('Initiative 20: +3 Miracles (no maximum inside the Domain). Pool '+f.pool+'.');
-    });
-    var ht=$('mir-hit');
-    if(ht) ht.addEventListener('click',function(){
-      if(f.pool<1) return;
-      f.pool--; refresh(); toast('Guaranteed hit granted (1 Miracle).');
-    });
+      f.table=window.RitualDomainGames.create('e274');
+      f.table.duration=rollDice(1,4);
+      refresh(); toast('Luck of the Draw opens for '+cost+' CE.');
+    }
+    var dm=$('mir-domain'),dr=$('mir-domain-react');
+    if(dm) dm.addEventListener('click',function(){openLuck(false)});
+    if(dr) dr.addEventListener('click',function(){openLuck(true)});
+    bindDomainTable(b,f,'e274',refresh);
     var de=$('mir-domain-end');
-    if(de) de.addEventListener('click',function(){ f.domain=false; refresh(); });
+    if(de) de.addEventListener('click',function(){ f.domain=false; f.pool=Math.min(6,f.pool); delete f.table; refresh(); });
   }
   bindMiracle();
   /* ── Visitors mischief bank + swarm (e172) ── */

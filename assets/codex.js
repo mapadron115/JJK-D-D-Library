@@ -39,6 +39,10 @@ function revisionLinks(e,href) {
     '<img loading="lazy" alt="" src="'+esc(IMG_BASE+file)+'"></a>' : '';
   if(e.revision!==21 && !art && !playerOption(e))return '';
   var tools = e.revision === 21 ? '<a href="'+esc(href)+'#play">Table tools</a>' : '';
+  var moves = (typeof window !== 'undefined' && window.DOSSIER_LEVELS && window.DOSSIER_LEVELS[e.id]) || (e.domain ? [e.domain] : []);
+  moves.filter(function(m){ return m.domain_anchor; }).forEach(function(m){
+    tools+='<a href="'+esc(href)+'#'+esc(m.domain_anchor)+'">'+(m.domain_anchor==='domain-open'?'Open Domain':'Domain rules')+'</a>';
+  });
   return '<div class="revised-links">' +art+'<div><a href="'+esc(href)+'">'+(e.revision === 21 ? 'Full rules &amp; examples' : 'Full rules')+'</a>'+
     tools+(playerOption(e)?'<a href="builder.html?technique='+encodeURIComponent(e.id)+'">Open in builder →</a>':'')+
     (e.id === 'e035' ? '<a href="dossiers/e290.html">Convert an older character</a>' : '') +
@@ -273,7 +277,7 @@ function renderLibLevels(id) {
     var label = l.level > 0 ? 'LEVEL ' + l.level : 'FEATURE';
     return '<section class="lvl"><div class="lvl-head"><span class="lvl-chip">' + esc(label) + '</span>' +
       (l.title ? ' <span class="lvl-title">' + esc(l.title) + '</span>' : '') + '</div>' +
-      (l.rules ? '<div class="feat"><div class="feat-text">' + esc(l.rules) + '</div></div>' : '') +
+      (l.rules ? '<div class="feat"><div class="feat-text">' + (l.domain_anchor?'<p>'+esc(l.rules).replace(/\n\n/g,'</p><p>')+'</p>':esc(l.rules)) + '</div></div>' : '') +
       '</section>';
   }).join('');
 }

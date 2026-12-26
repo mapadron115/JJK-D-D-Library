@@ -13,6 +13,7 @@
       return entry.features.concat([entry.maximum,entry.domain,entry.l20])
         .filter(Boolean).sort((x,y)=>x.level-y.level).map(f=>({
           level:f.level,title:f.name,cost_line:f.cost_line||'',kind:f.kind,
+          ...(f.domain_anchor?{domain_anchor:f.domain_anchor}:{}),
           rules:(f.cost_line ? f.cost_line+' · ' : '')+f.text,
           pinnacle:['maximum','domain'].includes(f.kind) ? f.kind : ''
         }));
@@ -39,6 +40,9 @@
       cost=Math.min(lv>=18?4:lv>=11?5:6,ordinary-14);
       radius=Math.max(radius,lv>=18?120:lv>=11?90:0);
     }
+    if(id==='e100')cost-=12;
+    if(id==='e274'){manual=true;note='Use the Stored Luck tracker to roll the variable cost and resolve calls.';}
+    if(id==='e541'){manual=true;note='Open and deal in the deck tracker.';}
     if(id==='e182') radius=Math.max(90,radius);
     if(id==='e198') note='False Dawn is a rules Domain. Pick one eligible watcher. Two Dawn points end the cave. Two Night points begin a three-turn hunt. No sure-hit.';
     if(id==='e012') {note='Two standard openings free per long rest. Pay the listed price after both.';manual=true}

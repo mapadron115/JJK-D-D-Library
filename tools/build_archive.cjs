@@ -34,6 +34,7 @@ const pages=[
  ['builder','Character Builder','builder.html','Sorcerers and character sheets','characters player class sheet build saves rolls ancestry'],
  ['codex','Codex','codex.html','Techniques and figures','compare characters abilities powers'],
  ['guide','Field Guide','rules.html','Rules and reference','shared core rules quick'],
+ ['domain-index','Domain index','domains.html','Sure-hits and rules Domains','expansion timing initiative count 20 rules procedures examples practice tables'],
  ['updates','Technique updates','revisions.html','21 batches · 189 reviewed records','changelog revisions latest updates changed renamed migration patches'],
  ['gear','Cursed Tools','codex.html?tab=tools','Equipment catalogue','items relics arsenal weapons'],
  ['spirits','Cursed Spirit Bestiary','bestiary/index.html','Monster stat blocks','monsters encounters cursed spirits'],
@@ -70,6 +71,12 @@ for(const dir of ['manuscripts','library'])for(const file of fs.readdirSync(path
 }
 const ignore=new Set(['e116']);
 const figures=rules.figures();
+const domainLinks=new Map();
+for(const match of read('domains.html').matchAll(/<li class="domain(?: law)?" id="([^"]+)"[^>]*>[\s\S]*?<h2><a href="([^"]+)">([^<]+)<\/a>/g)){
+ const id=match[1].split('~')[0],items=domainLinks.get(id)||[];
+ items.push({url:match[2],title:plain(match[3])});
+ domainLinks.set(id,items);
+}
 const aliases=new Map();
 for(const f of w.CODEX.techniques.filter(f=>f.canonical_id)){
  const a=aliases.get(f.canonical_id)||[];a.push(f.id,f.figure,f.technique);aliases.set(f.canonical_id,a)
@@ -93,6 +100,16 @@ for(const e of [...w.LIBRARY_ENTRIES,...figures]){
      ['Guard the Light','l18-1'],['False Dawn tracker','false-dawn'],['Run False Dawn','false-dawn']);
  }
  words.push(...features.filter(t=>!seen.has(t)),...(!direct.length?feats:[]));
+ for(const item of domainLinks.get(id)||[]){
+   const [page,target]=item.url.split('#');
+   assert.equal(page,href);
+   if(!target){words.push(item.title);continue}
+   if(!direct.some(([label])=>label===item.title))direct.push([item.title,target]);
+   if(target==='domain-play'||target==='domain-open'){
+     const move=read(href).match(new RegExp('id="'+target+'" data-event="([^"]+)"'));
+     if(move)direct.push([plain(move[1]),target]);
+   }
+ }
  add(id,kind,title,detail,href,Array.from(new Set(words.filter(Boolean))).join(' '),direct);
 }
 for(const b of w.BESTIARY)add(b.id,'Spirit',b.name,[b.grade,b.cr!=null?'CR '+b.cr:''].filter(Boolean).join(' · '),b.href,[b.type,b.traits].join(' '));

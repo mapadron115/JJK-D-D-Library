@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4efe2"><title>Nightmare Weaver · Ritual Archive</title>
 <link rel="stylesheet" href="../assets/dossier-paper.css"><link rel="stylesheet" href="../assets/technique.css?v=r22">
-<link rel="stylesheet" href="../assets/archive.css?v=r22"><script defer src="../assets/archive.js?v=r22" data-key="e137"></script></head>
+<link rel="stylesheet" href="../assets/domain-guide.css?v=1"><link rel="stylesheet" href="../assets/archive.css?v=r22"><script defer src="../assets/archive.js?v=r22" data-key="e137"></script></head>
 <body class="technique-page" style="--accent:#71d58c" data-technique="e137">
 <header class="bar"><a class="brand" href="../index.html#library"><span>呪</span>Ritual Archive</a><a class="back" href="../codex.html">← Codex</a></header>
 <main class="shell" id="top"><article><header class="hero with-art"><div class="heading"><div class="eyebrow">Magic: The Gathering</div>
@@ -33,7 +33,16 @@
 <details id="level-15" class="step" data-level="15" open><summary><span>Level 15</span><small>1 entry</small></summary><div class="moves">
 <div class="card move feature" id="l15-1"><h3>Stored Dream tokens</h3><p class="rules-line">When a marked creature drops to 0 HP, preserve its remaining marks as permanent tokens up to PB stored. Keep these separate from the level 3 creature. Spend three stored tokens plus 10 CE at level 18 for Nightmare Incarnate, fusing three Blueprints.</p></div></div></details>
 <details id="level-18" class="step" data-level="18" open><summary><span>Level 18</span><small>2 entries</small></summary><div class="moves">
-<div class="card move domain" id="l18-1"><h3>Domain, The Unwritten Nightmare</h3><div class="price">Domain · Refinement</div><p class="rules-line">Initiative 20 · each hostile chooses REVEAL or RUN · Reveal: Wis save, 6d10 psychic on failure, and you learn its fear theme for the round · Run: the Domain moves it 30 ft to a space of your choice and gives it 1 Mark.</p></div>
+<div class="card move domain" id="l18-1"><h3>Domain, The Unwritten Nightmare</h3><section class="domain-guide dg-event" data-domain-guide="e137" id="domain-play" data-event="Reveal or run">
+<div class="dg-mode">Sure-hit · Initiative 20</div>
+<p class="dg-focus">Each enemy picks the price of keeping a fear secret.</p>
+<p class="rules-line"><strong>Name the choice.</strong> At initiative count 20 after clashes every hostile inside chooses independently. The chosen result lands without an attack or initial save. No spoken answer is needed. A creature that cannot move at least 5 feet or makes no choice Reveals.</p>
+<p class="rules-line"><strong>Reveal.</strong> Take 6d10 psychic plus Domain dice. The GM names one broad fear theme you learn until next count, such as isolation or drowning. You gain no private history or extra mark from the automatic damage.</p>
+<p class="rules-line"><strong>Run.</strong> Instead, the Domain moves the target 30 feet along a clear, supported route you choose inside, stopping at the last legal space. The move does not provoke. It gains one Fear Mark, up to three.</p>
+<p class="rules-line"><strong>Defense.</strong> A protected creature makes a Wisdom save against your Domain DC. Success halves Reveal damage and conceals its fear, or prevents Run and the mark. A failed save can supply only one mark for this event, including the mark for running. Ordinary Nightmares attack normally.</p>
+<p class="dg-scene"><b>At the table</b> A guard runs to spare their HP. Their ally blocks the last 10 feet. The guard stops short and takes one mark. The ally owes nothing for blocking the path.</p>
+<p class="dg-links"><a href="../rules.html#domains-sure-hits-two-philosophies">Field Guide §IV</a> <a href="../rules.html#domains-technique-amplification-the-domain-perfects-you">Dice &amp; DC</a> <a href="../rules.html#clashes">Clashes</a> <a href="../domains.html#e137">Domain index</a></p>
+</section></div>
 <div class="card move maximum" id="l18-2"><h3>Maximum: Nightmare Incarnate</h3><p class="rules-line">Maximum, Nightmare Incarnate (10 CE + 3 stored Dream tokens; action): fuse three Blueprints into one Huge nightmare for 1 minute: AC 18, HP 180, two 5d10 attacks at your CE attack bonus, and three selected Blueprint traits. The fused Blueprints are not destroyed, but cannot be summoned again until you finish a long rest. The three prized specimens, fused. Ten energy and three stored Dream tokens: one Huge nightmare for a minute, heavy armor, a hundred and eighty hit points, two five-dice strikes, three chosen Blueprint traits. The centerpiece of the collection, and it is awake.</p></div></div></details>
 <details id="level-20" class="step" data-level="20" open><summary><span>Level 20</span><small>1 entry</small></summary><div class="moves">
 <div class="card move l20" id="l20-1"><h3><span class="kind">Capstone</span>Fear Has No Face</h3><p class="rules-line">Maintain two Nightmares. Blueprint HP rises to 10 × level. Once per long rest summon one from a stored Dream token for 1 CE.</p></div></div></details>
@@ -60,5 +69,5 @@
 </div>
 </section></section>
 <div class="endcap"><a href="#top">↑ Top</a> · <a href="../revisions.html">Technique index</a> · <a href="../rules.html">Field Guide</a> · <a href="../codex.html">Codex</a></div></article></main>
-<script src="../assets/technique-rules.js?v=20261224r21"></script><script src="../assets/technique.js?v=r22"></script><script src="../assets/dossier-roll.js"></script>
+<script src="../assets/technique-rules.js?v=20261226dg"></script><script src="../assets/technique.js?v=r22"></script><script src="../assets/dossier-roll.js"></script>
 </body></html>

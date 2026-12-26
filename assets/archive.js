@@ -23,6 +23,7 @@
   const nav=(name,path,key)=>'<a '+(key===current?'aria-current="page" ':'')+(key===active?'class="is-on" ':'')+'href="'+link(path)+'">'+name+'</a>';
   const sections=[['Codex','codex.html','codex'],['Field Guide','rules.html','guide'],['Builder','builder.html','builder'],['Tools','tools/index.html','tools']];
   const others=[
+    ['Domain index','domains.html','book-open','domain-index'],
     ['Technique updates','revisions.html','history','updates'],
     ['Cursed tools','codex.html?tab=tools','sword','gear'],
     ['Bestiary','bestiary/index.html','skull','spirits'],

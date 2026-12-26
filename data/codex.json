@@ -192,9 +192,10 @@
       "domain": {
         "level": null,
         "name": "Ganryū Island: Where the Oar Fell",
-        "cost_line": "Disclosed.",
+        "cost_line": "Sure-hit · Initiative 20 · The cut cannot miss",
         "kind": "domain",
-        "text": "The island at dawn. The tide. The carved oar. Inside this domain, the three binding rules of your Refined Simple Domain hold across the full radius — and the **sure-hit** is *The Cut Cannot Miss*: your Answering Cuts inside the domain always hit. Additionally, inside the domain your Answering Cut may trigger up to twice per round. (Sixty-one duels. Sixty-one conclusions. This is the sixty-second.)"
+        "text": "At dawn. Name one Duelist inside and disclose the three rules of The Duel Already Concluded across the island. No Second Blade blocks outside interference. The Conclusion adds its normal force dice to an Answering Cut. One Duelist forbids the named opponent’s willing exit while exposed. This gives no second barrier or extra Focus slot. Protection and contested space suspend the exit restriction locally.\n\nThe cut cannot miss. At initiative count 20 after clashes the island delivers one spectral Answering Cut to the named Duelist inside. It deals your wielded melee weapon’s normal damage plus The Conclusion’s 2d8 force and one set of Domain dice without a miss trigger, reaction, attack or initial save. Niten’s normal passive bonuses apply once. A protected Duelist makes a Dexterity save against your Domain DC for half damage. No critical or Black Flash.\n\nAnswers. On a genuine melee miss use your own Answering Cut as usual, including The Thrown Answer if known. You can answer up to twice per round on different turns. The first costs the normal reaction. The second needs no reaction. These attacks still roll. The island’s cut does not spend either answer. If the Duelist leaves or falls, name another at the next count or let the island fall silent.\n\nExample. With no attacks against you, the island still cuts the Duelist at 20. If a second foe then misses you in melee, spend your reaction for a separate rolled Answering Cut.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -472,9 +473,10 @@
         {
           "level": 18,
           "name": "The Empty Battlefield · The Unwritten Formation",
-          "cost_line": "Alternate open Domain · Requires 1,000 points",
+          "cost_line": "Sure-hit · Initiative 20 · Open barrier · Requires 1,000 points · Unwritten formation",
           "kind": "domain",
-          "text": "Use the anchor and the same expansion allowance. Only one Domain. Each uncontested count, simultaneously relocate chosen creatures inside to distinct open supported spaces inside. Willing subjects move as you direct. Hostiles can save INT to stay. Unwilling neutral or protected creatures stay. No immediate harm, solids, midair or shared destinations. Gain two Arrows for each hostile actually repositioned against its will, within capacity. This open form has no 0.2-second version or hiding law."
+          "text": "Open formation. Requires 1,000 refinement points. Use one open anchor and the same expansion allowance as the enclosed city. No hiding law, second Domain or brief open expansion.\n\nUnwritten formation. At initiative count 20 after clashes simultaneously relocate each chosen hostile and willing subject inside to a different open, supported, unoccupied space you choose inside. No attack or initial save. Settle protection first. A protected hostile makes an Intelligence save against your Domain DC to stay put. Unwilling neutrals and contested subjects stay where they are.\n\nSafe destinations. Everyone must fit. No shared destinations, solid interiors, midair drops or immediate harm. Leave anyone without a legal destination in place. Gain two Arrows within capacity for each hostile actually repositioned against its will. No earnings for willingness or an attempted move. Ordinary attacks still roll.\n\nExample. A protected archer saves and stays behind cover. The other archer moves to a legal street corner. Gain two Arrows, up to capacity.",
+          "domain_anchor": "domain-open"
         }
       ],
       "maximum": {
@@ -487,9 +489,10 @@
       "domain": {
         "level": 18,
         "name": "The Empty City · Xicheng",
-        "cost_line": "Enclosed disclosed Domain",
+        "cost_line": "Sure-hit · Initiative 20 · Empty streets",
         "kind": "domain",
-        "text": "While its law is live hostiles cannot use sight-requiring attacks or techniques against you or your allies. Areas and attacks guided by other senses work. Each hostile saves INT at its turn start to see through the rule for that turn. Protected creatures ignore it. Each actual hostile miss against you inside inflicts 2d8 psychic on the attacker and yields two Arrows. A declared opening under the gate feat uses that specific 2d8. No additional missed-attack payout. The brief form hides for its short duration only."
+        "text": "Empty streets. At initiative count 20 after clashes the city hides you and your allies from every hostile inside until the next count or collapse, without an attack or initial save. Affected enemies cannot target you or those allies with a sight-requiring attack or technique. Areas and other senses still work. A protected enemy makes an Intelligence save against your Domain DC to see through the city. A contested overlap suppresses concealment there.\n\nOpen a gate. An exposed hostile may spend an action investigating the city and repeat that Intelligence save, ending concealment for itself on success. Each genuine hostile miss against you inside deals 2d8 psychic to the attacker and earns two Arrows. A blocked declaration is no miss. Keep the city’s single payout, including under the gate feat. A brief expansion hides occupants only for its actual window.\n\nExample. A guard cannot shoot a visible target through the city. They can investigate or center an area effect on the street. Neither decision pays Arrows just for being declared.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -583,9 +586,10 @@
       "domain": {
         "level": null,
         "name": "Tenka Fubu: The Realm Under Heaven",
-        "cost_line": "Disclosed.",
+        "cost_line": "Sure-hit · Initiative 20 · No land beyond",
         "kind": "domain",
-        "text": "The black-and-gold castle on the horizon. Azuchi, eternal. The **sure-hit** is *No Land Beyond*: when the domain is cast, every hostile inside must make a WIS save — on a failure, it cannot willingly leave the domain's radius for the duration (the realm has borders). The entire domain counts as your claimed ground — all Tenka Fubu benefits apply domain-wide — and your Nagashino's Thunder ignores cover inside it. (The realm under heaven. Spread by force. There is no outside.)"
+        "text": "Claim. All ground inside counts as claimed for Tenka Fubu. Nagashino’s Thunder ignores cover inside. Keep the ordinary claimed-ground movement tax and turn-start fire, applying each once.\n\nNo land beyond. At initiative count 20 after clashes each hostile inside is enclosed by a visible border 10 feet from its current space. Until the next count or collapse it cannot willingly cross that border by moving or teleporting. No attack or initial save. The limit matters even inside a closed castle. A protected creature makes a Wisdom save against your Domain DC to avoid its border.\n\nCrossing. Forced movement can displace a creature beyond its border. It can return toward its old space and act normally but cannot voluntarily move farther out. A creature can spend an action tearing down its own border, ending it early. Ordinary barrier restrictions remain. Erase old borders before placing new ones. The Borders Hold controls entry separately.\n\nExample. The archer steps back 10 feet, then reaches the seal. They can keep firing there or spend their action breaking their border to retreat.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -1530,9 +1534,10 @@
       "domain": {
         "level": 18,
         "name": "The Gilded Cage of Nine Tails",
-        "cost_line": "Disclosed Domain · Continuous etiquette",
+        "cost_line": "Sure-hit · Initiative 20 · Court etiquette",
         "kind": "domain",
-        "text": "At its turn start a hostile wishing to attack or deliberately include you in an area saves WIS. Failure forbids doing so for this turn. Failure by 5 or more also charms until its next start. It may act against your shadows, allies and barrier. If intent changes midturn without a test, make that turn’s single test before targeting. Protected or contested occupants ignore the law. A brief expansion tests only an actual applicable act before it ends. No free turn or opening volley."
+        "text": "Court etiquette. At initiative count 20 after clashes every hostile inside receives a visible seal until the next count or collapse. The seal bars attacks against you and deliberately including you in an area. No attack or initial save. Shadows, allies and the barrier remain legal targets. An accidental inclusion still resolves.\n\nAudience. At the start of a sealed creature’s turn it may bow, spending its bonus action to make a Wisdom save against your Domain DC. Success lifts the seal for that turn. Failure keeps it. A failure by 5 or more also charms it toward you until its next turn. A creature can always decline the audience.\n\nDefense. A protected creature instead makes that Wisdom save at the count without paying a bonus action. Success prevents the seal entirely. Failure applies only the seal. No audience or free turn on opening. Contested space suspends the seal. Breach of Etiquette has its own single trigger and save.\n\nExample. A bow fails by 2. The courtier cannot attack you that turn, but can still destroy a shadow. That attack rolls normally.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -1878,11 +1883,12 @@
       "culture": "Mongol",
       "detail": "full",
       "domain": {
-        "cost_line": "Open.",
+        "cost_line": "Rules Domain · Open barrier · Carry the order",
         "kind": "domain",
         "level": 18,
         "name": "Under the Eternal Blue Sky: One World, One Tumen",
-        "text": "An open *support* Domain held under a Binding Vow: it never imposes an offensive sure-hit on an unwilling creature. At **initiative 20**, each willing Arban member that has not yet acted enters the **Tumen Phase** immediately after — each member still takes exactly one ordinary turn, fully interleaved with the others; no member gains extra movement, actions, or attacks. The **Yam ignores ordinary walls**: reported information reaches all Arban members instantly, regardless of barriers or distance within the Domain. **Nerge lines extend to 60 ft** while the Domain persists. **Clash victory:** your refinement grows by 10% per member of your Arban (non-compounding). This growth applies only while this Domain is active: it neither persists after the Domain ends nor stacks between castings. The open sky feeds on the formation it shelters: while it stands, every rider in the Arban makes the whole harder to break. End fights fast, or thin the Arban first."
+        "text": "Open sky. Keep the vow against offensive sure-hits on unwilling creatures. Use the normal open anchor. Disclose the route. Mark three clear ground spaces inside, 20 feet apart, in order. Choose a willing conscious Arban member at the first post as courier. Put that post under the courier. The dispatch has no weight or sale value. Combat continues.\n\nTumen Phase. At initiative count 20 after clashes, each willing member inside who has yet to act this round may take their turn immediately after the count. Interleave those turns. Skip their original slots. Each creature keeps one start, one end, one movement budget, its usual actions and reactions. The Yam carries reports instantly within the Domain through walls and barriers. Active Nerge lines reach 60 feet. Keep ordinary Focus limits.\n\nRide. Reach post two and then three on foot or mounted. A willing Arban member may hand off the dispatch to another adjacent willing member once per turn without an action. At least one handoff must occur before delivery. A rider without a conscious teammate inside can instead spend an action at the second post to seal the message. No teleporting the dispatch.\n\nIntercept. An adjacent enemy may spend an action for an Athletics or Sleight of Hand check opposed by the courier’s Athletics or Acrobatics. A higher total seizes the dispatch. If the bearer falls, leaves or teleports, drop it at their last legal space. Picking it up takes an object interaction. Either side may intercept a carrier. A contested post cannot receive delivery. No phase in a suppressed overlap.\n\nFinish. Delivery to the last post earns the Arban one final Tumen Phase at next count, then collapse. An opponent who ends their turn holding the dispatch burns it and ends the Domain immediately. If the dispatch is undelivered at the count after the third Tumen Phase, collapse. A delivery during the third round still earns the final phase. A tie on an interception leaves the bearer in control. No permanent reward or extra turn.\n\nClashes. After a clash victory, add 10% of your original refinement per Arban member for this expansion only, without compounding or stacking victories. Clear it with the route on collapse. No brief open expansion.\n\nExample. A rider acting at 22 already moved. At 20 they cannot ride again. A second member still due at 12 takes the dispatch during the phase and runs for the last post.",
+        "domain_anchor": "domain-play"
       },
       "era": "1162–1227 · 12th–13th c.",
       "features": [
@@ -3228,8 +3234,9 @@
         "name": "London Bridge Is Falling Down",
         "kind": "domain",
         "level": null,
-        "cost_line": "Enclosed.",
-        "text": "At initiative 20, the sure-hit auto-assigns one temporary Murder Property **plus** one autonomous hostile action to your enemies (save halves). The **autonomous hostile action** is one blessed-weapon attack — +PB + DEX to hit, 1 Murder Die + DEX damage — made against the nearest creature. The save is a **Wisdom save vs your technique DC**: on a success, the enemy takes half the autonomous action's damage, and the assigned Murder Property lasts 1 round instead of the Domain's duration. Inside the Domain, the nursery rhyme is not a song. It is a procedure."
+        "cost_line": "Sure-hit · Initiative 20 · The falling verse",
+        "text": "The falling verse. At initiative count 20 after clashes a spectral street object strikes each hostile inside once. Each takes one Murder Die + your Dexterity modifier slashing damage plus one set of Domain dice, without an attack or initial save. Use a d12 Murder Die at level 18. These are the street’s blows. No bystander or puppet attack follows.\n\nTemporary property. Before damage choose one for each prop. Razor adds one Murder Die. Anchor halves the victim’s speed until the next count. Thread grapples the victim until next count, with an action to escape using Athletics or Acrobatics against your Domain DC. One property per hostile, replacing its old one. Your feat The Verses Change Singers can exchange two current properties instead of assigning new ones to that pair. Swap once before impact. No double damage rider.\n\nDefense. A protected target makes a Wisdom save against your Domain DC. Success halves base damage and avoids the property. A failed save receives the whole result. Props vanish at the next count or collapse, with no ammunition to keep. Ordinary Blessed Weapons still roll.\n\nExample. Anchor pinned the courier last round. Swap it with a guard’s Razor before impact. The guard is slowed this time and the courier takes one extra die.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "name": "The World Will Not Name Him",
@@ -3849,9 +3856,10 @@
       "domain": {
         "level": null,
         "name": "\"URUK, THE FIRST CITY\"",
-        "cost_line": null,
+        "cost_line": "Sure-hit · Initiative 20 · The first volley",
         "kind": "domain",
-        "text": "The barrier is Uruk at its height — the great walls on the horizon, the Eanna precinct blazing, the air thick with four thousand years of being *the* city. **Sure-hit:** every prototype he has ever owned strikes at once. At initiative 20, the volley falls: each hostile creature in the Domain is attacked by a spectral prototype (+PB + CHA to hit vs AC; 2d8 + PB radiant damage, ignores resistance). The walls of Uruk ring the barrier: hostile creatures treat the Domain as difficult terrain — the city resists invaders. *The first city. All cities since have been suburbs.*"
+        "text": "The first volley. At initiative count 20 after clashes each hostile inside is struck once by a spectral prototype for 2d8 + PB radiant damage plus Domain dice. No attack, action, CE or initial save. Ignore radiant resistance. Immunity still applies. This volley creates no wieldable weapons, attacks of opportunity, criticals or Black Flash.\n\nDefense. Against a protected hostile only, roll one attack at PB + your Charisma modifier against its AC. A miss deals nothing. A hit deals the normal volley damage even on a natural 20. No roll or volley reaches a suppressed overlap.\n\nThe city. Hostiles treat the ground as difficult terrain. Blocking a prototype leaves the streets intact. Your ordinary weapons roll normally and The Gates Are Shut still uses its action and limit.\n\nExample. Two enemies shelter in a Basket. Roll once against each of their ACs. The other invader takes the volley without a roll.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -4314,9 +4322,10 @@
       "domain": {
         "level": 18,
         "name": "The Confederacy Assembled",
-        "cost_line": "Enclosed Domain · Shared sight",
+        "cost_line": "Sure-hit · Initiative 20 · Every eye sees",
         "kind": "domain",
-        "text": "On opening, willing occupants gain temporary HP equal to CHA modifier + PB, minimum 1. Once only. Inside the uncontested law they join the Confederacy, gain +2 on attacks and saves, and one Shared Strike per round costs 0. The same +2 from Comet never stacks. It still permits a second strike for 1. All reactions remain. Exposed enemies cannot hide or benefit from invisibility against members. Walls still block. A brief expansion grants the opening temporary HP and applies sight for its actual window. No free attack or damage event."
+        "text": "Shared sight. When the Domain opens, willing occupants gain temporary HP equal to your Charisma modifier + PB, minimum 1, once. While the uncontested law applies they join the Confederacy, gain +2 on attacks and saves, and one Shared Strike per round costs 0 CE. The same +2 from Comet never stacks. It still permits a second strike for 1 CE. Keep every reaction cost.\n\nEvery eye sees. At initiative count 20 after clashes each hostile inside is revealed to every member without an attack, initial save or action. Until next count or collapse they cannot hide or benefit from invisibility against members. Each member knows their current space. Walls still block sight and effects through them. No automatic weapon hit or extra Shared Strike.\n\nDefense. A protected hostile or one in contested space is excluded from the reveal. Protection gained later masks it locally while maintained. A brief expansion grants the opening buffer and one reveal only for its actual window.\n\nExample. An invisible scout is exposed at the count. Two members can see the scout while a third, behind a wall, knows the square but cannot shoot through solid stone.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -4424,9 +4433,10 @@
       "domain": {
         "level": 18,
         "name": "Domain Expansion: HÁT MÔN — WHERE THE SISTERS RULED",
-        "cost_line": "Domain · Refinement",
+        "cost_line": "Sure-hit · Initiative 20 · The river rises",
         "kind": "domain",
-        "text": "Enclosed Domain. - Sure-hit: the rebellion is everywhere — she and the echo each make two attacks when they take the Attack action (the echo strikes twice on her bonus action), and enemies within have disadvantage on Wisdom saving throws. - The Domain does not compel, confine the mind, or unmake. It simply declares: here, the sisters ruled, and here, they rule again."
+        "text": "The river rises. At initiative count 20 after clashes each chosen hostile inside takes 4d8 slashing plus Domain dice and loses its reactions until the next count or collapse. No attack or initial save. The tide passes over surrendering or defenseless creatures without striking them. The echo need not be present.\n\nDefense. A protected creature makes a Dexterity save against your Domain DC for half damage and keeps its reactions on success. Exposed enemies have disadvantage on Wisdom saves while inside. Protection or contested space suppresses that penalty locally.\n\nFight together. You may strike twice with your Attack action. One ordinary bonus-action command lets a manifested echo strike twice. Roll the attacks. Keep the normal command timing and refusal. The event grants no duet trigger, echo action, free manifestation or extra command. The Queen’s Elephant and The Herd Wheels keep their saves.\n\nExample. Your echo was destroyed. The river still takes enemy reactions. Spending your bonus action to restore her leaves no command to attack on that turn.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -4712,9 +4722,10 @@
       "domain": {
         "level": 18,
         "name": "THE CONGRESS OF MATAMBA",
-        "cost_line": null,
+        "cost_line": "Rules Domain · Sign or decline",
         "kind": "domain",
-        "text": "Enclosed Domain. - **Sure-hit (allies):** every willing creature in the Domain becomes a signatory of the Congress Truce — no signatory may attack another; each regains **2d8 + CHA HP** when the Domain opens (the consideration, freely accepted). - **Sure-hit (enemies):** every enemy hears the Terms and may **accept or decline freely** — the valve, Domain-wide. Those who accept become signatories, bound and considered. Those who decline suffer no penalty for declining. For the Domain's duration, attacks against signatories have **disadvantage** — the table's consensus holds against the holdouts. The table, set at eye level: no one in the Domain fights without having been offered the alternative."
+        "text": "Convene. Announce the Terms to every occupant. No signatory may attack or directly harm another signatory. Name a safe 5-foot gate at the boundary and one voluntary objective, either evacuate the wounded or exchange prisoners. If neither applies, use withdrawal through the gate. Mark three sessions. The gate is an explicit outward exit for a departing delegate, never an entrance.\n\nSign. Every creature that hears and understands can sign or decline freely, including you and your allies. No roll, harm or penalty for declining. A signer regains 2d8 + your Charisma modifier HP once, minimum zero. Use Consideration if known. Attacks against signatories inside have disadvantage. Protection or contested space removes that attack penalty for the attacker. No signing by charm or silence.\n\nSession. At initiative count 20 after clashes, invite holdouts again and offer passage. Each conscious creature within 5 feet of the gate may leave voluntarily, taking one adjacent willing or helpless evacuee with them. A prisoner must consent to an exchange. An unwilling conscious passenger stays. Holdouts can leave on the same terms. The barrier blocks all other crossings normally.\n\nBreach. Warn a signer before a deliberate violation. Resolve The Table Polices Itself first if used. A stopped attack causes no breach. Otherwise resolve the act and The Witnessed Word once. Make its Wisdom save against your Domain DC. Success avoids the Domain penalty until next turn. Failure deals 3d8 psychic. The breaker loses signature and cannot sign again this session. No duplicate penalty. Honor The Mercy Clause. Compelled conduct alone incurs no penalty.\n\nAdjourn. End when the chosen objective is complete, all opposing delegates have withdrawn or the third session closes. If all sides sign, offer one immediate passage from the gate to each, then adjourn. Also end if no one remains to negotiate. All Domain Terms end with it. A brief opening cannot secure consent or complete a session. No sure-hit.\n\nExample. The last opponent declines the treaty and guides a willing prisoner through the gate. They pay nothing, suffer no penalty and keep their independence.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -5062,9 +5073,10 @@
       "domain": {
         "level": null,
         "name": "The Northwest Passage",
-        "cost_line": "Disclosed.",
+        "cost_line": "Rules Domain · Break the ice",
         "kind": "domain",
-        "text": "Three winters of ice, the *Gjøa* frozen in, trail-markers to the horizon. Inside this domain, the **sure-hit** is *The Trail Holds* — each ally inside may move up to their speed along Amundsen's trail as a free action once per round, passing through hostile spaces without provoking opportunity attacks. Hostile creatures inside treat all terrain as difficult and cannot make opportunity attacks against creatures moving along the trail. (Inside the Passage, his people *move*. Everyone else *wades*.)"
+        "text": "Open the route. Disclose the expedition. Name a willing traveler inside, possibly yourself. Place a departure cairn under them and a destination on open ground 30 to 50 feet away inside. Mark a reachable midpoint at least 10 feet from each. Trace an ordinary passable trail connecting them. If necessary use a shorter path with three distinct spaces. The traveler starts with an empty log.\n\nFollow. Once on each ally’s turn they may travel up to their speed along your trail for free, passing through hostile spaces without provoking or ending there. Hostiles treat the ground as difficult terrain. Protection or contested space removes the local movement tax. Ordinary trail movement and the benefit for following your own marks remain.\n\nLog the crossing. On their turn the traveler may use their object interaction within 5 feet of the next cairn to log it. Log the midpoint before the destination. One entry per turn. A teleport, being carried or being pushed cannot log a cairn. The traveler must personally follow the trail to it.\n\nTurn a sign. Once per round, an opponent adjacent to an unlogged cairn may use an action to move it up to 10 feet to reachable ground inside. Maintain the original order, a clear trail and at least 5 feet between signs. As a reaction the traveler may make a Wisdom (Survival) check against the mover’s Dexterity (Sleight of Hand). A tie or higher keeps the sign in place.\n\nFinish. Logging the destination lets each willing ally inside immediately follow the trail up to half speed without provoking, then the Domain ends. If the traveler leaves, falls or has not finished by the end of their third turn, close the route without that last move. Apply The Passage Remembers if known. No attack or sure-hit. A brief opening permits movement along the current trail but cannot complete the journey.\n\nExample. The traveler reaches the midpoint on turn one. An opponent moves the final cairn 10 feet toward a guard. The traveler can contest the change now or save their reaction and follow the longer path.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -5239,9 +5251,10 @@
       "domain": {
         "level": null,
         "name": "The Hundred Thousand Songs: Drakar Taso",
-        "cost_line": "Disclosed.",
+        "cost_line": "Sure-hit · Initiative 20 · The song unravels",
         "kind": "domain",
-        "text": "The white-rock cave at the moment of realization. Inside, the **sure-hit** is *The Song Unravels* — at initiative 20, the song peaks: each hostile creature inside must succeed on a Wisdom saving throw against his technique DC or lose all temporary HP and have one beneficial magical effect of its choice end. A creature may instead willingly take 4d10 psychic damage to keep everything until the next initiative 20 — a willing-decline valve Heaven honors. While the domain stands, his Empty Hands DC bonus becomes +2. (The less he holds, the more certain the song.)"
+        "text": "The song unravels. At initiative count 20 after clashes every hostile inside loses all temporary HP and ends one beneficial magical effect of its own choice affecting it. No attack or initial save. If it has only one kind of protection, lose that kind. Ordinary gear, permanent traits, attunement and the Domain itself are never options.\n\nKeep what you hold. Before the event resolves a hostile may instead take 4d10 psychic plus Domain dice. The song leaves its benefits intact for this count. Damage still consumes temporary HP under ordinary damage rules. One choice per creature. No payment if there is nothing to lose.\n\nDefense. A protected target makes a Wisdom save against your Domain DC first. Success avoids the whole choice. On failure it may still pay. Inside the cave the Empty Hands DC bonus is +2 while otherwise eligible. Holding this Domain alone does not break that vow. Suppression blocks the song locally.\n\nExample. An enemy has flight and a ward. They can surrender one spell and their temporary HP or take psychic damage to keep both spells. You cannot choose which spell ends for them.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -5427,9 +5440,10 @@
       "domain": {
         "level": null,
         "name": "The Inscription Beneath: Xibalba Road",
-        "cost_line": "Disclosed.",
+        "cost_line": "Sure-hit · Initiative 20 · The dead recount",
         "kind": "domain",
-        "text": "The vaulted chamber under the Temple of the Inscriptions, the road running through it. Inside, the **sure-hit** is *The Dead Are Present* — every Witness he has raised in this battle returns at once (up to his maximum), and creatures reduced to 0 hit points inside the Domain raise Witnesses as with The Road Beneath (up to his maximum). At initiative 20, the dead recount: each hostile creature inside must succeed on an Intelligence saving throw against his technique DC or take 4d8 psychic damage as the dead recount its deeds — or it may *confess*, speaking aloud one true thing it did in this battle as a free action, and be immune to the recounting until the next initiative 20. (Heaven accepts the confession. The dead stand down.)"
+        "text": "Witnesses. Return those you raised this battle up to your normal limit. A creature reduced to 0 HP inside can raise a Witness through The Road Beneath. Apply the usual cap and replacement order. A Witness never attacks, acts or pays for another recital.\n\nThe dead recount. At initiative count 20 after clashes every hostile inside takes 4d8 psychic plus Domain dice without an attack or initial save. This is one recital per creature, regardless of the number of Witnesses. The road can speak even if no one has fallen.\n\nConfession. Before damage a creature can say one true thing it did in this battle without an action. A truthful confession avoids this recital. It owes no secret or personal history. Silence and false statements take the printed damage. Disclose The Road Keeps Its Confessors before anyone decides if you have that feat.\n\nDefense. A protected hostile may first make an Intelligence save against your Domain DC to ignore the recital. On failure it still has the choice to speak. A suppressed overlap demands no confession. An accepted statement protects only against the current count.\n\nExample. “I opened the gate” suffices if true. The speaker takes no damage. A protected enemy who saves need say nothing and leaves no trail for the feat.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -6083,9 +6097,10 @@
       "domain": {
         "level": null,
         "name": "THE UNINVADABLE ISLAND",
-        "cost_line": "Disclosed.",
+        "cost_line": "Rules Domain · The outward march",
         "kind": "domain",
-        "text": "The high city. The Rova on the hill. The edicts posted at every road. Inside this domain, the **sure-hit** is *the campaign of attrition* — at initiative 20, the island collects its toll: each Trespasser inside must succeed on a CON save vs her technique DC or gain **1 level of exhaustion** (Heaven permits the defense; the sea permits the march out). A Trespasser that spent its turns **marching out** — moving toward the boundary, taking no hostile action — is spared at the count. (The willing-decline is the oldest one in warfare: *leave*.) **Sure-hit (allies):** allies inside cannot be moved against their will, have advantage on saving throws, and difficult terrain costs them nothing — the island carries its own."
+        "text": "Post the edict. Disclose three inspections. Only actual declared Trespassers face them. Keep the normal first chance to kneel and become a guest, with the existing exception for a second Declaration. Show each Trespasser the nearest boundary point and a passable route. While inside, allies cannot be moved against their will, have advantage on saves and ignore difficult terrain.\n\nMarch out. On a Trespasser’s turn it can take no hostile action and spend movement toward the nearest edge, or stay if it is already there or physically prevented from moving. Such a march is safe. At the boundary a marching Trespasser can step outside without an action. This one-way exit overrides a closed barrier. Returning requires ordinary entry.\n\nInspection. At initiative count 20 after clashes check each Trespasser that has had a turn inside since opening or the prior inspection. Someone who knowingly chooses hostility or refuses the march makes a Constitution save against your Domain DC. Failure adds one level of exhaustion. Success avoids the levy until their next turn. No check for guests, marchers, forced detours, incapacitated creatures, protected creatures or contested space. Count each person once.\n\nFinish. When the last Trespasser leaves or becomes a guest, or after the third inspection, collapse. Clear the ally benefits. Existing Declarations and exhaustion follow their normal recovery. There is no sure-hit. A brief opening never counts a missed march.\n\nExample. A sentry moves 10 feet toward the shore, then a shove sends them back. They did not attack, so the inspection spares them. A raider who attacks en route must save.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,
@@ -6793,9 +6808,10 @@
       "domain": {
         "level": 18,
         "name": "Domain Expansion: The Last Whistle",
-        "cost_line": "Domain · Refinement",
+        "cost_line": "Rules Domain · No Running",
         "kind": "domain",
-        "text": "The whistle, perfected into law. Three counters and the heart stops arguing; courage, one struck blow, unwinds the count. Note what it never needs: a sure-hit. The rules are the weapon. The full accounting. Darkness, a forest road, a white moon, and the whistle looping endlessly, never louder, never closer, until it is. Here his rules are the terrain, and the terrain is already his. Rules domain. Darkness, a forest road under a white moon, and the whistle looping endlessly. Never louder. Never closer. Until it is. While the domain stands, its rules bind every creature inside except you. See Pinnacle below."
+        "text": "Open the road. Disclose the rules to everyone inside. Name one or more conscious opponents inside for the count. Start each at zero Due. The road is dark. Anyone except you can stand still, approach or circle. Ordinary attacks still roll. No sure-hit.\n\nNo Running. A creature cannot willingly end a move farther from you than where it began. Teleportation fails inside. Warn it before it commits. If it knowingly tries either, a Wisdom save against your Domain DC lets it ignore the rule until its next turn. Failure stops the retreat at the last legal space or cancels the teleport. No extra Due for trying. Forced movement can carry someone away. Crossing a barrier still needs a legal exit.\n\nThe Whistle Counts. At initiative count 20 after clashes each named creature inside makes a Wisdom save against your Domain DC. Failure adds one Due, maximum three. Success adds none. Track separately. This is distinct from the paid Whistle and never deals its psychic damage.\n\nOne Due. Frightened of you while inside. Two Due also halves speed and removes reactions. At three Due, make a Constitution save against the same DC at the start of each turn or drop to 0 HP. Success gives you that turn to fight back. This is a fall, with normal death saves. Fear immunity blocks fear alone.\n\nFace Him. Each time a creature hits you with an attack, remove one of its Due immediately. Lose the associated penalties as the count drops. Protection and contested space suspend the movement law, rolls and penalties locally. Existing Due remains. Leaving clears that creature’s tally.\n\nLast note. When a hit removes the last Due on the road, the attackers silence the whistle and the Domain ends. A count that awards no Due does not end it by itself. It also ends when no conscious named creature remains inside. Clear all Due on collapse. A brief expansion never adds Due or tests a heart.\n\nExample. A guard has two Due. They hit you once. They still fear you at one Due, but their speed and access to reactions return immediately. Another hit can clear the last point.",
+        "domain_anchor": "domain-play"
       },
       "l20": {
         "level": 20,

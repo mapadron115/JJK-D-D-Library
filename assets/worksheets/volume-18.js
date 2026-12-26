@@ -386,12 +386,15 @@ function thoughtBill(p){
  let k=p.k,max=mindCap(p.int),price=[1,0,0,2,0,3,3,0,4,5,0,10][k],rank=[1,1,1,3,3,6,9,11,13,15,18,18][k],due=[0,1,1,0,1,0,1,2,0,0,0,6][k],free=Number(due>0&&lv>=20&&!p.used),owed=due-free;
  return {max,price,owed,free,error:lv<rank?'Requires level '+rank:p.stock>max?'Above the Thought cap':owed>max?'Thought cap too low':owed>p.stock?'Insufficient Thought':''};
 }
-tool('e129',[S('k','Move',mindMoves,6),N('int','INT modifier',2,-5,20),N('stock','Thought',1,0,26),C('used','Waiver used'),C('fail','Eligible enemy failed mental save'),C('paid','Already earned for a save this turn')],p=>{
+tool('e129',[S('k','Move',mindMoves,6),N('int','INT modifier',2,-5,20),N('stock','Thought',1,0,26),C('used','Waiver used'),C('fail','Eligible enemy failed mental save'),C('paid','Already earned for a save this turn'),C('ward','Protected target or contested space')],p=>{
+ $('e129-ward').closest('label').hidden=p.k!==10;
+ for(const input of ['fail','paid'])$('e129-'+input).closest('label').hidden=p.k===10;
  let {max,price,owed,free,error}=thoughtBill(p);
  if(error)return warn(error,'Capacity '+max+'. No debit.');
  if(price>ce)return pay(price);
- let add=Number(p.fail&&!p.paid&&[0,4,6,8,10,11].includes(p.k));
- return pay(price)+metrics(['Thought cap',max],['Waived',free],['Debit',owed],['After save',Math.min(max,p.stock-owed+add)])+box(['WIS','Before check','Reaction','Focus · '+pb+' copies','Bonus action','Reaction · opposed CE','INT · action','Up to '+pb+' allies','WIS · +2 CE tax','Focus','INT · DC '+ddc+' inside','INT · 10d10 psychic'][p.k],p.k===10?'Assumes an active Domain.':p.k===4?'If the illusion is tested later, record the gain on that later turn.':'Use actual save outcomes. No gain before payment.');
+ if(p.k===10)return metrics(['Thought',p.stock],['CE spent',0])+box(p.ward?'Page blocked':'Automatic Page · Count 20',p.ward?'Protection or contested space prevents placement.':'Name Attack, Defense, Movement or Technique. No save or Thought gain. Spend the Page on the first match before the next count.');
+ let add=Number(p.fail&&!p.paid&&[0,4,6,8,11].includes(p.k));
+ return pay(price)+metrics(['Thought cap',max],['Waived',free],['Debit',owed],['After save',Math.min(max,p.stock-owed+add)])+box(['WIS','Before check','Reaction','Focus · '+pb+' copies','Bonus action','Reaction · opposed CE','INT · action','Up to '+pb+' allies','WIS · +2 CE tax','Focus','Library Page','INT · 10d10 psychic'][p.k],p.k===4?'If the illusion is tested later, record the gain on that later turn.':'Use actual save outcomes. No gain before payment.');
 });
 scenario('e129','Load the five-point Maximum · L20',20,5,{stock:5,k:11});
 function thoughtGain(p,j){

@@ -243,9 +243,10 @@
       "domain": {
         "level": 18,
         "name": "Domain Expansion • The Nine-Year Wait",
-        "cost_line": "Where Zhuge Died First · Standard Domain cost",
+        "cost_line": "Sure-hit · Initiative 20 · Time favors the patient",
         "kind": "domain",
-        "text": "Disclose Time Favors the Patient. At the start of each hostile turn inside, a creature subject to the law makes a Wisdom save. On failure it loses its bonus action and reaction until the start of its next turn or collapse, whichever comes first. This continuous law keeps its save and has no second pulse at initiative 20. Sure-hit protection prevents the check. Gain 1 Patience at the start of each of your turns inside."
+        "text": "Time favors the patient. At initiative count 20 after clashes each hostile inside receives a delay until the next count or collapse, without an attack or initial save. While delayed it loses its bonus action and reaction. It still has its action and movement.\n\nWait it out. At the start of its own turn a delayed creature may set all its speeds to zero until turn’s end to clear the delay immediately. This requires at least one positive speed and the ability to move willingly. Forced movement does not break the choice. Clearing a delay never refreshes a spent reaction.\n\nDefense. A protected hostile makes a Wisdom save against your Domain DC at the count. Success avoids the delay. Contested space suppresses it locally. You gain 1 Patience at the start of each of your turns while the Domain stands, up to PB. The Siege That Waits is a separate Simple Domain. It cannot double this income.\n\nExample. A runner keeps moving and loses their bonus action. A sentry holds position to keep theirs. If the sentry already reacted this round, waiting grants no extra reaction.",
+        "domain_anchor": "domain-play"
       },
       "era": "179–251 · Han–Three Kingdoms",
       "features": [

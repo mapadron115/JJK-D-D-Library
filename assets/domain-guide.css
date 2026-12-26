@@ -1,0 +1,69 @@
+/* Expansion procedures are part of the dossier, including in print. */
+.domain-guide[data-domain-guide]{
+  --dg-ink:#674280;
+  --dg-wash:#f0eaf2;
+  font-family:var(--sans);
+  line-height:1.62;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  scroll-margin-top:105px;
+  margin:10px 0 0;
+  min-width:0;
+}
+.domain-guide.dg-procedure{--dg-ink:#26574f;--dg-wash:#e5eee5}
+.domain-guide .dg-mode{color:var(--dg-ink);font-size:.79rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase}
+.domain-guide h3{font:700 1.45rem/1.3 var(--serif);margin:.35em 0}
+.domain-guide[data-domain-guide] .dg-focus{
+  color:var(--dg-ink);background:var(--dg-wash);border-inline-start:3px solid;
+  font-weight:600;padding:10px 14px;margin:12px 0
+}
+.domain-guide[data-domain-guide] p.rules-line{
+  max-width:82ch;line-height:1.67;font-size:1rem;font-weight:400;
+  background:none;border:0;padding:0;margin:12px 0
+}
+.domain-guide[data-domain-guide] .rules-line::before{content:none}
+.domain-guide .rules-line strong{color:var(--dg-ink)}
+.domain-guide .rules-line .die-roll{color:var(--red-deep);min-height:30px}
+.domain-guide .rules-line .die-roll:hover{color:var(--ink)}
+.domain-guide[data-domain-guide] .dg-scene{
+  margin:16px 0 10px;padding:10px 14px;background:var(--paper2);
+  font:1.06rem/1.6 var(--serif);break-inside:avoid
+}
+.domain-guide .dg-scene b{font:700 .74rem var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--ink2);display:block;margin-bottom:5px}
+.domain-guide .dg-links{display:flex;flex-wrap:wrap;gap:5px 18px;font:600 .86rem/1.7 var(--sans);margin:14px 0 2px}
+.domain-guide .dg-links a{color:var(--red-deep);text-decoration:underline;text-underline-offset:.22em}
+.domain-guide .dg-track:empty{display:none}
+.domain-guide .dg-track{scroll-margin-top:100px;padding:0;border:1px solid #adb9a7;border-radius:6px;background:#f7f9f0;margin:16px 0}
+.domain-guide .dg-track details{padding:0;background:transparent;border:0;margin:0}
+.domain-guide .dg-track details summary{
+  display:list-item;cursor:pointer;padding:12px 15px;font:700 .99rem/1.5 var(--sans);
+  color:#214b42;background:none;letter-spacing:0;text-transform:none
+}
+.domain-guide .dg-track details summary::after{display:none}
+.domain-guide .dg-board{border-top:1px solid #c4d0bf;padding:12px 14px}
+.dg-board .dg-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:.5rem 0}
+.dg-board .dg-tally{font:700 1.1rem/1.6 var(--serif);color:#214b42;margin:0 0 .45rem}
+.dg-board .dg-note,.dg-board .dg-status{font:400 .92rem/1.6 var(--sans);margin:7px 0;color:#3d4939}
+.dg-board .dg-status:not(:empty){border-left:3px solid #62857b;padding-left:10px}
+.dg-board .dg-status.dg-done{color:#782a21;border-color:currentColor;font-weight:600}
+.domain-guide .dg-board button[type=button]{
+  cursor:pointer;min-height:44px;border-radius:5px;padding:8px 13px;
+  border:1px solid #98ab96;background:#fffef8;color:#214b42;font:600 .91rem/1.32 var(--sans)
+}
+.domain-guide .dg-board button[type=button]:hover:enabled{background:#e5eee5;border-color:#214b42}
+.domain-guide .dg-board button:disabled{opacity:.52;cursor:default}
+.domain-guide :focus-visible{outline:3px solid #936b22;outline-offset:3px}
+.domain-guide .dg-board .dg-tools{border-top:1px solid #c4d0bf;margin:12px 0 0;padding-top:8px}
+.domain-guide .dg-tools button[data-dg]{background:transparent;font-weight:500;font-size:.86rem}
+@media(max-width:600px){
+  .dossier-content .grid:has(.domain-guide){grid-template-columns:minmax(0,1fr)}
+  .dossier-content :is(.card,.callout):has(.domain-guide){padding:13px}
+  .domain-guide .dg-board{padding:10px}
+  .domain-guide .dg-board button[type=button]{flex:1 1 105px}
+}
+@media print{
+  .domain-guide .dg-track,.domain-guide .dg-links{display:none!important}
+  .dossier-content :is(.card,.callout,details,.grid,.step):has(.domain-guide){break-inside:auto;page-break-inside:auto;display:block}
+  .domain-guide[data-domain-guide] p.rules-line{font-size:10.4pt;line-height:1.45;break-inside:avoid}
+  .domain-guide .dg-mode,.domain-guide .dg-focus{break-after:avoid}
+}

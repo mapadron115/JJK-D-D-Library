@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain index · Ritual Archive</title>
+<meta name="description" content="Find a Domain Expansion by its name, character or technique. Check its timing and outcome, or run its rules at the table.">
+<link rel="stylesheet" href="assets/dossier-paper.css">
+<link rel="stylesheet" href="assets/technique.css?v=r22">
+<style>
+#directory{--law:#245345;--hit:#60387b}
+#directory .hero .summary{max-width:65ch}
+#directory .hero .actions{margin-top:1.1rem}
+#directory .timing{margin:1rem 0}
+#directory .timing summary{font:600 .96rem/1.5 var(--sans);padding:.4rem 0;color:var(--red-deep)}
+#directory .reading{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0 1.55rem}
+.reading p{font:1.05rem/1.52 var(--serif);border-left:3px solid var(--hit);padding-left:1rem;margin:.2rem 0}
+.reading p:last-child{border-color:var(--law)}
+.reading a{color:var(--red-deep);font-weight:700}
+#filter{display:flex;gap:.85rem;align-items:end;flex-wrap:wrap;padding:1.15rem;background:var(--paper2);border:1px solid var(--line2);border-radius:5px}
+#filter label,.list-status,.tags,.source,.table-link,#top-link{font:600 .87rem/1.5 var(--sans)}
+#filter label{display:grid;gap:.36rem;flex:1 1 162px}
+#filter label:first-child{flex:2 1 240px}
+#filter :is(select,input,button){height:45px;font-size:1rem}
+#filter #updated-only{display:flex;align-items:center;gap:.5rem;min-height:45px;flex:0 0 auto;cursor:pointer}
+#filter input[type=checkbox]{width:19px;height:19px;accent-color:var(--red-deep);margin:0}
+.list-status{display:flex;justify-content:space-between;gap:.9rem;align-items:baseline;margin:1rem 0 .65rem;flex-wrap:wrap}
+.list-status a,.table-link{color:var(--red-deep)}
+#list{list-style:none;padding:0;margin:0 0 2rem;border-top:2px solid #ae985f}
+.domain{display:grid;grid-template-columns:42% 1fr;gap:clamp(1rem,3vw,2rem);align-items:center;background:#fffdf6;padding:1.15rem 1.35rem;border-bottom:1px solid #cebfa0}
+.domain:nth-child(even){background:#f9f4e8}
+.domain:target{outline:3px solid #a73828;outline-offset:-3px;background:#fff9df}
+.domain h2{font:700 1.32rem/1.24 var(--serif);letter-spacing:0;text-transform:none;margin:.24rem 0}
+.domain h2 a{color:var(--ink);text-decoration:none}
+.domain h2 a:is(:hover,:focus){text-decoration:underline;color:var(--red-deep)}
+.domain p{font:1.09rem/1.5 var(--serif);margin:0}
+.tags{display:flex;gap:.35rem .7rem;align-items:center;flex-wrap:wrap}
+.tags span{font-size:.735rem;text-transform:uppercase;letter-spacing:.08em;color:var(--hit)}
+.law .tags span{color:var(--law)}
+.tags small{font-size:.75rem;color:#795411}
+.source{font-weight:450;color:var(--ink2)}
+.table-link{display:inline-block;padding:.55rem 0 .35rem}
+#top-link{position:fixed;right:1rem;bottom:1rem;color:var(--gold-pale);background:#24190f;text-decoration:none;padding:.6rem .9rem;line-height:26px;border-radius:5px}
+#empty{padding:1rem}
+@media(max-width:700px){
+  #directory .reading,.domain{grid-template-columns:1fr;gap:.8rem}
+  .domain{padding:1rem}
+  #filter{padding:.82rem;gap:.65rem 1rem}
+  #filter label:nth-child(2){flex-basis:100%}
+  #filter button{margin-left:auto}
+  #directory .hero{padding:1.15rem}
+  #directory .hero .summary{font-size:1rem;line-height:1.45;margin:.72rem 0 0}
+  #directory .hero .actions{gap:.65rem 1rem}
+  #directory .hero .actions .primary-link{padding:7px 12px}
+  #directory .timing{margin:.6rem 0}
+  .domain p{font-size:1.05rem}
+  #top-link{right:8px;bottom:8px}
+}
+@media print{
+  .bar,.hero .actions,#top-link,#filter,.list-status a,.table-link,.reading,footer{display:none!important}
+  #directory .hero{padding:.5rem;color:black;background:none}
+  #directory .hero h1{color:black;font-size:20pt}
+  #list{display:block}
+  .domain{display:grid;break-inside:avoid;grid-template-columns:41% 1fr;gap:1rem;padding:6pt;background:#fff!important}
+  .domain h2,.domain p{font-size:11pt}
+  .domain .source,.domain .tags span{font-size:8pt}
+}
+</style><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="domain-index"></script></head>
+<body class="technique-page" style="--accent:#d8b86a">
+<header class="bar"><a class="brand" href="index.html"><span>呪</span>Ritual Archive</a><a class="back" href="rules.html#domains">← Field Guide</a></header>
+<main class="shell" id="directory"><article>
+<header class="hero"><div class="heading"><div class="eyebrow">Field Guide · Domain Expansion</div>
+<h1>Domain index</h1>
+<p class="summary">Find the timing, defenses and costs for 221 techniques. Sunshine and Zhuge Liang each have two forms.</p>
+<div class="actions"><a class="primary-link" href="rules.html#domains">Opening a Domain</a><a href="rules.html#clashes">Resolve a clash</a><a href="tools/refinement.html">Refinement ledger</a></div>
+</div></header>
+<details class="timing"><summary>How to resolve each type</summary>
+<div class="reading">
+<p><a href="rules.html#domains-sure-hits-two-philosophies">Sure-hit</a> &nbsp;Resolve the listed effect against exposed targets. Count 20 comes after clashes. A continuous law stays in force, and a triggered hit waits for its specific cue.</p>
+<p><a href="rules.html#domains-non-lethal-domains">Rules Domain</a> &nbsp;Read the terms aloud before anyone chooses. Track each side’s progress and check the ending after each step. Use a practice table where available.</p>
+</div>
+</details>
+<form id="filter" role="search" aria-label="Find a Domain" hidden>
+<label>Domain, technique or character<input type="search" id="query" placeholder="Try Ten Shadows or False Dawn" aria-controls="list" autocomplete="off"></label>
+<label>Type or timing<select id="mode" aria-controls="list">
+<option value="">All Domains</option><option value="R">Rules Domains</option><option value="H">All sure-hits</option><option value="E">Count 20</option><option value="C">Continuous</option><option value="T">Other triggers</option><option value="P">With a practice table</option>
+</select></label>
+<label id="updated-only"><input type="checkbox" id="changed" aria-controls="list">Updated only</label>
+<button type="reset">Reset</button>
+</form>
+<div class="list-status"><output id="total" for="query mode changed" aria-live="polite">223 entries</output><a href="revisions.html">Technique updates</a></div>
+<p id="empty" hidden>Try part of the title, a technique name or a different filter.</p>
+<ul id="list">
+<li class="domain" id="e042" data-mode="E" data-find="Netero Guanyin Bodhisattva prayer hands · Unbroken Mudra · Great Compassion · Opening Salutation · Hundred-and-First Hand · Lotus Prison · The Hundredth Name · Hundred-and-First Hand: Lotus Prison Hunter x Hunter">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e042.html#l18-3">Temple of Ten Thousand Gratitudes</a></h2><div class="source">100-Type Guanyin Bodhisattva</div></div>
+  <div><p>The Benediction deals force or radiant damage and restrains the chosen enemies.</p></div>
+</li>
+<li class="domain" id="e253" data-mode="E" data-revised data-find="antigravity system striker gravity manipulation fling crush flight anti-gravity Jujutsu Kaisen The lost horizon">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e253.html#domain-play">Zero Gravity</a></h2><div class="source">Antigravity System</div></div>
+  <div><p>Impose disadvantage on Antigravity saves. A successful grip can still stop a fall.</p></div>
+</li>
+<li class="domain" id="e001" data-mode="E" data-revised data-find="Jujutsu Kaisen Fourfold Omen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e001.html#domain-play">Auspicious Beasts’ Realm</a></h2><div class="source">Auspicious Beast Summon</div></div>
+  <div><p>Fourfold Omen strikes, pushes and removes reactions, even without Ryu.</p></div>
+</li>
+<li class="domain" id="e002" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e002.html">Black Mahakala</a></h2><div class="source">Black Bird Manipulation</div></div>
+  <div><p>Resolve a Bird Strike against up to three targets. Each crow still dies.</p></div>
+</li>
+<li class="domain" id="e254" data-mode="E" data-find="black box tank opaque blackcube barrier Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e254.html">Primordial Gap</a></h2><div class="source">Black Box</div></div>
+  <div><p>Trap up to three creatures in reinforced Perfect Cubes.</p></div>
+</li>
+<li class="domain" id="e255" data-mode="E" data-find="blazing courage striker flaming weapon ignition · Technique Release · Last Coal · Ferocious Courage · Blazing Heart · Soulfire Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e255.html#l18-1">Fire of the Heart</a></h2><div class="source">Blazing Courage</div></div>
+  <div><p>Release one full Mantle pulse regardless of how many weapons you hold.</p></div>
+</li>
+<li class="domain" id="e141" data-mode="E" data-find="Blind Eternities · The Hunger Between Worlds · Pathrazer · Brood Lineage · Reality Smasher · Ulamog’s Hunger · Kozilek’s Distortion · Emrakul’s Whisper · Ulamog's Hunger · Kozilek's Distortion · Emrakul's Whisper Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e141.html#l18-1">The Hunger Between Worlds</a></h2><div class="source">Blind Eternities</div></div>
+  <div><p>Distort exchanges occupied spaces. Consume trades that movement for damage and CE loss.</p></div>
+</li>
+<li class="domain" id="e154" data-mode="E" data-find="SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e154.html">Containment Chamber: DON’T BLINK</a></h2><div class="source">Blind Spot</div></div>
+  <div><p>End Observation and prevent the chosen enemies from watching until their next turns.</p></div>
+</li>
+<li class="domain" id="e003" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e003.html">Bloodbath</a></h2><div class="source">Blood Manipulation</div></div>
+  <div><p>Turn each target’s own blood against it for necrotic damage.</p></div>
+</li>
+<li class="domain" id="e250" data-mode="E" data-find="blood techniques striker blaster constructs convergence · Supernova · Bloodshot Constellation · Blood Production · Poisonous Blood · Blood Crystallization · Crimson Afterimage · Wing King Imitation Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e250.html#l18-1">Bloodbath</a></h2><div class="source">Blood Techniques</div></div>
+  <div><p>Damage the chosen enemies from within, sparing allies.</p></div>
+</li>
+<li class="domain" id="e136" data-mode="E" data-find="Vampiric Link · Blood Artist · Ancient Grudge · Sanguine Bond Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e136.html#l18-1">Castle Markov</a></h2><div class="source">Bloodlord</div></div>
+  <div><p>Drain HP from living enemies. Count only the points they actually lose.</p></div>
+</li>
+<li class="domain" id="gilles-de-rais" data-mode="C" data-find="The Ledger Accepts Confessions · The Debt Finds Them · Entered as Evidence · Read as Precedent">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-gilles-de-rais.html#l18-2">The Courtroom at Nantes</a></h2><div class="source">Bluebeard's Ledger · Gilles de Rais</div></div>
+  <div><p>Exposed enemies risk psychic damage for speaking out of turn or lying.</p></div>
+</li>
+<li class="domain" id="e005" data-mode="E" data-revised data-find="Jujutsu Kaisen Every pair changes places">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e005.html#domain-play">Standing Ovation</a></h2><div class="source">Boogie Woogie</div></div>
+  <div><p>Exchange legal pairs simultaneously. A protected member can save its entire pair.</p></div>
+</li>
+<li class="domain" id="e164" data-mode="E" data-find="02 Flatwoods Monster · Modern American cryptid folklore Braxton Veil Area Controller / Debuffer · Tier III · Apex ⌄ Best · Eddy Reading · Sickening Trail · Static Autopsy · Red Star Descent Modern Folklore">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e164.html#l18-1">The Hill Beneath the Red Star</a></h2><div class="source">Braxton Veil</div></div>
+  <div><p>Add Exposure and poison the selected enemies until the next count.</p></div>
+</li>
+<li class="domain" id="e041" data-mode="C" data-find="Hisoka Transmuter gum rubber Hunter x Hunter">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e041.html">Playground of Strings</a></h2><div class="source">Bungee Gum &amp; Texture Surprise</div></div>
+  <div><p>Every hostile sticks to the web. Spend a bonus action to try pulling one closer.</p></div>
+</li>
+<li class="domain" id="e256" data-mode="E" data-find="centipede shroud striker shikigami Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e256.html">Oomukade Banzai</a></h2><div class="source">Centipede Shroud</div></div>
+  <div><p>The centipedes restrain the room. Check Athletics at turn start to escape.</p></div>
+</li>
+<li class="domain law" id="e187" data-mode="R" data-revised data-find=" 05 Norse Chooser of the Slain Valkyrie · Rescue support / heroic finisher ⌄ Tier IV · Special Grade Chooser of the Slain Norse Mythology Seat of honor">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e187.html#domain-play">Hall Where the Worthy Rise</a></h2><div class="source">Chooser of the Slain</div></div>
+  <div><p>Perform witnessed deeds or claim the seat to win two honors.</p><a class="table-link" href="dossiers/e187.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e143" data-mode="E" data-find="Convergence · Threefold Accord · Mana Dork · Fetchland · Gold Spell · Command Tower · Progenitus Echo · Door to Nothingness Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e143.html#l18-1">The World Tree</a></h2><div class="source">Chromatic Ascension</div></div>
+  <div><p>Name a ranked color. White buffers allies and blue removes hostile reactions.</p></div>
+</li>
+<li class="domain" id="e103" data-mode="E" data-revised data-find="The vault · Banked Seconds · Second Hand · Precise Stasis · Borrowed Second · Grand Clock Black Clover Freeze, Age or Return">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e103.html#domain-play">Archive of the Stolen Hour</a></h2><div class="source">Chronological Reserve</div></div>
+  <div><p>Freeze enemies, age them or return them to their last recorded spaces.</p></div>
+</li>
+<li class="domain" id="e289" data-mode="C" data-find="clone clones duplicate duplication one man army twice the fun three is a crowd four is a party divide and conquer self-duplication · Shell Game · Decoy Exchange · Many Hands · Long Leash · Meant to Be Expendable · Shared Burden · Maximum · Conga Line · Meant to be Expendable · Maximum: Conga Line Jujutsu Kaisen">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e289.html#l18-1">Divide and Conquer</a></h2><div class="source">Clone</div></div>
+  <div><p>Choose up to PB clones to attack. Their ordinary attacks hit exposed targets.</p></div>
+</li>
+<li class="domain law" id="e246" data-mode="R" data-find="comedian controller tank comedy confidence economy · Straight Man · Lasting Laughs · Super Gag · Laugh Track · Maximum: Laugh Track Jujutsu Kaisen">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e246.html#l18-1">Stand Up Comedy</a></h2><div class="source">Comedian</div></div>
+  <div><p>Set the next scene, cue the cast and punish deliberate breaks before the closing joke.</p></div>
+</li>
+<li class="domain" id="e140" data-mode="E" data-find="Toxic · Viral Drake · Steel Thane · Gitaxian Probe Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e140.html#l18-1">New Phyrexia</a></h2><div class="source">Compleation</div></div>
+  <div><p>Add one to each existing Oil and Infection counter up to its cap.</p></div>
+</li>
+<li class="domain" id="e006" data-mode="E" data-revised data-find="Jujutsu Kaisen Perfect Sphere">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e006.html#domain-play">Threefold Affliction</a></h2><div class="source">Construction</div></div>
+  <div><p>Perfect Sphere strikes each chosen enemy. Weapons from the workshop still roll.</p></div>
+</li>
+<li class="domain law" id="e257" data-mode="R" data-revised data-find="contractual recreation controller bindingvow exchange · Forcible Confession · Cunning Judicator Jujutsu Kaisen The last receipt">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e257.html#domain-play">Black Friday</a></h2><div class="source">Contractual Recreation</div></div>
+  <div><p>Bid movement, a bonus action or an action for three lots. Only the winner pays.</p><a class="table-link" href="dossiers/e257.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e157" data-mode="E" data-find="SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e157.html">House Beneath Every Surface</a></h2><div class="source">Corrosive Threshold</div></div>
+  <div><p>Add Corrosion and draw enemies toward the nearest solid surface.</p></div>
+</li>
+<li class="domain" id="e514" data-mode="T" data-find="Kite clown lottery weapons Conjurer · Encore · No Dead Air · Curtain Call · Parting Throw · Palmed Card · Rigged Applause · Prop Master · The Clown Knows Hunter x Hunter">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e514.html#l18-2">The House Always Deals</a></h2><div class="source">Crazy Slots</div></div>
+  <div><p>Deal each enemy a random weapon they must use before dismissing it.</p></div>
+</li>
+<li class="domain" id="emperor-sutoku" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-emperor-sutoku.html">Court of the Demon Sovereign: The World Turned Upside Down</a></h2><div class="source">Crown &amp; Exile — Heaven Below, Earth Above · Emperor Sutoku</div></div>
+  <div><p>Announce an Axis and exchange the highest and lowest values on the ranking.</p></div>
+</li>
+<li class="domain" id="e007" data-mode="E" data-find="Detonate · Canshot · Maximum · Antimatter Bomb · Croquembouche · Maximum: Antimatter Bomb Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e007.html#l18-1">Il Gran Dolce</a></h2><div class="source">Cursed Cannon</div></div>
+  <div><p>Fire one full Granite Blast into each of up to three different targets.</p></div>
+</li>
+<li class="domain" id="e258" data-mode="E" data-find="cursed circuitry controller trapcircuit patterns Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e258.html">Deus ex Machina</a></h2><div class="source">Cursed Circuitry</div></div>
+  <div><p>The circuit deals necrotic damage equal to each selected creature’s current CE.</p></div>
+</li>
+<li class="domain" id="e008" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e008.html">Echo Chamber</a></h2><div class="source">Cursed Speech</div></div>
+  <div><p>Choose a single known word. All selected creatures receive that command.</p></div>
+</li>
+<li class="domain" id="e009" data-mode="E" data-find="Cursed Spirit Embodiment · Defensive Summoning · Minimum · Uzumaki · Uzumaki Versatility · Minimum: Uzumaki Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e009.html#l18-1">Procession of a Hundred Demons</a></h2><div class="source">Cursed Spirit Manipulation</div></div>
+  <div><p>The procession deals necrotic damage independently of your stored spirits.</p></div>
+</li>
+<li class="domain" id="e259" data-mode="E" data-find="cursed transmutation controller matter · Cursed Transmutation · Mattercraft · Master Alchemist · Philosopher’s Stone · Soul Alchemy · Philosopher's Stone Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e259.html#l18-1">Mandala of Dependant Origination</a></h2><div class="source">Cursed Transmutation</div></div>
+  <div><p>Choose one conversion for the whole interior. Check every eligible site, including your own.</p></div>
+</li>
+<li class="domain" id="e260" data-mode="E" data-find="dark claw striker mahoraga adaptation · Adaptation · Scar Reader · Wheel of Adaptation · Close Combat Specialist · Mahoraga’s Fury · Perfect Adaptation · Mahoraga's Fury Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e260.html#l18-1">Hall of the Five Clawed Dragon</a></h2><div class="source">Dark Claw</div></div>
+  <div><p>One chosen creature suffers a guaranteed critical claw strike.</p></div>
+</li>
+<li class="domain" id="e048" data-mode="E" data-find="Ranni Age of Stars Cold Fate Beyond the Fingers · Sigil Shatter · Occult Moon · Bell of Many Ashes · Fingerslayer Principle Elden Ring">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e048.html#l18-2">Age of Stars · Dark Moon Passage</a></h2><div class="source">Dark Moon Covenant</div></div>
+  <div><p>Cold and force strike together. Add two sigils and sever outside support.</p></div>
+</li>
+<li class="domain law" id="e010" data-mode="R" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e010.html">Deadly Sentencing</a></h2><div class="source">Deadly Sentencing</div></div>
+  <div><p>Halt violence for a trial. Plead, weigh evidence and carry out the verdict.</p></div>
+</li>
+<li class="domain law" id="e508" data-mode="R" data-revised data-find="Lobo The Wolf Death · Death's Due · deaths-due · Pick Up Your Sword · Red in the Dark · Snuffed Light · The Parting Cleave · Death's Mercy · The Whistle Carries · Pursuit of the Fearful · The Final Accounting · Why Did You Run — Death’s Due Puss in Boots: The Last Wish No Running">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e508.html#domain-play">The Last Whistle</a></h2><div class="source">Death’s Due</div></div>
+  <div><p>Avoid three Due. Each hit on Death removes one and the last removal silences the whistle.</p><a class="table-link" href="dossiers/e508.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e059" data-mode="E" data-revised data-find="Morel smoke soldiers Conjurer Manipulator · False General · Dead Drop · Secondhand Lungs · Fog of War · The Last Soldier Hunter x Hunter Firing line">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e059.html#domain-play">The Barracks of Fog</a></h2><div class="source">Deep Purple</div></div>
+  <div><p>A volley fires through the fog independently of your deployed soldiers.</p></div>
+</li>
+<li class="domain" id="e047" data-mode="E" data-find="Maliketh Rune of Death Black Blade Elden Ring">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e047.html">Night of Destined Death</a></h2><div class="source">Destined Death</div></div>
+  <div><p>Add a Fate Scar and slow each target. At the scar cap, shut down healing.</p></div>
+</li>
+<li class="domain" id="e045" data-mode="E" data-find="X To Be Hero X 2D 3D · Archive · Scene Replay · Postage Due · Unreliable Narrator · Smash Cut · Living Illustration · Continuity Error · Executive Editor To Be Hero X">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e045.html#l18-5">The Unpublished World Behind the Panels</a></h2><div class="source">Dimensional Authorship</div></div>
+  <div><p>Revise a creature on the open page. Choose clauses that limit its next move.</p></div>
+</li>
+<li class="domain" id="e038" data-mode="E" data-find="Abyss Razor Medaka Box Mashle">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e038.html">Palace of the Predestined Road</a></h2><div class="source">Directive Arrows</div></div>
+  <div><p>Draw up to 60 feet of compulsory travel for each chosen enemy.</p></div>
+</li>
+<li class="domain" id="e011" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e011.html">Coffin Furnace</a></h2><div class="source">Disaster Flames</div></div>
+  <div><p>Black iron closes around the chosen enemies and magma erupts inside.</p></div>
+</li>
+<li class="domain" id="e251" data-mode="E" data-find="disaster storms blaster controller of · Lightning · Forked Bolt · Aerokinesis · Flying Nimbus · Squall Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e251.html#l18-1">Heavenly Throne of the Raging Tempest</a></h2><div class="source">Disaster Storms</div></div>
+  <div><p>Lightning strikes everyone else in the room, including friends.</p></div>
+</li>
+<li class="domain" id="e012" data-mode="E" data-find="Hydrokinesis · Shoal · Typhoon Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e012.html#l3-1">Horizon of Captivating Skandha</a></h2><div class="source">Disaster Tides</div></div>
+  <div><p>The school restrains enemies and deals piercing or cold damage to each.</p></div>
+</li>
+<li class="domain" id="e013" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e013.html">Ceremonial Sea of Light</a></h2><div class="source">Disaster Verdure</div></div>
+  <div><p>Flower Field takes hold and each chosen creature takes necrotic damage.</p></div>
+</li>
+<li class="domain" id="e252" data-mode="E" data-find="disaster vermin support controller of Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e252.html">Brood Cathedral of the Crawling God</a></h2><div class="source">Disaster Vermin</div></div>
+  <div><p>Eggs burst from up to three targets. Creatures that die inside feed new swarms.</p></div>
+</li>
+<li class="domain law" id="e100" data-mode="R" data-revised data-find="Chainsaw Man Vote of confidence">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e100.html#domain-play">Cabinet of Necessary Evil</a></h2><div class="source">Dominion Hierarchy</div></div>
+  <div><p>Name a principal, object or risk Rank Below. Three votes settle the hierarchy.</p><a class="table-link" href="dossiers/e100.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e261" data-mode="C" data-find="dragon vein tank Jujutsu Kaisen">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e261.html">Of Primordial World</a></h2><div class="source">Dragon Vein</div></div>
+  <div><p>The ground punishes teleportation and high flight. Ley Line stays active for you.</p></div>
+</li>
+<li class="domain" id="e130" data-mode="E" data-find="Gravecrawler · Cruel Bargain · Necromancer’s Command · Liliana’s Triumph · Necromancer's Command · Liliana's Triumph Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e130.html#l18-1">The Chain Veil</a></h2><div class="source">Dreadhorde</div></div>
+  <div><p>Enemies beside your units take necrotic damage and spawn temporary Zombies.</p></div>
+</li>
+<li class="domain" id="e262" data-mode="E" data-find="earth manipulation controller Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e262.html">Trichiliocosm</a></h2><div class="source">Earth Manipulation</div></div>
+  <div><p>Shifting stone crushes and restrains the targets until their turns begin.</p></div>
+</li>
+<li class="domain" id="e190" data-mode="E" data-find=" 08 Japanese folklore Earth-Spider Loom Tsuchigumo · Trap engineer / vertical controller ⌄ Tier III · Apex Earth-Spider L Japanese Folklore">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e190.html">Castle Under Eightfold Silk</a></h2><div class="source">Earth-Spider Loom</div></div>
+  <div><p>Join three Anchors. An enemy that leaves the triangle risks restraint at its center.</p></div>
+</li>
+<li class="domain" id="e263" data-mode="E" data-find="eight heads tank · Sacrifice · Trigram Offering · Snake Scales · Blessing of the Hydra · Fang Versatility Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e263.html#l18-1">Ama ga Fuchi</a></h2><div class="source">Eight Heads</div></div>
+  <div><p>The false incarnation bites. Roll a d8 to determine how many distinct targets it can reach.</p></div>
+</li>
+<li class="domain" id="e134" data-mode="E" data-find="Cruel Intellect · Dragon’s Hoard · Schemer · The Ravager · Planeswalker Spark · Bolas’s Citadel · Dragon's Hoard · Bolas's Citadel Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e134.html#l18-1">Meditation Realm</a></h2><div class="source">Elder Dragon Supremacy</div></div>
+  <div><p>Choose a mode. Discard strips reactions and one available option.</p></div>
+</li>
+<li class="domain" id="e126" data-mode="E" data-revised data-find="Flight · Ring Flight · Creative Mind · Ring Slinging · Fearless · Emergency Protocol DC One green order">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e126.html#domain-play">Sector 2814</a></h2><div class="source">Emerald Will</div></div>
+  <div><p>Choose a force blast, a restraining hand or a wall of cover.</p></div>
+</li>
+<li class="domain" id="e510" data-mode="T" data-find="Kurapika Chains Specialist · The Snare Left Behind · The Pulse Remembers · Oathbound Ally · Borrowed Hours · The Thumb's Diagnosis Hunter x Hunter">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e510.html#l18-3">The Scarlet Courtroom</a></h2><div class="source">Emperor’s Chains</div></div>
+  <div><p>Bind designated enemies in Chain Jail when the court opens, then dictate Judgment.</p></div>
+</li>
+<li class="domain" id="zhuge-liang" data-mode="E" data-revised data-find="The Empty City: Sima Yi Turned Back · Sima Yi Turns Back · Straw Boats on the River · The Hummed Bar · The Invoice, Rewritten · The Gate Is Open, the Invoice Is Due Empty streets">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-zhuge-liang.html#domain-play">The Empty City · Xicheng</a></h2><div class="source">Empty Fort Stratagem · Zhuge Liang</div></div>
+  <div><p>Conceal your side. An enemy can spend an action investigating the city.</p></div>
+</li>
+<li class="domain" id="zhuge-liang~open" data-mode="E" data-revised data-find="The Empty City: Sima Yi Turned Back · Sima Yi Turns Back · Straw Boats on the River · The Hummed Bar · The Invoice, Rewritten · The Gate Is Open, the Invoice Is Due Unwritten formation">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-zhuge-liang.html#domain-open">The Empty Battlefield · The Unwritten Formation</a></h2><div class="source">Empty Fort Stratagem · Zhuge Liang</div></div>
+  <div><p>Rearrange enemies and willing allies across the open field without immediate harm.</p></div>
+</li>
+<li class="domain" id="gesar-of-ling" data-mode="C" data-find="Lutzen Falls Again · The King’s Great Bound · The Host Speaks the Name · The Epic Counts Every Fall · The Straw Man Remains · The Bound Interposes">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-gesar-of-ling.html#l18-2">Ling Assembled · The Epic Sung Aloud</a></h2><div class="source">Epic Kingship · Gesar of Ling</div></div>
+  <div><p>Name every exposed enemy. A failed Charisma save also reveals HP and prevents hiding.</p></div>
+</li>
+<li class="domain" id="e264" data-mode="E" data-revised data-find="esoteric art controller Jujutsu Kaisen The painted trap">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e264.html#domain-play">Magnum Opus</a></h2><div class="source">Esoteric Art</div></div>
+  <div><p>Paint two Canvas effects. One new trap can spring directly on its subject.</p></div>
+</li>
+<li class="domain" id="e265" data-mode="E" data-find="explosive flesh blaster Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e265.html">True Art</a></h2><div class="source">Explosive Flesh</div></div>
+  <div><p>Choose one eligible arm or leg to detonate. Check the anatomy ruling in the dossier.</p></div>
+</li>
+<li class="domain" id="e266" data-mode="E" data-find="fa jin striker · Kinetic Absorption · Carried Momentum · Instantaneous Charge Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e266.html#l18-2">Hall of Divine Bagua</a></h2><div class="source">Fa Jin</div></div>
+  <div><p>Everyone else gains negative Jin. Deduct it from their next damaging attack or technique.</p></div>
+</li>
+<li class="domain" id="e267" data-mode="E" data-find="faceless god controller · Veil of the Faceless God · Hands of Madness · True Mania Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e267.html#l18-1">Theia Mania</a></h2><div class="source">Faceless God</div></div>
+  <div><p>Madness builds on entry and at turn start. Check the room for a catastrophe at 55%.</p></div>
+</li>
+<li class="domain" id="e268" data-mode="E" data-revised data-find="fate manipulation red thread destined karma shears bonds mirrored magnetic Jujutsu Kaisen Destined Foe">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e268.html#domain-play">Road of Karma</a></h2><div class="source">Fate</div></div>
+  <div><p>Mark a Destined Foe and deliver a single strike from anywhere in the Domain.</p></div>
+</li>
+<li class="domain" id="e557" data-mode="E" data-find="fateweaver webs webshot spider sense thread fate sever glimpse swarm venom mandibles stinger dominion destiny · Fate Sever · Tangle of Misfortune · Swarm Body · Venom · Fate’s Glimpse SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e557.html#l18-1">Web of Destiny</a></h2><div class="source">Fateweaver</div></div>
+  <div><p>Every other creature sees its possible ends. Even a successful save takes psychic damage.</p></div>
+</li>
+<li class="domain" id="e147" data-mode="E" data-find="Seismograph · Hairline Crack · Cascade Failure Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e147.html#l18-1">World Beneath the Cracks</a></h2><div class="source">Faultline Ledger</div></div>
+  <div><p>Apply Faults and add Strain, then choose one Fault to erupt.</p></div>
+</li>
+<li class="domain law" id="e182" data-mode="R" data-revised data-find="20 Simurgh · Persian mythology and epic tradition Feathers of Remembered Wisdom High-End Support / Rescue · Tier IV · Sp · Zal’s Feather · Scholar of Ages · Memory of Fire · Carry the Young Persian Mythology The lesson">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e182.html#domain-play">Nest at the End of Time</a></h2><div class="source">Feathers of Remembered Wisdom</div></div>
+  <div><p>A pupil must demonstrate a skill. Match the lesson or explain it to win the point.</p><a class="table-link" href="dossiers/e182.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e049" data-mode="E" data-find="Frenzied Flame Lord of Frenzied Flame Three Fingers Elden Ring">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e049.html">One Great, No More Distinction</a></h2><div class="source">Flame of Frenzy</div></div>
+  <div><p>Scorch each target and cut it off from allies’ help and buffs.</p></div>
+</li>
+<li class="domain" id="e269" data-mode="E" data-revised data-find="warstaff foresight pen manga panels predict precognition omniscient reader Jujutsu Kaisen Read the next panel">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e269.html#domain-play">Storyboard Dominion</a></h2><div class="source">G Warstaff</div></div>
+  <div><p>Read six seconds of every exposed creature’s future. Keep earned marks separate.</p></div>
+</li>
+<li class="domain" id="e200" data-mode="E" data-find="18 Mesopotamian Gate of the Protective Colossus Lamassu · Guardian / anti-entry support ⌄ Tier IV · Special Grade Gate o · Inscribed Gate · Winged Guardian · Palace Watch · No Unrecorded Passage · No Unrecorded Passage (11+) Mesopotamian Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e200.html#l18-1">Gate No Enemy Crosses Uncounted</a></h2><div class="source">Gate of the Protective Colossus</div></div>
+  <div><p>Count line crossings and spend a Census Mark on each eligible crosser.</p></div>
+</li>
+<li class="domain law" id="e561" data-mode="R" data-find="gearbox gears Ignition Heat Overheat Touch Shift Geared Top Gear Brake Overdrive Reverse Gear Grand Prix Final Lap race speed Engine Braking Slipstream Neutral Reverse Lights Original Codex">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e561.html">Grand Prix · Final Lap</a></h2><div class="source">Gear Shift</div></div>
+  <div><p>Run the closed circuit as a race. Track each racer’s progress until the finish.</p></div>
+</li>
+<li class="domain" id="e270" data-mode="E" data-find="time stop golden hour the world pose majestic samsara rewind clock hand · Maximum: Clock Hand · The Eleventh Hour · Quick Pose · Prime Time Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e270.html#l18-1">The World</a></h2><div class="source">Golden Hour</div></div>
+  <div><p>Pause the room for two full turns. Track other time stops separately.</p></div>
+</li>
+<li class="domain" id="e173" data-mode="E" data-find=" 11 Medusa / the Gorgons · Greek mythology Gorgon’s Regard Sight Controller / Anti-Martial · Tier IV · Special Grade ⌄ Be Greek Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e173.html">Garden of the Unblinking Queen</a></h2><div class="source">Gorgon’s Regard</div></div>
+  <div><p>Add one Calcification to each chosen enemy.</p></div>
+</li>
+<li class="domain" id="e186" data-mode="E" data-find=" 04 Norse Grave-Mound Tenacity Draugr · Undead tank / territory anchor ⌄ Tier III · Apex Grave-Mound Tenacity Draugr insp Norse Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e186.html">Barrow That Refuses the Dawn</a></h2><div class="source">Grave-Mound Tenacity</div></div>
+  <div><p>Drag distant enemies toward the Anchor and knock them prone.</p></div>
+</li>
+<li class="domain" id="e046" data-mode="E" data-find="Radahn Starscourge Conqueror of the Stars · Redmane Greatbow · Starcaller’s Mark · Lion’s Gravity · Grand Conjunction Elden Ring">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e046.html#l18-2">Wailing Firmament · Heaven Falls</a></h2><div class="source">Gravity Sovereignty</div></div>
+  <div><p>Pull enemies to one point and suspend them above the ground.</p></div>
+</li>
+<li class="domain" id="e271" data-mode="C" data-find="hair scorpion drill aircraft helicopter jet mega-drill air bomber Jujutsu Kaisen">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e271.html">Silken Strand Execution Ground</a></h2><div class="source">Hair Manipulation</div></div>
+  <div><p>Charge slashing damage for every 5 feet another creature moves through the strands.</p></div>
+</li>
+<li class="domain" id="e058" data-mode="E" data-find="Knuckle Conjurer APR Potclean loan interest bankruptcy · Payment Plan · Credit Check · Predatory Lending · Debt Transfer · Collateral Hunter x Hunter">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e058.html#l18-2">Ledger of Ruin</a></h2><div class="source">Hakoware • Bankruptcy, Chapter Seven</div></div>
+  <div><p>Open a loan for each eligible enemy without one. Track interest separately.</p></div>
+</li>
+<li class="domain" id="e195" data-mode="E" data-find="13 Irish folklore Headless Road Dullahan · Mounted pursuit / doom controller ⌄ Tier IV · Special Grade Headless Road Dul · Lantern Eyes · Unbroken Gallop · Death Coach · Last Name Spoken · Last Name Spoken (11+) Irish Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e195.html#l18-1">The Road With No Turning</a></h2><div class="source">Headless Road</div></div>
+  <div><p>Enemies advance 15 feet or gain Doom. Three Doom marks a Road’s End.</p></div>
+</li>
+<li class="domain" id="e015" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e015.html">Lover’s Grasp</a></h2><div class="source">Heart Catch</div></div>
+  <div><p>Restrain and charm the targets through their next turns.</p></div>
+</li>
+<li class="domain" id="e547" data-mode="C" data-find="hemline tailor sewing needle thread stitch mend unravel hem seam fitting garment Original Codex">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e547.html">The Final Fitting</a></h2><div class="source">Hemline</div></div>
+  <div><p>Thread every occupant at the start of their turn. Alter a fitting once a round.</p></div>
+</li>
+<li class="domain" id="e513" data-mode="E" data-revised data-find="Knov mansion portal Scream Conjurer · Doormat · Mail Slot · The Vault · Spare Key · Catch, Don't Kill Hunter x Hunter Scream at every door">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e513.html#domain-play">The Fourth-Dimensional Estate</a></h2><div class="source">Hide and Seek</div></div>
+  <div><p>Lock enemies in separate rooms. Prisoners can escape or allies can open the doors.</p></div>
+</li>
+<li class="domain" id="e142" data-mode="E" data-revised data-find="Magic: The Gathering One brood, one bite">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e142.html#domain-play">The First Hive</a></h2><div class="source">Hive Evolution</div></div>
+  <div><p>Summon a single bite per chosen enemy and apply the brood’s equipped traits.</p></div>
+</li>
+<li class="domain" id="e185" data-mode="E" data-find="03 Norse / Germanic Hoard-Heart Dragon Fafnir · Greed engine / armored dragon bruiser ⌄ Tier IV · Special Grade Hoard-He · Appraiser’s Eye · Jealous Wings · No Thief Escapes · Accursed Gold · Appraiser's Eye · Accursed Gold (11+) Norse Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e185.html#l18-1">Hall Beneath the Glittering Heath</a></h2><div class="source">Hoard-Heart Dragon</div></div>
+  <div><p>Claim valuables, mark those who keep them, then collect necrotic damage.</p></div>
+</li>
+<li class="domain law" id="e549" data-mode="R" data-find="hourglass sand glass time conditions verdict accounting grains turn again pocket glass Original Codex">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e549.html">The Hourglass</a></h2><div class="source">Hourglass</div></div>
+  <div><p>Name two conditions. Score Grains or take damage each turn for five rounds.</p></div>
+</li>
+<li class="domain law" id="e198" data-mode="R" data-find="Maya-inspired House of Bats Camazotz · Darkness ambusher · False Dawn · Guard the Light · Roost or Flight · rules Domain · Night hunt · Roost Walker · Blood Echo · Silent Wing · Vanishing Wing · Vanishing Wing (11+) Maya Mythology False Dawn">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e198.html#l18-1">House Where Dawn Was Tested</a></h2><div class="source">House of Bats</div></div>
+  <div><p>Predict the watcher’s travel. Two Dawn points break the cave. Two Night points start the hunt.</p><a class="table-link" href="dossiers/e198.html#false-dawn">Run False Dawn ↗</a></div>
+</li>
+<li class="domain" id="dzunuk-wa" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-dzunuk-wa.html">HU-HU-HU — THE BASKET OF THE WILD WOMAN</a></h2><div class="source">HU-HU-HU · Dzunuk'wa</div></div>
+  <div><p>Bring the forest closer and strike enemies with roots and branches.</p></div>
+</li>
+<li class="domain" id="e016" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e016.html">White Abyss</a></h2><div class="source">Ice Formation</div></div>
+  <div><p>Freeze selected creatures in place and deal cold damage.</p></div>
+</li>
+<li class="domain" id="e017" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e017.html">Self Embodiment of Perfection</a></h2><div class="source">Idle Transfiguration</div></div>
+  <div><p>Apply twice your Transfiguration touch damage without reaching the victim.</p></div>
+</li>
+<li class="domain law" id="e515" data-mode="R" data-revised data-find="illusion mirage mirrors distortion house of mirrors · Cursed Tracking · The Unseen Thread · House of Mirrors · Gallery of False Faces · Funny Faces · Maximum · Absolute Perspective · Maximum: Absolute Perspective Jujutsu Kaisen Find the original">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e515.html#domain-play">Gallery of False Faces</a></h2><div class="source">Illusive Mirage</div></div>
+  <div><p>Investigate two portraits and name the forgery. Two Truths break the gallery.</p><a class="table-link" href="dossiers/e515.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain law" id="e162" data-mode="R" data-find="Flat-Pack Trap · Fire Exit Plan · Night Watch · Exchange &amp; Returns SCP">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e162.html#l3-1">Closing Shift</a></h2><div class="source">Infinite Retail</div></div>
+  <div><p>Survive shifts in the endless store. Find a Settlement and work out how to leave.</p></div>
+</li>
+<li class="domain" id="e272" data-mode="E" data-find="inverse inversion threshold synesthesia antithesis extreme opposites Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e272.html">Synesthesia</a></h2><div class="source">Inverse</div></div>
+  <div><p>Roll a d4 for the lost sense. An end-of-turn CE check can restore it.</p></div>
+</li>
+<li class="domain" id="e123" data-mode="E" data-find="Diplomatic Immunity · Hidden Doombot · Mystic Armor · DOOM Does Not Beg Marvel">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e123.html#l18-1">Castle Doom</a></h2><div class="source">Iron Sorcery</div></div>
+  <div><p>Issue one order. Choose a wall, a suppression lane, restraint or a force blast.</p></div>
+</li>
+<li class="domain" id="dreamworks-kai" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-dreamworks-kai.html">The Jade Court — Every Master Kneels</a></h2><div class="source">Jade Slayer · Kai</div></div>
+  <div><p>Take 3 CE from each enemy and turn it into Stolen Chi.</p></div>
+</li>
+<li class="domain" id="e196" data-mode="C" data-revised data-find="14 Irish folklore Keening Before Death Banshee · Death-warning support / sonic debuffer ⌄ Tier IV · Special Grade Keenin · Family Wail · Professional Mourner · Glass-Shattering Keen · Second Cry · Second Cry (11+) Irish Mythology Forewarning">
+  <div><div class="tags"><span>Continuous sure-hit</span><small>Updated</small></div><h2><a href="dossiers/e196.html#domain-play">House That Heard the Cry</a></h2><div class="source">Keening Before Death</div></div>
+  <div><p>Bind a single omen and witness allied falls across the house.</p></div>
+</li>
+<li class="domain" id="e040" data-mode="E" data-find="Gambit playing cards Marvel">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e040.html">House of the Loaded World</a></h2><div class="source">Kinetic Imbuement</div></div>
+  <div><p>Assign one House Debt per enemy. Its own action or movement can set it off.</p></div>
+</li>
+<li class="domain" id="e037" data-mode="E" data-find="Burn Out Perpetual Motion Zugzwang Engine Kenji Ren · Flywheel Counter · Suspended Interval · Vector Skip · Relativistic Break Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e037.html#l18-1">Perpetual Motion, Zugzwang Engine</a></h2><div class="source">Kinetic Transmission</div></div>
+  <div><p>Give each hostile exactly one Compulsory Gear on the open board.</p></div>
+</li>
+<li class="domain law" id="michael-jackson" data-mode="R" data-find="">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/fig-michael-jackson.html">Thriller — Night of the Living Dead</a></h2><div class="source">King of POP · Michael Jackson</div></div>
+  <div><p>Follow the disclosed five-step routine and track Missteps.</p></div>
+</li>
+<li class="domain" id="e273" data-mode="E" data-find="laplace demon intellect overclock future past overload calculate scenario · Laplace’s Demon · Perfect Calculation · Combat IQ · Read the Board · Hyper-Intellect · Calculate Scenario Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e273.html#l18-1">Laplace Threshold</a></h2><div class="source">Laplace's Demon</div></div>
+  <div><p>Stack a personal penalty on enemy rolls against you while you study their defenses.</p></div>
+</li>
+<li class="domain law" id="e556" data-mode="R" data-find="last rites mortician funeral wake washing dressing closing eyes words prepared settled pall cremation eulogy viewing Original Codex">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e556.html">The Wake</a></h2><div class="source">Last Rites</div></div>
+  <div><p>Perform four rites in order on one target. Damage can break the sequence.</p></div>
+</li>
+<li class="domain" id="e018" data-mode="E" data-revised data-find="Jujutsu Kaisen Infinite information">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e018.html#domain-play">Unlimited Void</a></h2><div class="source">Limitless</div></div>
+  <div><p>Contact with you shields allies and enemies. Everyone else risks psychic overload.</p></div>
+</li>
+<li class="domain" id="e051" data-mode="E" data-revised data-find="Killua electricity Whirlwind Speed of Lightning Hunter x Hunter Storm’s Judgment">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e051.html#domain-play">Thunderhead</a></h2><div class="source">Living Circuit</div></div>
+  <div><p>Center the free Thunderbolt carefully. Allies in the cloud are hit too.</p></div>
+</li>
+<li class="domain" id="e167" data-mode="E" data-find="05 Fresno Nightcrawlers · Modern American cryptid folklore Long Step Procession Evasion / Positioning Controller · Tier · Tall Enough · Walk Behind the Camera · Friendly Procession · Dropped Frame Modern Folklore">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e167.html#l18-1">Footage That Should Not Exist</a></h2><div class="source">Long Step Procession</div></div>
+  <div><p>Snap each enemy back to its legal recorded position at the end of its last turn.</p></div>
+</li>
+<li class="domain" id="e139" data-mode="E" data-find="Beam · Prism Lance · Shield · Aegis Plate · Sensor · Survey Lens · Grapnel · Anchor Line · Drone · Scout Drone · Utility Construct · Helping Hand · Mox Engineer · Academy Rector · Master Transmuter · Blind Seer · Mishra’s Rival · The Brothers’ War · Mishra's Rival · The Brothers' War Magic: The Gathering">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e139.html#l18-1">The Sylex Workshop</a></h2><div class="source">Lord High Artificer</div></div>
+  <div><p>Execute one prepared design. A Prism Lance can strike a target up to 120 feet away.</p></div>
+</li>
+<li class="domain" id="e019" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e019.html">Star Crossed Lovers</a></h2><div class="source">Love Rendezvous</div></div>
+  <div><p>Assign available stars to the creatures you choose. Check attraction and repulsion.</p></div>
+</li>
+<li class="domain" id="e291" data-mode="E" data-revised data-find="magneto magnetic manipulation master of magnetism polarity erik lensherr Marvel Iron orbit">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e291.html#domain-play">The Master’s Field</a></h2><div class="source">Magnetic Manipulation</div></div>
+  <div><p>Pull everyone else into orbit, restrain them and suspend their weapons.</p></div>
+</li>
+<li class="domain" id="jack-the-ripper" data-mode="E" data-revised data-find="The falling verse">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-jack-the-ripper.html#domain-play">London Bridge Is Falling Down</a></h2><div class="source">Malicious Blessing · Jack the Ripper</div></div>
+  <div><p>A street prop strikes each enemy. Choose a razor, anchor or thread for each.</p></div>
+</li>
+<li class="domain" id="e481" data-mode="E" data-find="Light technique, Light Constructs, Reverse Transcendence · Dabura Karaba · ████ and Light · redacted-light · Tangible Killing Intent · Light and Dark · Two Deaths Foretold · Living Architecture · Measured Velocity · Black Sun Dominion Dabura Karaba Malicious Radiance Creeps and Curses">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e481.html#l18-3">Otherworld Between Darkness and Light</a></h2><div class="source">Malicious Radiance</div></div>
+  <div><p>Bind enemies with Malicious Light or relocate them with the learned Black Sun.</p></div>
+</li>
+<li class="domain" id="qin-shi-huang" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-qin-shi-huang.html">All Under Heaven — Throne of the First Emperor</a></h2><div class="source">Mandate of the First Emperor · Qin Shi Huang</div></div>
+  <div><p>Imperial Meridian Flow-Breaks one enemy while the Tribute cap is lifted.</p></div>
+</li>
+<li class="domain law" id="e166" data-mode="R" data-revised data-find=" 04 Black-Eyed Children · Modern paranormal folklore May We Come In? Social Controller / Curse Specialist · Tier IV · Spe Modern Folklore Four knocks">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e166.html#domain-play">Please, We’re Cold Outside</a></h2><div class="source">May We Come In?</div></div>
+  <div><p>Accept an Open Door bargain, enter unsigned or share warmth across four knocks.</p><a class="table-link" href="dossiers/e166.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e129" data-mode="E" data-revised data-find="Mental Fortress · False Memory · Architect of Thought · Unraveler Magic: The Gathering The next page">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e129.html#domain-play">Infinite Library</a></h2><div class="source">Mind Sculptor</div></div>
+  <div><p>Publish one prediction. The marked enemy can avoid it by choosing another tactic.</p></div>
+</li>
+<li class="domain law" id="e274" data-mode="R" data-revised data-find="miracle luck jackpot blind luck deadly fortune little miracles Jujutsu Kaisen Higher or lower">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e274.html#domain-play">Luck of the Draw</a></h2><div class="source">Miracle</div></div>
+  <div><p>Call higher or lower. Two escapes close the table and a missed call can buy a hit.</p><a class="table-link" href="dossiers/e274.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e275" data-mode="E" data-find="missile impact devastating barrage unrelenting fury brutal bombardment · Exploding Fighting Spirit · Armored Missile Fist · Titan’s Grasp · Titan's Grasp Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e275.html#l18-1">Unrelenting Ring of Spirit</a></h2><div class="source">Missile Fist</div></div>
+  <div><p>Deal necrotic damage and knock everyone retained in the Ring prone.</p></div>
+</li>
+<li class="domain" id="e276" data-mode="E" data-find="lunar jellyfish poisonous cursed energy noxious poison crippling neurotoxin shikigami Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e276.html">Liberation Rite of Water and Land</a></h2><div class="source">Moon Dregs</div></div>
+  <div><p>Choose poison or acid. The pulse reaches every creature in the water.</p></div>
+</li>
+<li class="domain" id="e020" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e020.html">Lightning God’s Realm</a></h2><div class="source">Mythical Beast Amber</div></div>
+  <div><p>Every other creature gains three uncapped charge markers for you to discharge.</p></div>
+</li>
+<li class="domain" id="dreamworks-pitch-black" data-mode="E" data-find="Sand in the Gears · Sweet Dreams · The Dark Is Listening · Terror, Bottled">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-dreamworks-pitch-black.html#l18-2">The Long Dark: Every Dream Ends Here</a></h2><div class="source">Nightmare King · Pitch Black</div></div>
+  <div><p>Deal psychic damage and frighten enemies until the next pulse.</p></div>
+</li>
+<li class="domain" id="e137" data-mode="E" data-revised data-find="Nightmare Touch · Waking Terror · Cage · Dread Snare · Doppelganger · Borrowed Face · Dream Eater · Faceless Fear · Mill the Mind · Night Terror Magic: The Gathering Reveal or run">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e137.html#domain-play">The Unwritten Nightmare</a></h2><div class="source">Nightmare Weaver</div></div>
+  <div><p>Each enemy must Reveal a fear and take damage or Run and gain a Fear Mark.</p></div>
+</li>
+<li class="domain" id="jiang-wei" data-mode="T" data-find="The March Advances on Foot · The Standard Advances With Him · The Campaign Is Shared · The Tenth Begins the Advance">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/fig-jiang-wei.html#l18-2">Nine Expeditions Against Wei</a></h2><div class="source">Nine Expeditions · Jiang Wei</div></div>
+  <div><p>Hostile turns begin with a force hit that grows over five completed rounds.</p></div>
+</li>
+<li class="domain" id="e146" data-mode="E" data-find="Sailor’s Hands · Quick Release · Executioner’s Knot · Spare Hand Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e146.html#l18-1">Temple of the Nine Ties</a></h2><div class="source">Nine Knots</div></div>
+  <div><p>Assign an Anchor, Hitch or Snare to each eligible enemy.</p></div>
+</li>
+<li class="domain" id="tamamo-no-mae" data-mode="E" data-revised data-find="Foxfire · Lantern of the Court · Foxfire Messenger · The Court Abroad · The Wrong Woman · Breach of Etiquette Court etiquette">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-tamamo-no-mae.html#domain-play">The Gilded Cage of Nine Tails</a></h2><div class="source">Nine Shadows of the Court · Tamamo-no-Mae</div></div>
+  <div><p>Seal out attacks against you. Enemies can bow for an audience or target the shadows.</p></div>
+</li>
+<li class="domain" id="e128" data-mode="E" data-find="Kneel · Tyrant’s Decree · Equation Fragment · Too Afraid to Flee · Parademon General · Stone God · There Is No Escape · Contagious Defeat · Final Crisis DC">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e128.html#l18-1">Apokolips Is</a></h2><div class="source">Omega Effect</div></div>
+  <div><p>Choose a mode. Tyranny forces enemies prone and sets speed to zero.</p></div>
+</li>
+<li class="domain" id="e168" data-mode="C" data-find=" 06 Goatman / campfire impostor folklore · Modern North American cryptid and internet folklore One Too Many Infiltration  Modern Folklore">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e168.html">Campfire of Seven</a></h2><div class="source">One Too Many</div></div>
+  <div><p>Cut off enemy Help, supporting reactions and single-target benefits between hostiles.</p></div>
+</li>
+<li class="domain" id="e111" data-mode="E" data-find="Long Blade · Chosen by Jenova · Peerless SOLDIER · Black Materia Final Fantasy VII">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e111.html#l18-1">Nibelheim’s Burning Memory</a></h2><div class="source">One-Winged Calamity</div></div>
+  <div><p>Each enemy must face the burning memory or flee toward the edge and gain Despair.</p></div>
+</li>
+<li class="domain" id="e106" data-mode="E" data-revised data-find="My Hero Academia One operation">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e106.html#domain-play">Operating Theater of Perfect Matter</a></h2><div class="source">Overhaul</div></div>
+  <div><p>Disassemble enemies and equipment or heal allies and end a physical condition.</p></div>
+</li>
+<li class="domain law" id="e022" data-mode="R" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e022.html">Idle Death Gamble</a></h2><div class="source">Pachinko Fever</div></div>
+  <div><p>Play for a jackpot. Bank expectation on hits before resolving the next spin.</p></div>
+</li>
+<li class="domain" id="e277" data-mode="E" data-revised data-find="practiced hands pain breaker analgesic medical clinic panacea support Jujutsu Kaisen Triage">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e277.html#domain-play">Medical Clinic</a></h2><div class="source">Pain Killer</div></div>
+  <div><p>Stop ongoing damage and grant temporary HP. Stabilization still requires separate care.</p></div>
+</li>
+<li class="domain" id="e512" data-mode="T" data-find="Feitan Transmuter heat sun · Banked Light · Cauterize · Pain Ledger · Heat Haze · Solar Forge Hunter x Hunter">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e512.html#l18-3">High Noon</a></h2><div class="source">Pain Packer</div></div>
+  <div><p>Hostiles take fire damage from the size of your Pain bank at turn start.</p></div>
+</li>
+<li class="domain" id="e533" data-mode="T" data-find="Tserriednich parallel future second chapter precognition fourth prince specialist · Theta's Lesson · The Fourth Prince's Requiem · Kakin Negotiator · Murder in the Second Chapter Hunter x Hunter">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e533.html#l3-1">Parallel Future, Second Chapter</a></h2><div class="source">Parallel Future</div></div>
+  <div><p>Read the intended turns and declare a witnessed d20 result within your round limit.</p></div>
+</li>
+<li class="domain" id="e278" data-mode="E" data-find="immobilizing eyes peripheral vision reactive eye movement paralyze gaze Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e278.html">Chamber of Fractured Reflections</a></h2><div class="source">Paralyzing Gaze</div></div>
+  <div><p>Apply Immobilizing Eyes to three creatures and choose new targets at the next count.</p></div>
+</li>
+<li class="domain" id="e156" data-mode="E" data-find="Ward of the Final Physician · Split Rounds · House Call · Second Opinion · Field Surgeon · Humoral Imbalance SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e156.html#l18-2">Ward of the Final Physician</a></h2><div class="source">Pestilence Doctrine</div></div>
+  <div><p>Add two Symptoms to chosen enemies, respecting the cap and Decline penalty.</p></div>
+</li>
+<li class="domain" id="e023" data-mode="C" data-find="Fortissimo · Cadence · Maximum · Grand Chorus · Maximum: Grand Chorus Jujutsu Kaisen">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e023.html#l18-1">Dance Dance Revolution</a></h2><div class="source">Prayer Song</div></div>
+  <div><p>Start at beat ten. The partner risks a restricted turn on a failed Wisdom save.</p></div>
+</li>
+<li class="domain" id="e024" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e024.html">Lunar Palace Womb of Time</a></h2><div class="source">Projection Sorcery</div></div>
+  <div><p>The frame rule punishes creatures that moved or acted since the last event.</p></div>
+</li>
+<li class="domain" id="e025" data-mode="E" data-find="Communication Puppets · Maximum · Ultimate Puppet · Puppet Armor · Maximum: Ultimate Puppet Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e025.html#l18-1">Puppet Show</a></h2><div class="source">Puppet Manipulation</div></div>
+  <div><p>Give each selected creature one immediate legal action of your choice.</p></div>
+</li>
+<li class="domain" id="e163" data-mode="E" data-revised data-find="01 Mothman · Modern American cryptid folklore Red-Eyed Omen Divination / Reaction Support · Tier III · Apex ⌄ Bestiary T · Bridgewatcher · Scarlet Afterimage · Bad Feeling · Prophet of Impact Modern Folklore Red warning">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e163.html#domain-play">Point Pleasant</a></h2><div class="source">Red-Eyed Omen</div></div>
+  <div><p>Mark an act on each foe. If they attempt it, allies can reposition first.</p></div>
+</li>
+<li class="domain" id="e279" data-mode="E" data-find="soul bound treasure cursed wave divine protection celestial raiment weapon · Regalia · Soul Seal · Technique Release · Shatter the Seal · Regalia Versatility · Celestial Raiment Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e279.html#l18-1">Cursed Soul Armory</a></h2><div class="source">Regalia</div></div>
+  <div><p>The lesser tools deliver one collective necrotic strike to each chosen enemy.</p></div>
+</li>
+<li class="domain" id="milarepa" data-mode="E" data-revised data-find="The song unravels">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-milarepa.html#domain-play">The Hundred Thousand Songs · Drakar Taso</a></h2><div class="source">RENUNCIATION · Milarepa</div></div>
+  <div><p>Strip temporary HP and a boon. Enemies can choose psychic damage to keep their magic.</p></div>
+</li>
+<li class="domain" id="e280" data-mode="E" data-find="reversion regression invert causality time reversal retrograde station flash regress Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e280.html">Requiem of Retrograde</a></h2><div class="source">Retrograde</div></div>
+  <div><p>Reverse the first thing the chosen creature does on its turn.</p></div>
+</li>
+<li class="domain" id="e151" data-mode="E" data-find="Emergency Lane · Traffic Camera · Repeat Offender Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e151.html#l18-1">Metropolitan Gridlock</a></h2><div class="source">Right of Way</div></div>
+  <div><p>Choose a global Signal. Issue a Citation to enemies that moved at least 10 feet.</p></div>
+</li>
+<li class="domain" id="e056" data-mode="E" data-revised data-find="Phinks wind-up rotations multiplying punch · Pre-Wound · Bank Shot · Backblast · Gyroscope · Wind Reading Hunter x Hunter Draw to center">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e056.html#domain-play">Centrifuge</a></h2><div class="source">Ripper Cyclotron</div></div>
+  <div><p>Draw enemies toward your loaded arm with the room’s rotation.</p></div>
+</li>
+<li class="domain" id="e281" data-mode="E" data-find="sound amplification jacked audio resonating music epic solo hall of fame · Musical Climax · Emotional Melodies · Rock Squad Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e281.html#l18-1">Hall of Fame</a></h2><div class="source">Rockstar</div></div>
+  <div><p>Release a Blast that deals thunder damage and deafens those caught in it.</p></div>
+</li>
+<li class="domain" id="e248" data-mode="E" data-find="rot striker blaster rotten blood hpcost economy · Crimson Rain · Caustic Downpour · Blood Production · Black Ichor · Condensed Decay · Blackened Blood · Wingbeat Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e248.html#l18-1">Mind Palace of Corrupted Ego</a></h2><div class="source">Rot</div></div>
+  <div><p>Apply one extra tick of Rot. Resolve it separately from the normal tick.</p></div>
+</li>
+<li class="domain" id="e052" data-mode="E" data-find="Malenia Scarlet Rot Blade of Decay · Flowing Blade Disciple · Cleanrot Resolve · Waterfowl Savant · Rot-Petal Squall Elden Ring">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e052.html#l18-2">Haligtree of the Third Bloom</a></h2><div class="source">Scarlet Bloom</div></div>
+  <div><p>A bloom deals necrotic and poison damage and leaves two Rot Marks.</p></div>
+</li>
+<li class="domain law" id="e121" data-mode="R" data-revised data-find="Lucky Hex · Chaos Vision · Red Thread · What Hex? · Nexus Being · Witch’s Grief · Witch's Grief Marvel Amend reality">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e121.html#domain-play">House of M</a></h2><div class="source">Scarlet Hex</div></div>
+  <div><p>Propose local laws. Opponents can defy them or spend actions to amend them.</p><a class="table-link" href="dossiers/e121.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e282" data-mode="E" data-find="schrift x piercing schrift x-axis shot cursed mark intangibility divine sight marksman sniper cover Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e282.html">Divine Sight</a></h2><div class="source">Schrift X</div></div>
+  <div><p>Give every creature inside a Cursed Mark of your choice.</p></div>
+</li>
+<li class="domain" id="e247" data-mode="E" data-revised data-find="seance support controller physical soul information channeling Jujutsu Kaisen The last memory">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e247.html#domain-play">Seance Parlor</a></h2><div class="source">Seance</div></div>
+  <div><p>A final memory strikes one hostile even without a guest. A willing host can channel the dead.</p></div>
+</li>
+<li class="domain" id="e193" data-mode="E" data-find=" 11 Ancient Egyptian Serpent Against the Dawn Apep / Apophis · Darkness controller / cyclical boss ⌄ Tier V · Calamity Se Egyptian Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e193.html">Twelve Gates Before Sunrise</a></h2><div class="source">Serpent Against the Dawn</div></div>
+  <div><p>Advance the Gates and Night Depth. Eclipse Pulse strikes at Gate 3.</p></div>
+</li>
+<li class="domain" id="e179" data-mode="E" data-find=" 17 Nāga traditions · South Asian Hindu, Buddhist, and Jain mythic traditions Seven Sacred Coils Support / Restraint Cont South Asian Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e179.html">Palace Beneath the Sacred River</a></h2><div class="source">Seven Sacred Coils</div></div>
+  <div><p>Pass Ward Coils to allies and wrap each enemy in a Constrict Coil.</p></div>
+</li>
+<li class="domain" id="e201" data-mode="E" data-find="19 Mesopotamian Seven Terrors of the Cedar Forest Humbaba · Aura boss / fear-state controller ⌄ Tier IV · Special Grade · Forest Voice · Cedar Warden · Terrible Countenance · Sevenfold Guardian · Sevenfold Guardian (11+) Mesopotamian Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e201.html#l18-1">Cedar Forest Before the Axe</a></h2><div class="source">Seven Terrors of the Cedar Forest</div></div>
+  <div><p>Move the trunks. An enemy swept by a zone faces its terror.</p></div>
+</li>
+<li class="domain" id="e534" data-mode="E" data-find="Cid Kagenou Shadow eminence atomic slime mob The Eminence in Shadow">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e534.html">I am Atomic</a></h2><div class="source">Shadow Eminence</div></div>
+  <div><p>Detonate on opening. The remaining atomic fire pulses each round.</p></div>
+</li>
+<li class="domain" id="e283" data-mode="E" data-find="shadow killer shadow strike dark binding void steps shadows of mortality zero hour assassin Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e283.html">Zero Hour</a></h2><div class="source">Shadow Killer</div></div>
+  <div><p>Three creatures suffer a full Shadow Strike.</p></div>
+</li>
+<li class="domain" id="e155" data-mode="E" data-find="Face in Every Frame · Relentless Pace · Grief-Fueled Momentum · Unseen Photograph · No Rest Until Silence · Inhuman Acceleration SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e155.html#l18-2">Face in Every Frame</a></h2><div class="source">Shamebound Pursuit</div></div>
+  <div><p>Make Witnesses even of enemies who avert their eyes. Pick one as Quarry.</p></div>
+</li>
+<li class="domain" id="liu-bowen" data-mode="C" data-find="The Couplet Carries Words · The Prophecy Is Posted · The Meter Is Memorized · The Prophecy Outlives the Battle">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-liu-bowen.html#l18-3">The Shaobing Song: What Was Foretold</a></h2><div class="source">Shaobing Prophecy · Liu Bowen</div></div>
+  <div><p>A verse fulfills each time an opponent takes an action inside.</p></div>
+</li>
+<li class="domain" id="e509" data-mode="C" data-find="Broken Mirror Insecurity Made Glass · Shattered Mirror · shattered-mirror · Angle the Shard · Show Them Themselves · Averted Gaze · Nursed Grudges · See Yourself · The Mirror Remembers · A Kinder Reflection · Hall of Mirrors · Shelter in Glass · Someone Worth Shielding — Shattered Mirror Original Codex">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e509.html#l18-3">Hall of Broken Mirrors</a></h2><div class="source">Shattered Mirror</div></div>
+  <div><p>Reflect hostile attacks and damaging effects back at their source once.</p></div>
+</li>
+<li class="domain" id="e027" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e027.html">Malevolent Shrine</a></h2><div class="source">Shrine</div></div>
+  <div><p>Resolve Cleave against chosen targets with CE and Dismantle against the rest.</p></div>
+</li>
+<li class="domain law" id="e545" data-mode="R" data-revised data-find="shutter camera photograph capture develop darkroom exposure negative moment Original Codex Three exposures">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e545.html#domain-play">The Darkroom</a></h2><div class="source">Shutter</div></div>
+  <div><p>Call a frame. The subject can change tactics or risk the safelight to spoil it.</p><a class="table-link" href="dossiers/e545.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e135" data-mode="E" data-revised data-find="Walking Ballista · Voltaic Key · Darksteel · Urza's Legacy Magic: The Gathering The silver decree">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e135.html#domain-play">Argentum</a></h2><div class="source">Silver Golem</div></div>
+  <div><p>Strike two different enemies with objects or silence one cursed tool.</p></div>
+</li>
+<li class="domain law" id="e036" data-mode="R" data-find="Amphitheater of the Living Dead Arena Beasts Victor's Momentum · Early Trigger · Redistributed Drain · Blood-Price Champion · Curator of Spoils Original Codex">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/e036.html#l6-2">Amphitheater of the Living Dead · Blood on the Sand</a></h2><div class="source">Siphon</div></div>
+  <div><p>Drain CE or collect Tribute. The last active competitor cashes out the Pool.</p></div>
+</li>
+<li class="domain" id="e511" data-mode="T" data-find="Chrollo Bandit's Secret Specialist Hunter x Hunter">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e511.html">The Black Chapter</a></h2><div class="source">Skill Hunter</div></div>
+  <div><p>Complete the rite against visible occupants on opening. Inscribe one feature from each.</p></div>
+</li>
+<li class="domain" id="e197" data-mode="E" data-find=" 15 Orcadian folklore Skinless Blight Nuckelavee · Plague aura / mounted horror ⌄ Tier IV · Special Grade Skinless Blight Orcadian Folklore">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e197.html">Shore Where Nothing Grows</a></h2><div class="source">Skinless Blight</div></div>
+  <div><p>Give each chosen enemy standing in Blight one Wither.</p></div>
+</li>
+<li class="domain" id="e028" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e028.html">Heaven’s Gate</a></h2><div class="source">Sky Manipulation</div></div>
+  <div><p>Treat a chosen enemy without a flying speed as falling.</p></div>
+</li>
+<li class="domain" id="e029" data-mode="C" data-find="Blessing Relay · Blessing of Combat · Maximum · Shrine of the Gods · Maximum: Shrine of the Gods Jujutsu Kaisen">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/e029.html#l18-1">Hallowed Zone</a></h2><div class="source">Solo Forbidden Area</div></div>
+  <div><p>Each listed ally may guarantee one qualifying damaging effect on their turn.</p></div>
+</li>
+<li class="domain" id="e284" data-mode="E" data-find="star dictator shikigami pseudo-domain divine mandate army dictator orbit Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e284.html">Divine Mandate</a></h2><div class="source">Star Dictator</div></div>
+  <div><p>Each summoned star adds a die of slashing damage to the Mandate.</p></div>
+</li>
+<li class="domain" id="e030" data-mode="E" data-find="Massive Push · Shooting Star · Maximum · Black Hole · Maximum: Black Hole Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e030.html#l18-1">Event Horizon</a></h2><div class="source">Star Rage</div></div>
+  <div><p>Heavy gravity slows everyone. The pulse knocks enemies prone and deals force damage.</p></div>
+</li>
+<li class="domain" id="e285" data-mode="E" data-find="starlight symphony cursed fog kitsune fox shikigami living fog inari heaven and earth mist · Fog of Exorcism · Blue Breath · Fox in the Mist · Fox Fire Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e285.html#l18-1">Heaven and Earth</a></h2><div class="source">Starlight Symphony</div></div>
+  <div><p>Blind and chill everyone else, including allies and foxes.</p></div>
+</li>
+<li class="domain" id="e031" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e031.html">Grand Effigy Rite</a></h2><div class="source">Straw Doll Technique</div></div>
+  <div><p>Pierce or curse the chosen enemies and create their Resonance Effigies.</p></div>
+</li>
+<li class="domain" id="e039" data-mode="E" data-find="Escanor Mael The One · Bestowed Memory · Corona of Command · Night-Prowling Lion · Grace Bestowed The Seven Deadly Sins">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e039.html#l18-1">Throne Beneath a Merciless Noon</a></h2><div class="source">Sunshine</div></div>
+  <div><p>Sovereign Pressure knocks enemies prone, takes their reactions and stops their movement.</p></div>
+</li>
+<li class="domain" id="e039~sun" data-mode="E" data-find="Escanor Mael The One · Bestowed Memory · Corona of Command · Night-Prowling Lion · Grace Bestowed The Seven Deadly Sins">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e039.html#l18-1">Empyrean of the Greatest Sun</a></h2><div class="source">Sunshine</div></div>
+  <div><p>Celestial Procession gives each target a sun that lingers after the first impact.</p></div>
+</li>
+<li class="domain law" id="nikola-tesla" data-mode="R" data-find="">
+  <div><div class="tags"><span>Rules Domain</span></div><h2><a href="dossiers/fig-nikola-tesla.html">Gematria Zone · Prison of the Gods</a></h2><div class="source">Super Automaton β · Nikola Tesla</div></div>
+  <div><p>Roll an Experiment each count. Success moves you up the Acceleration Stages.</p></div>
+</li>
+<li class="domain" id="e543" data-mode="E" data-revised data-find="schrodinger superposition quantum unobserved echo collapse observer box Original Codex The observer’s measurement">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e543.html#domain-play">Schrödinger’s Box</a></h2><div class="source">Superposition</div></div>
+  <div><p>Superpose everyone else and spend Observations to fix individual outcomes.</p></div>
+</li>
+<li class="domain" id="e032" data-mode="E" data-find="Blessed Blow · Archangel’s Present · Sword of Michael Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e032.html#l18-1">Garden of Eden · Choir of Extinction</a></h2><div class="source">Technique Extermination</div></div>
+  <div><p>Radiant damage cuts off innate and CE-granted features until the next count.</p></div>
+</li>
+<li class="domain" id="e288" data-mode="E" data-find="teleportation teleport mark network soul swap crossroads of instance marks Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e288.html">Crossroads of Instance</a></h2><div class="source">Teleportation</div></div>
+  <div><p>Relocate creatures inside even when you cannot see their destinations.</p></div>
+</li>
+<li class="domain" id="e133" data-mode="E" data-revised data-find="Phase · Slip Between Seconds · Mage of Zhalfir · Momentary Blink · Untap · No, Not Yet Magic: The Gathering Borrowed seconds">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e133.html#domain-play">The Slow Sunset</a></h2><div class="source">Temporal Archmage</div></div>
+  <div><p>Assign three markers to delay enemy actions or move allies.</p></div>
+</li>
+<li class="domain" id="e035" data-mode="E" data-find="Megumi Mahoraga Chimera Shadow Garden Shadow Wearing Well's Unknown Abyss Mahoraga Divine Dogs Nue Great Serpent Toad Max Elephant Rabbit Escape Round Deer Piercing Ox Tiger Funeral Chimera Shadow Garden Shadow Wearing Well’s Unknown Abyss Wells Unknown Abyss Chimerafication · e290 · Ten Shadows · Totality · Subjugation · Chimerafication · Divine Dog Totality · Shadow Skulker · Maximum • Embodiment · Maximum: Embodiment Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e035.html#l18-1">Chimera Shadow Garden</a></h2><div class="source">Ten Shadows Technique</div></div>
+  <div><p>Restrain enemies touching a Garden surface. Summons keep their own attacks.</p></div>
+</li>
+<li class="domain" id="oda-nobunaga" data-mode="E" data-revised data-find="No land beyond">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-oda-nobunaga.html#domain-play">Tenka Fubu · The Realm Under Heaven</a></h2><div class="source">TENKA FUBU · Oda Nobunaga</div></div>
+  <div><p>Each enemy gets a personal boundary. Spend an action to tear it down.</p></div>
+</li>
+<li class="domain" id="e148" data-mode="E" data-find="Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e148.html">Nineteen-by-Nineteen Funeral Board</a></h2><div class="source">Territorial Influence</div></div>
+  <div><p>Reposition three Stones and catch enemies under three or more Stones’ influence.</p></div>
+</li>
+<li class="domain" id="amanirenas" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-amanirenas.html">Meroë: The Palace of Taken Things</a></h2><div class="source">THE BRONZE HEAD · Amanirenas</div></div>
+  <div><p>Disarmed, surrendered, dropped or broken enemy gear becomes a Trophy immediately.</p></div>
+</li>
+<li class="domain" id="egil-skallagrimsson" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-egil-skallagrimsson.html">The Field of Runes</a></h2><div class="source">THE CARVED WORD · Egil Skallagrimsson</div></div>
+  <div><p>Carve spoken oaths automatically unless the speaker takes the price in force damage.</p></div>
+</li>
+<li class="domain law" id="ranavalona-i" data-mode="R" data-revised data-find="The outward march">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/fig-ranavalona-i.html#domain-play">The Uninvadable Island</a></h2><div class="source">THE CLOSED DOOR · Ranavalona I</div></div>
+  <div><p>Trespassers can accept guest status, march out or risk exhaustion at inspection.</p><a class="table-link" href="dossiers/fig-ranavalona-i.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="ajuricaba" data-mode="C" data-find="The Chief Knows His People · The River Returns Him · The Chains Catch · The Wall Leaves a Shadow">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-ajuricaba.html#l18-2">THE CONFEDERATION ASSEMBLED</a></h2><div class="source">The Confederation’s Wound · Ajuricaba</div></div>
+  <div><p>Redistribute damage among willing members and block forced removal.</p></div>
+</li>
+<li class="domain" id="cyrus-the-great" data-mode="E" data-find="The Cylinder Answers · The Law Travels by Relay · The Satraps Report · The King Pardons">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-cyrus-the-great.html#l18-2">BABYLON OPENED</a></h2><div class="source">The Cylinder · Cyrus the Great</div></div>
+  <div><p>Enemies may submit for protection or defy the edict and suffer the collection.</p></div>
+</li>
+<li class="domain" id="roy-mata" data-mode="E" data-find="Retoka · The Feast That Never Ends · Retoka · The Witness Drum · The Feast Knows Its Guests · The Retinue Carries the Burial · The Feast Seats Its Enemies · The Feast Collects at the Drum">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-roy-mata.html#l18-2">Retoka · The Witness Drum</a></h2><div class="source">The Feast that Never Ends · Roy Mata</div></div>
+  <div><p>The drum deals force damage and marks exposed enemies as Witnessed.</p></div>
+</li>
+<li class="domain law" id="e541" data-mode="R" data-revised data-find="card deck poker royal flush house always wins Original Codex Stand or draw">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/e541.html#domain-play">The House Always Wins</a></h2><div class="source">The Fifty-Two</div></div>
+  <div><p>Stand, redraw or fold. Two wins for a single player break the bank.</p><a class="table-link" href="dossiers/e541.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="m-ui" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-maui.html">Te Ika-a-Māui: The Fish of Māui</a></h2><div class="source">THE FISH-HOOK · Māui</div></div>
+  <div><p>Hook each enemy and choose a direction to pull it up to 15 feet.</p></div>
+</li>
+<li class="domain" id="medea" data-mode="E" data-find="The Second Witness · No Comfort for the Comforter · The House Went Quiet · The Bride Names Her Champion">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-medea.html#l18-1">The Wedding at Corinth</a></h2><div class="source">The Fleece Betrayed · Medea</div></div>
+  <div><p>Name the person to face and mark every exposed enemy until the next count.</p></div>
+</li>
+<li class="domain" id="el-dorado" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-el-dorado.html">Guatavita: The Raft at the Center</a></h2><div class="source">THE GILDED MAN · El Dorado</div></div>
+  <div><p>Gild each enemy unless they pay the alternative price.</p></div>
+</li>
+<li class="domain" id="maquinna" data-mode="C" data-find="The Eye Sees Debts · The Wound, Given Back · The Giving Does Not Stop · Guests of the House">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-maquinna.html#l18-2">THE HOUSE OF GIFTS</a></h2><div class="source">The Giveaway · Maquinna</div></div>
+  <div><p>Receive half a willing creature’s damage and pass actual losses onward as healing.</p></div>
+</li>
+<li class="domain" id="baba-yaga" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-baba-yaga.html">The Hut Walks at Night</a></h2><div class="source">The Hut Turns · Baba Yaga</div></div>
+  <div><p>The walking hut’s roots restrain enemies without an attack roll.</p></div>
+</li>
+<li class="domain" id="alan-turing" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-alan-turing.html">Church–Turing Thesis</a></h2><div class="source">The Imitation Game · Alan Turing</div></div>
+  <div><p>Hostile technique activations automatically become Observed.</p></div>
+</li>
+<li class="domain" id="e559" data-mode="T" data-find="chess shikigami pieces pawn knight bishop rook queen king grandmaster checkmate board immortal game anderssen sacrifice promotion castling Original Codex">
+  <div><div class="tags"><span>Triggered sure-hit</span></div><h2><a href="dossiers/e559.html">Checkmate</a></h2><div class="source">The Immortal Game</div></div>
+  <div><p>A creature that begins and ends its turn in check takes force damage.</p></div>
+</li>
+<li class="domain" id="k-inich-janaab-pakal" data-mode="E" data-revised data-find="The dead recount">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-kinich-janaab-pakal.html#domain-play">The Inscription Beneath · Xibalba Road</a></h2><div class="source">THE INSCRIPTION · K'inich Janaab Pakal</div></div>
+  <div><p>Confess one true act from this battle or take the witnesses’ psychic damage.</p></div>
+</li>
+<li class="domain" id="hypatia-of-alexandria" data-mode="C" data-find="Publish the Marginalia · Circulate the Index · Marginalia · Index of Frailties · The Traveling Lecture · Read Aloud · Restore the Burned">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-hypatia-of-alexandria.html#l18-2">The Alexandria That Burned</a></h2><div class="source">The Library Burns · Hypatia of Alexandria</div></div>
+  <div><p>Catalogue defenses and punish deliberate lies, including your own.</p></div>
+</li>
+<li class="domain" id="hotu-matu-a" data-mode="C" data-find="The Name Is on the Hull · The Harbor Holds · The Star Reroutes · The Stone Speaks the Word">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-hotu-matua.html#l18-2">The Fleet at Anchor</a></h2><div class="source">The Mooring · Hotu Matu'a</div></div>
+  <div><p>Halve hostile speed, block Dash and allow willing allies to move out of restraints.</p></div>
+</li>
+<li class="domain" id="askia-muhammad" data-mode="C" data-find="The Ledger Is Current · Standing Requisition · The Viceroys Ride Out · Stuck in Committee">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-askia-muhammad.html#l18-2">The Empire Administered</a></h2><div class="source">The Mustering of Songhai · Askia Muhammad</div></div>
+  <div><p>Apply all four districts to allies. Enemies lose reactions and half their speed.</p></div>
+</li>
+<li class="domain" id="tecumseh" data-mode="E" data-revised data-find="The Comet Takes a Name · The Hearth Travels · The Kill Calls the Sky · The Comet Falls for Another Every eye sees">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-tecumseh.html#domain-play">The Confederacy Assembled</a></h2><div class="source">The Panther across the Sky · Tecumseh</div></div>
+  <div><p>Expose enemies to every member, stripping hiding and invisibility.</p></div>
+</li>
+<li class="domain" id="e160" data-mode="E" data-find="SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e160.html">Theater of the Anguished Mask</a></h2><div class="source">The Possessive Mask</div></div>
+  <div><p>The entire audience feels the pull. Add one Temptation per chosen enemy, up to three.</p></div>
+</li>
+<li class="domain" id="chen-shou" data-mode="C" data-find="The Record Is Cited · The Well-Placed Footnote · The Fair Copy · The Verdict Is the Whole Record">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-chen-shou.html#l18-3">Records of the Three Kingdoms: What Was Written</a></h2><div class="source">The Record · Chen Shou</div></div>
+  <div><p>Bar every creature inside from rerolling a d20.</p></div>
+</li>
+<li class="domain" id="cobra-norato" data-mode="E" data-find="The Water Remembers Crossings · The Drowned Bear Them · The Toll Is Remembered · The Grande Bears His People">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-cobra-norato.html#l18-2">The River Remembers</a></h2><div class="source">The River that Walks · Cobra Norato</div></div>
+  <div><p>Opponents must lie prone and hold fast or be drawn toward the center.</p></div>
+</li>
+<li class="domain" id="tr-ng-tr-c" data-mode="E" data-revised data-find="The Duet Teaches the Line · Any Sister Will Do · The Herd Wheels · The River Holds the Banks The river rises">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-trung-trac.html#domain-play">Hát Môn · Where the Sisters Ruled</a></h2><div class="source">The Sisters’ Rebellion · Trưng Trắc</div></div>
+  <div><p>The tide cuts enemies and takes reactions even when the echo is gone.</p></div>
+</li>
+<li class="domain law" id="nzinga" data-mode="R" data-revised data-find="Sign or decline">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/fig-nzinga.html#domain-play">The Congress of Matamba</a></h2><div class="source">THE SITTING TRUCE · Nzinga</div></div>
+  <div><p>Offer a truce and a safe exit. Declining a signature never costs passage.</p><a class="table-link" href="dossiers/fig-nzinga.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="al-hasan-ibn-sulayman" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-al-hasan-ibn-sulayman.html">Husuni Kubwa: The Counting-House</a></h2><div class="source">THE STANDARD WEIGHT · Al-Hasan ibn Sulayman</div></div>
+  <div><p>Assess each hostile unless it pays the alternative cost.</p></div>
+</li>
+<li class="domain" id="imhotep" data-mode="E" data-find="">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-imhotep.html">SAQQARA, THE FIRST STONE</a></h2><div class="source">THE STEP PYRAMID · Imhotep</div></div>
+  <div><p>Open shafts or raise walls. Creatures can save against the fall after the ground shifts.</p></div>
+</li>
+<li class="domain" id="yaa-asantewaa" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-yaa-asantewaa.html">THE WAR OF THE GOLDEN STOOL</a></h2><div class="source">THE STOOL'S REFUSAL · Yaa Asantewaa</div></div>
+  <div><p>Block compulsions and make controlled enemy minions stand down.</p></div>
+</li>
+<li class="domain" id="la-malinche" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-la-malinche.html">Where Every Word Is Weighed</a></h2><div class="source">THE TONGUE · La Malinche</div></div>
+  <div><p>Everyone hears the true meaning of speech. Deception automatically fails.</p></div>
+</li>
+<li class="domain" id="kimpa-vita" data-mode="C" data-find="">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-kimpa-vita.html">THE SAINT'S POSSESSION</a></h2><div class="source">THE UNWRITTEN MARK · Kimpa Vita</div></div>
+  <div><p>Offer voluntary release from bindings and prevent new charms or compulsions.</p></div>
+</li>
+<li class="domain" id="kiviuq" data-mode="C" data-find="The Tale Takes Two · Struck Where He Was · The Tale Knows His Name · No Fixed Point, No Quarter">
+  <div><div class="tags"><span>Continuous sure-hit</span></div><h2><a href="dossiers/fig-kiviuq.html#l18-2">The Trail With No End</a></h2><div class="source">The Unwritten Trail · Kiviuq</div></div>
+  <div><p>Block magical tracking and strip reactions from exposed enemies.</p></div>
+</li>
+<li class="domain" id="sima-yi" data-mode="E" data-revised data-find="The Turtle Lunges · The Wall Answers in Motion · The Shell Covers Two · The Throne Empties Again Time favors the patient">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-sima-yi.html#domain-play">The Nine-Year Wait</a></h2><div class="source">The Waiting Game · Sima Yi</div></div>
+  <div><p>Take away reactions and bonus actions. A delayed foe may stand still to clear the delay.</p></div>
+</li>
+<li class="domain law" id="roald-amundsen" data-mode="R" data-revised data-find="Break the ice">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/fig-roald-amundsen.html#domain-play">The Northwest Passage</a></h2><div class="source">THE WAY THROUGH · Roald Amundsen</div></div>
+  <div><p>Log two cairns in three turns while rivals try to move the signs.</p><a class="table-link" href="dossiers/fig-roald-amundsen.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="e286" data-mode="E" data-find="tool manipulation guided control floating tool wind scythe tsukumogami cursed tool · Tools of the Craft · Eyes in the Skies Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e286.html#l18-1">Tsukumogami Spirit World</a></h2><div class="source">Tool Manipulation</div></div>
+  <div><p>Other weapons miss. Direct your flying tools or unleash Wind Scythe.</p></div>
+</li>
+<li class="domain" id="e033" data-mode="E" data-revised data-find="Maximum · Crippling Strikes · Maximum · Blast Away · Maximum · Fortress · Maximum: Crippling Strikes · Maximum: Blast Away · Maximum: Fortress Jujutsu Kaisen Three voices">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e033.html#domain-play">Rule of Three</a></h2><div class="source">Triple Core</div></div>
+  <div><p>Each unsealed core adds a beat of force. Your lead supplies the rider.</p></div>
+</li>
+<li class="domain law" id="genghis-khan" data-mode="R" data-revised data-find="Carry the order">
+  <div><div class="tags"><span>Rules Domain</span><small>Updated</small></div><h2><a href="dossiers/fig-genghis-khan.html#domain-play">Under the Eternal Blue Sky · One World, One Tumen</a></h2><div class="source">Tumen Doctrine · Genghis Khan</div></div>
+  <div><p>Carry a dispatch through three posts. Enemies can intercept it and cut the ride short.</p><a class="table-link" href="dossiers/fig-genghis-khan.html#domain-tracker">Run procedure ↗</a></div>
+</li>
+<li class="domain" id="miyamoto-musashi" data-mode="E" data-revised data-find="The cut cannot miss">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-miyamoto-musashi.html#domain-play">Ganryū Island · Where the Oar Fell</a></h2><div class="source">TWO HEAVENS AS ONE · Miyamoto Musashi</div></div>
+  <div><p>A spectral cut finds one Duelist. Your own counters still require a melee miss.</p></div>
+</li>
+<li class="domain" id="gilgamesh" data-mode="E" data-revised data-find="The first volley">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/fig-gilgamesh.html#domain-play">Uruk, the First City</a></h2><div class="source">TWO-THIRDS DIVINE · Gilgamesh</div></div>
+  <div><p>A spectral prototype strikes each invader independently of your normal weapons.</p></div>
+</li>
+<li class="domain" id="e153" data-mode="E" data-revised data-find="Archive · Lost and Found · Organized Shelving · No Receipt Needed · Premium Loaner Original Codex Misfiled">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e153.html#domain-play">Department of Lost Property</a></h2><div class="source">Unclaimed Property</div></div>
+  <div><p>Misplace an item each enemy is using. Empty-handed enemies take force damage.</p></div>
+</li>
+<li class="domain" id="e480" data-mode="E" data-find="Marulu Val Vol Yelvori (Maru) · Vairocana · vairocana · Tides of Harmony · Harmony’s Ear · Chaos Control · Tides of Chaos · Overcharge the Bolt · The Universe Answers Back · Ordered Chaos · Equilibrium Field · Chaos Theory · Harmony's Ear Marulu Val Vol Yelvori (Maru) Vairocana Creeps and Curses">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e480.html#l18-1">Mandala of Mutual Paradox</a></h2><div class="source">Vairocana</div></div>
+  <div><p>Pick one Chaos result from 1 to 90. Separately paid uses still roll the table.</p></div>
+</li>
+<li class="domain" id="e099" data-mode="E" data-revised data-find="A Certain Magical Index Rewrite the vector">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e099.html#domain-play">One-Way World</a></h2><div class="source">Vector Authority</div></div>
+  <div><p>Deal force damage and choose one direction for the group or knock them prone.</p></div>
+</li>
+<li class="domain" id="e034" data-mode="E" data-find="Jujutsu Kaisen">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e034.html">True and Mutual Love</a></h2><div class="source">Vengeful Spirit Manipulation</div></div>
+  <div><p>Name one copied technique for the event. Draw other techniques as swords.</p></div>
+</li>
+<li class="domain" id="sun-tzu" data-mode="E" data-find="The Revealed Hand · After-Action Commentary · The Empty City · Counter-Doctrine">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/fig-sun-tzu.html#l18-3">Victory Already Decided · The War Room Beneath Heaven</a></h2><div class="source">Victory Before Battle · Sun Tzu</div></div>
+  <div><p>Require declared actions. A deliberate change gives you a chance to write a Plan.</p></div>
+</li>
+<li class="domain" id="e287" data-mode="E" data-revised data-find="voracity hunger accursed regurgitation digestion body devourer tomb devoured cannibalism devour eat · Cannibalism · Necrophage · Gourmand Jujutsu Kaisen Hunger of the tomb">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e287.html#domain-play">Tomb of the Devoured</a></h2><div class="source">Voracity</div></div>
+  <div><p>The tomb bites and slows a foe. Raise a husk from your catalogue if available.</p></div>
+</li>
+<li class="domain" id="e044" data-mode="E" data-find="Bishamon Regalia Noragami · Many Names, One Banner · Line That Casts Out Evil · Blessed Beyond Death · Cavalry of Heaven Noragami">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e044.html#l18-3">Golden Citadel of Ten Thousand Names</a></h2><div class="source">War God’s Household</div></div>
+  <div><p>Mark enemies who injure your side as Accused before Testimony of Every Name.</p></div>
+</li>
+<li class="domain" id="e188" data-mode="E" data-find="06 Japanese folklore White Silence Yuki-onna · Cold controller / concealment assassin ⌄ Tier IV · Special Grade White Si · Footprints Vanish · Kiss of Winter · Snowblind · First Flurry · First Flurry (6+) Japanese Folklore">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e188.html#l18-1">Village Lost Beneath Snow</a></h2><div class="source">White Silence</div></div>
+  <div><p>Frost builds on isolated creatures away from shelter and sustained heat.</p></div>
+</li>
+<li class="domain" id="e138" data-mode="E" data-revised data-find="Venom · Venomous Bite · Armor · Armored Hide · Pack Bond · Primal Hunter · Trample · Unnatural Predation Magic: The Gathering Spectral stampede">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e138.html#domain-play">The Great Hunt</a></h2><div class="source">Wildspeaker</div></div>
+  <div><p>Draw a line from the border to the prey. The stampede also hits allies in its lane.</p></div>
+</li>
+<li class="domain" id="e199" data-mode="E" data-find=" 17 Mesoamerican-inspired Wind Between Heaven and Earth Feathered Serpent · Wind-route support / aerial caster ⌄ Tier IV  Mesoamerican Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e199.html">City Beneath the Feathered Sky</a></h2><div class="source">Wind Between Heaven and Earth</div></div>
+  <div><p>Turn six Wind Roads. Descent knocks down enemies who moved against a Road.</p></div>
+</li>
+<li class="domain" id="e158" data-mode="E" data-find="Corridor Without Memory · Predator’s Haze · Perfect Voiceprint · Dark Hunter · No New Memories · Pack Echo SCP">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e158.html#l18-2">Corridor Without Memory</a></h2><div class="source">With Many Voices</div></div>
+  <div><p>Give chosen enemies a Moment and project from anywhere inside the barrier.</p></div>
+</li>
+<li class="domain" id="e177" data-mode="E" data-find=" 15 Jörmungandr · Norse mythology World Coil Territory Tank / Zone Controller · Tier IV · Special Grade ⌄ Bestiary Techni Norse Mythology">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e177.html">Midgard Encircled</a></h2><div class="source">World Coil</div></div>
+  <div><p>Trigger one Ring’s law against all enemies inside it. The Ring can tighten.</p></div>
+</li>
+<li class="domain" id="e132" data-mode="E" data-revised data-find="Magic: The Gathering The land answers">
+  <div><div class="tags"><span>Sure-hit · Count 20</span><small>Updated</small></div><h2><a href="dossiers/e132.html#domain-play">Zendikar Risen</a></h2><div class="source">Worldwaker</div></div>
+  <div><p>Shake the ground, bind enemies in vines or wake two short-lived spirits.</p></div>
+</li>
+<li class="domain" id="e244" data-mode="E" data-find="Fehu Uruz Thurisaz Ansuz Raidho Kenaz Gebo Wunjo Hagalaz Nauthiz Isa Jera Eihwaz Perthro Algiz Sowilo Tiwaz Berkano Ehwaz Mannaz Laguz Ingwaz Dagaz Othala Wyrd Blank Rune Bindrunes Reading of the Three Hall of the Norns Original Codex">
+  <div><div class="tags"><span>Sure-hit · Count 20</span></div><h2><a href="dossiers/e244.html">Wyrd Written Before Birth</a></h2><div class="source">Wyrdscript — Elder Futhark</div></div>
+  <div><p>Impose a Fate of Stillness, Silence or Blood. The subject knows what triggers it.</p></div>
+</li>
+</ul>
+<a id="top-link" href="#filter" hidden>↑ Filter</a>
+<footer class="endcap"><a href="index.html">Ritual Archive</a> · <a href="rules.html">Field Guide</a> · <a href="codex.html">Full Codex</a></footer>
+</article></main>
+<script>
+(function(){
+ 'use strict';
+ const get=id=>document.getElementById(id);
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim();
+ const rows=[...document.querySelectorAll('#list .domain')].map(el=>({
+   el,mode:el.dataset.mode,updated:el.hasAttribute('data-revised'),table:!!el.querySelector('.table-link'),
+   text:fold([el.id,el.dataset.find,...Array.from(el.querySelectorAll('h2,.source,p,.tags span'),x=>x.textContent)].join(' '))
+ }));
+ const query=get('query'),mode=get('mode'),changed=get('changed'),form=get('filter');
+ const params=new URLSearchParams(location.search);
+ changed.checked=params.get('changed')==='1';
+ query.value=params.get('q')||'';
+ if([...mode.options].some(o=>o.value===params.get('type')))mode.value=params.get('type');
+ function filter(sync=false){
+   const terms=fold(query.value).split(' '),type=mode.value;
+   let count=0;
+   for(const row of rows){
+     const match=!type||type===row.mode||(type==='H'&&row.mode!=='R')||(type==='P'&&row.table);
+     row.el.hidden=!(match&&(!changed.checked||row.updated)&&terms.every(word=>row.text.includes(word)));
+     if(!row.el.hidden)count++;
+   }
+   get('total').textContent=count+' of '+rows.length+' entries · by technique';
+   get('empty').hidden=count!==0;
+   if(sync&&location.protocol!=='file:'){
+     const url=new URL(location.href);
+     for(const [key,value] of [['changed',changed.checked?'1':''],['q',query.value],['type',type]]){
+       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+     }
+     url.hash='';
+     history.replaceState(null,'',url);
+   }
+ }
+ function reset(){query.value=mode.value='';changed.checked=false}
+ function reveal(){
+   const row=get(location.hash.slice(1));
+   if(!row||!row.classList.contains('domain'))return;
+   if(row.hidden){reset();filter()}
+   row.scrollIntoView({block:'start'});
+ }
+ form.hidden=false;
+ if(matchMedia('(min-width: 701px)').matches)document.querySelector('.timing').open=true;
+ const toTop=get('top-link');
+ if('IntersectionObserver' in window){
+   const io=new IntersectionObserver(entries=>{toTop.hidden=entries[0].boundingClientRect.bottom>0});
+   io.observe(form);
+ }
+ toTop.addEventListener('click',event=>{
+   event.preventDefault();
+   form.scrollIntoView({block:'start'});
+   query.focus({preventScroll:true});
+ });
+ form.addEventListener('submit',event=>event.preventDefault());
+ form.addEventListener('input',()=>filter(true));
+ form.addEventListener('reset',event=>{event.preventDefault();reset();filter(true);query.focus()});
+ filter();
+ if(location.hash)requestAnimationFrame(reveal);
+ addEventListener('hashchange',reveal);
+})();
+</script></body></html>
