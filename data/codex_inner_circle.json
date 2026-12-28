@@ -5,7 +5,7 @@
   "techniques": [
     {
       "ce_ability": "STR",
-      "concept": "The first column never reached the gate. The second finds an arrow cut into the stone where the path disappears. Somebody got far enough to leave a way through.",
+      "concept": "Record expeditions and use previous results in later encounters.",
       "culture": "Chinese",
       "detail": "full",
       "domain": {
@@ -13,7 +13,7 @@
         "name": "Nine Expeditions Against Wei",
         "cost_line": "Disclosed Domain · The Campaign Continues",
         "kind": "domain",
-        "text": "An exposed hostile at the start of its turn takes 2d8 force plus 1d8 per completed round since opening, maximum +5d8, plus the applicable Domain dice. No save. Count a completed round each time initiative returns to the opening point. No additional damage at opening or count 20. A brief expansion has one immediate base event only. Suppression skips the event. Never accumulate missed pulses.\n\nAt each of your own turn starts inside the standing Domain gain 1 additional Expedition within the cap. Opening ends Camp Focus. A rival suppressing the law in the overlap does not erase this personal gain."
+        "text": "An exposed hostile at the start of its turn takes 2d8 force plus 1d8 per completed round since opening, maximum +5d8, plus the applicable Domain dice. No saving throw is required. Count a completed round each time initiative returns to the opening point. No additional damage at opening or count 20. A brief expansion has one immediate base event only. Suppression skips the event. Never accumulate missed pulses.\n\nAt each of your own turn starts inside the standing Domain gain 1 additional Expedition within the cap. Opening ends Camp Focus. A rival suppressing the law in the overlap does not erase this personal gain."
       },
       "era": "202–264 · Three Kingdoms",
       "features": [
@@ -22,7 +22,7 @@
           "name": "The expedition record",
           "cost_line": "Passive · STR",
           "kind": "feature",
-          "text": "At initiative in a genuine combat set Expeditions to zero. At each of your turn starts in it gain 1, up to twice PB. Clear the count at encounter end. No accumulation during travel, harmless sparring, initiative manipulation or attacking helpless props. The same continuing engagement does not restart uses. Record one concrete objective when you set out.\n\nThe road left behind. If the party retreats, loses ground or fails that objective against actual resistance, note one real obstacle encountered and a plausible route you learned. Keep one route between encounters. On a later attempt at that same objective, spend it on your turn without an action. You and one willing ally who sees your signal within 30 ft each move up to 10 ft along that approach without provoking. Ignore nonmagical difficult terrain on these steps. No passage through solid barriers, teleport or free attack. One route claim per encounter. Erase on success. A staged failure grants nothing."
+          "text": "At initiative in a genuine combat set Expeditions to zero. At each of your turn starts in it gain 1, up to twice PB. Clear the count at encounter end. No accumulation during travel, harmless sparring, initiative manipulation or attacking helpless props. The same continuing engagement does not restart uses. Record one concrete objective when you set out.\n\nThe road left behind. If the party retreats, loses ground or fails that objective against actual resistance, note one real obstacle encountered and a plausible route you learned. Keep one route between encounters. On a later attempt at that same objective, spend it on your turn without an action. You and one willing ally who sees your signal within 30 ft each move up to 10 ft along that approach without provoking opportunity attacks. Ignore nonmagical difficult terrain on these steps. No passage through solid barriers, teleport or free attack. One route claim per encounter. Erase on success. A staged failure grants nothing."
         },
         {
           "level": 1,
@@ -43,7 +43,7 @@
           "name": "The Defector’s Step",
           "cost_line": "Reaction · 1 CE",
           "kind": "feature",
-          "text": "When a creature misses you with an attack, move up to half your speed without provoking. This costs your reaction and needs an actual path. No teleport."
+          "text": "When a creature misses you with an attack, move up to half your speed without provoking opportunity attacks. This costs your reaction and needs an actual path. No teleport."
         },
         {
           "level": 3,
@@ -121,7 +121,7 @@
     },
     {
       "ce_ability": "INT",
-      "concept": "A public prophecy should make the target consider a different course.",
+      "concept": "State a prediction and resolve its effect when the conditions match.",
       "culture": "Chinese",
       "detail": "full",
       "domain": {
@@ -218,7 +218,7 @@
         "name": "Maximum — Shaobing Song, Sung Aloud",
         "cost_line": "Action, 10 CE",
         "kind": "maximum",
-        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an INT save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. (The poem, spoken plainly, is the most frightening thing in the room.)"
+        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an Intelligence save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. (The poem, spoken plainly, is the most frightening thing in the room.)"
       },
       "module": "83",
       "primary_verb": "Foretell",
@@ -237,7 +237,7 @@
     },
     {
       "ce_ability": "WIS",
-      "concept": "Your opponent has finally learned to leave you alone. Now make them regret which soldier they chose instead.",
+      "concept": "Wait for opponents to act and use their decisions to determine your response.",
       "culture": "Chinese",
       "detail": "full",
       "domain": {
@@ -340,7 +340,7 @@
     },
     {
       "ce_ability": "INT",
-      "concept": "The historian needs actual witnessed deeds. Earlier rolls acquire meaning later.",
+      "concept": "Record events and refer to them when resolving later actions.",
       "culture": "Chinese",
       "detail": "full",
       "domain": {
@@ -437,7 +437,7 @@
         "name": "Maximum — The Verdict of History",
         "cost_line": "Action, 10 CE",
         "kind": "maximum",
-        "text": "You close the record on one enemy within 60 ft: it must make a WIS save. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"
+        "text": "You close the record on one enemy within 60 ft: it must make a Wisdom save. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"
       },
       "module": "85",
       "primary_verb": "Record",

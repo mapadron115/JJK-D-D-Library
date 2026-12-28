@@ -1,0 +1,11 @@
+.rules-key{font-size:.93rem;margin:1rem 0;max-width:72ch;text-align:left}
+.rules-key summary{cursor:pointer;font-weight:650}
+.rules-key p{line-height:1.6}
+.dossier-content .rules-line,.dossier-content .feat p,.dossier-content .card p{line-height:1.62;max-width:82ch;overflow-wrap:anywhere}
+.dossier-content .activation{display:block;line-height:1.4;font-weight:700;margin:.3em 0;color:inherit}
+.dossier-content .price,.dossier-content .cost{font-weight:650;line-height:1.45}
+@media print{.rules-key:not([open]){display:none}.activation,h3{break-after:avoid}}
+@media screen and (max-width:680px){
+  .dossier-content table{display:block;max-width:100%;min-width:0!important;overflow-x:auto}
+  .dossier-content .grid>*,.dossier-content .section,.dossier-content .panel{min-width:0}
+}
