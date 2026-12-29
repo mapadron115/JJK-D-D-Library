@@ -538,7 +538,7 @@ img{max-width:100%;height:auto}
 }
 </style>
 <link rel="stylesheet" href="assets/character.css?v=r22">
-<link rel="stylesheet" href="assets/play-sheet.css?v=r22c"><link rel="stylesheet" href="assets/rule-lists.css?v=1"><link rel="stylesheet" href="assets/vital-link-layout.css?v=1">
+<link rel="stylesheet" href="assets/play-sheet.css?v=wf21"><link rel="stylesheet" href="assets/rule-lists.css?v=1"><link rel="stylesheet" href="assets/vital-link-layout.css?v=1">
 <style>.domain-benefits{margin:.7em 0;padding:.65em;border:1px solid currentColor;border-radius:6px;font-size:.92rem;line-height:1.5;white-space:normal}.domain-benefits summary{cursor:pointer;font-weight:700}.domain-benefits ul{padding-left:1.4em}.domain-benefits li{margin:.35em 0}</style><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22vl2" data-key="builder"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -623,12 +623,12 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=editorial8"></script>
 <script src="data/library.js?v=20261229vl"></script>
-<script src="data/dossier_levels.js?v=vl20"></script>
+<script src="data/dossier_levels.js?v=wf21"></script>
 <script src="data/technique_feats.js?v=rulings15"></script>
 <script src="data/codex_feats.js?v=lists19"></script>
 <script src="data/technique_migrations.js?v=lists19"></script>
 <script src="assets/builder-files.js?v=r22"></script>
-<script src="assets/rule-lists.js?v=1"></script><script src="assets/vital-link-layout.js?v=3"></script><script src="assets/play-sheet.js?v=r22lists19"></script>
+<script src="assets/rule-lists.js?v=1"></script><script src="assets/vital-link-layout.js?v=3"></script><script src="assets/play-sheet.js?v=wf21"></script>
 <script src="assets/technique-rules.js?v=rulings15"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/false-dawn.js?v=bat6"></script>
@@ -5289,10 +5289,14 @@ var LIMB_TABLE=[
 ];
 /* ── sheet-body display: auto-updating CE Manipulation block ── */
 function ceManipSheetHTML(){
-  var html='<div class="sheet-sec"><h3><span class="orn">\u2756</span> Cursed Energy Manipulation</h3>';
+  var html='<div class="sheet-sec" id="ceManipSummary"><h3><span class="orn">\u2756</span> Cursed Energy Manipulation</h3>';
   if(!hasCEPool()){ html+='<p class="small">None — no CE pool (Heavenly Restriction).</p></div>'; return html; }
   var b=btData(), t=b.flashes+b.awakenings, tier=ceManipTier(), P=pb(char.level), cm=ceModNow();
-  html+='<p><b>Breakthroughs:</b> '+t+' ('+(b.flashes||0)+' black flashes \u00b7 '+(b.awakenings||0)+' RCT awakenings)</p>';
+  var whites=Math.min(b.flashes,Math.max(0,Number(b.whiteFlashes)||0)), blacks=b.flashes-whites;
+  var counts=[blacks+' black flash'+(blacks===1?'':'es')];
+  if(whites)counts.push(whites+' white flash'+(whites===1?'':'es'));
+  counts.push(b.awakenings+' RCT awakening'+(b.awakenings===1?'':'s'));
+  html+='<p><b>Breakthroughs:</b> '+t+' ('+counts.join(' · ')+')</p>';
   html+='<p><b>Awakened Understanding:</b> '+esc(CE_MANIP_NAMES[tier])+(tier===0?'<br><span class="small">Next: '+(t<1?'land a black flash or awaken RCT':'reach 16+ CE score (now '+ceScoreNow()+')')+' to unlock Skilled.</span>':'')+'</p>';
   if(tier>=1){
     html+='<ul style="margin:6px 0 0;padding-left:1.3em">';
@@ -7898,19 +7902,39 @@ function bindTrackers(hpMaxV, ceMaxV){
   bindRct();
   /* ── breakthroughs / CE manipulation / Zone ── */
   function renderBt(){ var b=$('trkBtBody'); if(!b) return; b.innerHTML=btCardHTML(st); bindBt(); }
-  function bindBt(){
-    var fl=$('trkBtFlash');
-    if(fl) fl.addEventListener('click',function(){
+  function recordFlash(white){
       var before=ceManipTier(), b=btData();
       b.flashes=(b.flashes||0)+1;
-      b.log.push('Black flash \u00b7 '+new Date().toLocaleDateString()); if(b.log.length>20) b.log.shift();
+      if(white)b.whiteFlashes=(b.whiteFlashes||0)+1;
+      b.log.push((white?'White Flash':'Black flash')+' \u00b7 '+new Date().toLocaleDateString()); if(b.log.length>20) b.log.shift();
       upsertChar(char);
       st.zoneRounds=10; st.zoneStacks=(st.zoneStacks||0)+1;
       var m=rctMax(); if(m!=null) st.rct=m;
+      var restored=0;
+      if(white && ceMaxV!=null){
+        var current=st.ce==null?ceMaxV:st.ce;
+        st.ce=Math.min(ceMaxV,current+pb(char.level));
+        restored=st.ce-current;
+        $('trkCe').value=st.ce;
+      }
       save(); renderBt(); renderRct();
+      var summary=$('ceManipSummary');
+      if(summary){
+        var updated=document.createElement('div');
+        updated.innerHTML=ceManipSheetHTML();
+        summary.replaceChildren(...updated.firstElementChild.childNodes);
+      }
       var after=ceManipTier();
-      toast('\u26a1 Black flash! Entered the Zone (10 rounds, chain \u00d7'+st.zoneStacks+') \u2014 burnout recovered, RCT pool refilled.'+(after>before?' New understanding: '+CE_MANIP_NAMES[after]+'.':''));
-    });
+      toast((white?'White Flash':'Black flash')+'! Entered the Zone (10 rounds, chain \u00d7'+st.zoneStacks+') \u2014 burnout recovered, RCT pool refilled.'+(after>before?' New understanding: '+CE_MANIP_NAMES[after]+'.':''));
+      return {chain:st.zoneStacks,ce:restored};
+  }
+  if(char.level>=3 && hasCEPool() && getTechniques().some(e=>e.id==='e562')){
+    sec.dosageZone=()=>({active:st.zoneRounds>0,chain:st.zoneStacks||0});
+    sec.whiteFlash=()=>recordFlash(true);
+  }
+  function bindBt(){
+    var fl=$('trkBtFlash');
+    if(fl) fl.addEventListener('click',()=>recordFlash(false));
     var aw=$('trkBtAwake');
     if(aw) aw.addEventListener('click',function(){
       var before=ceManipTier(), b=btData();

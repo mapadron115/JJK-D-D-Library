@@ -253,6 +253,98 @@
     }
     // Keep paying for activation separate from rolling on a hit. A multi-part
     // rule exposes its individual dice so optional riders are never automatic.
+    // One healing attack per use. The ordinary Dosage die remains a damage roll.
+    function openDosage(){
+      const zone=trackers.dosageZone();
+      const crit=20-(zone.active?Math.min(5,zone.chain):0);
+      const mode=zone.active?(session.adv==='dis'?'normal':'adv'):session.adv;
+      const dlg=panel('rs-dice rs-dosage no-print',
+        '<header><h2>Dosage · Healing</h2><button type="button" aria-label="Close">×</button></header>'+
+        '<div class="rs-dose-body"><div class="rs-dose-step"></div><div role="status"></div><div class="rs-dose-actions"></div></div>','dialog');
+      dlg.setAttribute('aria-label','Dosage healing');
+      sheet.append(dlg);
+      const step=query('.rs-dose-step',dlg),out=query('[role=status]',dlg),buttons=query('.rs-dose-actions',dlg);
+      query('header button',dlg).onclick=()=>dlg.close();
+      dlg.onclose=()=>dlg.remove();
+      function action(label,fn){
+        const btn=panel('',label,'button');
+        btn.type='button';
+        btn.onclick=()=>{if(dlg.open && btn.isConnected)fn(btn)};
+        buttons.append(btn);
+      }
+      let attack='',confirm='',resolved=false;
+      function finish(kind,flash=false){
+        if(resolved)return;
+        resolved=true;
+        const dice=kind==='miss'?[]:kind==='critical'?[die(10),die(10)]:[die(10)];
+        const base=dice.reduce((n,v)=>n+v,0),total=base*(flash?3:1);
+        const title=flash?'White Flash':kind==='critical'?'Dosage critical':kind==='miss'?'Dosage miss':'Dosage healing';
+        const parts=[attack,confirm,dice.length?dice.length+'d10 ['+dice.join(', ')+']'+(flash?' × 3':''):''].filter(Boolean).join(' · ');
+        step.textContent=parts;
+        out.textContent=title+' · '+total+' temp HP';
+        buttons.replaceChildren();
+        if(flash){
+          const gained=trackers.whiteFlash();
+          out.textContent+=' · +1 breakthrough · Zone ×'+gained.chain+' · +'+gained.ce+' CE';
+        }
+        session.log.unshift({title,parts,total});
+        session.log.length=Math.min(30,session.log.length);history();
+        if(total)action('Add to my temp HP',b=>{
+          b.disabled=true;
+          $('trkTemp').value=Number($('trkTemp').value)+total;
+          $('trkTempSet').click();
+          b.textContent='Added to my sheet';
+        });
+        action('Done',()=>dlg.close());
+      }
+      const range=n=>n>=20?'20':n+'–20';
+      step.innerHTML='<p>Ranged CE attack '+sgn(d.ceAttack)+' · '+({normal:'Normal',adv:'Advantage',dis:'Disadvantage'})[mode]+
+        (zone.active?' · Zone +1d4':'')+' · Crit '+range(crit)+'</p>'+
+        '<p>Hit 1d10 · Crit 2d10 · White Flash triples the critical total and grants one breakthrough.</p>'+
+        (d.level>=6?'<label>Metastatic Flowstate <input type="number" required step="1" value="0" aria-label="Confirmation threshold adjustment"></label><small>Adjust the required roll by +1 or −1 per organ failure. Use 0 for no change.</small>':'');
+      const adjust=query('input',step);
+      function threshold(){
+        const needed=crit+Number(adjust?.value||0);
+        out.textContent='Confirmation · '+range(Math.max(1,needed))+(needed>20?' and DC '+(needed-10)+' concentration save':'');
+        return needed;
+      }
+      if(adjust)adjust.oninput=threshold;
+      threshold();
+      action('Roll attack',()=>{
+        if(adjust && !adjust.reportValidity())return;
+        const needed=threshold();
+        const dice=mode==='normal'?[die(20)]:[die(20),die(20)];
+        const natural=mode==='dis'?Math.min(...dice):Math.max(...dice);
+        const bonus=zone.active?die(4):0;
+        attack='Attack ['+dice.join(', ')+'] '+sgn(d.ceAttack)+(bonus?' + '+bonus+' (Zone)':'')+' = '+(natural+d.ceAttack+bonus);
+        buttons.replaceChildren();
+        if(natural===1)return finish('miss');
+        if(natural<crit){
+          step.textContent=attack;
+          out.textContent='Did the attack hit?';
+          action('Hit',()=>finish('hit'));
+          action('Miss',()=>finish('miss'));
+          return;
+        }
+        const check=die(20);
+        confirm='Confirmation '+check+' (needs '+Math.min(needed,20)+'+)';
+        if(check<Math.min(needed,20))return finish('critical');
+        if(needed<=20)return finish('critical',true);
+        const dc=10+(needed-20);
+        step.textContent=attack+' · '+confirm;
+        out.innerHTML='<label>Concentration save total (DC '+dc+') <input type="number" required step="1"></label>';
+        const save=query('input',out);
+        action('Resolve save',()=>{
+          if(!save.reportValidity())return;
+          confirm+=' · Save '+save.value+' vs DC '+dc;
+          finish('critical',save.valueAsNumber>=dc);
+        });
+        save.focus();
+      });
+      action('Heal 1d10 only',()=>finish('hit'));
+      dlg.showModal();
+    }
+
     function diceForRule(row,a,detail){
       const text=detail?.rules||a.one||'';
       const choices=new Set();
@@ -301,7 +393,14 @@
           const tag=panel('rs-cost no-print',esc(price));query('.qr-name',row)?.after(tag);
         }
         row.dataset.search=ra.norm([a.name,a.src,price,a.one,detail?.rules].join(' '));
-        diceForRule(row,a,detail);
+        const dosage=detail?.pathId==='e562' && trackers?.whiteFlash && [1,3].includes(detail.level);
+        if(dosage){
+          const bar=panel('rs-rule-rolls no-print');
+          const heal=panel('rs-rule-die','Heal · White Flash','button');
+          heal.type='button';heal.onclick=openDosage;
+          bar.append(heal);row.append(bar);
+        }
+        if(!dosage || detail.level!==3)diceForRule(row,a,detail);
         const layout = detail?.pathId==='e562' ? window.vitalLinkLayout?.(detail.level,detail.rules)
           : window.RARuleLists?.format(detail?.rules);
         if(detail?.rules&&(layout||detail.rules!==a.one)){
@@ -325,6 +424,13 @@
               if(parts.length>1)text.replaceWith(...parts.map((part,i)=>i%2 ? buttons.shift()||part : part));
             }
             p.replaceWith(layout);
+          }
+          if(dosage && detail.level===3){
+            const healingDie=query('button[data-die]',more);
+            if(healingDie){
+              healingDie.title='Dosage healing · White Flash';
+              healingDie.onclick=e=>{e.stopPropagation();openDosage()};
+            }
           }
           row.append(more);
         }
