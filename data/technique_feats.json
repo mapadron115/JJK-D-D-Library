@@ -423,8 +423,8 @@
       },
       {
         "name": "Collapsing Stars",
-        "prereq": "Prerequisite: Shining Star and CE score 20",
-        "text": "Action, 10 CE: choose a creature within 120 feet carrying all five marks. The marks collapse into it; Constitution saving throw, taking 25d4 force on failure or half on success. All five marks are consumed. This damage cannot be multiplied by critical hits or other effects."
+        "prereq": "Prerequisite: Shining Stars and CE score 20",
+        "text": "As an action, spend 10 CE and choose five different creatures within 120 feet of you, one bearing each star (Imai, Acrux, Mimosa, Ginan and Gacrux). Choose one of those creatures as the target and consume the five selected marks. The target makes a Constitution saving throw. It takes 25d4 force damage on a failure or half as much on a success. Critical hits and other effects cannot multiply this damage."
       },
       {
         "name": "Comet Reactions",
@@ -731,7 +731,7 @@
         "name": "Chimerafication",
         "level": 11,
         "prereq": "Prerequisite: level 11, Wells and a CE ability score of 20",
-        "text": "Action, 1 minute. Pay the full listed summon costs of a living available tamed base and one to three distinct available living donors. No prior manifestation required. Create in an open space within 5 ft. All contributors lock. The base keeps its block. Add one named trait, action, bonus action, reaction or special speed and one quarter of maximum HP rounded down from each donor. No wholesale stats, AC, saves or unlisted attacks. Multiattack requires its named attacks. Use the same HP and death procedure as Wells. A declared preset uses its own printed package and HP. No nested chimera. One slot even with tamed Mahoraga as a contributor, as expressly allowed by the fusion rule. Such a chimera never permits an extra General.",
+        "text": "Action, 1 minute. Pay the full listed summon costs of a living available tamed base and one to three distinct available living donors. No prior manifestation required. Create in an open space within 5 ft. All contributors lock. The base keeps its block. Add one named trait, action, bonus action, reaction or special speed and one quarter of maximum HP rounded down from each donor. No wholesale stats, AC, saves or unlisted attacks. Multiattack requires its named attacks. Use the same HP and death procedure as Wells. A declared preset uses its own printed package and HP. No nested chimera. One slot even with tamed Mahoraga as a contributor, as expressly allowed by the fusion rule. Such a chimera never permits an extra General. If Hageshi reaches 0 HP, all four component shadows die permanently. Normal Totality eligibility still applies. Rabbit Escape cannot donate or inherit through Totality. Whenever Agito makes a Bite attack, choose Bite (Tiger) or Bite (Serpent) for that attack. Use the chosen profile’s reach, damage and effects.",
         "ceScore": 20
       },
       {
@@ -1279,22 +1279,22 @@
       {
         "name": "Field Surgeon",
         "prereq": "Prerequisite: Doctor Blythe",
-        "text": "The prerequisite is listed, but no mechanical effect is defined for this feat."
+        "text": "When a willing creature within Doctor Blythe’s reach drops to 0 HP without dying, use your reaction and spend 1 CE to stabilize it. This restores no HP."
       },
       {
         "name": "Invisible Strings",
         "prereq": "Prerequisite: Puppeteer",
-        "text": "The prerequisite is listed, but no mechanical effect is defined for this feat."
+        "text": "As a bonus action, spend 1 CE to conceal one motionless puppet for up to 1 minute. A creature can use an action to spot it with a successful Investigation check against your CE save DC. The effect ends if the puppet moves, acts or takes damage."
       },
       {
         "name": "Feral En",
         "prereq": "Prerequisite: Predatory En",
-        "text": "The prerequisite is listed, but no mechanical effect is defined for this feat."
+        "text": "When activating Predatory En, you may limit it to a 10-foot-wide straight corridor within its normal range. In that corridor, you learn the distance as well as direction of each detected presence. You gain no sight through cover."
       },
       {
         "name": "Dance Beyond Death",
         "prereq": "Prerequisite: Terpsichora",
-        "text": "The prerequisite is listed, but no mechanical effect is defined for this feat."
+        "text": "Once per long rest, when damage reduces you to 0 HP without killing you while Terpsichora is active, you may spend 2 CE to move up to half your speed before falling unconscious. You still provoke opportunity attacks. This grants no attack or healing."
       }
     ],
     "e058": [

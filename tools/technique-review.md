@@ -1,28 +1,28 @@
 # Technique wording review
 
-The catalog contains **357 techniques**. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,734 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
+The catalog contains **357 techniques**. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,739 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
 
-**158 ruling notes across 139 techniques** remain for the GM. Some notes cover multiple related questions. The wording pass preserves conflicting printed mechanics where resolving them would require a new decision. The recommendations below are proposals only.
+**150 ruling notes across 133 techniques** remain for the GM. Some notes cover multiple related questions. The wording pass preserves conflicting printed mechanics where resolving them would require a new decision.
 
-## Suggested rulings to consider first
+## Implemented rulings
 
-These changes have not been applied. Each one affects whether a feature can be used, how much it costs or what it does in combat.
+The following rulings are included in the dossiers and character sheets.
 
-| Technique | Proposed ruling | Reason |
+| Technique | Ruling | Reason |
 |---|---|---|
 | Love Rendezvous | For Collapsing Stars, select five distinct marked creatures within 120 feet, one for each star. Choose one of them as the target. Consume those five marks and use the existing cost, save and damage. A creature marked Gacrux starts with a completed route. | The one-star limit otherwise makes the feat impossible to activate. This preserves the five-mark setup. |
 | Sunshine | Crazy Prominence deals 2 Solar Dice per hit at level 6, 3 at level 11 and 4 at level 18. | Adding three dice at level 11 would make level 18 a damage reduction. |
 | Ten Shadows | When Hageshi reaches 0 HP, all four components die. Only those normally eligible can participate in Totality. Let Agito choose one of its two Bite profiles for each Bite it already has. | Keeps Rabbit Escape’s restriction and does not add attacks. |
 | Cursed Circuitry | Use the Strength save in Circuit Pattern. Failure restrains the target until the start of its next turn. | Lightning Surge already covers stunning. Stasis Hold can remain the movement-control option. |
 | Centipede Shroud | Centipede attacks require rolls. At initiative count 20, restrain all other creatures except those protected against the sure-hit. Keep the existing Athletics escape check. | The Domain framing identifies the restraint as the automatic effect. |
-| Corrosive Threshold | Use the dossier’s bonus action and 1 CE for Slough. | The sheet and dossier disagree on the CE cost. |
-| Straw Doll Technique | Restore the archived 1d6 piercing per nail and (2 × CE modifier + PB)d12 for Improved Resonance. Do not impose disadvantage on recovery saves. | These values have a source in the archive, but require confirmation before returning to the active rules. |
+| Corrosive Threshold | Use the dossier’s bonus action and 1 CE for Slough. | The sheet now matches the dossier. |
+| Straw Doll Technique | Restore the archived 1d6 piercing per nail and (2 × CE modifier + PB)d12 for Improved Resonance. Do not impose disadvantage on recovery saves. | The restored formulas come from the archived rules. |
 
-### Royal Marionette feat proposals
+### Royal Marionette feats
 
-The existing entries supplied prerequisites and descriptive text only. These optional rules would give each feat a specific use without adding a second summon turn.
+All four feats retain their original prerequisites.
 
-| Feat | Proposed effect |
+| Feat | Effect |
 |---|---|
 | Field Surgeon | When a willing creature within Doctor Blythe’s reach drops to 0 HP without dying, use your reaction and spend 1 CE to stabilize it. This restores no HP. |
 | Invisible Strings | As a bonus action, spend 1 CE to conceal one motionless puppet for up to 1 minute. A creature can use an action to spot it with a successful Investigation check against your CE save DC. The effect ends if the puppet moves, acts or takes damage. |
@@ -86,10 +86,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 
 - Does Slingshot movement in the Domain still require a bonus action?
 
-### [Centipede Shroud](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e256.html)
-
-- Domain framing requires ordinary summon attacks to roll and excludes the caster from restraint. The level 18 card guarantees centipede hits and restrains all creatures.
-
 ### [Chooser of the Slain](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e187.html)
 
 - Carry from the Field does not provide a maximum carry distance.
@@ -107,10 +103,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 
 - Imbue lasts seven days but the tool normally vanishes after CE modifier hours. Does Imbue extend the tool’s duration?
 
-### [Corrosive Threshold](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e157.html)
-
-- Slough costs 1 CE in the dossier but 0 CE in the character sheet. Both prices are preserved pending a ruling.
-
 ### [Crazy Slots](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e514.html)
 
 - The Clown’s Contract does not explicitly state which die to use if neither result matches.
@@ -122,10 +114,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 ### [Crown & Exile — Heaven Below, Earth Above](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-emperor-sutoku.html)
 
 - The base feature gives a reaction for each direction. Two Courts specifies one transposition reaction per pair per round. Confirm how those limits interact.
-
-### [Cursed Circuitry](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e258.html)
-
-- The Stasis Hold condition card says stunned. The basic Circuit Pattern rule instead says restrained.
 
 ### [Cursed Speech](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e008.html)
 
@@ -318,10 +306,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 
 - Controlled Demolition does not specify a damage type.
 
-### [Love Rendezvous](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e019.html)
-
-- Collapsing Stars requires five marks on one creature but the core rule permits only one. The initial required star for a Gacrux bearer is also unclear.
-
 ### [Malicious Blessing](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-jack-the-ripper.html)
 
 - Execution, Guillotine and Bloodhound lack exact bonuses, conditions or targeting rules. Blessing slots increase but the base feature says to choose one property. Confirm how to apply extra slots.
@@ -416,7 +400,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 
 ### [Royal Marionette](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e057.html)
 
-- Field Surgeon, Invisible Strings, Feral En and Dance Beyond Death have prerequisites but no rules. Each needs a trigger, benefit and limit.
 - How much time and CE does limb reattachment require? What swarm profile do groups of five use?
 
 ### [Scarlet Bloom](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e052.html)
@@ -469,11 +452,7 @@ Links open the relevant dossier. The full review log follows the rulings.
 
 ### [Straw Doll Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e031.html)
 
-- Nail Projectile and Improved Resonance omit damage in the active rules. The archived version lists 1d6 piercing per nail and (twice the CE modifier + PB)d12 for Improved Resonance. Confirm these values and whether the initial activation save has disadvantage.
-
-### [Sunshine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e039.html)
-
-- At level 11, does Crazy Prominence deal 3 Solar Dice per hit or add 3 to the existing 2? The level 18 text specifies 4 total.
+- Should the Charisma save when attempting to spend CE have disadvantage? The current activation uses a normal save.
 
 ### [Super Automaton β](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-nikola-tesla.html)
 
@@ -482,11 +461,6 @@ Links open the relevant dossier. The full review log follows the rulings.
 ### [Temporal Archmage](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e133.html)
 
 - Stasis and Time Raveler do not list a range.
-
-### [Ten Shadows Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e035.html)
-
-- Does Hageshi’s defeat override Rabbit Escape’s exclusion from Totality?
-- Which Bite does Agito use for Multiattack when both Tiger and Serpent are available?
 
 ### [The Broken Column](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-frida-kahlo.html)
 
@@ -646,7 +620,7 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Bungee Gum & Texture Surprise](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e041.html) | 13 | 11 | Separated pulls from strand adjustments and prosthetic costs from the reaction. Clarified the disguise check and automatic attachment. |
 | [Carnage](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e118.html) | 17 | 13 | Clarified Chain timing, resource expenditure, weapons, and reaction restrictions. |
 | [Cavitation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e558.html) | 11 | 9 | Removed animal lore. Clarified the Maximum modes, their interaction and the cost of combining them. |
-| [Centipede Shroud](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e256.html) | 15 | 11 | Clarified summon actions, damage transfer, storage, Earthquake and projectile dice. Flagged conflicting Domain instructions. |
+| [Centipede Shroud](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e256.html) | 15 | 12 | Clarified summon actions, damage transfer, storage, Earthquake and projectile dice. Flagged conflicting Domain instructions. The automatic restraint excludes the caster and protected creatures. Centipede attacks require rolls. |
 | [Chimeric Night Cry](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e191.html) | 11 | 7 | Clarified Aspect selection, overlap, Tiger saves and Hide requirements. |
 | [Chooser of the Slain](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e187.html) | 11 | 6 | Clarified Deed ownership, timing of Shieldmaiden and the tie-break distance. |
 | [Chromatic Ascension](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e143.html) | 20 | 17 | Distinguished rank permissions, CE discounts and multiple activation types across colors. |
@@ -660,13 +634,13 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Construction](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e006.html) | 10 | 8 | Removed setting-specific attribution and distinguished item requirements from the automatic sphere. |
 | [Continuity of Persona](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-the-count-of-saint-germain.html) | 7 | 6 | Replaced identity metaphors with explicit effects, durations and exceptions. |
 | [Contractual Recreation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e257.html) | 10 | 8 | Clarified the four voluntary costs, breach timing and dispute resolution. Removed editorial notes. |
-| [Corrosive Threshold](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e157.html) | 18 | 8 | Clarified movement and domain costs, eligibility of solid surfaces and the Recall trigger. |
+| [Corrosive Threshold](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e157.html) | 18 | 8 | Clarified movement and domain costs, eligibility of solid surfaces and the Recall trigger. Slough costs a bonus action and 1 CE in both the dossier and sheet. |
 | [Counter-Capital — The Rebel Seat](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-taira-no-masakado.html) | 13 | 13 | Defined a Seat, detailed when protection applies, and separated travel, interception, and restoration. |
 | [Crazy Slots](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e514.html) | 19 | 10 | Clarified forced draws and doubled use conditions. Replaced the Domain narration with the weapon and shield rules. |
 | [Crimson Legion](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e107.html) | 15 | 10 | Corrected soul costs, clarified stock use and removed Maximum narration. Retained the required prerequisite for the optional pinnacle. |
 | [Crown & Exile — Heaven Below, Earth Above](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-emperor-sutoku.html) | 8 | 5 | Clarified transfer directions, eligible effects and how the Domain ranks creatures. |
 | [Cursed Cannon](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e007.html) | 14 | 10 | Checked damage progression, split rolls, charging and area interactions. Replaced tactical advice and metaphorical descriptions. |
-| [Cursed Circuitry](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e258.html) | 14 | 9 | Rewrote basic and advanced pattern lists. Corrected the Rapid Deployment cost display to match the explicit rule. |
+| [Cursed Circuitry](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e258.html) | 14 | 9 | Rewrote basic and advanced pattern lists. Corrected the Rapid Deployment cost display to match the explicit rule. Aligned Stasis Hold and Circuit Trap Expert with the Strength save and restrained condition. |
 | [Cursed Corpse Creation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e249.html) | 17 | 12 | Consolidated craft requirements, size limits and tactics. Retained the complete mutation table. |
 | [Cursed Lotus](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e483.html) | 14 | 10 | Clarified full blossom limits, linked damage prevention, seed timing and overlapping damage. |
 | [Cursed Speech](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e008.html) | 14 | 11 | Separated vocal capacity, strain, and recovery. Preserved the speech limitation and corrected the contradictory doubling label to the stated one-half formula. |
@@ -777,7 +751,7 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Locksmith](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e554.html) | 11 | 9 | Clarified key copies, Deadbolt, and the exceptional use of the Skeleton Key. Removed metaphors. |
 | [Long Step Procession](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e167.html) | 11 | 9 | Clarified Step payments, Echo placement and the free swap trigger. |
 | [Lord High Artificer](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e139.html) | 19 | 15 | Distinguished required and optional stone costs, device activation and temporary swaps. |
-| [Love Rendezvous](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e019.html) | 14 | 11 | Separated the route, collision, and additional reaction rules. Retained the mark capacity and targeting limits. |
+| [Love Rendezvous](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e019.html) | 14 | 12 | Separated the route, collision, and additional reaction rules. Retained the mark capacity and targeting limits. Gacrux completes the route immediately. Collapsing Stars consumes one mark from each of five different creatures. |
 | [Magnetic Manipulation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e291.html) | 17 | 11 | Separated polarization, movement and collisions. Clarified firing, field costs and the Iron Requiem activation action. |
 | [Malicious Blessing](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-jack-the-ripper.html) | 9 | 8 | Separated each Murder Property, trap trigger, ricochet and environmental cost. Removed roleplaying directions. |
 | [Malicious Radiance](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e481.html) | 26 | 12 | Verified dual engraving, prerequisites, per-victim caps and recoil. Clarified Black Sun, target timing and free Passage. |
@@ -845,7 +819,7 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Roaring Current — Myeongnyang Doctrine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-yi-sun-sin.html) | 8 | 8 | Replaced abbreviated save results and clarified step-by-step movement and the 0 HP exception. |
 | [Rockstar](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e281.html) | 10 | 9 | Clarified who spends reactions, Blast and Wave costs, failed-save effects and amplification. |
 | [Rot](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e248.html) | 13 | 12 | Clarified costs, defense timing, wound transfer, and Domain exceptions. Removed obsolete references and example damage estimates. |
-| [Royal Marionette](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e057.html) | 31 | 10 | Checked signature summons and the level 20 exception. Marked four prose-only feats as undefined in the dossier and feat list. |
+| [Royal Marionette](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e057.html) | 31 | 10 | Checked signature summons and the level 20 exception. Implemented the four approved feat effects in the dossier and builder. |
 | [Scarlet Bloom](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e052.html) | 24 | 8 | Distinguished temporary Rot Marks from permanent Blooms, including rescue costs, turn timing and the three-Bloom check. |
 | [Scarlet Hex](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e121.html) | 19 | 15 | Clarified Chaos Die limits, Instability payments, and the duration of recurring accidents and Domain laws. |
 | [Schrift X](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e282.html) | 12 | 10 | Distinguished movement restrictions, mark activation, hit timing, and the optional Maximum. |
@@ -876,10 +850,10 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Starvation Colossus](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e181.html) | 12 | 12 | Named the Hunger resource in each activation. Clarified independent triggers and form-specific expenses. |
 | [Stone Cutting Style](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e482.html) | 16 | 9 | Clarified Strike, fracture use, area dimensions and assembly of melee damage. Removed non-rule advice. |
 | [Stormfather Catastrophe](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e183.html) | 12 | 10 | Distinguished optional Cataclysm payments from CE, identified area targets and Siege duration. |
-| [Straw Doll Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e031.html) | 10 | 8 | Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary. |
+| [Straw Doll Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e031.html) | 10 | 8 | Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary. Restored both damage formulas and kept end-of-turn recovery saves free of disadvantage. |
 | [Style Devil](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e110.html) | 23 | 0 | Confirmed action qualification, rank changes, separate Guard pools, weapon switching, transformation windows and all four feats. No editorial changes needed. |
 | [Sun-Eater Wings](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e192.html) | 10 | 9 | Clarified separate Pinion rewards and costs, cleansing and emergency glide. |
-| [Sunshine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e039.html) | 63 | 16 | Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. |
+| [Sunshine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e039.html) | 63 | 18 | Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. Crazy Prominence lists total Solar Dice per hit at each milestone. |
 | [Super Automaton β](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-nikola-tesla.html) | 7 | 7 | Rebuilt the two Experiment tables as numbered trials and listed all Vector thresholds. |
 | [Superposition](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e543.html) | 11 | 6 | Restored missing level 6 and 11 names and clarified how single-target and area attacks resolve. |
 | [Symbiote](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e117.html) | 17 | 10 | Clarified optional damage and interception costs, attack targets, and independent once-per-long-rest limits. |
@@ -888,7 +862,7 @@ Each row summarizes the review and counts each card once, including cards that a
 | [Technique Extermination](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e032.html) | 12 | 8 | Clarified suppression exceptions, barrier targets, gift choices and interactions with independent restrictions. |
 | [Teleportation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e288.html) | 12 | 11 | Distinguished marking from travel, clarified distances and restored the Crossed Marks cost. |
 | [Temporal Archmage](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e133.html) | 15 | 11 | Removed a duplicated Maximum paragraph and rewrote the four feat instructions. |
-| [Ten Shadows Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e035.html) | 121 | 54 | Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. |
+| [Ten Shadows Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e035.html) | 121 | 55 | Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. Clarified who can participate in Totality after Hageshi falls and the choice of Bite for both Multiattack and Pounce. |
 | [Ten Thousand Horses](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-khutulun.html) | 15 | 13 | Clarified contest timing, movement and transfers of temporary benefits. |
 | [TENKA FUBU](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-oda-nobunaga.html) | 10 | 7 | Removed campaign commentary and clarified the effects of each claim and its expiration. |
 | [Territorial Influence](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e148.html) | 13 | 10 | Removed board-game narration and clarified influence radii, Stone limits and Domain relocation. |
