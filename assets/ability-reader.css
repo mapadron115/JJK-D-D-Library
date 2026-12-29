@@ -46,3 +46,126 @@ body .dossier-content .ra-line{display:block;margin:.35em 0;line-height:1.55;tex
 body .dossier-content .ra-line:is(.ra-trigger,.ra-limit,.ra-outcome,.ra-progress){border-left:3px solid #ad9470;padding-left:.75em}
 body .dossier-content .ra-line.ra-outcome{border-color:#86243b}
 body .dossier-content .ra-line.ra-progress{border-color:#547262}
+
+/* Shared disclosure frame. Keep native open state, actions and document anchors. */
+body.ra-dossier {
+  --ra-burgundy:#782239;
+  --ra-ink:#302523;
+  --ra-rule:#d1c3ac;
+  --ra-paper:#fffcf5;
+  --ra-font:var(--sans,system-ui);
+  --ra-display:var(--serif,Georgia);
+  --ra-inset:clamp(12px,2vw,18px);
+}
+body.ra-dossier .ra-repeat {display:none!important}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) {
+  box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:0;
+  margin:12px 0;border:1px solid var(--ra-rule);border-radius:9px;
+  background:var(--ra-paper);color:var(--ra-ink);box-shadow:none;
+  font:400 1rem/1.55 var(--ra-font);letter-spacing:normal;text-transform:none;
+  text-align:left;overflow-wrap:anywhere;scroll-margin-top:95px;
+}
+body.ra-dossier:has(.ra-reader) details.ra-group {background:#f7f2e7}
+body.ra-dossier .dossier-content :is(.moves,.grid,.ability-grid,.feat-grid,.rule-grid):has(.ra-skill) {gap:12px}
+body.ra-dossier .dossier-content :is(.moves,.grid,.ability-grid,.feat-grid,.rule-grid) > * > details.ra-skill:only-child {margin:0}
+body.ra-dossier:has(.ra-reader) details.ra-group > :is(.moves,.level-body,.alien-body,.rune-body,.inside,.ten-inner,.dg-board,div:not([class])) {
+  box-sizing:border-box;padding:var(--ra-inset);min-width:0;max-width:100%;margin:0;
+}
+body.ra-dossier:has(.ra-reader) details.ra-group > :is(p,dl,.buttons,section) {margin-inline:var(--ra-inset)}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content) 1.4rem;
+  align-items:center;gap:12px;box-sizing:border-box;min-height:64px;
+  padding:13px var(--ra-inset);margin:0;
+  font:700 1.17rem/1.26 var(--ra-display);text-transform:none;letter-spacing:0;
+  list-style:none;cursor:pointer;user-select:text;text-align:left;
+  color:var(--ra-ink);background:var(--ra-paper);
+  border:0;border-radius:8px;overflow-wrap:anywhere;
+}
+body.ra-dossier:has(.ra-reader) details.ra-group > summary {background:#f3ecdd}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill)[open] > summary {
+  border-radius:8px 8px 0 0;box-shadow:inset 0 -1px var(--ra-rule);
+}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary:hover {background:#f4e6d8}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary:focus-visible {
+  outline:3px solid var(--ra-burgundy);outline-offset:-3px;
+}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary::-webkit-details-marker {display:none}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary::before {display:none;content:none}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary::after {
+  display:grid;place-items:center;content:'+';box-sizing:border-box;
+  position:static;transform:none;width:1.4rem;height:1.4rem;
+  font:600 1.15rem/1 var(--ra-font);color:var(--ra-burgundy);
+  background:#fffaf2;border:1px solid #cdb8ab;border-radius:50%;margin:0;
+}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill)[open] > summary::after {content:'−'}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary > span {
+  min-width:0;max-width:100%;color:inherit;letter-spacing:normal;text-transform:none;
+}
+body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary > span > small:not(.tag),
+body.ra-dossier:has(.ra-reader) details.ra-skill > dl dt,body.ra-dossier:has(.ra-reader) details.ra-skill > .ra-effect {
+  display:block;float:none;font:700 .7rem/1.4 var(--ra-font);letter-spacing:.085em;
+  color:var(--ra-burgundy);text-transform:uppercase;margin:0 0 3px;
+}
+body.ra-dossier:has(.ra-reader) details.ra-group > summary .ra-meta {
+  display:flex;flex-wrap:wrap;justify-content:flex-end;text-align:right;gap:3px 6px;
+  font:650 .85rem/1.35 var(--ra-font);color:var(--ra-burgundy);max-width:14rem;
+}
+body.ra-dossier:has(.ra-reader) details.ra-group > summary .ra-meta :is(small,.tag,.pill) {
+  display:inline;color:inherit;font:inherit;letter-spacing:0;text-transform:none;
+  background:transparent;padding:0;margin:0;border:0;white-space:normal;
+}
+body.ra-dossier .ra-title :is(.lv-title,em) {display:inline;font:inherit;color:inherit}
+body.ra-dossier .ra-title:has(.alien-icon,.glyph) {display:flex;align-items:center;gap:9px}
+body.ra-dossier .ra-title :is(.alien-icon,.glyph) {
+  display:grid;place-items:center;flex:none;width:2rem;height:2rem;box-sizing:border-box;
+  background:#fffaf1;border:1px solid var(--ra-rule);border-radius:6px;
+  font:700 1.1rem/1 var(--ra-display);color:var(--ra-burgundy);
+}
+body.ra-dossier .ra-title :is(.alien-sub,.rune-title small) {
+  display:block;font:500 .86rem/1.4 var(--ra-font);color:#564b3d;letter-spacing:0;text-transform:none;
+}
+body.ra-dossier:has(.ra-reader) details.ra-skill {padding:0 var(--ra-inset) 0}
+body.ra-dossier:has(.ra-reader) details.ra-skill > summary {margin-inline:calc(-1 * var(--ra-inset))}
+body.ra-dossier:has(.ra-reader) details.ra-skill > dl {margin:var(--ra-inset) 0}
+body.ra-dossier:has(.ra-reader) details.ra-skill > .ra-effect {padding:0}
+body.ra-dossier:has(.ra-reader) details.ra-skill > p.rules-line {
+  color:var(--ra-ink);font:400 1rem/1.58 var(--ra-font);margin:8px 0 15px;padding:0;
+  letter-spacing:normal;overflow-wrap:anywhere;background:none;
+}
+body.ra-dossier:has(.ra-reader) details.ra-skill .die-roll {color:var(--ra-burgundy)}
+body.ra-dossier:has(.ra-reader) details.ra-skill .die-roll:hover {color:#551426;background:#f1dfd8}
+body.ra-dossier select:not([multiple]) {
+  box-sizing:border-box;max-width:100%;min-width:0;min-height:42px;
+  padding:8px 10px;border:1px solid #ab9b83;border-radius:5px;background-color:#fffcf5;
+  color:#312721;font:500 .94rem/1.3 var(--ra-font);
+}
+body.ra-dossier select:focus-visible {outline:2px solid var(--ra-burgundy);outline-offset:2px}
+@media(max-width:640px) {
+  body.ra-dossier {--ra-inset:10px}
+  body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary {
+    gap:7px;font-size:1.04rem;padding-block:12px;grid-template-columns:minmax(0,1fr) auto 1.4rem;
+  }
+  body.ra-dossier:has(.ra-reader) details.ra-group > summary .ra-meta {max-width:22vw;font-size:.8rem}
+  body.ra-dossier:has(.ra-reader) details.ra-skill > summary > span:last-child {max-width:24vw}
+  body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary > span > small {font-size:.65rem}
+  body.ra-dossier:has(.ra-reader) details.ra-skill > dl > div {padding:8px}
+  body.ra-dossier:has(.ra-reader) details.ra-skill > dl dd {font-size:.9rem}
+  body.ra-dossier select:not([multiple]) {font-size:1rem}
+}
+@media print {
+  body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) {overflow:visible;break-inside:auto}
+  body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary {break-after:avoid;grid-template-columns:1fr auto}
+  body.ra-dossier:has(.ra-reader) details:is(.ra-group,.ra-skill) > summary::after {display:none}
+}
+body.ra-dossier .ra-form-picker,body.ra-dossier .toolbar:has(#aettFilter) {
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:12px 0;font:600 .93rem/1.45 var(--ra-font);
+}
+body.ra-dossier .ra-form-picker select {flex:1 1 180px}
+body.ra-dossier #search,body.ra-dossier #ra-rune-reset {
+  box-sizing:border-box;min-height:42px;min-width:0;max-width:100%;padding:8px 12px;
+  font:500 1rem/1.3 var(--ra-font);border:1px solid #ab9b83;border-radius:5px;background:#fff;color:#312721;
+}
+body.ra-dossier #ra-rune-reset {cursor:pointer}
+body.ra-dossier #search {flex:1 1 280px}
+body.ra-dossier #noResults[hidden] {display:none}

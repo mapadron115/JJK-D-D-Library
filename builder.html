@@ -623,13 +623,13 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=editorial8"></script>
 <script src="data/library.js?v=20261228plot"></script>
-<script src="data/dossier_levels.js?v=clarity11"></script>
-<script src="data/technique_feats.js?v=clarity11"></script>
-<script src="data/codex_feats.js?v=editorial8"></script>
+<script src="data/dossier_levels.js?v=rulings12"></script>
+<script src="data/technique_feats.js?v=rulings12"></script>
+<script src="data/codex_feats.js?v=rulings12"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
-<script src="assets/technique-rules.js?v=bat6"></script>
+<script src="assets/technique-rules.js?v=rulings12"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/false-dawn.js?v=bat6"></script>
 <script src="assets/domain-guide.js?v=1"></script>
@@ -5365,6 +5365,7 @@ function qrInfer(name, text){
    Returns null for variable costs ("up to X CE", "X CE per …", sustain, multipliers). */
 function qrFixedCE(costLine){
   var s=String(costLine||'').replace(/requires?[^\u00b7,]*/ig,''); /* prerequisites aren't costs */
+  if (/\bwhichever is higher\b/i.test(s)) return null; // Imitation depends on the stored model.
   var re=/(\d+)\s*CE\b/gi, m, out=null;
   while((m=re.exec(s))){
     var v=parseInt(m[1],10);

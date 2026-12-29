@@ -9,7 +9,7 @@
 var CODEX = (typeof window !== 'undefined' && window.CODEX) || { techniques: [] };
 var TECHS = Array.isArray(CODEX.techniques) ? CODEX.techniques.filter(function (e) { return !e.canonical_id; }) : [];
 var rules21 = typeof window !== 'undefined' && window.RitualTechniques;
-if (rules21) rules21.registerFigures();
+if (rules21) { rules21.registerFigures(); TECHS = rules21.figures(); }
 function featChoices(id) {
   if (typeof window === 'undefined') return [];
   return (window.TECHNIQUE_FEATS || {})[id] || (window.CODEX_FEATS || {})[id] || [];
