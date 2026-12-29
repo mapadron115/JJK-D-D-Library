@@ -320,3 +320,13 @@
  .rs-live .rs-rule-rolls .rs-rule-die:hover{background:#f5deab;color:#41270a}
  .rs-live .rs-rule-rolls .rs-parts{font-size:.77rem;color:#665844}
 }
+@media screen {
+ .rs-live .rs-dosage .rs-dose-body{padding:0 20px 20px;font:1rem/1.5 var(--ra-sans)}
+ .rs-dose-step p{margin:0 0 .7rem}
+ .rs-dose-body label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+ .rs-live .rs-dose-body input{width:5em;padding:6px;font:inherit}
+ .rs-dose-body [role=status]{margin:1rem 0;padding:.8rem;border-left:3px solid #912631;background:#f5edde;color:#602322;font-weight:650}
+ .rs-dose-actions{display:flex;flex-wrap:wrap;gap:8px}
+ .rs-live .rs-dosage .rs-dose-actions button{padding:10px 14px;min-height:44px}
+ .rs-live .rs-dosage .rs-dose-actions button:first-child{background:#86243b;color:white}
+}
