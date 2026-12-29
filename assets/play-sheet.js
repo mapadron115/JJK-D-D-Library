@@ -290,7 +290,7 @@
       bucket.dataset.timing=key;
       const also=panel('rs-alternate no-print','','span');
       also.hidden=true;query('h4',bucket)?.prepend(also);
-      const entries=els('.qr-entry,.qr-plist li',bucket);
+      const entries=els('.qr-entry,.qr-plist > li',bucket);
       for(const [j,row] of entries.entries()){
         const a=d.actions[key][j];if(!a)continue;
         makeFavorite(row,a,key);
@@ -302,8 +302,9 @@
         }
         row.dataset.search=ra.norm([a.name,a.src,price,a.one,detail?.rules].join(' '));
         diceForRule(row,a,detail);
-        const vital = detail?.pathId==='e562' && window.vitalLinkLayout?.(detail.level,detail.rules);
-        if(detail?.rules&&(vital||detail.rules!==a.one)){
+        const layout = detail?.pathId==='e562' ? window.vitalLinkLayout?.(detail.level,detail.rules)
+          : window.RARuleLists?.format(detail?.rules);
+        if(detail?.rules&&(layout||detail.rules!==a.one)){
           const more=panel('rs-ability-text no-print','<summary>Full rule</summary><p></p><a href="'+esc(detail.url)+'" target="_blank" rel="noopener">Dossier ↗</a>','details');
           const p=query('p',more),s=detail.rules;
           let offset=0;
@@ -313,17 +314,17 @@
             offset=m.index+m[0].length;
           }
           p.append(s.slice(offset));
-          if(vital){
+          if(layout){
             // Move the sheet’s original dice buttons into the corresponding bullets.
             const buttons=Array.from(p.querySelectorAll('button[data-die]'));
-            const walker=document.createTreeWalker(vital,NodeFilter.SHOW_TEXT);
+            const walker=document.createTreeWalker(layout,NodeFilter.SHOW_TEXT);
             const nodes=[];
             while(walker.nextNode())nodes.push(walker.currentNode);
             for(const text of nodes){
               const parts=text.data.split(/(\b\d{1,2}d(?:4|6|8|10|12|20|100)\b)/gi);
               if(parts.length>1)text.replaceWith(...parts.map((part,i)=>i%2 ? buttons.shift()||part : part));
             }
-            p.replaceWith(vital);
+            p.replaceWith(layout);
           }
           row.append(more);
         }
@@ -350,7 +351,7 @@
       for (const bucket of buckets){
         const ok=session.actionFilter==='all'||session.actionFilter===bucket.dataset.timing;
         let count=0;
-        for(const row of els('.qr-entry,.qr-plist li',bucket)){
+        for(const row of els('.qr-entry,.qr-plist > li',bucket)){
           const matches=ok||(row.dataset.rsTimings||'').split(' ').includes(session.actionFilter);
           const show=matches&&(!session.onlyStars||stars.has(row.dataset.rsItem))&&words.every(word=>(row.dataset.search||ra.norm(row.textContent)).includes(word));
           row.classList.toggle('rs-off',!show);if(show)count++;
@@ -473,7 +474,7 @@
     const savedCounts=[];
     w.addEventListener('beforeprint',()=>{
       for(const b of buckets){
-        const n=query('.qr-n',b);if(n){savedCounts.push([n,n.textContent]);n.textContent=String(els('.qr-entry,.qr-plist li',b).length)}
+        const n=query('.qr-n',b);if(n){savedCounts.push([n,n.textContent]);n.textContent=String(els('.qr-entry,.qr-plist > li',b).length)}
       }
     },opts);
     w.addEventListener('afterprint',()=>{for(const [n,t] of savedCounts.splice(0))n.textContent=t},opts);

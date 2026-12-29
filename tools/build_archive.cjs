@@ -155,7 +155,7 @@ for(const dir of ['','tools','library','bestiary','dossiers','manuscripts','scp'
   if(!/<header class="(?:bar|topbar)\b/.test(html))continue;
   const key=byPage.get(f)||'',code='<link rel="stylesheet" href="'+base+'assets/archive.css?v='+rev+'"><script defer src="'+base+'assets/archive.js?v='+(refreshedHeaders.has(f)?'r22vl2':rev)+'" data-key="'+key+'"></script>';
   assert(key||dir==='dossiers','Missing archive key for '+f);
-  const clean=html.replace(/(assets\/(?:codex|technique|builder-techniques|app)\.(?:js|css))\?v=[^"]+"/g,(_,asset)=>asset+'?v='+(asset==='assets/codex.js'?'r22vl3':rev)+'"').replace(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/archive\.css\?v=[^"]+"><script defer src="[^"]+assets\/archive\.js\?v=[^"]+" data-key="[^"]*"><\/script>/,'').replace(code,'');
+  const clean=html.replace(/(assets\/(?:codex|technique|builder-techniques|app)\.(?:js|css))\?v=[^"]+"/g,(_,asset)=>asset+'?v='+(asset==='assets/codex.js'?'r22lists19':rev)+'"').replace(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/archive\.css\?v=[^"]+"><script defer src="[^"]+assets\/archive\.js\?v=[^"]+" data-key="[^"]*"><\/script>/,'').replace(code,'');
   const built=clean.replace('</head>',code+'</head>');
   if(install)write(f,built);
   if(verify)assert(built===html && html.includes(code),'Missing header in '+f);

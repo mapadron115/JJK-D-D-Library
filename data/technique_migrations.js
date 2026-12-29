@@ -212,6 +212,7 @@ window.TECHNIQUE_MIGRATIONS = {
     }
   },
   "grants": {
+    "e282": {"Maximum: Sancrosanct": "Maximum: Sacrosanct"},
     "e111": {
       "Domain, Nibelheim's Burning Memory": "Domain Expansion · Nibelheim’s Burning Memory",
       "Maximum: Supernova": "Maximum · Supernova"
@@ -471,7 +472,8 @@ window.TECHNIQUE_MIGRATIONS = {
       "Domain Expansion: Black Friday": "Black Friday"
     },
     "e259": {
-      "Domain Expansion: Mandala of Dependant Origination": "Mandala of Dependant Origination"
+      "Domain Expansion: Mandala of Dependant Origination": "Mandala of Dependent Origination",
+      "Mandala of Dependant Origination": "Mandala of Dependent Origination"
     },
     "e260": {
       "Domain Expansion: Hall of the Five Clawed Dragon": "Hall of the Five Clawed Dragon"

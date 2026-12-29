@@ -8,6 +8,11 @@
 
 var CODEX = (typeof window !== 'undefined' && window.CODEX) || { techniques: [] };
 var TECHS = Array.isArray(CODEX.techniques) ? CODEX.techniques.filter(function (e) { return !e.canonical_id; }) : [];
+const lists=typeof window!=='undefined' && window.RARuleLists;
+function techniqueBody(text){
+  const markup=md(text);
+  return lists?lists.rich(markup):markup;
+}
 var rules21 = typeof window !== 'undefined' && window.RitualTechniques;
 if (rules21) { rules21.registerFigures(); TECHS = rules21.figures(); }
 function featChoices(id) {
@@ -29,7 +34,7 @@ function inlineFeats(e) {
     list.map(function (f) {
       return '<div class="feat"><h4>'+esc(f.name)+'</h4><div class="cost">'+
         esc(['Level '+(f.level || 1), f.prereq && !/^Prerequisite: level \d+$/i.test(f.prereq) ? f.prereq : ''].filter(Boolean).join(' · '))+
-        '</div><div class="feat-text">'+esc(f.text)+'</div></div>';
+        '</div><div class="feat-text">'+((e.id!=='e562' && lists && lists.format(f.text)?.outerHTML)||esc(f.text))+'</div></div>';
     }).join('') + '</section>';
 }
 function revisionLinks(e,href) {
@@ -275,10 +280,11 @@ function renderLibLevels(id) {
   if (!levels.length) return '';
   return levels.map(function (l) {
     var vital = id==='e562' && typeof window!=='undefined' && window.vitalLinkLayout?.(l.level,l.rules);
+    var grouped=id!=='e562' && lists && lists.format(l.rules);
     var label = l.level > 0 ? 'LEVEL ' + l.level : 'FEATURE';
     return '<section class="lvl"><div class="lvl-head"><span class="lvl-chip">' + esc(label) + '</span>' +
       (l.title ? ' <span class="lvl-title">' + esc(l.title) + '</span>' : '') + '</div>' +
-      (l.rules ? '<div class="feat"><div class="feat-text">' + (vital?vital.outerHTML:l.domain_anchor?'<p>'+esc(l.rules).replace(/\n\n/g,'</p><p>')+'</p>':esc(l.rules)) + '</div></div>' : '') +
+      (l.rules ? '<div class="feat"><div class="feat-text">' + (vital?vital.outerHTML:grouped?grouped.outerHTML:l.domain_anchor?'<p>'+esc(l.rules).replace(/\n\n/g,'</p><p>')+'</p>':esc(l.rules)) + '</div></div>' : '') +
       '</section>';
   }).join('');
 }
@@ -350,7 +356,7 @@ function renderFeature(f) {
   return '<div class="feat">' +
     '<div class="feat-head"><h5>' + esc(f.name || 'Unnamed feature') + '</h5>' + kind + '</div>' +
     (f.cost_line ? '<div class="cost">' + esc(f.cost_line) + '</div>' : '') +
-    '<div class="feat-text">' + md(f.text) + '</div>' +
+    '<div class="feat-text">' + techniqueBody(f.text) + '</div>' +
     '</div>';
 }
 
@@ -369,7 +375,7 @@ function renderCallout(kind, kicker, rec) {
   var head = '<div class="callout-head"><span class="callout-kicker">' + esc(kicker) + '</span>' +
     '<h4>' + esc(rec.name || kicker) + '</h4></div>';
   var body = (rec.cost_line ? '<div class="cost">' + esc(rec.cost_line) + '</div>' : '') +
-    '<div class="body">' + md(rec.text) + '</div>';
+    '<div class="body">' + techniqueBody(rec.text) + '</div>';
   return '<section class="callout callout-' + kind + '">' + head + body + '</section>';
 }
 
@@ -379,7 +385,7 @@ function renderDomain(d) {
   var head = '<div class="callout-head"><span class="callout-kicker">Domain Expansion</span>' +
     '<h4>' + esc(d.name || 'Domain Expansion') + '</h4></div>';
   var body = (d.cost_line ? '<div class="cost">' + esc(d.cost_line) + '</div>' : '') +
-    '<div class="body">' + md(d.text) + '</div>';
+    '<div class="body">' + techniqueBody(d.text) + '</div>';
   return '<section class="callout callout-domain">' + head + prov + body + '</section>';
 }
 
