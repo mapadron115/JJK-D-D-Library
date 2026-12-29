@@ -126,4 +126,32 @@ act(f,'new');
 act(f,'stop');act(f,'roost');
 same(trial.score(f).stage,'interrupted','Early collapse stops the trial');
 same(f.prediction,'','No prediction after collapse');
+// Inactive selections remain stored so the player can switch back.
+{
+  const character={level:18,techniqueless:true,tlMode:{1:'feat',18:'feat'},tlFeat:{1:'Skilled',18:'Alert'}};
+  let variant=null,pool=true;
+  const grants=vm.createContext({char:character,hrV:()=>variant,hasCEPool:()=>pool});
+  vm.runInContext(html.slice(html.indexOf('var TECHNIQUELESS_LEVELS='),html.indexOf('function applyTechniquelessASI(')),grants);
+  for(const name of ['featSkillLiveName','featASILiveName']){
+    const start=html.indexOf('function '+name+'(');
+    vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),grants);
+  }
+  const count=()=>grants.techniquelessFeatEntries().length;
+  same(count(),2,'Both unlocked grants apply');
+  character.techniqueless=false;
+  same(count(),0,'No grants with innate techniques');
+  same(grants.featSkillLiveName('tl-1'),'','No inactive feat skills');
+  same(grants.featASILiveName('tl-1'),'','No inactive feat ability increase');
+  character.techniqueless=true;
+  same(grants.featSkillLiveName('tl-1'),'Skilled','Stored feat returns');
+  character.level=1;
+  same(count(),1,'Level 18 grant is dormant');
+  character.tlMode[1]='asi';
+  same(count(),0,'ASI replaces a feat');
+  character.tlMode[1]='feat';
+  variant='rce';
+  same(count(),0,'RCE Generation cannot use grants');
+  variant=null;pool=false;
+  same(count(),0,'No CE pool, no grants');
+}
 console.log(checks+' builder cases passed. Class attacks, timing, costs, Refinement, Ten Shadows and False Dawn verified.');
