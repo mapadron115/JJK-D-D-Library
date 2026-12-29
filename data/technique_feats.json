@@ -1413,17 +1413,20 @@
       {
         "name": "Passive Filter",
         "prereq": "Prerequisite: level 3",
-        "text": "Your protection extends to allies. The rules do not specify which attacks this covers, how many allies you can protect, or the range or cost."
+        "text": "When an ally within 15 feet would be hit by an attack or affected by an external effect that qualifies for One-Way Road, you can use your reaction and spend 2 CE to use One-Way Road on their behalf. Your Vector Filter must be active.\n\nThe ally receives the normal defensive benefits of One-Way Road. You determine the direction of any reflected projectile.\n\nYou cannot use Vector Rewrite’s reaction-free reflection through this feat.",
+        "level": 3
       },
       {
         "name": "Kihara Counterstudy",
         "prereq": "Prerequisite: level 6",
-        "text": "A second reflection along the attacker’s original path cannot be dodged. The rules do not specify what triggers that reflection or how to resolve it."
+        "text": "When a creature successfully avoids an attack reflected by your One-Way Road, you analyze its defensive response.\n\nThe next time you reflect the same type of attack from that creature before the end of your next turn, you may spend 2 additional CE to cause the reflected attack to hit automatically. You can use this benefit once per round.\n\nThis automatic hit cannot be a critical hit or trigger Black Flash. Damage resistance, immunity, and damage reduction still apply.",
+        "level": 6
       },
       {
         "name": "Borrowed Vector",
         "prereq": "Prerequisite: level 9",
-        "text": "This feat has no defined mechanical effect. Agree on its effect with the GM before selecting it."
+        "text": "As a bonus action, spend 3 CE to grant one willing creature within 30 feet one of the following benefits for 1 minute.\n\nAcceleration. Its walking speed increases by 20 feet. It can move along walls and ceilings without falling during its movement.\n\nImpact. Once per turn, when it hits with a weapon or unarmed strike, it deals one additional Vector Die of force damage and can push or pull the target 10 feet. A successful Strength saving throw against your Technique DC prevents the movement.\n\nInertia. The creature cannot be forcibly moved or knocked prone against its will.\n\nYou can maintain this effect on a number of creatures equal to your proficiency bonus. A creature can benefit from only one Borrowed Vector at a time. All granted benefits end if your Vector Filter becomes inactive.",
+        "level": 9
       },
       {
         "name": "White Wings",
