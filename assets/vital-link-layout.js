@@ -44,7 +44,7 @@
         break;
       }
       case 3:
-        list(root, blocks, /^(?:False Vitality|Organ failure buffed)/);
+        list(root, blocks, /^(?:False Vitality|White Flash|Organ failure buffed)/);
         break;
       case 6:
         list(root, lines(sections[0]), /^(?:For each organ failure procced,|If your needed roll would be over 20,)/);
