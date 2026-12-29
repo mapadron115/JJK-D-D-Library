@@ -8,6 +8,7 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
 const write=(f,s)=>{if(!fs.existsSync(path.join(root,f))||read(f)!==s)fs.writeFileSync(path.join(root,f),s)};
 const install=process.argv.includes('--install'),verify=process.argv.includes('--check');
 const rev='r22';
+const refreshedHeaders=new Set(['builder.html','codex.html','domains.html','dossiers/e562.html']);
 const w={},ctx=vm.createContext({window:w});
 for (const name of ['codex','codex_role_fixups','codex_inner_circle','library','dossier_levels','technique_feats','codex_feats','technique_migrations','bestiary']){
   const f='data/'+name+'.js';vm.runInContext(read(f),ctx,{filename:f});
@@ -152,7 +153,7 @@ for(const dir of ['','tools','library','bestiary','dossiers','manuscripts','scp'
   if(!file.endsWith('.html'))continue;
   const f=(dir?dir+'/':'')+file,html=read(f),base=dir?'../':'';
   if(!/<header class="(?:bar|topbar)\b/.test(html))continue;
-  const key=byPage.get(f)||'',code='<link rel="stylesheet" href="'+base+'assets/archive.css?v='+rev+'"><script defer src="'+base+'assets/archive.js?v='+rev+'" data-key="'+key+'"></script>';
+  const key=byPage.get(f)||'',code='<link rel="stylesheet" href="'+base+'assets/archive.css?v='+rev+'"><script defer src="'+base+'assets/archive.js?v='+(refreshedHeaders.has(f)?'r22vl2':rev)+'" data-key="'+key+'"></script>';
   assert(key||dir==='dossiers','Missing archive key for '+f);
   const clean=html.replace(/(assets\/(?:codex|technique|builder-techniques|app)\.(?:js|css))\?v=[^"]+"/g,'$1?v='+rev+'"').replace(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/archive\.css\?v=[^"]+"><script defer src="[^"]+assets\/archive\.js\?v=[^"]+" data-key="[^"]*"><\/script>/,'').replace(code,'');
   const built=clean.replace('</head>',code+'</head>');

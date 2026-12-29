@@ -5,11 +5,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const read = file => fs.readFileSync(path.join(__dirname,'..',file),'utf8').replace(/\r\n/g,'\n');
-const {techniques} = JSON.parse(read('tools/technique-review.json'));
+const {techniques,excluded} = JSON.parse(read('tools/technique-review.json'));
 const index = read('data/archive-search.js');
 const entries = JSON.parse(index.slice(index.indexOf('=')+1).trim().replace(/;$/,'')).filter(row => row[1]==='Technique');
 const known = new Map(entries.map(([id,,,,file])=>[id,file]));
-assert.deepEqual(techniques.map(row=>row.id).sort(), [...known.keys()].sort(), 'The catalog and review cover different techniques');
+// Player originals stay outside the editorial queue. Check their preservation separately.
+assert(excluded.some(t=>t.id==='e562'), 'Vital Link must stay excluded');
+const progression=JSON.parse(read('data/dossier_levels.js').split(/^[^=]*=/)[1].trim().replace(/;$/,''));
+const digest=value=>crypto.createHash('sha256').update(value).digest('hex');
+for(const t of excluded){
+  assert.equal(known.get(t.id),t.path);
+  const cards=read(t.path).match(/<details class="ra-skill"[\s\S]*?<\/details>/g)||[];
+  assert.equal(cards.length,t.cards);
+  assert.equal(digest(cards.join('')),t.dossierSHA256,t.name+' protected cards changed');
+  assert.equal(digest(JSON.stringify(progression[t.id])),t.progressionSHA256,t.name+' protected builder rules changed');
+}
+assert.deepEqual([...techniques,...excluded].map(row=>row.id).sort(), [...known.keys()].sort(), 'The catalog and review cover different techniques');
 let total=0, edited=0, questions=0;
 for (const t of techniques) {
   assert.equal(known.get(t.id), t.path, t.id+' dossier moved');

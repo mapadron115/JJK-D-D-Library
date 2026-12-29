@@ -171,6 +171,12 @@ def main():
                 tech_ids.add(m.group(1))
     except (OSError, ValueError, IndexError) as exc:
         raise SystemExit("Cannot identify reviewed records in library.js: " + str(exc))
+    with open('tools/technique-review.json', encoding='utf-8') as manifest:
+        excluded = {row['id'] for row in json.load(manifest)['excluded']}
+    for did in sorted(excluded.intersection(refresh)):
+        print('Skipping protected player original:', did)
+    refresh = [did for did in refresh if did not in excluded]
+    files = [f for f in files if os.path.basename(f)[:-5] not in excluded]
     src, spans, end = load_existing()
     for did in sorted(reviewed.intersection(refresh)):
         print('Keeping reviewed progression:', did)
