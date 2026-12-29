@@ -274,10 +274,11 @@ function renderLibLevels(id) {
   var levels = (typeof window !== 'undefined' && window.DOSSIER_LEVELS && window.DOSSIER_LEVELS[id]) || [];
   if (!levels.length) return '';
   return levels.map(function (l) {
+    var vital = id==='e562' && typeof window!=='undefined' && window.vitalLinkLayout?.(l.level,l.rules);
     var label = l.level > 0 ? 'LEVEL ' + l.level : 'FEATURE';
     return '<section class="lvl"><div class="lvl-head"><span class="lvl-chip">' + esc(label) + '</span>' +
       (l.title ? ' <span class="lvl-title">' + esc(l.title) + '</span>' : '') + '</div>' +
-      (l.rules ? '<div class="feat"><div class="feat-text">' + (l.domain_anchor?'<p>'+esc(l.rules).replace(/\n\n/g,'</p><p>')+'</p>':esc(l.rules)) + '</div></div>' : '') +
+      (l.rules ? '<div class="feat"><div class="feat-text">' + (vital?vital.outerHTML:l.domain_anchor?'<p>'+esc(l.rules).replace(/\n\n/g,'</p><p>')+'</p>':esc(l.rules)) + '</div></div>' : '') +
       '</section>';
   }).join('');
 }

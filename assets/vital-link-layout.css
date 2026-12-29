@@ -1,0 +1,45 @@
+.vl-rules {
+  --vl-ink:#88322c;
+  container-type:inline-size;
+  line-height:1.55;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  margin:.55rem 0 1rem;
+}
+.vl-rules .vl-section {
+  margin:.75rem 0;
+  padding:.72rem .9rem;
+  background:#faf3e9;
+  border:1px solid #e5d8ca;
+  border-left:3px solid var(--vl-ink);
+  border-radius:5px;
+  color:#332c25;
+}
+.vl-rules .vl-benefit {--vl-ink:#276454;background:#eff6f1;border-color:#cfe0d7;border-left-color:var(--vl-ink)}
+.vl-rules .vl-section h4 {
+  display:block;
+  margin:0 0 .4rem;
+  padding:0;
+  border:0;
+  color:var(--vl-ink);
+  font:700 1em/1.35 system-ui,sans-serif;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.vl-rules .vl-grid {display:grid;gap:.65rem;margin:.8rem 0;grid-template-columns:minmax(0,1fr)}
+.vl-rules .vl-grid .vl-section {margin:0}
+@container (min-width:36rem) {
+  .vl-rules .vl-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.vl-rules ul {display:block;list-style:disc outside;margin:0;padding:0 0 0 1.3em}
+.vl-rules ul + ul {border-top:1px solid #e1d5c7;margin-top:.55em;padding-top:.55em}
+.vl-rules ul > li {display:list-item;padding:0 0 0 .12em;margin:0;line-height:1.55;break-inside:avoid}
+.vl-rules ul > li + li {margin-top:.34em}
+.vl-rules li::marker,.vl-rules li strong {color:var(--vl-ink)}
+.vl-rules li button[data-die] {color:#823329;background:#faf0dc;padding:2px 6px;min-height:25px;font-weight:650}
+@media print {
+  .vl-rules {container-type:normal}
+  .vl-rules .vl-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vl-rules .vl-grid .vl-section {break-inside:avoid}
+}
