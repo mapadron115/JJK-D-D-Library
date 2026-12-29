@@ -111,3 +111,11 @@ for (const [id,title,requirements] of [
 }
 assert.equal(R.resolve('deaths-due'),'e508');
 assert.deepEqual(normal(w.CODEX.techniques), all, 'Display rules must leave source records intact');
+
+const shears = 'Maximum: Shears of Three Fates';
+const fate = {techniques:[{id:'e268',catalog:'originals'}],feats:[shears]};
+R.migrate(fate);
+R.migrate(fate);
+assert.deepEqual(normal(fate.retrainFeats),[shears],'Fate should offer one free replacement for a retired purchase');
+assert(!w.TECHNIQUE_FEATS.e268.some(f=>f.name===shears));
+assert.equal(w.DOSSIER_LEVELS.e268.find(f=>f.title===shears).level,18);

@@ -527,6 +527,7 @@ window.TECHNIQUE_MIGRATIONS = {
     }
   },
   "retrain": {
+    "e268": ["Maximum: Shears of Three Fates"],
     "e481": [
       "Dazzling Glare",
       "Irradiated Light",

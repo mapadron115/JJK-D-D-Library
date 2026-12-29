@@ -24,6 +24,7 @@
       ],
       "edited": [
         0,
+        1,
         2,
         3,
         4,
@@ -38,10 +39,15 @@
         13
       ],
       "notes": "Separated Reiki’s two costs, Kirin’s two durations and Ryu’s actions. Removed repeated effects and clarified the Domain timing.",
-      "issues": [
-        "Kaichi lists damage dice but no damage type. Which damage type applies?"
-      ],
-      "revision": "59ce412141b7337f"
+      "issues": [],
+      "revision": "bf4c6833cc8e95fe",
+      "rulings": [
+        {
+          "number": 1,
+          "question": "Kaichi lists damage dice but no damage type. Which damage type applies?",
+          "ruling": "Each hit with Kaichi’s horn deals piercing damage. Use the existing Kaichi dice and modifiers."
+        }
+      ]
     },
     {
       "id": "e002",
@@ -77,10 +83,15 @@
         11
       ],
       "notes": "Consolidated duplicate effects and specified the save, crow destruction, range and immunity on each affected card.",
-      "issues": [
-        "Black Mahakala destroys crows. Must you supply one active crow per target, or does the Domain supply them?"
-      ],
-      "revision": "85808e4f18569894"
+      "issues": [],
+      "revision": "9886cc773995ce75",
+      "rulings": [
+        {
+          "number": 2,
+          "question": "Black Mahakala destroys crows. Must you supply one active crow per target, or does the Domain supply them?",
+          "ruling": "At initiative count 20, Black Mahakala creates one temporary crow per chosen target, up to three. Each makes its assigned Bird Strike and is destroyed. These crows never count against your limit and cannot scout, grant bonuses or be saved for later."
+        }
+      ]
     },
     {
       "id": "e003",
@@ -122,11 +133,20 @@
         14
       ],
       "notes": "Separated HP and CE costs, preserved focus requirements and distinguished line, attack and orb resolution.",
-      "issues": [
-        "Bloodbath does not specify how to select HP donors, whether they can resist, or how much HP they must retain.",
-        "Wing King omits the range of its three attacks. Stack does not specify whether its extra action inherits the normal restrictions or requires Focus."
-      ],
-      "revision": "4b3cd7e78f056e76"
+      "issues": [],
+      "revision": "036285b7f6dfbc7b",
+      "rulings": [
+        {
+          "number": 3,
+          "question": "Bloodbath does not specify how to select HP donors, whether they can resist, or how much HP they must retain.",
+          "ruling": "When paying an HP cost, choose one other creature inside Bloodbath with enough current HP to pay the full cost and remain at 1 HP or more. A willing donor pays automatically. An unwilling donor makes a Constitution save against your CE save DC. On success or if protected against the sure-hit, it pays nothing and you must pay the full cost yourself or cancel the activation. You cannot try another donor for that activation. Ignore temporary HP. This HP loss is a cost and cannot trigger damage effects."
+        },
+        {
+          "number": 4,
+          "question": "Wing King omits the range of its three attacks. Stack does not specify whether its extra action inherits the normal restrictions or requires Focus.",
+          "ruling": "Each of Wing King’s three ranged CE attacks has a range of 60 feet. Stack requires Technique Focus for its minute and replaces Flowing Red Scale. Its extra action allows one weapon attack, Dash, Disengage, Hide or Use an Object. It cannot stack with another extra action. Keep the extra reaction."
+        }
+      ]
     },
     {
       "id": "e004",
@@ -198,10 +218,15 @@
         8
       ],
       "notes": "Distinguished reaction pairs from the simultaneous Domain event. Retained the move limit on ordinary claps.",
-      "issues": [
-        "Round of Applause grants advantage for moving an ally or enemy into range but does not specify whose reach applies in those cases."
-      ],
-      "revision": "dadcf5a6fdeb81fb"
+      "issues": [],
+      "revision": "f698dbb2c4ea8850",
+      "rulings": [
+        {
+          "number": 5,
+          "question": "Round of Applause grants advantage for moving an ally or enemy into range but does not specify whose reach applies in those cases.",
+          "ruling": "You gain advantage on your next attack roll if you trade places with an ally who was in an enemy’s melee reach, move an enemy from outside to inside your melee reach, or move an ally from outside to inside that ally’s melee reach of an enemy. Evaluate each pair immediately before and after its swap. Multiple qualifying swaps grant advantage only once on that roll."
+        }
+      ]
     },
     {
       "id": "e006",
@@ -231,10 +256,15 @@
         8
       ],
       "notes": "Removed setting-specific attribution and distinguished item requirements from the automatic sphere.",
-      "issues": [
-        "Imbue lasts seven days but the tool normally vanishes after CE modifier hours. Does Imbue extend the tool’s duration?"
-      ],
-      "revision": "b1414968737b99c8"
+      "issues": [],
+      "revision": "6c19d35412c0265a",
+      "rulings": [
+        {
+          "number": 6,
+          "question": "Imbue lasts seven days but the tool normally vanishes after CE modifier hours. Does Imbue extend the tool’s duration?",
+          "ruling": "A tool created with Imbue lasts 7 days from creation. Its technique and the tool expire together. Pay twice the normal creation cost in total. Keep all attunement, grade and Special Grade consequences."
+        }
+      ]
     },
     {
       "id": "e007",
@@ -308,10 +338,15 @@
         13
       ],
       "notes": "Separated vocal capacity, strain, and recovery. Preserved the speech limitation and corrected the contradictory doubling label to the stated one-half formula.",
-      "issues": [
-        "Get Twisted refers to printed HP loss without an amount. Echo Chamber states its event deals no damage while applying the spoken word. Confirm how damage and HP loss resolve."
-      ],
-      "revision": "b15f56f9b2345da2"
+      "issues": [],
+      "revision": "5de3e18c42fc8865",
+      "rulings": [
+        {
+          "number": 7,
+          "question": "Get Twisted refers to printed HP loss without an amount. Echo Chamber states its event deals no damage while applying the spoken word. Confirm how damage and HP loss resolve.",
+          "ruling": "Get Twisted costs the target current HP equal to its Constitution score × floor(PB ÷ 2). On a successful save, halve that loss again, rounding down, and spare the limb. For example, Constitution 16 and PB 5 give 32 HP lost on a failure or 16 on a success. Echo Chamber adds no damage of its own. Resolve the chosen word once per selected creature as a failed initial save, including its damage, HP loss, conditions and eligibility limits. A successful protective Wisdom save negates the word. Resolve overlapping areas only once per creature per event. For Die, check each target’s HP threshold separately."
+        }
+      ]
     },
     {
       "id": "e009",
@@ -392,10 +427,15 @@
         11
       ],
       "notes": "Checked evidence bands, contest ties, confiscation order, and timing of the sentence against the trial procedure.",
-      "issues": [
-        "Gavel Improvements lists Large and Huge damage but does not give the timing or cost for changing size."
-      ],
-      "revision": "1d5634185f85e894"
+      "issues": [],
+      "revision": "f47357bf35314c82",
+      "rulings": [
+        {
+          "number": 8,
+          "question": "Gavel Improvements lists Large and Huge damage but does not give the timing or cost for changing size.",
+          "ruling": "Choose any unlocked gavel size and form when you summon it at the normal summon cost. While it is present, change size, form or both as one bonus action for 0 CE. Dismissing and resummoning it on the same turn to change size still requires that bonus action."
+        }
+      ]
     },
     {
       "id": "e011",
@@ -426,10 +466,15 @@
         9
       ],
       "notes": "Restored the Meteor header, made eruption dimensions explicit and distinguished launch from line damage.",
-      "issues": [
-        "Meteor gives an impact radius but no range for choosing its center. Ember Insects refers to a swarm profile outside this dossier."
-      ],
-      "revision": "d14ea0743348c645"
+      "issues": [],
+      "revision": "1f6422092567e786",
+      "rulings": [
+        {
+          "number": 9,
+          "question": "Meteor gives an impact radius but no range for choosing its center. Ember Insects refers to a swarm profile outside this dossier.",
+          "ruling": "After rising, mark a point on a surface you can see within 120 feet of you as Meteor’s center. Keep the 120-foot impact radius and delayed descent. For Ember Insects use the Swarm of Ember Insects on p. 107 of JJK 5e V.6, including its explosive attack. The dossier governs summon cost, control, timing, duration and limit."
+        }
+      ]
     },
     {
       "id": "e012",
@@ -498,13 +543,19 @@
         6,
         7,
         8,
+        9,
         12
       ],
       "notes": "Clarified root reach, bud count, Flower Field targeting, and the amount transferred by Sapping Roots.",
-      "issues": [
-        "Chlorokinesis requires a different wall option, but only one wall profile is listed. Does a Bud Tree hit also attach a persistent bud?"
-      ],
-      "revision": "d075e5ea162e5196"
+      "issues": [],
+      "revision": "29b642d3276d489c",
+      "rulings": [
+        {
+          "number": 10,
+          "question": "Chlorokinesis requires a different wall option, but only one wall profile is listed. Does a Bud Tree hit also attach a persistent bud?",
+          "ruling": "As a bonus action, use Chlorokinesis to rotate one active Wall of Roots 90 degrees around its center or reshape it between a 10-by-10-foot wall and a 20-foot-wide, 5-foot-high wall. Thickness stays 5 feet. Require ground support and an unobstructed new footprint. Keep current HP and expiration. Bud Tree hits deal only their listed piercing damage. Only an effect that explicitly attaches a bud creates a persistent bud."
+        }
+      ]
     },
     {
       "id": "e014",
@@ -534,10 +585,15 @@
         10
       ],
       "notes": "Separated the initial hit and delayed damage and retained the distinct reaction, stance and Black Flash triggers.",
-      "issues": [
-        "One source, two payments calls for one Focus check. Rule interactions allows one for each portion. Which takes precedence?"
-      ],
-      "revision": "3237a2d45bc040e1"
+      "issues": [],
+      "revision": "20d6d6a8a7c4f007",
+      "rulings": [
+        {
+          "number": 11,
+          "question": "One source, two payments calls for one Focus check. Rule interactions allows one for each portion. Which takes precedence?",
+          "ruling": "Make one ordinary Focus check and one Domain Stability check if applicable per originating attack. Check when either portion first reaches HP, using the full resolved hit including any pending portion for thresholds and DCs. Never repeat a check for the delayed payment."
+        }
+      ]
     },
     {
       "id": "e015",
@@ -568,10 +624,15 @@
         10
       ],
       "notes": "Clarified hand attacks, tether and charm. Preserved automatic hand hits and the Domain defense exception.",
-      "issues": [
-        "Lover’s Embrace does not say whether the start-of-turn damage requires a Love Hand to be the source of the grapple or restraint."
-      ],
-      "revision": "1cd9062362f952dd"
+      "issues": [],
+      "revision": "336040d36b47146b",
+      "rulings": [
+        {
+          "number": 12,
+          "question": "Lover’s Embrace does not say whether the start-of-turn damage requires a Love Hand to be the source of the grapple or restraint.",
+          "ruling": "At the start of its turn a creature takes 1d6 bludgeoning damage once if at least one of your Love Hands is grappling or restraining it. Other sources do not qualify."
+        }
+      ]
     },
     {
       "id": "e016",
@@ -598,13 +659,19 @@
         3,
         4,
         5,
-        6
+        6,
+        10
       ],
       "notes": "Separated persistent terrain, destructible restraints, and the two rolls for Ice Fall. Preserved all listed escape timings.",
-      "issues": [
-        "The object rule calls for an end-of-turn Strength save. Ice Creation, Frost Calm and Ice Fall allow one at the start. Are both intended? Does Frostbite add exhaustion on top of Extreme Cold?"
-      ],
-      "revision": "64046f85cab2b7cb"
+      "issues": [],
+      "revision": "339be283fd67dc56",
+      "rulings": [
+        {
+          "number": 13,
+          "question": "The object rule calls for an end-of-turn Strength save. Ice Creation, Frost Calm and Ice Fall allow one at the start. Are both intended? Does Frostbite add exhaustion on top of Extreme Cold?",
+          "ruling": "Ice Creation, Frost Calm and Ice Fall allow one Strength save at the start of each affected turn. Other ice restraints use the end of the turn unless specified. Success or destruction of the ice ends the restraint. Frostbite adds one temporary exhaustion level to Extreme Cold’s one level, for two total, plus its printed −2. Neither feature stacks with itself. Remove both temporary levels and the penalty as soon as the restraint ends."
+        }
+      ]
     },
     {
       "id": "e017",
@@ -642,10 +709,15 @@
         13
       ],
       "notes": "Distinguished touch attacks, conversion, stored creatures, and each fusion option. Removed narrative Domain text.",
-      "issues": [
-        "The dossier refers to an alteration appendix and Isomer profile. Confirm their source and whether the 5 CE per additional soul is mandatory for an Isomer."
-      ],
-      "revision": "3a455d175216e228"
+      "issues": [],
+      "revision": "d81b7f1d6729250f",
+      "rulings": [
+        {
+          "number": 14,
+          "question": "The dossier refers to an alteration appendix and Isomer profile. Confirm their source and whether the 5 CE per additional soul is mandatory for an Isomer.",
+          "ruling": "Use the ally and self-alteration tables on JJK 5e V.6, p. 155, and the level 6 options and Polymorphic Soul Isomer profile on p. 156. The first two souls cost 5 CE total through Soul Multiplicity. Each further soul costs another 5 CE. Consume all selected creatures. One Isomer lasts 1 minute and occupies one summon slot. Use the dossier’s limits wherever they differ."
+        }
+      ]
     },
     {
       "id": "e018",
@@ -682,13 +754,19 @@
         8,
         9,
         10,
-        11
+        11,
+        13
       ],
       "notes": "Separated the upkeep, reaction and automatic Infinity options and checked both saving throws for Unlimited Void.",
-      "issues": [
-        "Spatial Skirmishing grants advantage on an attack after it has hit. Confirm whether the advantage applies before the roll. Does Lapse Blue’s 5-foot sphere occupy space independently of its 5 × X radius?"
-      ],
-      "revision": "6176072085c682c8"
+      "issues": [],
+      "revision": "27f1b88a5228efd2",
+      "rulings": [
+        {
+          "number": 15,
+          "question": "Spatial Skirmishing grants advantage on an attack after it has hit. Confirm whether the advantage applies before the roll. Does Lapse Blue’s 5-foot sphere occupy space independently of its 5 × X radius?",
+          "ruling": "Declare Spatial Skirmishing and pay before rolling the unarmed strike. Use your CE ability and roll with advantage for Blue. On a hit apply Blue. If you choose Red instead, use its normal save and launch on a hit without Blue’s advantage. A miss spends the CE. Blue’s 5-foot core occupies its own unoccupied space during resolution. Measure the 5 × X foot radius from its center. Pull targets to legal adjacent spaces. The core then disappears unless another feature sustains it."
+        }
+      ]
     },
     {
       "id": "e019",
@@ -761,10 +839,15 @@
         9
       ],
       "notes": "Checked all five timed rows, stat increases and deactivation saves. Separated the Release abilities and removed non-rule descriptions.",
-      "issues": [
-        "Cursed Beam specifies a 30-foot line but no width."
-      ],
-      "revision": "f744876d0de3b0e1"
+      "issues": [],
+      "revision": "0cbc57db5dd49af7",
+      "rulings": [
+        {
+          "number": 16,
+          "question": "Cursed Beam specifies a 30-foot line but no width.",
+          "ruling": "Cursed Beam is a straight line 30 feet long and 5 feet wide originating from you. Additional CE increases damage only."
+        }
+      ]
     },
     {
       "id": "e021",
@@ -790,10 +873,15 @@
         7
       ],
       "notes": "Distinguished reaction triggers, free openings, stance and range increases.",
-      "issues": [
-        "First Strike spends a reaction to enter the stance. Does the stance grant a separate reaction before the first turn?"
-      ],
-      "revision": "ed70269278cf7b0a"
+      "issues": [],
+      "revision": "77955df51c837086",
+      "rulings": [
+        {
+          "number": 17,
+          "question": "First Strike spends a reaction to enter the stance. Does the stance grant a separate reaction before the first turn?",
+          "ruling": "The reaction spent to enter First Strike also authorizes one Evening Moon attack without another reaction when an enemy enters reach before your first turn. This permission expires at the start of that turn. From then until the stance ends, attacks cost reactions normally."
+        }
+      ]
     },
     {
       "id": "e022",
@@ -819,10 +907,15 @@
         5
       ],
       "notes": "Checked event, multiplier and reroll tables. Removed superseded rules commentary and separated opening costs from betting.",
-      "issues": [
-        "Opening references a chosen-creature rule with no target count. Confirm who enters on activation."
-      ],
-      "revision": "3119090b7ffbf09f"
+      "issues": [],
+      "revision": "ace34ed279671ea0",
+      "rulings": [
+        {
+          "number": 18,
+          "question": "Opening references a chosen-creature rule with no target count. Confirm who enters on activation.",
+          "ruling": "When Idle Death Gamble opens, include yourself and any number of eligible creatures you choose inside the actual Domain radius. Choose once at opening, before the first event. Respect normal entry restrictions, immunity and clash rules. Unselected creatures remain outside the enclosed Domain."
+        }
+      ]
     },
     {
       "id": "e023",
@@ -1084,10 +1177,15 @@
         9
       ],
       "notes": "Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary. Restored both damage formulas and kept end-of-turn recovery saves free of disadvantage.",
-      "issues": [
-        "Should the Charisma save when attempting to spend CE have disadvantage? The current activation uses a normal save."
-      ],
-      "revision": "401db6ba4b0c2b0c"
+      "issues": [],
+      "revision": "e7e07d70dbe1e946",
+      "rulings": [
+        {
+          "number": 19,
+          "question": "Should the Charisma save when attempting to spend CE have disadvantage? The current activation uses a normal save.",
+          "ruling": "Use a normal Charisma save for each attempted CE activation and for each end-of-turn recovery save. Failed activation spends the CE and cancels that feature. Successful activation allows that use only. Successful recovery ends suppression."
+        }
+      ]
     },
     {
       "id": "e032",
@@ -1169,14 +1267,20 @@
         9
       ],
       "edited": [
+        2,
         6,
         8
       ],
       "notes": "Checked the difference between voluntary, involuntary and partial manifestation and preserved the identifiable sure-hit sword.",
-      "issues": [
-        "Involuntary Full Manifestation calls for a Persuasion check without a DC. Which DC and spirit profile should apply?"
-      ],
-      "revision": "cf5cc5431d5a50ba"
+      "issues": [],
+      "revision": "c9f6960b771b2738",
+      "rulings": [
+        {
+          "number": 20,
+          "question": "Involuntary Full Manifestation calls for a Persuasion check without a DC. Which DC and spirit profile should apply?",
+          "ruling": "Use the Vengeful Spirit stat block on p. 250 of JJK 5e V.6. Once on each of your turns you may attempt a Charisma (Persuasion) check without an action to dismiss it. The DC is 20 before level 6 and 15 thereafter. On failure its current behavior continues. At level 6 or higher it still disappears after its printed controlled rounds."
+        }
+      ]
     },
     {
       "id": "e035",
@@ -1418,6 +1522,7 @@
         1,
         2,
         5,
+        12,
         14,
         18,
         24,
@@ -1433,10 +1538,15 @@
         38
       ],
       "notes": "Replaced character backstories and build advice with counter, reserve and victory procedures. Checked all nine Arena Beast profiles.",
-      "issues": [
-        "Does Curator of Spoils extend a lent Spoil until the next long rest, or does the normal expiration still apply?"
-      ],
-      "revision": "9cf92b60e628f8e3"
+      "issues": [],
+      "revision": "1d4509b86506c562",
+      "rulings": [
+        {
+          "number": 21,
+          "question": "Does Curator of Spoils extend a lent Spoil until the next long rest, or does the normal expiration still apply?",
+          "ruling": "Lending a Spoil transfers its remaining duration. End the loan at the earliest of its normal expiration, dismissal, your unconsciousness, reclamation or your next long rest. Reclaiming never resets time. Emperor’s Favor still extends the original duration to 10 minutes."
+        }
+      ]
     },
     {
       "id": "e037",
@@ -1489,16 +1599,22 @@
       "edited": [
         3,
         7,
+        16,
         17,
         20,
         28,
         32
       ],
       "notes": "Clarified repeated Impact Shifts, the all-Gear exception, and Dead Ignition outcomes.",
-      "issues": [
-        "How long does Relativistic Break prevent reactions? Does its recoil replace or add to Redline’s normal recoil?"
-      ],
-      "revision": "83fb53eb327a4be7"
+      "issues": [],
+      "revision": "8d5c86ad266d7a97",
+      "rulings": [
+        {
+          "number": 22,
+          "question": "How long does Relativistic Break prevent reactions? Does its recoil replace or add to Redline’s normal recoil?",
+          "ruling": "On a failed save the target cannot take reactions until the start of your next turn. Relativistic Break ends Redline and Kinetic Transmission, and replaces Redline’s normal recoil and extra exhaustion with the listed 4 Drive Dice of unavoidable recoil and Technique Burnout. Apply Burnout’s own consequences once. A separate Domain collapse still follows its own rules."
+        }
+      ]
     },
     {
       "id": "e038",
@@ -1589,10 +1705,15 @@
         52
       ],
       "notes": "Replaced tactical advice with attack timing, equipment and movement rules. Checked arrow limits and anti-domain saves.",
-      "issues": [
-        "Predestined Route can pass through creatures but also names creatures as possible obstructions. When does a creature block a path?"
-      ],
-      "revision": "880c5e53123486f9"
+      "issues": [],
+      "revision": "c21127ab1e8ae529",
+      "rulings": [
+        {
+          "number": 23,
+          "question": "Predestined Route can pass through creatures but also names creatures as possible obstructions. When does a creature block a path?",
+          "ruling": "Ordinary occupied spaces can be crossed. A creature counts as an obstruction only if the route would end in its occupied space with no legal way to share it, or a specific effect makes it impassable. Stop in the last legal space and resolve the printed collision once using the remaining distance. Crossing another creature mid-route never causes collision damage by itself."
+        }
+      ]
     },
     {
       "id": "e039",
@@ -1829,10 +1950,15 @@
         12
       ],
       "notes": "Separated pulls from strand adjustments and prosthetic costs from the reaction. Clarified the disguise check and automatic attachment.",
-      "issues": [
-        "Does Slingshot movement in the Domain still require a bonus action?"
-      ],
-      "revision": "1416ccc16207baa1"
+      "issues": [],
+      "revision": "84039863b9c11b7b",
+      "rulings": [
+        {
+          "number": 24,
+          "question": "Does Slingshot movement in the Domain still require a bonus action?",
+          "ruling": "Slingshot still uses a bonus action inside the Domain. Pay no CE for that movement. Keep the normal anchor requirements. The separate 20-foot pull uses its own bonus action."
+        }
+      ]
     },
     {
       "id": "e042",
@@ -1930,10 +2056,15 @@
         29
       ],
       "notes": "Consolidated duplicate Grand Muster and Citadel instructions, including the Accused trigger, damage groups and protection.",
-      "issues": [
-        "Blessed Beyond Death uses a Blessed Vessel’s reaction. Does the feat grant that reaction or use the sorcerer’s reaction?"
-      ],
-      "revision": "58b806510e4cc586"
+      "issues": [],
+      "revision": "cda2a3db6768bc49",
+      "rulings": [
+        {
+          "number": 25,
+          "question": "Blessed Beyond Death uses a Blessed Vessel’s reaction. Does the feat grant that reaction or use the sorcerer’s reaction?",
+          "ruling": "An active, unbroken Blessed Vessel eligible to use its benefits gains one reaction solely for Blessed Beyond Death. It refreshes at the start of your turn. Using it breaks that Vessel and leaves the protected Regalia at 1 Integrity. Your own reaction remains available."
+        }
+      ]
     },
     {
       "id": "e045",
@@ -2070,6 +2201,7 @@
       ],
       "edited": [
         1,
+        4,
         7,
         9,
         11,
@@ -2078,10 +2210,15 @@
         28
       ],
       "notes": "Checked the scar floor, expiry, healing restriction and Domain cap behavior.",
-      "issues": [
-        "Does Black Blade Conductor vanish after being released for a full minute, or immediately upon release for a one-minute period?"
-      ],
-      "revision": "ad436bd018bd6ce3"
+      "issues": [],
+      "revision": "dc5352d39209cf78",
+      "rulings": [
+        {
+          "number": 26,
+          "question": "Does Black Blade Conductor vanish after being released for a full minute, or immediately upon release for a one-minute period?",
+          "ruling": "The manifested blade vanishes after 1 uninterrupted minute outside your grasp. Taking it back before then resets the timer. You may form a new blade immediately after it vanishes by spending the usual bonus action."
+        }
+      ]
     },
     {
       "id": "e048",
@@ -2182,10 +2319,15 @@
         34
       ],
       "notes": "Clarified split damage and Madness saves, the order of the frightened trigger and the protection against isolation.",
-      "issues": [
-        "If Madness reaches 10 before level 18, which Lord effects apply before Chaos Crown unlocks?"
-      ],
-      "revision": "d3b00b017c36bb20"
+      "issues": [],
+      "revision": "71fbf8c455c9ca73",
+      "rulings": [
+        {
+          "number": 27,
+          "question": "If Madness reaches 10 before level 18, which Lord effects apply before Chaos Crown unlocks?",
+          "ruling": "Before level 18, cap Madness at 10 and retain only the unlocked threshold effects, including the 7+ penalties. No flight, immunity, loss-of-control rolls or death prevention occur early. At level 18, reaching 10 triggers Chaos Crown once until Madness falls below 10 and rises again. Lord’s Emergence keeps its separate death trigger and long-rest limit."
+        }
+      ]
     },
     {
       "id": "e050",
@@ -2228,10 +2370,15 @@
         16
       ],
       "notes": "Checked opposite-stance timing, each direction of damage transfer, chant payments and the Focus exception.",
-      "issues": [
-        "Kindling lists necrotic damage only. Which portion of Godhunt’s delayed burn uses its fire resistance and immunity clause?"
-      ],
-      "revision": "6c2c89217431a817"
+      "issues": [],
+      "revision": "899444e316d3ba2f",
+      "rulings": [
+        {
+          "number": 28,
+          "question": "Kindling lists necrotic damage only. Which portion of Godhunt’s delayed burn uses its fire resistance and immunity clause?",
+          "ruling": "Godhunt’s delayed burn remains entirely necrotic, including when triggered early or twice. Apply necrotic resistance and immunity normally. Remove the fire exception from Godhunt. Separate fire damage uses its own normal rules."
+        }
+      ]
     },
     {
       "id": "e051",
@@ -2265,11 +2412,20 @@
         12
       ],
       "notes": "Separated switching from upkeep and removed flavor text from all five feats.",
-      "issues": [
-        "Does Arc Discharge deal half the rolled lightning damage or roll half as many lightning dice?",
-        "Which actions and costs can Dead-Man’s Program authorize while unconscious?"
-      ],
-      "revision": "db347b35da87ce90"
+      "issues": [],
+      "revision": "2147d249c154a6ab",
+      "rulings": [
+        {
+          "number": 29,
+          "question": "Does Arc Discharge deal half the rolled lightning damage or roll half as many lightning dice?",
+          "ruling": "Add up the lightning damage dice rolled for the triggering hit, including critical lightning dice. Exclude flat bonuses and other damage types. Halve that subtotal, rounding down, before the first target’s defenses. On a failed Dexterity save, the second target takes that much lightning damage subject to its own defenses. Success prevents it."
+        },
+        {
+          "number": 30,
+          "question": "Which actions and costs can Dead-Man’s Program authorize while unconscious?",
+          "ruling": "While Whirlwind is active, set one trigger and one fixed response. Choose movement up to your speed along a specified route, one ordinary unarmed strike against a specified legal target, or one simple object interaction. Resolve it once immediately without an action, reaction or extra CE, even if unconscious. Ignore only the incapacity or unconsciousness that prevents that response. Normal terrain, opportunity attacks and other restrictions apply. No techniques, extra attacks, resource spending or chained orders. The order expires on use or when Whirlwind ends."
+        }
+      ]
     },
     {
       "id": "e052",
@@ -2313,10 +2469,15 @@
         23
       ],
       "notes": "Distinguished temporary Rot Marks from permanent Blooms, including rescue costs, turn timing and the three-Bloom check.",
-      "issues": [
-        "What damage types apply to Scarlet Aeonia and Scarlet Phantoms?"
-      ],
-      "revision": "88488932b45af031"
+      "issues": [],
+      "revision": "7c9ca0fc7b5a3805",
+      "rulings": [
+        {
+          "number": 31,
+          "question": "What damage types apply to Scarlet Aeonia and Scarlet Phantoms?",
+          "ruling": "Scarlet Aeonia deals necrotic damage. Each Scarlet Phantoms hit deals slashing damage. Any Scarlet Rot subsequently triggered uses its own choice of necrotic or poison damage."
+        }
+      ]
     },
     {
       "id": "e053",
@@ -2366,10 +2527,15 @@
         26
       ],
       "notes": "Clarified alternating aspects, extra glintblade launches and the third shockwave. Retained the absence of a native Domain.",
-      "issues": [
-        "Which hits qualify for a second Alternation before level 20, given the once-per-turn imbuement limit and Dancing Knight’s trigger?"
-      ],
-      "revision": "3487e9374d31fbac"
+      "issues": [],
+      "revision": "1377de4e2235b8a8",
+      "rulings": [
+        {
+          "number": 32,
+          "question": "Which hits qualify for a second Alternation before level 20, given the once-per-turn imbuement limit and Dancing Knight’s trigger?",
+          "ruling": "Count a successful hit with a manifested Moon Blade or Flame Blade as that aspect for Concordant Alternation, even if you spent no CE. Also count a hit explicitly imbued with one aspect. Count each hit once. A dual-aspect hit neither advances nor resets the sequence. For example, after a Moon hit last turn, Flame then Moon this turn triggers twice. Paid imbuement stays once per turn. Only paid or explicitly granted imbuements apply their riders."
+        }
+      ]
     },
     {
       "id": "e054",
@@ -2433,15 +2599,21 @@
         3,
         6,
         7,
+        10,
         11,
         12,
         13
       ],
       "notes": "Retained the spoken charge and audible Maximum requirements. Distinguished retained charges, the six-charge threshold and permanent vow cost.",
-      "issues": [
-        "Does Ground Slam spend one charge or all held charges, and how many determine its damage?"
-      ],
-      "revision": "a4fc796a5c29347e"
+      "issues": [],
+      "revision": "e2865872579f2a58",
+      "rulings": [
+        {
+          "number": 33,
+          "question": "Does Ground Slam spend one charge or all held charges, and how many determine its damage?",
+          "ruling": "Replace one attack as for Rock and spend all held charges before targets save. Roll 2d12 bludgeoning plus 2d12 per charge once for the area. Failure deals full damage and knocks prone. Success halves damage and prevents prone. Three charges deal 8d12 before saves."
+        }
+      ]
     },
     {
       "id": "e056",
@@ -2521,16 +2693,22 @@
         10,
         12,
         15,
+        16,
         27,
         28,
         29,
         30
       ],
       "notes": "Checked signature summons and the level 20 exception. Implemented the four approved feat effects in the dossier and builder.",
-      "issues": [
-        "How much time and CE does limb reattachment require? What swarm profile do groups of five use?"
-      ],
-      "revision": "105d6b0b62a2f8bf"
+      "issues": [],
+      "revision": "3c4f49c8527d4af2",
+      "rulings": [
+        {
+          "number": 34,
+          "question": "How much time and CE does limb reattachment require? What swarm profile do groups of five use?",
+          "ruling": "For reattachment, keep Doctor Blythe active and adjacent to the willing patient and severed limb for 10 uninterrupted minutes. Spend 5 CE when work begins in addition to summoning. Restore the limb’s function without restoring HP. For mass combat use a Large group of five with AC 12 + PB, the slowest member’s speed and the sum of current HP. Assign incoming damage to one member until destroyed, carrying excess forward. Area effects hit the group once. Once after your turn it can move and take one simple action. For an attack, make one melee CE attack within 5 feet for 1d6 bludgeoning per surviving puppet. Choose a lead puppet at formation. Use its saves until it falls, then choose another survivor. Perfect Puppets adds PB once to the attack and saves. No separate member turns."
+        }
+      ]
     },
     {
       "id": "e058",
@@ -2561,14 +2739,20 @@
         4,
         10,
         11,
+        12,
         13,
         14
       ],
       "notes": "Clarified the loan recipient, strict default threshold, interest multipliers, repayment timing and feat effects.",
-      "issues": [
-        "Predatory Lending says per round. Does it replace the per-turn tick or only change the percentage when the debtor has extra turns?"
-      ],
-      "revision": "67903b2abb2af165"
+      "issues": [],
+      "revision": "3fb1d13999b0e0c8",
+      "rulings": [
+        {
+          "number": 35,
+          "question": "Predatory Lending says per round. Does it replace the per-turn tick or only change the percentage when the debtor has extra turns?",
+          "ruling": "Replace the ordinary 10% tick with 15% at the start of each debtor turn, including extra turns. Multiply the current debt by 1.15 and round down. Never add another round-end tick. Keep the one-minute dismissal restriction."
+        }
+      ]
     },
     {
       "id": "e059",
@@ -2775,10 +2959,15 @@
         74
       ],
       "notes": "Repaired misnamed progression cards and split output, cost, Vestige and Overdraw timing. Checked all Smash forms and vows.",
-      "issues": [
-        "The Maximum pushes secondary creatures 30 ft. Does a successful Dexterity save also prevent this push?"
-      ],
-      "revision": "a299b9a8887cf611"
+      "issues": [],
+      "revision": "0636d508b105c961",
+      "rulings": [
+        {
+          "number": 36,
+          "question": "The Maximum pushes secondary creatures 30 ft. Does a successful Dexterity save also prevent this push?",
+          "ruling": "Secondary targets that succeed on Dexterity take half damage and are not pushed. Failure deals full damage and pushes 30 feet. The primary target’s separate 60-foot push on a hit still applies if it is Large or smaller."
+        }
+      ]
     },
     {
       "id": "e099",
@@ -2804,14 +2993,20 @@
         15
       ],
       "edited": [
+        4,
         9,
         15
       ],
       "notes": "Checked Filter activation, progression, four feats and wing durations. Distinguished the Domain area from its forced movement.",
-      "issues": [
-        "Bioelectric Rewrite ends reaction loss “until the next turn” without identifying whose turn."
-      ],
-      "revision": "69db8035eabcfbab"
+      "issues": [],
+      "revision": "8a2d6ed1a196e44f",
+      "rulings": [
+        {
+          "number": 37,
+          "question": "Bioelectric Rewrite ends reaction loss “until the next turn” without identifying whose turn.",
+          "ruling": "On a failed Constitution save against Bioelectric Rewrite, the target cannot take reactions until the start of your next turn. Keep the 3 Vector Dice of lightning damage."
+        }
+      ]
     },
     {
       "id": "e100",
@@ -2853,11 +3048,20 @@
         15
       ],
       "notes": "Removed editorial explanations and introductory flavor. Corrected the Domain discount, target restrictions and feature costs.",
-      "issues": [
-        "Invisible Force lacks an explicit successful-save damage result and end time for reaction loss.",
-        "Leash does not explain whether a repeat save ends both conditions. The dossier includes one Dominion Die of psychic damage absent from the sheet. Please confirm."
-      ],
-      "revision": "fa4afa714a6c8918"
+      "issues": [],
+      "revision": "5eebee324fc481e2",
+      "rulings": [
+        {
+          "number": 38,
+          "question": "Invisible Force lacks an explicit successful-save damage result and end time for reaction loss.",
+          "ruling": "On a successful Constitution save, take half damage, stay standing and keep reactions. On failure, take full damage, fall prone and lose reactions until the start of the caster’s next turn. A Dominated target rolls only for damage and always suffers both other effects."
+        },
+        {
+          "number": 39,
+          "question": "Leash does not explain whether a repeat save ends both conditions. The dossier includes one Dominion Die of psychic damage absent from the sheet. Please confirm.",
+          "ruling": "On the initial failure, deal one Dominion Die of psychic damage once and apply both charmed and Compelled. Only later damage from you triggers a repeat save. Success ends both conditions. Failure leaves their original duration unchanged. Add the damage to the sheet."
+        }
+      ]
     },
     {
       "id": "e101",
@@ -2900,10 +3104,15 @@
         15
       ],
       "notes": "Clarified core eligibility, blood costs, timing, and which creature makes the Maximum save.",
-      "issues": [
-        "Fear Resonance allows suspension after a public survival or defeat without specifying whose survival or defeat."
-      ],
-      "revision": "746c5cacbe8fd38d"
+      "issues": [],
+      "revision": "149c33ffd2c65256",
+      "rulings": [
+        {
+          "number": 40,
+          "question": "Fear Resonance allows suspension after a public survival or defeat without specifying whose survival or defeat.",
+          "ruling": "Only witnesses who see a hostile survive your failed attempt to Devour it or see a hostile defeat you can lose the attack advantage. The GM identifies the witnesses and a visible deed that restores their fear. The separate frighten trigger still works."
+        }
+      ]
     },
     {
       "id": "e102",
@@ -2942,13 +3151,19 @@
         10,
         11,
         13,
+        14,
         15
       ],
       "notes": "Removed introductory prose and editorial history. Aligned the two forms of Dimension Sever and the Dark Die table.",
-      "issues": [
-        "Black Hole and Black Hole Mastery each require a reaction on the same trigger. Confirm whether Mastery should share the first reaction."
-      ],
-      "revision": "4aa0bbeaee6df02f"
+      "issues": [],
+      "revision": "a9bb2a942930e94c",
+      "rulings": [
+        {
+          "number": 41,
+          "question": "Black Hole and Black Hole Mastery each require a reaction on the same trigger. Confirm whether Mastery should share the first reaction.",
+          "ruling": "Use the same reaction for Black Hole and Black Hole Mastery. After a successful contest, spend another 2 CE to store the effect. Release it at the end of the one-round hold without another reaction."
+        }
+      ]
     },
     {
       "id": "e103",
@@ -2991,11 +3206,20 @@
         15
       ],
       "notes": "Distinguished Time Units, CE and movement costs. Removed campaign language from the Maximum.",
-      "issues": [
-        "Age to Dust lacks a successful-save damage result.",
-        "The Future I Refuse uses a catastrophic effect as a trigger without defining what qualifies."
-      ],
-      "revision": "ff38565a2e8fd1d2"
+      "issues": [],
+      "revision": "678f49aff44b5da7",
+      "rulings": [
+        {
+          "number": 42,
+          "question": "Age to Dust lacks a successful-save damage result.",
+          "ruling": "A successful Constitution save halves Age to Dust damage and prevents the maximum HP reduction. Against a construct, maximize the damage dice before halving on success. Constructs never lose maximum HP."
+        },
+        {
+          "number": 43,
+          "question": "The Future I Refuse uses a catastrophic effect as a trigger without defining what qualifies.",
+          "ruling": "A catastrophic effect is a single resolved event that reduces a creature to 0 HP, severs a limb, petrifies it or removes it from play. Choose one affected creature within 60 feet and react immediately. The separate would-die trigger remains. Rewind only that creature and its space."
+        }
+      ]
     },
     {
       "id": "e104",
@@ -3038,10 +3262,15 @@
         15
       ],
       "notes": "Clarified Anti-Energy costs separately from CE and replaced introductory narration with activation and effect text.",
-      "issues": [
-        "Infinite Slash Equinox does not specify suppression duration."
-      ],
-      "revision": "3347fb60df01f375"
+      "issues": [],
+      "revision": "15cbbb24fa8c0e70",
+      "rulings": [
+        {
+          "number": 44,
+          "question": "Infinite Slash Equinox does not specify suppression duration.",
+          "ruling": "On a hit, suppress one active Focus effect on that target until the end of your next turn. Its duration continues. It resumes afterward only if still active and maintained."
+        }
+      ]
     },
     {
       "id": "e105",
@@ -3087,11 +3316,20 @@
         16
       ],
       "notes": "Removed campaign text, repeated headings and editorial history. Distinguished the five-Mark threshold from the level 20 trigger.",
-      "issues": [
-        "Crumbling Hold does not identify which target must provide its two Marks.",
-        "Dustproof grants immunity to your own Decay damage, while Deika Collapse recoil is unpreventable. Clarify priority."
-      ],
-      "revision": "127870fc9f34b722"
+      "issues": [],
+      "revision": "0fe1d1fa24e5b4cb",
+      "rulings": [
+        {
+          "number": 45,
+          "question": "Crumbling Hold does not identify which target must provide its two Marks.",
+          "ruling": "Spend two of your Decay Marks on one creature you are grappling. The bonus applies only to your next touch attack against that creature this turn. A miss or unused attack does not refund the Marks."
+        },
+        {
+          "number": 46,
+          "question": "Dustproof grants immunity to your own Decay damage, while Deika Collapse recoil is unpreventable. Clarify priority.",
+          "ruling": "Dustproof prevents your own ordinary Decay damage, including area damage from Deika Collapse. You still take the four unpreventable recoil dice and make the arm Break check."
+        }
+      ]
     },
     {
       "id": "e106",
@@ -3130,14 +3368,20 @@
         10,
         11,
         12,
+        13,
         14,
         15
       ],
       "notes": "Restored Assembly Point costs in the quick-reference fields and separated destruction, reconstruction and attack options.",
-      "issues": [
-        "Ground Spikes lacks an explicit successful-save result. The Maximum does not state how to end restraint. Terrain Dominion and Living Architecture do not specify a damage type."
-      ],
-      "revision": "c584817def4092e2"
+      "issues": [],
+      "revision": "cf543da67cfb2246",
+      "rulings": [
+        {
+          "number": 47,
+          "question": "Ground Spikes lacks an explicit successful-save result. The Maximum does not state how to end restraint. Terrain Dominion and Living Architecture do not specify a damage type.",
+          "ruling": "A successful Ground Spikes save halves damage and prevents prone. A creature restrained by City Block Reconstruction can use its action to make a Strength check against your technique DC, escaping on success. Removing the binding terrain also frees it. Terrain Dominion and Living Architecture deal bludgeoning damage."
+        }
+      ]
     },
     {
       "id": "e107",
@@ -3174,10 +3418,15 @@
         14
       ],
       "notes": "Corrected soul costs, clarified stock use and removed Maximum narration. Retained the required prerequisite for the optional pinnacle.",
-      "issues": [
-        "The optional pinnacle refers to a story prerequisite without defining it."
-      ],
-      "revision": "e2ba4ad3dbbb67f6"
+      "issues": [],
+      "revision": "10362acc53b191a2",
+      "rulings": [
+        {
+          "number": 48,
+          "question": "The optional pinnacle refers to a story prerequisite without defining it.",
+          "ruling": "At level 20, after unlocking Restriction Level Zero, you may choose the pinnacle once you acquire a unique paradox soul through play. The GM must identify it as eligible before acquisition. Confirm the permanent sacrifice before removing all other souls, Soul Stock and Level Zero."
+        }
+      ]
     },
     {
       "id": "e108",
@@ -3219,10 +3468,15 @@
         16
       ],
       "notes": "Separated HP and Repair payments, recovery and survival effects. Removed the Maximum’s nonmechanical introduction.",
-      "issues": [
-        "Dead Road and Dead Quartet lack explicit successful-save results."
-      ],
-      "revision": "2538d4cd99f3d9a4"
+      "issues": [],
+      "revision": "e6c89d6cbdc2e0ac",
+      "rulings": [
+        {
+          "number": 49,
+          "question": "Dead Road and Dead Quartet lack explicit successful-save results.",
+          "ruling": "Successful Dexterity saves halve Dead Road and Dead Quartet damage. For Dead Quartet, total all components assigned to each target and halve that total once on success."
+        }
+      ]
     },
     {
       "id": "e109",
@@ -3262,10 +3516,15 @@
         16
       ],
       "notes": "Clarified Concentration gains, echo costs, transformations, and the Maximum. Kept approved Perfect Sheathe intact.",
-      "issues": [
-        "Mirage Blades does not specify damage for its independent ranged attack or how the 10-foot pin works. Dimensional Judgement lacks a successful-save outcome."
-      ],
-      "revision": "536320601224fcbd"
+      "issues": [],
+      "revision": "95251f96f4be3852",
+      "rulings": [
+        {
+          "number": 50,
+          "question": "Mirage Blades does not specify damage for its independent ranged attack or how the 10-foot pin works. Dimensional Judgement lacks a successful-save outcome.",
+          "ruling": "Spend one Mirage Blade to make a ranged technique attack within 60 feet for 1d8 force on a hit. Alternatively, spend one on a hit to reduce the target’s speed by 10 feet until the start of your next turn, minimum 0. Repeated pins refresh only. A successful Dexterity save halves Dimensional Judgement damage."
+        }
+      ]
     },
     {
       "id": "e110",
@@ -3376,10 +3635,15 @@
         16
       ],
       "notes": "Clarified Tempo costs and distinguished the two finishing actions. Preserved all summon options.",
-      "issues": [
-        "Queen Sheba lacks a successful-save result. Gomorrah and Madama attacks have no damage types."
-      ],
-      "revision": "20e9b6092ccb697c"
+      "issues": [],
+      "revision": "4c39bdf06febe64f",
+      "rulings": [
+        {
+          "number": 51,
+          "question": "Queen Sheba lacks a successful-save result. Gomorrah and Madama attacks have no damage types.",
+          "ruling": "Queen Sheba deals half damage on a successful Strength save and does not hurl that creature. Gomorrah’s Bite deals piercing damage and Madama’s Punch deals bludgeoning damage."
+        }
+      ]
     },
     {
       "id": "e113",
@@ -3490,6 +3754,7 @@
       ],
       "edited": [
         0,
+        1,
         2,
         3,
         5,
@@ -3502,10 +3767,15 @@
         13
       ],
       "notes": "Separated Biomass and CE costs, clarified target requirements and removed narrative feat openings.",
-      "issues": [
-        "Some weapon forms lack damage types. Viral Cataclysm does not specify an action."
-      ],
-      "revision": "83cd57db886b7252"
+      "issues": [],
+      "revision": "1c8f03332e5afe88",
+      "rulings": [
+        {
+          "number": 52,
+          "question": "Some weapon forms lack damage types. Viral Cataclysm does not specify an action.",
+          "ruling": "Musclemass and Hammerfist deal bludgeoning damage. Whipfist deals slashing damage. Viral Cataclysm takes one action and still requires 10 CE and one consumed elite profile."
+        }
+      ]
     },
     {
       "id": "e117",
@@ -3625,10 +3895,15 @@
         11
       ],
       "notes": "Separated field duration from Burnout, clarified allocation and separated Invisibility from Brace.",
-      "issues": [
-        "Event Horizon Shell does not explicitly say where creatures that fail the save are placed."
-      ],
-      "revision": "6fd32d6a637fb16b"
+      "issues": [],
+      "revision": "8a93fbf3738d3c38",
+      "rulings": [
+        {
+          "number": 53,
+          "question": "Event Horizon Shell does not explicitly say where creatures that fail the save are placed.",
+          "ruling": "A failed Dexterity save leaves the creature inside the shell in its current space. If the boundary cuts through its space, move it to the nearest legal space inside. On success it chooses the nearest legal space on either side. Placement deals no damage."
+        }
+      ]
     },
     {
       "id": "e120",
@@ -3711,10 +3986,15 @@
         15
       ],
       "notes": "Clarified Stretch gains, loss, reach, damage, interceptions, and Infinite Coil. Removed narrative framing.",
-      "issues": [
-        "Infinite Coil gives no activation action."
-      ],
-      "revision": "33cf397edc094c62"
+      "issues": [],
+      "revision": "bb777b0be24538bd",
+      "rulings": [
+        {
+          "number": 54,
+          "question": "Infinite Coil gives no activation action.",
+          "ruling": "Use an action and 10 CE to create Infinite Coil, then maintain Focus for up to 1 minute. The web requires no additional action to sustain."
+        }
+      ]
     },
     {
       "id": "e293",
@@ -3749,10 +4029,15 @@
         13
       ],
       "notes": "Clarified forced movement, movement damage, Bedrock stacking and feat timing. Removed narration and corrected targeting.",
-      "issues": [
-        "Clobberin’ Time specifies a reaction to counterattack but does not identify the initial activation action."
-      ],
-      "revision": "62482c8a65dbd487"
+      "issues": [],
+      "revision": "98cb965a88f3566c",
+      "rulings": [
+        {
+          "number": 55,
+          "question": "Clobberin’ Time specifies a reaction to counterattack but does not identify the initial activation action.",
+          "ruling": "Activate Clobberin’ Time as a bonus action for 10 CE. Each counterattack still requires your reaction when a melee attack misses you during the minute."
+        }
+      ]
     },
     {
       "id": "e121",
@@ -3836,10 +4121,15 @@
         14
       ],
       "notes": "Removed narrative descriptions and clarified Rage thresholds and payments.",
-      "issues": [
-        "The starting Rage value is unspecified. Confirm whether a critical hit grants 2 Rage total or 2 in addition to the normal damage trigger."
-      ],
-      "revision": "4f8c07fd9f5f60db"
+      "issues": [],
+      "revision": "69bbc0d9271b018f",
+      "rulings": [
+        {
+          "number": 56,
+          "question": "The starting Rage value is unspecified. Confirm whether a critical hit grants 2 Rage total or 2 in addition to the normal damage trigger.",
+          "ruling": "Begin each combat at 0 Rage. A damaging critical hit grants 2 Rage total. Other damaging hits grant 1 each. A separate witnessed ally falling can still grant 1."
+        }
+      ]
     },
     {
       "id": "e123",
@@ -3961,10 +4251,15 @@
         14
       ],
       "notes": "Clarified Favor costs and separated saves from shield reactions. Rewrote the counterattack trigger.",
-      "issues": [
-        "Bracelet Shockwave lacks a successful-save result. Godwave Counter does not specify how to resolve the line or how the 12d12 cap is applied."
-      ],
-      "revision": "4e00f95bf5e1d863"
+      "issues": [],
+      "revision": "2e25654de8d8b24f",
+      "rulings": [
+        {
+          "number": 57,
+          "question": "Bracelet Shockwave lacks a successful-save result. Godwave Counter does not specify how to resolve the line or how the 12d12 cap is applied.",
+          "ruling": "A successful Bracelet Shockwave save halves damage and prevents the push. Roll Godwave’s reduction once for all protected targets. If any positive damage falls to 0, emit one 60-foot-long, 5-foot-wide line toward the source. Roll 12d12 once. The line deals the lesser of that roll and the total damage actually prevented, in force or radiant damage. Each creature in the line makes a Dexterity save for half."
+        }
+      ]
     },
     {
       "id": "e126",
@@ -4153,10 +4448,15 @@
         10
       ],
       "notes": "Kept the spoken Word requirement and transformation rules. Removed source commentary and repeated flavor.",
-      "issues": [
-        "The Living Lightning does not state the activation for its 10 CE transformation. Lightning Rod does not specify whether it prevents the incoming damage."
-      ],
-      "revision": "766a19d0461e2825"
+      "issues": [],
+      "revision": "5f9106e8ed1f9211",
+      "rulings": [
+        {
+          "number": 58,
+          "question": "The Living Lightning does not state the activation for its 10 CE transformation. Lightning Rod does not specify whether it prevents the incoming damage.",
+          "ruling": "The Living Lightning takes an action and 10 CE to activate. Its bonus-action strike can be used that turn. Lightning Rod lets you return a bolt after paying its reaction and 1 CE. Resolve incoming damage normally, applying existing defenses."
+        }
+      ]
     },
     {
       "id": "e539",
@@ -4257,6 +4557,7 @@
         6,
         7,
         8,
+        10,
         13,
         14,
         15,
@@ -4266,10 +4567,15 @@
         19
       ],
       "notes": "Distinguished the eight Opening Hand entries by function. Clarified card prices and removed commentary from feats.",
-      "issues": [
-        "The King rider says “save ends” without specifying when the creature repeats the save."
-      ],
-      "revision": "3d9a2f5da0a6b5b2"
+      "issues": [],
+      "revision": "93aef262831bd85d",
+      "rulings": [
+        {
+          "number": 59,
+          "question": "The King rider says “save ends” without specifying when the creature repeats the save.",
+          "ruling": "A creature frightened by the King repeats its Wisdom save at the end of each of its turns, ending the effect on success. The effect expires after 1 minute regardless."
+        }
+      ]
     },
     {
       "id": "e542",
@@ -4398,14 +4704,20 @@
         5,
         6,
         7,
+        10,
         11,
         13
       ],
       "notes": "Distinguished capturing from developing, fixed replay costs and removed darkroom commentary.",
-      "issues": [
-        "Double Exposure uses the higher attack roll but does not state whether to combine the attacks’ damage. Flash grants advantage on a replay that normally uses a stored roll."
-      ],
-      "revision": "c5ad6da74fe9d6f1"
+      "issues": [],
+      "revision": "df945161fa5d3bd4",
+      "rulings": [
+        {
+          "number": 60,
+          "question": "Double Exposure uses the higher attack roll but does not state whether to combine the attacks’ damage. Flash grants advantage on a replay that normally uses a stored roll.",
+          "ruling": "For Double Exposure, consume both captures and resolve only the attack with the higher total, including its damage and effects. Choose either on a tie. For Flash, roll a fresh d20 using the stored attack’s original modifier and take the higher of that total and the stored total. Resolve one hit at most."
+        }
+      ]
     },
     {
       "id": "e546",
@@ -4437,10 +4749,15 @@
         11
       ],
       "notes": "Clarified storage, volatility and aging. Separated drinking and throwing the Perfect Vintage. Removed campaign framing.",
-      "issues": [
-        "Spiked permits a harmful serving but gives no harmful effect, damage, or save."
-      ],
-      "revision": "449c9bf76e2a4cf4"
+      "issues": [],
+      "revision": "f93f127a182dfc48",
+      "rulings": [
+        {
+          "number": 61,
+          "question": "Spiked permits a harmful serving but gives no harmful effect, damage, or save.",
+          "ruling": "Choose Spiked when serving. The drinker gains no drink benefits and makes a Constitution save against your technique DC. Roll the bottle’s age-based temporary HP dice as poison damage instead. Success halves damage. Consume the bottle either way."
+        }
+      ]
     },
     {
       "id": "e547",
@@ -4536,10 +4853,15 @@
         10
       ],
       "notes": "Rewrote Domain scoring, condition restrictions and turn timing. Removed nonmechanical references to sand.",
-      "issues": [
-        "The caster wins all ties but the rule does not specify how to resolve a tie only among other creatures."
-      ],
-      "revision": "ea28fd2a2255f27f"
+      "issues": [],
+      "revision": "7ab9242cc0609434",
+      "rulings": [
+        {
+          "number": 62,
+          "question": "The caster wins all ties but the rule does not specify how to resolve a tie only among other creatures.",
+          "ruling": "For highest Grains, a tied caster wins. For lowest, a tied caster avoids the penalty. For any remaining tie among other creatures, roll a d20 for each tied creature, rerolling ties. Highest roll takes the boon or lowest roll takes the penalty, as applicable. Use one roll per creature if everyone ties."
+        }
+      ]
     },
     {
       "id": "e550",
@@ -4574,10 +4896,15 @@
         11
       ],
       "notes": "Separated each seal’s benefit from its lost protection and fixed the Maximum cost. Clarified the level 11 header.",
-      "issues": [
-        "Double Judgment and Sound It Again do not state how repeating an ongoing aura or passive bonus works."
-      ],
-      "revision": "bc8b8cf6da0aed24"
+      "issues": [],
+      "revision": "5f7703c1fcbf0790",
+      "rulings": [
+        {
+          "number": 63,
+          "question": "Double Judgment and Sound It Again do not state how repeating an ongoing aura or passive bonus works.",
+          "ruling": "A repeated passive judgment applies one extra time to its next eligible event before the end of your next turn. Add a damage bonus once more, or charge Famine’s extra 1 CE on the next qualifying activation. For a timed condition or silence, refresh the duration without stacking or creating a second delayed trigger. A repeat never breaks another seal or removes another defense."
+        }
+      ]
     },
     {
       "id": "e552",
@@ -4707,10 +5034,15 @@
         10
       ],
       "notes": "Clarified due dates, penalties, and the Maximum. Removed librarian commentary.",
-      "issues": [
-        "The Audit counts force-lent books as overdue without specifying the number of overdue rounds for a book still within its due date."
-      ],
-      "revision": "1ec572f14fc46ae4"
+      "issues": [],
+      "revision": "ac0e954a466177ee",
+      "rulings": [
+        {
+          "number": 64,
+          "question": "The Audit counts force-lent books as overdue without specifying the number of overdue rounds for a book still within its due date.",
+          "ruling": "For The Audit only, a force-lent book counts as at least one round overdue. Use its actual overdue rounds if greater. An on-time forced loan therefore deals 2d8 psychic damage. It gains no retroactive penalties or extra rounds toward Special Collections burnout."
+        }
+      ]
     },
     {
       "id": "e556",
@@ -5011,10 +5343,15 @@
         14
       ],
       "notes": "Clarified individual Land durations, elemental limits and the six-Land Maximum.",
-      "issues": [
-        "Vine Snare does not define the difficult terrain duration."
-      ],
-      "revision": "5e0451322d49270d"
+      "issues": [],
+      "revision": "0bc5b2e006ad0dbc",
+      "rulings": [
+        {
+          "number": 65,
+          "question": "Vine Snare does not define the difficult terrain duration.",
+          "ruling": "Vine Snare creates difficult terrain for 1 minute. Only creatures caught when the area forms make the initial save. The restraint still ends at the end of each affected creature’s next turn."
+        }
+      ]
     },
     {
       "id": "e133",
@@ -5043,6 +5380,7 @@
         3,
         4,
         6,
+        7,
         8,
         9,
         10,
@@ -5052,10 +5390,15 @@
         14
       ],
       "notes": "Removed a duplicated Maximum paragraph and rewrote the four feat instructions.",
-      "issues": [
-        "Stasis and Time Raveler do not list a range."
-      ],
-      "revision": "74c0f72a97c1e46d"
+      "issues": [],
+      "revision": "8ab18567fb972831",
+      "rulings": [
+        {
+          "number": 66,
+          "question": "Stasis and Time Raveler do not list a range.",
+          "ruling": "Stasis and Time Raveler each target one creature you can see within 60 feet. Measure range when activating the feature."
+        }
+      ]
     },
     {
       "id": "e134",
@@ -5128,7 +5471,10 @@
       ],
       "edited": [
         2,
+        4,
         6,
+        7,
+        8,
         9,
         10,
         11,
@@ -5137,10 +5483,15 @@
         15
       ],
       "notes": "Clarified animation modes, reinforcement and swarm limits.",
-      "issues": [
-        "Liquimetal, Legacy Weapon and ordinary repair lack explicit action costs."
-      ],
-      "revision": "db31c13f995a1b15"
+      "issues": [],
+      "revision": "ec781ca41985f5c1",
+      "rulings": [
+        {
+          "number": 67,
+          "question": "Liquimetal, Legacy Weapon and ordinary repair lack explicit action costs.",
+          "ruling": "Liquimetal, Legacy Weapon and ordinary Creator’s Touch each take one action at their listed CE costs. Restoring a destroyed tool still takes 10 minutes and is limited to once per long rest."
+        }
+      ]
     },
     {
       "id": "e136",
@@ -5254,6 +5605,7 @@
         17
       ],
       "edited": [
+        7,
         11,
         12,
         14,
@@ -5262,10 +5614,15 @@
         17
       ],
       "notes": "Clarified lanes, swarm resolution and beast command triggers.",
-      "issues": [
-        "Primal Might does not specify an action."
-      ],
-      "revision": "bff4e0674dacbce5"
+      "issues": [],
+      "revision": "8be7cf1e09f28de7",
+      "rulings": [
+        {
+          "number": 68,
+          "question": "Primal Might does not specify an action.",
+          "ruling": "Activate Primal Might as a bonus action for 3 CE. It lasts 1 minute. Only the speed increase extends to your beasts."
+        }
+      ]
     },
     {
       "id": "e139",
@@ -5439,10 +5796,15 @@
         14
       ],
       "notes": "Removed jokes and flavor from traits, summon, Maximum and all four feats.",
-      "issues": [
-        "Flying lacks a flight speed. Venom lacks an explicit trigger outside the Domain."
-      ],
-      "revision": "6e771b051f230cf9"
+      "issues": [],
+      "revision": "26f9e91bea65a15c",
+      "rulings": [
+        {
+          "number": 69,
+          "question": "Flying lacks a flight speed. Venom lacks an explicit trigger outside the Domain.",
+          "ruling": "Flying gives each Sliver a flying speed equal to its current walking speed. Venom triggers once per Sliver per round when it hits with an attack. The target makes a Constitution save against your technique DC and takes 1d8 additional poison damage only on failure. Domain bites follow their separate trait rule."
+        }
+      ]
     },
     {
       "id": "e143",
@@ -5556,10 +5918,15 @@
         8
       ],
       "notes": "Separated passive upgrades from Load costs and removed narration.",
-      "issues": [
-        "Controlled Demolition does not specify a damage type."
-      ],
-      "revision": "2442d5ff721883c9"
+      "issues": [],
+      "revision": "bfa8d486ad350d3f",
+      "rulings": [
+        {
+          "number": 70,
+          "question": "Controlled Demolition does not specify a damage type.",
+          "ruling": "Choose bludgeoning or force damage when activating Controlled Demolition. Apply the same type to every affected creature."
+        }
+      ]
     },
     {
       "id": "e146",
@@ -5699,10 +6066,15 @@
         12
       ],
       "notes": "Corrected the poultice trigger sequence, identified costs and removed tactical commentary.",
-      "issues": [
-        "Worldroot Fruiting says each turn for Nutrient gain. Confirm whether this includes other creatures’ turns."
-      ],
-      "revision": "defdfa79a57e0a30"
+      "issues": [],
+      "revision": "9bc8509e2ad707b6",
+      "rulings": [
+        {
+          "number": 71,
+          "question": "Worldroot Fruiting says each turn for Nutrient gain. Confirm whether this includes other creatures’ turns.",
+          "ruling": "Gain 1 Nutrient at the start of each of your own turns during Worldroot Fruiting, respecting the normal cap. Hostiles still check the network effect at the start of their own turns."
+        }
+      ]
     },
     {
       "id": "e150",
@@ -5762,10 +6134,15 @@
         8
       ],
       "notes": "Separated Signal changes from reaction movement and clarified the automatic Citation.",
-      "issues": [
-        "No additional effect is specified for choosing a global Signal."
-      ],
-      "revision": "421a379e76172c23"
+      "issues": [],
+      "revision": "9e91932a2e88133e",
+      "rulings": [
+        {
+          "number": 72,
+          "question": "No additional effect is specified for choosing a global Signal.",
+          "ruling": "Until the next count 20, apply the selected Signal throughout the Domain. Green benefits willing movement in any direction. Yellow checks total voluntary movement inside. Red tests each hostile on its first movement inside, including forced movement. Keep normal Lane effects and per-round limits. The same movement cannot trigger the same Signal twice. The automatic Citation remains separate."
+        }
+      ]
     },
     {
       "id": "e152",
@@ -5801,11 +6178,20 @@
         11
       ],
       "notes": "Identified secondary costs across all scent formulas and defined the Veil at first use.",
-      "issues": [
-        "Perfumer’s Case specifies half for a successful save generally but half on failure for Courage Accord. Successful Courage saves are unclear.",
-        "Veil of Familiarity lacks an explicit activation."
-      ],
-      "revision": "f3081f405f94c99d"
+      "issues": [],
+      "revision": "27deb0975bfccb6f",
+      "rulings": [
+        {
+          "number": 73,
+          "question": "Perfumer’s Case specifies half for a successful save generally but half on failure for Courage Accord. Successful Courage saves are unclear.",
+          "ruling": "For thrown Courage Accord, a willing recipient gains full Veil temporary HP on a successful Dexterity save and half on failure, rounded down. Both outcomes grant the usual fear or charm save benefit and one Bloom when damage depletes the Veil. This exception overrides the ordinary half-on-success rule for thrown formulas."
+        },
+        {
+          "number": 74,
+          "question": "Veil of Familiarity lacks an explicit activation.",
+          "ruling": "Veil of Familiarity takes one action and costs 1 Note and 2 CE. Its benefit lasts 10 minutes and does not change appearance."
+        }
+      ]
     },
     {
       "id": "e153",
@@ -5868,7 +6254,9 @@
         0,
         3,
         4,
+        6,
         7,
+        8,
         9,
         11,
         12,
@@ -5877,10 +6265,15 @@
         17
       ],
       "notes": "Separated Observer and player reactions, clarified base Snap Strike, Window costs and attack rules.",
-      "issues": [
-        "Snap Strike refers to blindness upgrades after Peripheral Failure, which does not explicitly grant blind to Snap Strike. Confirm the unlock point."
-      ],
-      "revision": "03e5b43661b51552"
+      "issues": [],
+      "revision": "26069909ccd8066c",
+      "rulings": [
+        {
+          "number": 75,
+          "question": "Snap Strike refers to blindness upgrades after Peripheral Failure, which does not explicitly grant blind to Snap Strike. Confirm the unlock point.",
+          "ruling": "Starting at level 6, failing Snap Strike’s Constitution save also blinds the target until the end of its next turn. From level 11, extend that blindness through the end of your next turn if later. From level 18, a failed save extends reaction denial the same way. Failure still knocks prone. Either result still prevents reactions through the end of the target’s next turn."
+        }
+      ]
     },
     {
       "id": "e155",
@@ -6449,10 +6842,15 @@
         12
       ],
       "notes": "Aligned normal metamorphosis with explicit 0–1, 2–3 and 4+ thresholds. Removed duplicate narration.",
-      "issues": [
-        "The Maximum grants one additional stage per feeding and Purging Molt removes a stage. Neither says how to update an exact feeding total across a threshold."
-      ],
-      "revision": "3c63c4ea614bc9c7"
+      "issues": [],
+      "revision": "94d84392cad21502",
+      "rulings": [
+        {
+          "number": 76,
+          "question": "The Maximum grants one additional stage per feeding and Purging Molt removes a stage. Neither says how to update an exact feeding total across a threshold.",
+          "ruling": "During the Maximum, add one feeding normally, then advance one extra stage by adding two to the total if below Apex. Purging Molt subtracts two at Fed Hunter or sets Apex to three feedings. At Gaunt Predator it leaves the count unchanged. Reset to zero when the Maximum ends."
+        }
+      ]
     },
     {
       "id": "e170",
@@ -6562,10 +6960,15 @@
         15
       ],
       "notes": "Split the four tricks, corrected duration and reaction information and removed repeated narration.",
-      "issues": [
-        "Hurl Clutter deals no damage but calls for a concentration save without an explicit DC."
-      ],
-      "revision": "af450c1f5dfbb970"
+      "issues": [],
+      "revision": "a0c92bed1cfe101b",
+      "rulings": [
+        {
+          "number": 77,
+          "question": "Hurl Clutter deals no damage but calls for a concentration save without an explicit DC.",
+          "ruling": "On a Hurl Clutter hit, a concentrating target makes a DC 10 Constitution save or loses concentration. It takes no damage."
+        }
+      ]
     },
     {
       "id": "e173",
@@ -6682,10 +7085,15 @@
         14
       ],
       "notes": "Replaced flavor and tactics with timing and targeting instructions for offers, stage progression and the Maximum.",
-      "issues": [
-        "Crocodile Maw lists piercing/necrotic without specifying how to divide damage between types."
-      ],
-      "revision": "497d387de1099a1d"
+      "issues": [],
+      "revision": "74626848a80649dc",
+      "rulings": [
+        {
+          "number": 78,
+          "question": "Crocodile Maw lists piercing/necrotic without specifying how to divide damage between types.",
+          "ruling": "Roll all Crocodile Maw dice and add the modifier once. Half the total, rounded down, is necrotic. The rest is piercing. Apply defenses separately. At 6 Heart Weight ignore resistance to the necrotic portion."
+        }
+      ]
     },
     {
       "id": "e176",
@@ -6757,10 +7165,15 @@
         13
       ],
       "notes": "Separated three Ring laws and Domain triggers.",
-      "issues": [
-        "Guard has no hostile save or hostile effect for the Domain. Venom of the World does not specify whether immunity to the poisoned condition changes."
-      ],
-      "revision": "155a66489ec0cb02"
+      "issues": [],
+      "revision": "12abb854925eefbe",
+      "rulings": [
+        {
+          "number": 79,
+          "question": "Guard has no hostile save or hostile effect for the Domain. Venom of the World does not specify whether immunity to the poisoned condition changes.",
+          "ruling": "Guard grants its normal defense and imposes no hostile effect at count 20. If you Tighten it, each creature crossed makes the usual Strength save to avoid the push. Venom of the World converts immunity to Coil poison damage into resistance. Immunity to the poisoned condition remains. A failed Venom save still blocks healing."
+        }
+      ]
     },
     {
       "id": "e178",
@@ -6837,10 +7250,15 @@
         13
       ],
       "notes": "Separated Tighten and Interpose, specified who acts and what gets spent, and removed repeated Domain narration.",
-      "issues": [
-        "The original Domain summary mentioned ninety feet only in the narrative. Check against normal Refinement radius."
-      ],
-      "revision": "6a8b1f069e87daf5"
+      "issues": [],
+      "revision": "f20fe4b6c8e3d888",
+      "rulings": [
+        {
+          "number": 80,
+          "question": "The original Domain summary mentioned ninety feet only in the narrative. Check against normal Refinement radius.",
+          "ruling": "Use the normal enclosed Domain radius of 30 feet, increasing to 60, 90 and 120 feet at 300, 600 and 900 active Refinement points respectively. Replace the fixed 90-foot range on the Domain card with your current Domain radius."
+        }
+      ]
     },
     {
       "id": "e180",
@@ -7070,6 +7488,7 @@
       "edited": [
         0,
         2,
+        3,
         5,
         7,
         8,
@@ -7077,10 +7496,15 @@
         10
       ],
       "notes": "Distinguished triggers from payments and removed narration.",
-      "issues": [
-        "Grave Anchor mentions moving the Anchor or escaping your reach but only specifies awards for entering or moving inside. The defensive reaction omits the number of Restlessness spent."
-      ],
-      "revision": "43e78cfa740173de"
+      "issues": [],
+      "revision": "fdc7697166c29637",
+      "rulings": [
+        {
+          "number": 81,
+          "question": "Grave Anchor mentions moving the Anchor or escaping your reach but only specifies awards for entering or moving inside. The defensive reaction omits the number of Restlessness spent.",
+          "ruling": "Gain 1 Restlessness the first time each round a hostile enters your guarded space. Gain 1 per hostile per turn for voluntarily moving more than 10 feet inside, moving your Anchor or voluntarily leaving your reach. Count one movement only once across those three triggers. Keep the PB cap. Spend 1 for the defensive reaction."
+        }
+      ]
     },
     {
       "id": "e187",
@@ -7102,17 +7526,24 @@
       ],
       "edited": [
         2,
+        4,
         5,
         6,
+        7,
         8,
         9,
         10
       ],
       "notes": "Clarified Deed ownership, timing of Shieldmaiden and the tie-break distance.",
-      "issues": [
-        "Carry from the Field does not provide a maximum carry distance."
-      ],
-      "revision": "ddb46819804b83d3"
+      "issues": [],
+      "revision": "7fc3429c45cea93e",
+      "rulings": [
+        {
+          "number": 82,
+          "question": "Carry from the Field does not provide a maximum carry distance.",
+          "ruling": "Fly up to 30 feet to the fallen creature, then carry it up to 20 more feet to a legal space. Winged Escort removes carrying speed penalties within that limit. Keep the listed death save protection."
+        }
+      ]
     },
     {
       "id": "e188",
@@ -7207,10 +7638,15 @@
         10
       ],
       "notes": "Removed metaphor from the Domain and clarified thread placement, trigger, blindsight and restraint timing.",
-      "issues": [
-        "Buried Spider does not specify a damage type for its 2d8 bonus."
-      ],
-      "revision": "e75a3436cbcc80b7"
+      "issues": [],
+      "revision": "a0854a0b3771c978",
+      "rulings": [
+        {
+          "number": 83,
+          "question": "Buried Spider does not specify a damage type for its 2d8 bonus.",
+          "ruling": "Buried Spider adds 2d8 slashing damage to the triggering hit when you consume the anchor."
+        }
+      ]
     },
     {
       "id": "e191",
@@ -7336,10 +7772,15 @@
         10
       ],
       "notes": "Removed registry story and aphorisms. Clarified Heat adjustment and Draught and Maximum timing.",
-      "issues": [
-        "Eye of Ra, Lion’s Pursuit and Slaughter use an unspecified fire die. Mercy does not specify its healing range or eligible targets."
-      ],
-      "revision": "35f1600756b89596"
+      "issues": [],
+      "revision": "6245896de2909180",
+      "rulings": [
+        {
+          "number": 84,
+          "question": "Eye of Ra, Lion’s Pursuit and Slaughter use an unspecified fire die. Mercy does not specify its healing range or eligible targets.",
+          "ruling": "Each fire die for Eye of Ra, Lion’s Pursuit and Slaughter is 1d8. Each action spent on Mercy heals one willing creature you touch, including yourself, for 3d8 + your CE modifier and ends poisoned and frightened on it. An unconscious ally qualifies."
+        }
+      ]
     },
     {
       "id": "e195",
@@ -7427,15 +7868,21 @@
         2,
         3,
         4,
+        5,
         6,
         8,
         9
       ],
       "notes": "Separated Blight placement, Wither penalties and removal.",
-      "issues": [
-        "Ordinary contact with fresh running water clears all Wither. Domain streams specify removing 1 at count 20. Confirm how these interact."
-      ],
-      "revision": "4a71516dbed52caa"
+      "issues": [],
+      "revision": "7cbba5454943fe43",
+      "rulings": [
+        {
+          "number": 85,
+          "question": "Ordinary contact with fresh running water clears all Wither. Domain streams specify removing 1 at count 20. Confirm how these interact.",
+          "ruling": "Ordinary fresh running water immediately clears all Wither. The three Domain streams instead remove 1 Wither at initiative count 20 from each creature touching any of them and prevent that event’s Wither gain. They still block Blight and count for the Binding Vow."
+        }
+      ]
     },
     {
       "id": "e198",
@@ -8017,13 +8464,30 @@
         272
       ],
       "notes": "Reviewed all transformations, forms, trial laws, concessions and the optional appendix. Clarified shared statistics, action types, costs, and vow rules. Preserved profile references and filters.",
-      "issues": [
-        "The standard evolution rules exclude Way Big while the sealed To’kustar Ascension entry provides a special unlock. Its once-per-campaign limit conflicts with retrying after gaining a level.",
-        "At level 20 the ordinary archive can exceed 20 slots. No standard die for the full archive is specified.",
-        "Echo Echo uses a shared HP total but also requires dividing it among duplicates, with 1 HP minimum per body and no duplicate limit. Confirm how damage is assigned.",
-        "Rath’s Rage Claws and Appoplexian Rage both add dice while raging. Whether these stack is unspecified."
-      ],
-      "revision": "a11daa549879e98c"
+      "issues": [],
+      "revision": "adda8941ceeb0b4d",
+      "rulings": [
+        {
+          "number": 86,
+          "question": "The standard evolution rules exclude Way Big while the sealed To’kustar Ascension entry provides a special unlock. Its once-per-campaign limit conflicts with retrying after gaining a level.",
+          "ruling": "After subjugating Way Big, attempt To’kustar Ascension once per character level. After failure, gain a level before retrying. Failure at level 20 is final. Victory permanently unlocks Ultimate Way Big as the sole exception to its evolution restriction."
+        },
+        {
+          "number": 87,
+          "question": "At level 20 the ordinary archive can exceed 20 slots. No standard die for the full archive is specified.",
+          "ruling": "Above 20 loaded ordinary forms, number the eligible forms consecutively from 1 and roll percentile dice, treating 00 as 100. Reroll results above the count. Exclude Way Big and Alien X. For more than 100 choices, use a uniform random integer from 1 through the number of choices."
+        },
+        {
+          "number": 88,
+          "question": "Echo Echo uses a shared HP total but also requires dividing it among duplicates, with 1 HP minimum per body and no duplicate limit. Confirm how damage is assigned.",
+          "ruling": "Keep the existing limit of PB new duplicates per activation and no total cap. Track one HP pool. Display equal whole-number shares, distributing remainders in creation order and showing a minimum of 1 while the pool is positive. These shares neither grant HP nor cap damage. Deduct each separate hit in full. For one area effect, resolve each affected body’s defenses and deduct only the highest resulting damage once. Recalculate shares after changes. At 0 HP merge and revert at 0 HP."
+        },
+        {
+          "number": 89,
+          "question": "Rath’s Rage Claws and Appoplexian Rage both add dice while raging. Whether these stack is unspecified.",
+          "ruling": "Stack both bonuses. Each raging Rage Claws hit deals (PB + 2) OD + Strength modifier. Ultimate Rath replaces the claw bonus of 1 OD with 2 OD for (PB + 3) OD total. Smell Fear adds another 1 OD against frightened targets."
+        }
+      ]
     },
     {
       "id": "e244",
@@ -8433,6 +8897,7 @@
       ],
       "edited": [
         0,
+        1,
         2,
         4,
         5,
@@ -8443,10 +8908,15 @@
         11
       ],
       "notes": "Rewrote cube statistics, reinforcements, armor and Domain effects. Flagged conflicting reinforcement levels.",
-      "issues": [
-        "Persistence permits spending CE at level 3, then repeats that permission at level 11 without specifying any change."
-      ],
-      "revision": "3962ebe7c1b47075"
+      "issues": [],
+      "revision": "491c5986212cdb28",
+      "rulings": [
+        {
+          "number": 90,
+          "question": "Persistence permits spending CE at level 3, then repeats that permission at level 11 without specifying any change.",
+          "ruling": "From level 3, spend extra CE when creating Dark Cube at one reinforcement per CE. Apply all listed reinforcement benefits. Level 11 grants no further change to this permission."
+        }
+      ]
     },
     {
       "id": "e255",
@@ -8923,15 +9393,21 @@
         11,
         12,
         13,
+        14,
         15,
         17,
         19
       ],
       "notes": "Consolidated Fate selection, target timing, damage sharing, and both Shears procedures. Preserved succession requirements.",
-      "issues": [
-        "Shears appears as a level 11 Maximum and a feat requiring Road of Karma. Both gates are preserved."
-      ],
-      "revision": "fb1008276990c699"
+      "issues": [],
+      "revision": "766315d03df3b1b9",
+      "rulings": [
+        {
+          "number": 91,
+          "question": "Shears appears as a level 11 Maximum and a feat requiring Road of Karma. Both gates are preserved.",
+          "ruling": "At level 18, learning Road of Karma also unlocks Shears of Three Fates as one Maximum. No separate feat purchase or active Domain is required. Pay 15 CE per use."
+        }
+      ]
     },
     {
       "id": "e269",
@@ -8961,6 +9437,7 @@
       ],
       "edited": [
         0,
+        4,
         6,
         8,
         9,
@@ -8975,10 +9452,15 @@
         18
       ],
       "notes": "Organized the six cumulative timing benefits. Distinguished marks, active reads, and replacement rolls.",
-      "issues": [
-        "Greater Foresight in the reference describes three dice, but the reaction feat grants advantage without mentioning a third die."
-      ],
-      "revision": "43f0c80e13f60e72"
+      "issues": [],
+      "revision": "46401e5f085fe620",
+      "rulings": [
+        {
+          "number": 92,
+          "question": "Greater Foresight in the reference describes three dice, but the reaction feat grants advantage without mentioning a third die.",
+          "ruling": "When Greater Foresight grants advantage, roll three d20s and keep the highest. Other advantage adds no dice. If disadvantage cancels advantage, roll one d20. Keep the feat’s reaction, cost, range and use limit."
+        }
+      ]
     },
     {
       "id": "e270",
@@ -9153,7 +9635,9 @@
         14
       ],
       "edited": [
+        2,
         4,
+        5,
         6,
         7,
         8,
@@ -9164,10 +9648,15 @@
         14
       ],
       "notes": "Corrected variable Domain cost display. Clarified witnessed rolls, stored Miracles and reaction use.",
-      "issues": [
-        "Fated for Fortune asks for 20+ on a Miraculous Outcome die that reaches only d10. Confirm whether this means the adjusted roll total. Innate Luck reference and feat list different benefits."
-      ],
-      "revision": "a1fb4399171895f1"
+      "issues": [],
+      "revision": "ecbeaf5a29ffe569",
+      "rulings": [
+        {
+          "number": 93,
+          "question": "Fated for Fortune asks for 20+ on a Miraculous Outcome die that reaches only d10. Confirm whether this means the adjusted roll total. Innate Luck reference and feat list different benefits.",
+          "ruling": "Fated for Fortune checks the adjusted d20 total including modifiers and Miraculous Outcome. At 20 or higher grant a critical success without Black Flash or Miracle generation. Innate Luck grants both benefits. Roll each Miracle feature die twice and keep the higher, or maximize one such die once per long rest. On a Fated critical, spend 1 CE to give one visible enemy within 30 feet disadvantage on its next d20 roll within 1 minute."
+        }
+      ]
     },
     {
       "id": "e275",
@@ -9454,10 +9943,15 @@
         9
       ],
       "notes": "Clarified visibility, awareness, weapon release and the distinction between the dark sphere and its surrounding darkness.",
-      "issues": [
-        "Shadow Strike does not say whether an attack total equal to passive Perception reveals the technique."
-      ],
-      "revision": "db80e0e28149a2b2"
+      "issues": [],
+      "revision": "605fd0e92ae2fc16",
+      "rulings": [
+        {
+          "number": 94,
+          "question": "Shadow Strike does not say whether an attack total equal to passive Perception reveals the technique.",
+          "ruling": "An attack total equal to or above passive Perception conceals Shadow Strike. A lower total reveals it after the current attack resolves. Awareness affects subsequent attacks."
+        }
+      ]
     },
     {
       "id": "e284",
@@ -9906,13 +10400,19 @@
         6,
         8,
         11,
+        12,
         14
       ],
       "notes": "Defined the stored bonus, redistribution, and damage ordering. Corrected Watershed dimensions.",
-      "issues": [
-        "Deep Current names the next attack against you but does not explicitly specify the trigger that begins its protection."
-      ],
-      "revision": "7983edd9001bec38"
+      "issues": [],
+      "revision": "03d60d827d1b20e1",
+      "rulings": [
+        {
+          "number": 95,
+          "question": "Deep Current names the next attack against you but does not explicitly specify the trigger that begins its protection.",
+          "ruling": "After a Catch prevents at least 1 damage to any eligible subject, Deep Current protects you automatically. Reduce the next attack against you by PB before any new Catch. A miss consumes it. It expires at the end of your next turn and never stacks."
+        }
+      ]
     },
     {
       "id": "e508",
@@ -9948,10 +10448,15 @@
         16
       ],
       "notes": "Clarified pursuit, marked targets, and the Domain counter summary. Kept both healing stages.",
-      "issues": [
-        "Death’s Mark does not specify how long it lasts or whether you can maintain multiple marks."
-      ],
-      "revision": "762d28539a004bf8"
+      "issues": [],
+      "revision": "54324f1cc64ba9c0",
+      "rulings": [
+        {
+          "number": 96,
+          "question": "Death’s Mark does not specify how long it lasts or whether you can maintain multiple marks.",
+          "ruling": "Maintain one Death’s Mark until you finish a long rest, mark another creature or the target drops to 0 HP. Resolve all effects of its fall before clearing or transferring the mark. Moving beyond 120 feet does not end it."
+        }
+      ]
     },
     {
       "id": "e509",
@@ -10000,10 +10505,15 @@
         17
       ],
       "notes": "Rewrote reflection, absorption, redirection and damage recording. Removed narrative commentary from Domain and feats.",
-      "issues": [
-        "Crueler Reflection lists 1 CE without stating whether this replaces or adds to the reaction cost."
-      ],
-      "revision": "a183f8b387ada028"
+      "issues": [],
+      "revision": "6ed4c3361162d57e",
+      "rulings": [
+        {
+          "number": 97,
+          "question": "Crueler Reflection lists 1 CE without stating whether this replaces or adds to the reaction cost.",
+          "ruling": "Spend 1 additional CE when reflecting. A normal 1 CE reflection costs 2 CE total with Crueler Reflection and uses the same reaction. Double only the damage dice."
+        }
+      ]
     },
     {
       "id": "e510",
@@ -10050,11 +10560,20 @@
         17
       ],
       "notes": "Replaced narrative instructions with chain targeting and enforcement rules. Distinguished the effects of each finger.",
-      "issues": [
-        "Twin Fetters and The Oathbound Arsenal both state the same level 18 increase. Confirm whether these are one benefit or two separate multipliers.",
-        "Post-Mortem Protocol says “first time” without a reset."
-      ],
-      "revision": "52cd19654ea0c40c"
+      "issues": [],
+      "revision": "95abb88bc7aab1b2",
+      "rulings": [
+        {
+          "number": 98,
+          "question": "Twin Fetters and The Oathbound Arsenal both state the same level 18 increase. Confirm whether these are one benefit or two separate multipliers.",
+          "ruling": "Apply the level 18 increase once against designated members. Double Chain Jail HP and add 2 to the escape DC. Emperor Time adds another 2 to the DC for a total increase of 4."
+        },
+        {
+          "number": 99,
+          "question": "Post-Mortem Protocol says “first time” without a reset.",
+          "ruling": "Post-Mortem Protocol triggers automatically the first time after learning it that you drop to 0 HP. It can trigger only once per character, even after resting or revival."
+        }
+      ]
     },
     {
       "id": "e511",
@@ -10093,10 +10612,15 @@
         13
       ],
       "notes": "Separated theft procedure, hand use, bookmark, lending, and returned features. Removed source character names.",
-      "issues": [
-        "The Black Chapter suspends an owner’s use only for the duration, but does not specify whether the stored page survives Domain collapse."
-      ],
-      "revision": "4378c0397d159ecf"
+      "issues": [],
+      "revision": "3999b0830f70de03",
+      "rulings": [
+        {
+          "number": 100,
+          "question": "The Black Chapter suspends an owner’s use only for the duration, but does not specify whether the stored page survives Domain collapse.",
+          "ruling": "Pages created by The Black Chapter expire when the Domain ends. The owner regains access immediately and you lose the copy, including any loan. Overwriting an existing page erases the old page normally. Unrelated pages remain."
+        }
+      ]
     },
     {
       "id": "e512",
@@ -10136,10 +10660,15 @@
         14
       ],
       "notes": "Separated Pain income, consumption and passive triggers. Removed metaphors from Heat Sense, Rising Sun, Domain and feats.",
-      "issues": [
-        "High Noon states that the bank does not empty. Clarify whether spending Pain through other features still deducts it."
-      ],
-      "revision": "502f0d53af90f154"
+      "issues": [],
+      "revision": "100dc37ce796b9bc",
+      "rulings": [
+        {
+          "number": 101,
+          "question": "High Noon states that the bank does not empty. Clarify whether spending Pain through other features still deducts it.",
+          "ruling": "High Noon checks current Pain each time and consumes none. Other features still deduct their listed costs. Burst and Rising Sun empty the bank normally. Recalculate the next pulse using the remaining balance."
+        }
+      ]
     },
     {
       "id": "e513",
@@ -10182,10 +10711,15 @@
         16
       ],
       "notes": "Separated ordinary door range, prisoner escape, and Keyholder’s Step. Removed campaign language from the feats.",
-      "issues": [
-        "The Estate, Perfected caps the mansion at twelve rooms but More Rooms has no cap. Confirm what happens if you already have more than twelve rooms when you reach level 20."
-      ],
-      "revision": "262b171e3d1cf183"
+      "issues": [],
+      "revision": "c086148e848eb81e",
+      "rulings": [
+        {
+          "number": 102,
+          "question": "The Estate, Perfected caps the mansion at twelve rooms but More Rooms has no cap. Confirm what happens if you already have more than twelve rooms when you reach level 20.",
+          "ruling": "Keep every existing room. More Rooms can still add one room per qualifying long rest. At level 20, choose up to twelve rooms to have special properties, one property each. Other rooms remain ordinary and usable. You may assign a vacant property slot when building a new room. The capstone’s midair doorway still works."
+        }
+      ]
     },
     {
       "id": "e514",
@@ -10218,6 +10752,7 @@
         6,
         7,
         8,
+        9,
         10,
         14,
         15,
@@ -10226,10 +10761,15 @@
         18
       ],
       "notes": "Clarified forced draws and doubled use conditions. Replaced the Domain narration with the weapon and shield rules.",
-      "issues": [
-        "The Clown’s Contract does not explicitly state which die to use if neither result matches."
-      ],
-      "revision": "4bd56e2a392c3ebc"
+      "issues": [],
+      "revision": "44c8e590f3e8b26f",
+      "rulings": [
+        {
+          "number": 103,
+          "question": "The Clown’s Contract does not explicitly state which die to use if neither result matches.",
+          "ruling": "Designate the first d8 before rolling. If exactly one die matches the declared category, use it. If both or neither match, use the first die. No reroll."
+        }
+      ]
     },
     {
       "id": "e515",
@@ -10260,10 +10800,15 @@
         10
       ],
       "notes": "Corrected variable CE costs, mark range, observer timing, and targets. Separated Domain contest summary from its preserved procedure.",
-      "issues": [
-        "Absolute Perspective calls for a CE save without naming the saving throw ability."
-      ],
-      "revision": "078696d1894c62a5"
+      "issues": [],
+      "revision": "d3735ef5cf46bd83",
+      "rulings": [
+        {
+          "number": 104,
+          "question": "Absolute Perspective calls for a CE save without naming the saving throw ability.",
+          "ruling": "Absolute Perspective requires an Intelligence saving throw at disadvantage against your CE save DC."
+        }
+      ]
     },
     {
       "id": "e516",
@@ -10321,16 +10866,22 @@
       "edited": [
         0,
         1,
+        2,
         4,
         5,
         9,
         10
       ],
       "notes": "Clarified worker commands, material limits, Foreman range, and project costs.",
-      "issues": [
-        "The number of units required to create the original is not stated. Replication explicitly allows the original to act without supplies."
-      ],
-      "revision": "e93d238a75af4574"
+      "issues": [],
+      "revision": "58da0333f033fb70",
+      "rulings": [
+        {
+          "number": 105,
+          "question": "The number of units required to create the original is not stated. Replication explicitly allows the original to act without supplies.",
+          "ruling": "Spend 3 CE and no material units for the original. It can act alone immediately. Each replica consumes one distinct unit. Twelve bodies require eleven units."
+        }
+      ]
     },
     {
       "id": "e525",
@@ -10358,10 +10909,15 @@
         9
       ],
       "notes": "Replaced jokes and metaphors with the actual memory effects. Preserved the specific false identity.",
-      "issues": [
-        "Footnote and Expunged do not specify an activation or range."
-      ],
-      "revision": "fc846e5f12a81e24"
+      "issues": [],
+      "revision": "e154874b3947d1d8",
+      "rulings": [
+        {
+          "number": 106,
+          "question": "Footnote and Expunged do not specify an activation or range.",
+          "ruling": "As an action, use Footnote on one visible witness within 30 feet who has forgotten you. Substitute the listed false memory. As an action once per long rest, use Expunged on one visible creature within 30 feet to erase its last minute. Neither costs CE or grants a new save. The Exception and Damage Exception protect against both."
+        }
+      ]
     },
     {
       "id": "e526",
@@ -10421,16 +10977,23 @@
         3,
         4,
         5,
+        6,
         8,
         9,
         10,
-        11
+        11,
+        12
       ],
       "notes": "Removed editorial jokes and specified the retrieval window and hand economy.",
-      "issues": [
-        "Storage says retrieve freely, whereas Deposit requires an action and Keep Your Hand In permits a bonus action. Clarify whether “freely” means no action or no exchange."
-      ],
-      "revision": "3bfdc50bbc900692"
+      "issues": [],
+      "revision": "13632ac4fae2cfcc",
+      "rulings": [
+        {
+          "number": 107,
+          "question": "Storage says retrieve freely, whereas Deposit requires an action and Keep Your Hand In permits a bonus action. Clarify whether “freely” means no action or no exchange.",
+          "ruling": "While the hole is open, use an action to deposit or retrieve one stored object without exchanging another object or spending extra CE. Keep Your Hand In allows retrieval as a bonus action. Lost-object searches still require the usual exchange."
+        }
+      ]
     },
     {
       "id": "e528",
@@ -10556,10 +11119,15 @@
         10
       ],
       "notes": "Replaced narrative feat descriptions. Clarified random ejection and Emergency Exit.",
-      "issues": [
-        "It Follows lacks a duration and target range."
-      ],
-      "revision": "eaf305a47428bb72"
+      "issues": [],
+      "revision": "098780f91af85dec",
+      "rulings": [
+        {
+          "number": 108,
+          "question": "It Follows lacks a duration and target range.",
+          "ruling": "Once per long rest, when you open a stair, choose one creature you can see within 60 feet without an additional action. It is haunted in your place for 10 minutes, even if the entrance closes early. Apply disadvantage only to checks to notice pursuit."
+        }
+      ]
     },
     {
       "id": "e532",
@@ -10584,6 +11152,7 @@
         14
       ],
       "edited": [
+        0,
         1,
         2,
         4,
@@ -10591,10 +11160,15 @@
         11
       ],
       "notes": "Kept the compulsion tracker, removed story prompts, and clarified final note targets and automatic damage.",
-      "issues": [
-        "The First Bars lists a 1d6 performance die but the level 11 example uses 3d6. Confirm the level progression."
-      ],
-      "revision": "3a2ddf9e050db9fc"
+      "issues": [],
+      "revision": "54bc7ab3b396b72f",
+      "rulings": [
+        {
+          "number": 109,
+          "question": "The First Bars lists a 1d6 performance die but the level 11 example uses 3d6. Confirm the level progression.",
+          "ruling": "Add 1d6 psychic at levels 1–2, 2d6 at levels 3–10 and 3d6 from level 11. Apply once per eligible activation. Sound the Line’s thunder dice scale separately at levels 5, 11 and 17."
+        }
+      ]
     },
     {
       "id": "e533",
@@ -10661,10 +11235,15 @@
         11
       ],
       "notes": "Identified both activation methods and correct AP Shot line. Clarified Gauntlet combat floor and removed character asides.",
-      "issues": [
-        "Point-Blank waives the push save after a failed Dexterity save but does not specify the push save after a successful one."
-      ],
-      "revision": "c18b5a712f2b1749"
+      "issues": [],
+      "revision": "f197e81962e8c073",
+      "rulings": [
+        {
+          "number": 110,
+          "question": "Point-Blank waives the push save after a failed Dexterity save but does not specify the push save after a successful one.",
+          "ruling": "Within 5 feet, add 2d6 fire before resolving Explosion’s Dexterity save. Failure also pushes the target 10 feet away automatically. On success it takes half damage and makes a Strength save against your CE save DC. Failure pushes it 10 feet and success prevents the push."
+        }
+      ]
     },
     {
       "id": "e536",
@@ -10894,6 +11473,8 @@
         41,
         42,
         43,
+        45,
+        46,
         47,
         48,
         51,
@@ -10903,10 +11484,15 @@
         55
       ],
       "notes": "Clarified timing, gear progression, heat, rewinds, and race outcomes. Removed duplicate rules and tactical commentary.",
-      "issues": [
-        "The race does not specify starting gears for allies, an ally victory or tied leaders after 1 minute."
-      ],
-      "revision": "a4704c360542f07a"
+      "issues": [],
+      "revision": "f74da3c87f1386b3",
+      "rulings": [
+        {
+          "number": 111,
+          "question": "The race does not specify starting gears for allies, an ally victory or tied leaders after 1 minute.",
+          "ruling": "All racers except you start in 1st and use the same full-speed shift rule as foes. An ally or neutral victory ends the Domain with normal Burnout, no recoil and no Top Gear reward. At 1 minute compare laps, then distance along the current lap. Tied leaders roll a d20 each, rerolling ties for highest until one wins."
+        }
+      ]
     },
     {
       "id": "sun-tzu",
@@ -11037,10 +11623,15 @@
         9
       ],
       "notes": "Clarified forced movement limits and persistent effects.",
-      "issues": [
-        "The Golden Section allows an unwilling creature to refuse without a check. Confirm this is intended."
-      ],
-      "revision": "1e85a3a51e04ad3f"
+      "issues": [],
+      "revision": "a4a90c10e94e378b",
+      "rulings": [
+        {
+          "number": 112,
+          "question": "The Golden Section allows an unwilling creature to refuse without a check. Confirm this is intended.",
+          "ruling": "The Golden Section moves a willing creature only. A target may refuse without a roll. You still spend the bonus action and 1 CE unless a feature waives the cost."
+        }
+      ]
     },
     {
       "id": "zhuge-liang",
@@ -11138,12 +11729,20 @@
         11,
         12
       ],
-      "edited": [],
-      "notes": "Reviewed the three benefits and group offers. Clarified how the inscription and ally protection feats operate.",
-      "issues": [
-        "Several feats use older prerequisite names. Verify The Ptolemaic Court and The Last Gambit correspond to Court of Asps and Alexandria’s Price."
+      "edited": [
+        6,
+        8
       ],
-      "revision": "100d0f4f9075170d"
+      "notes": "Reviewed the three benefits and group offers. Clarified how the inscription and ally protection feats operate.",
+      "issues": [],
+      "revision": "a73931f4882ef5b7",
+      "rulings": [
+        {
+          "number": 113,
+          "question": "Several feats use older prerequisite names. Verify The Ptolemaic Court and The Last Gambit correspond to Court of Asps and Alexandria’s Price.",
+          "ruling": "The Viceroy’s Court requires Court of Asps, formerly The Ptolemaic Court. The Gambit, Offered for Another requires Alexandria’s Price, formerly The Last Gambit. Accept both older names on existing sheets."
+        }
+      ]
     },
     {
       "id": "bruce-lee",
@@ -11162,12 +11761,20 @@
         8,
         9
       ],
-      "edited": [],
-      "notes": "Retained the approved exhaustion and reaction costs. Removed unrelated combat metaphors from linked feats.",
-      "issues": [
-        "Read the Intention and One Inch, Returned use older prerequisite names. Confirm these map to The Intercepting Fist and The Returned Blow."
+      "edited": [
+        3,
+        4
       ],
-      "revision": "8ed916f2e5ab6fb3"
+      "notes": "Retained the approved exhaustion and reaction costs. Removed unrelated combat metaphors from linked feats.",
+      "issues": [],
+      "revision": "2f39284e95dd8787",
+      "rulings": [
+        {
+          "number": 114,
+          "question": "Read the Intention and One Inch, Returned use older prerequisite names. Confirm these map to The Intercepting Fist and The Returned Blow.",
+          "ruling": "Read the Intention requires The Intercepting Fist. One Inch, Returned requires The Returned Blow and uses One-Inch Punch once learned. Pay Stop-Hit and 4 CE for the replacement punch without paying another 3 CE for the replaced strike."
+        }
+      ]
     },
     {
       "id": "alan-turing",
@@ -11188,13 +11795,19 @@
         10
       ],
       "edited": [
+        8,
         9
       ],
       "notes": "Checked variable CE costs, trigger order and copying restrictions. Simplified the four feats.",
-      "issues": [
-        "The Interrogator Takes Notes lists The Test as a prerequisite. Confirm whether this is a former name for The Interrogator."
-      ],
-      "revision": "53ef6db4a600a851"
+      "issues": [],
+      "revision": "1696f868e027eb01",
+      "rulings": [
+        {
+          "number": 115,
+          "question": "The Interrogator Takes Notes lists The Test as a prerequisite. Confirm whether this is a former name for The Interrogator.",
+          "ruling": "The Interrogator Takes Notes requires The Interrogator. Treat The Test as its former name. Recording a model replaces that round’s forced reroll."
+        }
+      ]
     },
     {
       "id": "frida-kahlo",
@@ -11221,16 +11834,22 @@
         3,
         4,
         6,
+        7,
         8,
         9,
         10,
         11
       ],
       "notes": "Clarified damage division and preserved the existing end-of-arc duration pending a ruling.",
-      "issues": [
-        "The Pain That Stays and The Procession Carries Her expire at the end of a story arc, which is undefined for player characters."
-      ],
-      "revision": "cb667fd85052ed2d"
+      "issues": [],
+      "revision": "9b6a9f06a8ede932",
+      "rulings": [
+        {
+          "number": 116,
+          "question": "The Pain That Stays and The Procession Carries Her expire at the end of a story arc, which is undefined for player characters.",
+          "ruling": "The Pain That Stays lasts 24 hours after death. All fear protection expires at that same deadline. The Procession Carries Her moves the same 60-foot area with the chosen ally without restarting the timer."
+        }
+      ]
     },
     {
       "id": "medea",
@@ -11302,11 +11921,20 @@
         12
       ],
       "notes": "Clarified beat resolution, fear immunity, death timing and ally effects.",
-      "issues": [
-        "Sung From the Embers requires Crescendo, which is not defined.",
-        "The Eternal City Aflame does not specify how long fear immunity lasts."
-      ],
-      "revision": "4d6a13f8479e199c"
+      "issues": [],
+      "revision": "03811c1f9b0b01e0",
+      "rulings": [
+        {
+          "number": 117,
+          "question": "Sung From the Embers requires Crescendo, which is not defined.",
+          "ruling": "Replace Crescendo with an active Performance. When silenced, you can immediately sustain it through one creature within 120 feet ignited by Encore of Embers. The substitution ends when silence ends, the fire goes out or the creature leaves range. If still unable to perform, end the Performance."
+        },
+        {
+          "number": 118,
+          "question": "The Eternal City Aflame does not specify how long fear immunity lasts.",
+          "ruling": "Fear immunity granted at the start of your turn lasts until the start of your next turn or until the zone ends, whichever comes first. Check eligibility again each turn. Temporary HP follow their usual rules."
+        }
+      ]
     },
     {
       "id": "elizabeth-b-thory",
@@ -11364,13 +11992,19 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "notes": "Separated normal ground effects, Trample, and charge bonuses.",
-      "issues": [
-        "Flagellum Dei gives a one-hour duration and also restricts how the terrain ends. Confirm whether it still expires after 1 hour."
-      ],
-      "revision": "a0c6e7a3745d98ae"
+      "issues": [],
+      "revision": "dcf7756677e86f0d",
+      "rulings": [
+        {
+          "number": 119,
+          "question": "Flagellum Dei gives a one-hour duration and also restricts how the terrain ends. Confirm whether it still expires after 1 hour.",
+          "ruling": "Flagellum Dei’s ground expires after 1 hour. Only Hallow, wish-level cleansing or deliberate tending can remove it early. The level 20 permanent terrain exception applies only to Scorched Step and Scourge’s Wake."
+        }
+      ]
     },
     {
       "id": "baba-yaga",
@@ -11395,11 +12029,20 @@
         5
       ],
       "notes": "Clarified terrain, hut statistics, and reactions.",
-      "issues": [
-        "The Hut Swallows requires a creature knocked prone by trampling. The Hut Turns lists damage but no prone condition.",
-        "Confirm whether escaping the Domain uses a check or save and when restraint reapplies."
-      ],
-      "revision": "6c3e270db4976346"
+      "issues": [],
+      "revision": "b7bf979de0320a49",
+      "rulings": [
+        {
+          "number": 120,
+          "question": "The Hut Swallows requires a creature knocked prone by trampling. The Hut Turns lists damage but no prone condition.",
+          "ruling": "With The Hut Swallows, a hostile creature that fails the hut’s trampling Dexterity save also falls prone. You may immediately try to swallow it. A second Dexterity save against your technique DC prevents swallowing only."
+        },
+        {
+          "number": 121,
+          "question": "Confirm whether escaping the Domain uses a check or save and when restraint reapplies.",
+          "ruling": "Restrain eligible hostiles when the sure-hit first reaches them. At the end of each of its turns, a restrained creature chooses a Strength or Dexterity saving throw against your technique save DC. Success ends the restraint and prevents it from reapplying during that expansion."
+        }
+      ]
     },
     {
       "id": "la-llorona",
@@ -11423,12 +12066,25 @@
         5
       ],
       "notes": "Separated water creation, forced movement, drowning and revival rules.",
-      "issues": [
-        "Come to the Water names both you and the nearest area of your water as the destination.",
-        "The River Holds the Wound does not say whether its own damage may trigger another such reaction.",
-        "She Cannot Be Ended has a daily recovery limit and a separate statement of immortality."
-      ],
-      "revision": "f0dcd6027699f21a"
+      "issues": [],
+      "revision": "b31c8a09cb179107",
+      "rulings": [
+        {
+          "number": 122,
+          "question": "Come to the Water names both you and the nearest area of your water as the destination.",
+          "ruling": "On a failed save, the creature spends its reaction to move up to 15 feet toward the nearest area of your water, stopping upon entry. You choose between equally near areas. If none exists, it moves toward you. A creature already in your water stays there."
+        },
+        {
+          "number": 123,
+          "question": "The River Holds the Wound does not say whether its own damage may trigger another such reaction.",
+          "ruling": "Damage dealt by The River Holds the Wound cannot trigger another use of that feat by any creature. The original hit can still trigger the reaction."
+        },
+        {
+          "number": 124,
+          "question": "She Cannot Be Ended has a daily recovery limit and a separate statement of immortality.",
+          "ruling": "Once per 24 hours, destruction causes you to dissolve and reform at full HP at the nearest river, lake or shore when it next rains. If destroyed again before the use returns, remain dissolved until the first rainfall after it refreshes. While grief exists, neither destruction is permanent."
+        }
+      ]
     },
     {
       "id": "the-golem-of-prague",
@@ -11458,14 +12114,24 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ],
       "notes": "Clarified command priority, damage timing and Word interactions.",
-      "issues": [
-        "Guard the Hunted does not define hunted. Confirm how a ward qualifies.",
-        "The capstone removes a Sabbath shutdown that is not defined elsewhere."
-      ],
-      "revision": "0eb2b960e3c59800"
+      "issues": [],
+      "revision": "c684136b1ad3745f",
+      "rulings": [
+        {
+          "number": 125,
+          "question": "Guard the Hunted does not define hunted. Confirm how a ward qualifies.",
+          "ruling": "A hunted creature is one deliberately targeted for harm by a hostile creature. The first time you intercept that damage with Guard the Hunted, pay 2 CE and imprint that creature as your ward. Future uses for that ward cost 0 CE. Incidental hazards cannot establish a ward."
+        },
+        {
+          "number": 126,
+          "question": "The capstone removes a Sabbath shutdown that is not defined elsewhere.",
+          "ruling": "Remove the Sabbath shutdown reference. No scheduled deactivation applies at any level. Keep the capstone’s retained size, Gargantuan growth limit and ward-only erasure."
+        }
+      ]
     },
     {
       "id": "tamamo-no-mae",
@@ -11669,10 +12335,15 @@
         8
       ],
       "notes": "Clarified initiative order, succession and communication limits. Retained member and formation limits.",
-      "issues": [
-        "Hunt Lines have two endpoints. The text does not identify which member may make the opportunity attack."
-      ],
-      "revision": "77f3fa415610f908"
+      "issues": [],
+      "revision": "8c87eeb0e25c10c9",
+      "rulings": [
+        {
+          "number": 127,
+          "question": "Hunt Lines have two endpoints. The text does not identify which member may make the opportunity attack.",
+          "ruling": "When the Quarry voluntarily crosses a Hunt Line, choose one willing endpoint member with a reaction available. That member may spend it to move up to 10 feet and make one opportunity attack if the Quarry is then within reach. Each crossing permits only one response from that line."
+        }
+      ]
     },
     {
       "id": "joan-of-arc",
@@ -11724,10 +12395,15 @@
         6
       ],
       "notes": "Separated personal immunity from public Exposure and defined who becomes a Believer.",
-      "issues": [
-        "The Maximum refers to spectacular Exposure and the passive to nearby witnesses, both undefined."
-      ],
-      "revision": "ddc845f4f5c88d6a"
+      "issues": [],
+      "revision": "a6f6b34a16268493",
+      "rulings": [
+        {
+          "number": 128,
+          "question": "The Maximum refers to spectacular Exposure and the passive to nearby witnesses, both undefined.",
+          "ruling": "Nearby witnesses are creatures within 120 feet of you that perceive the qualifying event. Spectacular Exposure occurs when a Rumor’s printed Exposure condition is visibly met or a successful Call the Bluff is publicly announced. Each witness may immediately make one Insight or Investigation check against your technique DC without an action. Success rejects all circulating Rumors for 24 hours."
+        }
+      ]
     },
     {
       "id": "timur",
@@ -11754,10 +12430,15 @@
         6
       ],
       "notes": "Clarified road connectivity, severing, and tracing relocation along connected segments.",
-      "issues": [
-        "Burn the Road Behind lists bludgeoning/fire without specifying a choice or split."
-      ],
-      "revision": "fd44418e18244f73"
+      "issues": [],
+      "revision": "ada2419fb722a3ea",
+      "rulings": [
+        {
+          "number": 129,
+          "question": "Burn the Road Behind lists bludgeoning/fire without specifying a choice or split.",
+          "ruling": "On a failure, deal bludgeoning damage equal to PB and fire damage equal to PB, then apply the speed penalty. On success, deal PB damage total, split evenly with any odd point assigned to bludgeoning. Apply resistance to each type separately."
+        }
+      ]
     },
     {
       "id": "rasputin",
@@ -11867,15 +12548,22 @@
       "edited": [
         0,
         2,
+        3,
+        4,
         5,
         6,
         7
       ],
       "notes": "Clarified transfer directions, eligible effects and how the Domain ranks creatures.",
-      "issues": [
-        "The base feature gives a reaction for each direction. Two Courts specifies one transposition reaction per pair per round. Confirm how those limits interact."
-      ],
-      "revision": "ccaa097d2a910256"
+      "issues": [],
+      "revision": "27177e8a7471e880",
+      "rulings": [
+        {
+          "number": 130,
+          "question": "The base feature gives a reaction for each direction. Two Courts specifies one transposition reaction per pair per round. Confirm how those limits interact.",
+          "ruling": "Before Two Courts, each direction can trigger once per round and each use spends your normal reaction. Starting at level 11, each pair instead has one dedicated transposition reaction per round, shared between directions. You cannot spend your ordinary reaction to transfer again. At level 18 the first transfer per pair each round is free and the dedicated reaction can cover the opposite direction. Keep the once-per-direction limit."
+        }
+      ]
     },
     {
       "id": "john-dee",
@@ -12130,10 +12818,15 @@
         8
       ],
       "notes": "Separated each Murder Property, trap trigger, ricochet and environmental cost. Removed roleplaying directions.",
-      "issues": [
-        "Execution, Guillotine and Bloodhound lack exact bonuses, conditions or targeting rules. Blessing slots increase but the base feature says to choose one property. Confirm how to apply extra slots."
-      ],
-      "revision": "b292070151208bc2"
+      "issues": [],
+      "revision": "a97b6a37f5a8ec23",
+      "rulings": [
+        {
+          "number": 131,
+          "question": "Execution, Guillotine and Bloodhound lack exact bonuses, conditions or targeting rules. Blessing slots increase but the base feature says to choose one property. Confirm how to apply extra slots.",
+          "ruling": "Choose one distinct known property per available slot when blessing an object. Execution adds 2 Murder Dice against a target below half HP. Guillotine adds 3 against an incapacitated target. Apply only one damage bonus per hit. For Bloodhound, mark one visible creature when blessing the object. Until the blessing ends, attacks with it ignore disadvantage from losing sight of that creature but still require a roll, range and a clear path."
+        }
+      ]
     },
     {
       "id": "qin-shi-huang",
@@ -12179,10 +12872,15 @@
         17
       ],
       "notes": "Separated Crux sight and backlash, form costs and Tribute triggers. Replaced flavor in all linked feats.",
-      "issues": [
-        "Flow Break’s damage adjustment is written as minus one die plus Intelligence modifier. Confirm sign and frequency. Execution of Dragon Claw and Swallow Slash lacks an explicit attack roll."
-      ],
-      "revision": "8621e12062e5c6d6"
+      "issues": [],
+      "revision": "1282232f9c9f2150",
+      "rulings": [
+        {
+          "number": 132,
+          "question": "Flow Break’s damage adjustment is written as minus one die plus Intelligence modifier. Confirm sign and frequency. Execution of Dragon Claw and Swallow Slash lacks an explicit attack roll.",
+          "ruling": "Once per application of Flow Break, subtract one Imperial Die plus your Intelligence modifier from the target’s next damage roll. Neither the reduction nor final damage can fall below 0. Dragon Claw uses a melee technique attack with PB plus Intelligence. Swallow Slash uses a normal melee weapon attack. Apply damage and optional Tribute effects only on a hit."
+        }
+      ]
     },
     {
       "id": "nikola-tesla",
@@ -12208,10 +12906,15 @@
         6
       ],
       "notes": "Rebuilt the two Experiment tables as numbered trials and listed all Vector thresholds.",
-      "issues": [
-        "Duration of Broken Equation, PPB reaction suppression and Maximum Velocity push distance need confirmation. Angle requires Tesla Step even before reaching Stage II."
-      ],
-      "revision": "ade93773194289af"
+      "issues": [],
+      "revision": "119e515d2cfaeb57",
+      "rulings": [
+        {
+          "number": 133,
+          "question": "Duration of Broken Equation, PPB reaction suppression and Maximum Velocity push distance need confirmation. Angle requires Tesla Step even before reaching Stage II.",
+          "ruling": "Broken Equation sets your speed to 0 until the end of the current turn. PPB suppresses reactions until the start of your next turn. Maximum Velocity pushes 15 feet along the Vector on a failed save and knocks the target prone. Before Stage II, the Angle trial grants one Tesla Step solely for that attempt."
+        }
+      ]
     },
     {
       "id": "simo-h-yh",
@@ -12350,10 +13053,15 @@
         5
       ],
       "notes": "Replaced historical narrative with exact rules for prototypes, seniority, mitigation, and lending.",
-      "issues": [
-        "The First King specifies halving the potency of conditions without explaining how to handle binary conditions."
-      ],
-      "revision": "30ff3e21ac9263ee"
+      "issues": [],
+      "revision": "4ffa2fd54c859bdf",
+      "rulings": [
+        {
+          "number": 134,
+          "question": "The First King specifies halving the potency of conditions without explaining how to handle binary conditions.",
+          "ruling": "Halve numeric penalties and round down. Halve timed durations once, rounded down to a minimum of 1 round. A binary condition such as stunned retains its full effect for that shorter duration. A condition normally ending sooner than 1 round still ends at its original deadline. Keep repeat saves and instantaneous effects unchanged."
+        }
+      ]
     },
     {
       "id": "cyrus-the-great",
@@ -12855,13 +13563,19 @@
         3,
         5,
         6,
-        8
+        8,
+        9
       ],
       "notes": "Corrected Empty Hands eligibility and explained when saves and delayed temporary HP apply.",
-      "issues": [
-        "The Last Laugh leaves unclear whether a successful save also prevents the loss of a beneficial magical effect."
-      ],
-      "revision": "c36fa4fdbd3ee03c"
+      "issues": [],
+      "revision": "c68163a46d08a8f5",
+      "rulings": [
+        {
+          "number": 135,
+          "question": "The Last Laugh leaves unclear whether a successful save also prevents the loss of a beneficial magical effect.",
+          "ruling": "On a failed Wisdom save, the hostile creature loses all temporary HP and one beneficial magical effect you choose. A success prevents both losses."
+        }
+      ]
     },
     {
       "id": "gesar-of-ling",
@@ -12962,10 +13676,15 @@
         8
       ],
       "notes": "Removed mistranslations and clarified shared communication, countermeasures and the option to remain silent.",
-      "issues": [
-        "The Question Under Heaven both requires a truthful answer on a failed save and permits silence. Confirm how the save affects that choice."
-      ],
-      "revision": "886f3d856dbcf73a"
+      "issues": [],
+      "revision": "d0a08248e224991e",
+      "rulings": [
+        {
+          "number": 136,
+          "question": "The Question Under Heaven both requires a truthful answer on a failed save and permits silence. Confirm how the save affects that choice.",
+          "ruling": "On a failed Charisma save, the target must answer the question truthfully. On a success, it may stay silent. Any answer must still be truthful while the Maximum applies."
+        }
+      ]
     },
     {
       "id": "ajuricaba",
@@ -13160,10 +13879,15 @@
         8
       ],
       "notes": "Separated targeting, rescue, ongoing fear and Devoured rules. Removed character and setting commentary.",
-      "issues": [
-        "The nearest-hostile requirement and effects that specify every creature may conflict. Clarify which offensive abilities require an individual target."
-      ],
-      "revision": "54f8f00da7de2b9f"
+      "issues": [],
+      "revision": "9eaeaca0605da1f4",
+      "rulings": [
+        {
+          "number": 137,
+          "question": "The nearest-hostile requirement and effects that specify every creature may conflict. Clarify which offensive abilities require an individual target.",
+          "ruling": "Use the nearest eligible hostile for freely targeted single-creature attacks such as the bite. Roll randomly among tied targets. Snatch affects its triggering creature. The Cry, Into the Basket, the Maximum and the Domain affect every creature meeting their own criteria."
+        }
+      ]
     },
     {
       "id": "ranavalona-i",
@@ -13193,10 +13917,15 @@
         8
       ],
       "notes": "Separated the bonus action Declaration from Rot the Line and clarified guest status, voluntary movement and control.",
-      "issues": [
-        "Guest-law is not defined on the card. Confirm which actions violate it."
-      ],
-      "revision": "eb4d13151e108aac"
+      "issues": [],
+      "revision": "60d833c6f29cee48",
+      "rulings": [
+        {
+          "number": 138,
+          "question": "Guest-law is not defined on the card. Confirm which actions violate it.",
+          "ruling": "Guest protection lasts for the original Declaration’s remaining hour. A guest who willingly attacks, harms, imposes a hostile effect on or directly assists an attack against you or your allies becomes a Trespasser for the remaining duration without another chance to kneel. Accidents and compelled actions do not count."
+        }
+      ]
     },
     {
       "id": "roy-mata",
@@ -13314,11 +14043,20 @@
         11
       ],
       "notes": "Reconciled Stillness costs with activation lines and separated resource, reaction and capstone timing.",
-      "issues": [
-        "Skadoosh, Downward does not specify whether the usual damage and push still apply.",
-        "Secret Ingredient Soup mentions ten minutes and a pot without stating whether they are required."
-      ],
-      "revision": "7fee8e57eb827ae8"
+      "issues": [],
+      "revision": "1aeb8e82c3d3a75f",
+      "rulings": [
+        {
+          "number": 139,
+          "question": "Skadoosh, Downward does not specify whether the usual damage and push still apply.",
+          "ruling": "Pay Skadoosh’s usual costs. Replace the cone, damage and push with a 20-foot upward launch and safe landing. Every other creature within 10 feet of the launch point must succeed on a Dexterity save against your CE save DC or fall prone. You take no damage."
+        },
+        {
+          "number": 140,
+          "question": "Secret Ingredient Soup mentions ten minutes and a pot without stating whether they are required.",
+          "ruling": "Require a pot and 10 minutes of cooking during a short rest. These minutes count toward the rest. Up to PB creatures that eat gain the printed healing and saving throw benefit."
+        }
+      ]
     },
     {
       "id": "dreamworks-kai",
@@ -13356,11 +14094,20 @@
         12
       ],
       "notes": "Removed narrative framing from chi storage, summon limits, CE theft, Domain timing and feats.",
-      "issues": [
-        "Jade Tomb can generate 10 Stolen Chi in an amulet with a normal cap of 5.",
-        "Spirit Realm Chains waives Chi Rip’s cost but does not specify how the once-per-turn limit affects multiple hits."
-      ],
-      "revision": "25f77f0cf777d253"
+      "issues": [],
+      "revision": "273d344742ffa69f",
+      "rulings": [
+        {
+          "number": 141,
+          "question": "Jade Tomb can generate 10 Stolen Chi in an amulet with a normal cap of 5.",
+          "ruling": "Jade Tomb creates an amulet loaded with half the target’s remaining CE, rounded down, minimum 3 and maximum 10. It can start above 5, but cannot receive more until below 5 and cannot be refilled above 5. The normal worn limit applies."
+        },
+        {
+          "number": 142,
+          "question": "Spirit Realm Chains waives Chi Rip’s cost but does not specify how the once-per-turn limit affects multiple hits.",
+          "ruling": "Once per turn, choose one Spirit Realm Chains hit for a free Chi Rip if you have not already used it. This spends the turn’s use. Other hits retain their damage and optional pull."
+        }
+      ]
     },
     {
       "id": "dreamworks-tai-lung",
@@ -13435,10 +14182,15 @@
         11
       ],
       "notes": "Separated promises, collection outcomes, and player approval from setting references.",
-      "issues": [
-        "The Deal says contracts cannot be dispelled. Signed in Ink appears to allow the user to dispel their own contracts."
-      ],
-      "revision": "3847d16af744d80b"
+      "issues": [],
+      "revision": "1eb5e121650f3121",
+      "rulings": [
+        {
+          "number": 143,
+          "question": "The Deal says contracts cannot be dispelled. Signed in Ink appears to allow the user to dispel their own contracts.",
+          "ruling": "An ordinary Deal ends only on payment or collection. Signed in Ink lets only its creator counterspell or dispel a Deal sealed with that quill using an available effect and paying its normal cost. Cancellation ends unpaid obligations without reversing resolved benefits."
+        }
+      ]
     },
     {
       "id": "dreamworks-jack-frost",
@@ -13474,10 +14226,15 @@
         11
       ],
       "notes": "Clarified Belief thresholds, vision, movement, and the limits of each feat.",
-      "issues": [
-        "Belief has no stated frequency limit for repeated declarations by the same creature."
-      ],
-      "revision": "c8fc3c6b58853743"
+      "issues": [],
+      "revision": "dc2e26ef9439028a",
+      "rulings": [
+        {
+          "number": 144,
+          "question": "Belief has no stated frequency limit for repeated declarations by the same creature.",
+          "ruling": "Each other creature that sees you within 60 feet can grant 1 Belief once per round. Outside initiative use one contribution per creature per 6 seconds. Your own belief never grants points. The existing cap applies."
+        }
+      ]
     },
     {
       "id": "dreamworks-pitch-black",
@@ -13518,10 +14275,15 @@
         15
       ],
       "notes": "Separated Tell creation, removal, and activation. Preserved all Domain counterplay.",
-      "issues": [
-        "Nightmare Steeds describes a Charisma melee attack. Hoofprints calls it a melee CE attack. Confirm the attack modifier for non-Charisma builds."
-      ],
-      "revision": "878ae568acabe8e4"
+      "issues": [],
+      "revision": "36c79e44d5650068",
+      "rulings": [
+        {
+          "number": 145,
+          "question": "Nightmare Steeds describes a Charisma melee attack. Hoofprints calls it a melee CE attack. Confirm the attack modifier for non-Charisma builds.",
+          "ruling": "Both descriptions refer to one melee CE attack within 5 feet. Roll d20 plus your PB and Charisma modifier even if your CE ability differs. Damage remains 2d6 plus Charisma, and fear uses your normal CE save DC."
+        }
+      ]
     },
     {
       "id": "dreamworks-puss",
@@ -13710,10 +14472,15 @@
         11
       ],
       "notes": "Clarified grapple escape, object consumption, size limits, and sensory immunities.",
-      "issues": [
-        "Blank Slate names a thought about snacks on a failed reading. Confirm whether it always conveys this false information."
-      ],
-      "revision": "4e4794abd1aeac21"
+      "issues": [],
+      "revision": "0e79c34cded27fa2",
+      "rulings": [
+        {
+          "number": 146,
+          "question": "Blank Slate names a thought about snacks on a failed reading. Confirm whether it always conveys this false information.",
+          "ruling": "Every attempt fails. A creature attempting to read your thoughts, emotions or alignment receives only a false impression of hunger, regardless of your actual state. Other failed divinations return no information."
+        }
+      ]
     },
     {
       "id": "dreamworks-north",
@@ -13786,10 +14553,15 @@
         11
       ],
       "notes": "Clarified how Favors are earned, how a hex resolves and when transformations are permanent.",
-      "issues": [
-        "The Ball refers to the You Are So Rude hex on a failed save but does not clarify whether damage is included."
-      ],
-      "revision": "1a06920186d6f485"
+      "issues": [],
+      "revision": "618f06b4201213a3",
+      "rulings": [
+        {
+          "number": 147,
+          "question": "The Ball refers to the You Are So Rude hex on a failed save but does not clarify whether damage is included.",
+          "ruling": "When an enemy inside the Ball damages an ally, it makes one Wisdom save against your CE save DC. On failure, apply the full hex including 3d8 psychic damage and attack disadvantage until the end of your next turn. Success prevents both. This automatic trigger costs no CE or reaction."
+        }
+      ]
     },
     {
       "id": "dreamworks-alex",
@@ -13903,10 +14675,15 @@
         11
       ],
       "notes": "Separated Spite gain and expenditure, apple durability and recurrent conditions.",
-      "issues": [
-        "Discord Incarnate lists three ways to end an effect but does not explicitly address natural expiration after 1 minute."
-      ],
-      "revision": "ef8b41089a819836"
+      "issues": [],
+      "revision": "be014d40076715cd",
+      "rulings": [
+        {
+          "number": 148,
+          "question": "Discord Incarnate lists three ways to end an effect but does not explicitly address natural expiration after 1 minute.",
+          "ruling": "The original 1-minute duration still expires normally. Discord Incarnate removes end-of-turn saves. Before expiry, only your incapacitation, your choice or destruction of the apple responsible for that binding ends it."
+        }
+      ]
     },
     {
       "id": "dreamworks-penguins",
@@ -13979,10 +14756,15 @@
         11
       ],
       "notes": "Specified which creature supplies a Memory and clarified reaction, range, and immunity wording.",
-      "issues": [
-        "A Wall of Wings imposes disadvantage after a hit. Confirm how the second die is rolled."
-      ],
-      "revision": "f56e89685488299d"
+      "issues": [],
+      "revision": "a220c395f80d4848",
+      "rulings": [
+        {
+          "number": 149,
+          "question": "A Wall of Wings imposes disadvantage after a hit. Confirm how the second die is rolled.",
+          "ruling": "After a hit but before damage, spend the reaction, 2 CE and one use. For a normal roll without a prior cancellation, roll one extra d20 and keep the lower with the same modifiers. Against advantage, cancel advantage and use the first original die alone, randomly selecting one of the original dice if their order is unknown. If advantage and disadvantage already canceled, keep the normal result. Existing disadvantage never stacks. Recheck the hit and critical result."
+        }
+      ]
     },
     {
       "id": "dreamworks-sandman",
@@ -14018,10 +14800,15 @@
         11
       ],
       "notes": "Clarified the available Dreamsand forms, sleep interruption and duration of guardian effects.",
-      "issues": [
-        "The Restful Hour refers both to a full short rest and to Hit Dice. Confirm which other benefits refresh."
-      ],
-      "revision": "d1d56e3cc7cb5794"
+      "issues": [],
+      "revision": "fceb45b6a05f6073",
+      "rulings": [
+        {
+          "number": 150,
+          "question": "The Restful Hour refers both to a full short rest and to Hit Dice. Confirm which other benefits refresh.",
+          "ruling": "After 10 quiet minutes and 2 CE, up to PB willing sleepers complete one short rest. Each can spend Hit Dice, recover short-rest uses and use any feature triggered by finishing a short rest, subject to its own costs and limits. CE returns only through a specific recovery feature. Long-rest resources stay spent. Each sleeper can benefit once per long rest."
+        }
+      ]
     },
     {
       "id": "jiang-wei",
