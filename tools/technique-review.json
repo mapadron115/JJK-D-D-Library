@@ -722,13 +722,12 @@
         7,
         8,
         9,
+        12,
         13
       ],
-      "notes": "Separated the route, collision, and additional reaction rules. Retained the mark capacity and targeting limits.",
-      "issues": [
-        "Collapsing Stars requires five marks on one creature but the core rule permits only one. The initial required star for a Gacrux bearer is also unclear."
-      ],
-      "revision": "80b2fdd106b00ddd"
+      "notes": "Separated the route, collision, and additional reaction rules. Retained the mark capacity and targeting limits. Gacrux completes the route immediately. Collapsing Stars consumes one mark from each of five different creatures.",
+      "issues": [],
+      "revision": "1e832ea2e0280016"
     },
     {
       "id": "e020",
@@ -1084,11 +1083,11 @@
         6,
         9
       ],
-      "notes": "Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary.",
+      "notes": "Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary. Restored both damage formulas and kept end-of-turn recovery saves free of disadvantage.",
       "issues": [
-        "Nail Projectile and Improved Resonance omit damage in the active rules. The archived version lists 1d6 piercing per nail and (twice the CE modifier + PB)d12 for Improved Resonance. Confirm these values and whether the initial activation save has disadvantage."
+        "Should the Charisma save when attempting to spend CE have disadvantage? The current activation uses a normal save."
       ],
-      "revision": "67ba11901f20efba"
+      "revision": "401db6ba4b0c2b0c"
     },
     {
       "id": "e032",
@@ -1311,6 +1310,7 @@
         1,
         3,
         14,
+        17,
         67,
         71,
         72,
@@ -1363,12 +1363,9 @@
         119,
         120
       ],
-      "notes": "Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit.",
-      "issues": [
-        "Does Hageshi’s defeat override Rabbit Escape’s exclusion from Totality?",
-        "Which Bite does Agito use for Multiattack when both Tiger and Serpent are available?"
-      ],
-      "revision": "5470a1353ad36054"
+      "notes": "Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. Clarified who can participate in Totality after Hageshi falls and the choice of Bite for both Multiattack and Pounce.",
+      "issues": [],
+      "revision": "665a50580dc58490"
     },
     {
       "id": "e036",
@@ -1676,8 +1673,10 @@
         6,
         7,
         8,
+        15,
         20,
         25,
+        26,
         28,
         44,
         47,
@@ -1685,11 +1684,9 @@
         61,
         62
       ],
-      "notes": "Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith.",
-      "issues": [
-        "At level 11, does Crazy Prominence deal 3 Solar Dice per hit or add 3 to the existing 2? The level 18 text specifies 4 total."
-      ],
-      "revision": "5151bfe607b3926b"
+      "notes": "Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. Crazy Prominence lists total Solar Dice per hit at each milestone.",
+      "issues": [],
+      "revision": "f13c34aa622e40cf"
     },
     {
       "id": "e040",
@@ -2529,12 +2526,11 @@
         29,
         30
       ],
-      "notes": "Checked signature summons and the level 20 exception. Marked four prose-only feats as undefined in the dossier and feat list.",
+      "notes": "Checked signature summons and the level 20 exception. Implemented the four approved feat effects in the dossier and builder.",
       "issues": [
-        "Field Surgeon, Invisible Strings, Feral En and Dance Beyond Death have prerequisites but no rules. Each needs a trigger, benefit and limit.",
         "How much time and CE does limb reattachment require? What swarm profile do groups of five use?"
       ],
-      "revision": "051db41183f9f66c"
+      "revision": "105d6b0b62a2f8bf"
     },
     {
       "id": "e058",
@@ -5995,11 +5991,9 @@
         14,
         17
       ],
-      "notes": "Clarified movement and domain costs, eligibility of solid surfaces and the Recall trigger.",
-      "issues": [
-        "Slough costs 1 CE in the dossier but 0 CE in the character sheet. Both prices are preserved pending a ruling."
-      ],
-      "revision": "108735b40a009696"
+      "notes": "Clarified movement and domain costs, eligibility of solid surfaces and the Recall trigger. Slough costs a bonus action and 1 CE in both the dossier and sheet.",
+      "issues": [],
+      "revision": "3db415ab1f09a7eb"
     },
     {
       "id": "e158",
@@ -8516,6 +8510,7 @@
         2,
         4,
         5,
+        6,
         7,
         8,
         9,
@@ -8523,11 +8518,9 @@
         11,
         13
       ],
-      "notes": "Clarified summon actions, damage transfer, storage, Earthquake and projectile dice. Flagged conflicting Domain instructions.",
-      "issues": [
-        "Domain framing requires ordinary summon attacks to roll and excludes the caster from restraint. The level 18 card guarantees centipede hits and restrains all creatures."
-      ],
-      "revision": "557ff5e3da1b1c8c"
+      "notes": "Clarified summon actions, damage transfer, storage, Earthquake and projectile dice. Flagged conflicting Domain instructions. The automatic restraint excludes the caster and protected creatures. Centipede attacks require rolls.",
+      "issues": [],
+      "revision": "1c741108f65c64d4"
     },
     {
       "id": "e257",
@@ -8592,11 +8585,9 @@
         12,
         13
       ],
-      "notes": "Rewrote basic and advanced pattern lists. Corrected the Rapid Deployment cost display to match the explicit rule.",
-      "issues": [
-        "The Stasis Hold condition card says stunned. The basic Circuit Pattern rule instead says restrained."
-      ],
-      "revision": "31bcbe01ec449360"
+      "notes": "Rewrote basic and advanced pattern lists. Corrected the Rapid Deployment cost display to match the explicit rule. Aligned Stasis Hold and Circuit Trap Expert with the Strength save and restrained condition.",
+      "issues": [],
+      "revision": "4a237b68d63c992b"
     },
     {
       "id": "e259",
