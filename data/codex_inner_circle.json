@@ -129,7 +129,7 @@
         "name": "Domain Expansion — The Shaobing Song: What Was Foretold",
         "cost_line": "Disclosed",
         "kind": "domain",
-        "text": "Six hundred years of fulfilled verses, sung at once. This is a truth-domain, and its sure-hit is the continuous law The Song Is Being Sung: every time a hostile creature inside the domain takes an action, a verse fulfills against it — disadvantage on its next d20 roll. No save: the sure-hit is the song itself, and the decline is not acting. (Six hundred years of readers heard the verses come true. Inside the domain, you hear them come true faster.)"
+        "text": "Six hundred years of fulfilled verses, sung at once. This is a truth-domain, and its sure-hit is the continuous law The Song Is Being Sung: every time a hostile creature inside the domain takes an action, a verse fulfills against it — disadvantage on its next d20 roll. No save: the sure-hit is the song itself, and the decline is not acting. "
       },
       "era": "1311–1375 · Yuan–Ming",
       "features": [
@@ -211,14 +211,14 @@
         "name": "The Prophecy Remembers Everything",
         "cost_line": "Once per long rest",
         "kind": "l20",
-        "text": "For 1 minute, composing a verse costs no action and no CE, and your verse maximum is 2 × PB. (Centuries of verses, all at once.)\n\nOnly on your own turn, compose up to PB new ordinary verses per turn. Write before the predicted act. Maximum and Domain verses retain their own procedures."
+        "text": "For 1 minute, composing a verse costs no action and no CE, and your verse maximum is 2 × PB. \n\nOnly on your own turn, compose up to PB new ordinary verses per turn. Write before the predicted act. Maximum and Domain verses retain their own procedures."
       },
       "maximum": {
         "level": 18,
         "name": "Maximum — Shaobing Song, Sung Aloud",
         "cost_line": "Action, 10 CE",
         "kind": "maximum",
-        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an Intelligence save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. "
+        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an Intelligence saving throw. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. "
       },
       "module": "83",
       "primary_verb": "Foretell",
@@ -245,7 +245,7 @@
         "name": "Domain Expansion • The Nine-Year Wait",
         "cost_line": "Sure-hit · Initiative 20 · Time favors the patient",
         "kind": "domain",
-        "text": "Time favors the patient. At initiative count 20 after clashes each hostile inside receives a delay until the next count or collapse, without an attack or initial save. While delayed it loses its bonus action and reaction. It still has its action and movement.\n\nWait it out. At the start of its own turn a delayed creature may set all its speeds to zero until turn’s end to clear the delay immediately. This requires at least one positive speed and the ability to move willingly. Forced movement does not break the choice. Clearing a delay never refreshes a spent reaction.\n\nDefense. A protected hostile makes a Wisdom save against your Domain DC at the count. Success avoids the delay. Contested space suppresses it locally. You gain 1 Patience at the start of each of your turns while the Domain stands, up to PB. The Siege That Waits is a separate Simple Domain. It cannot double this income.\n\nExample. A runner keeps moving and loses their bonus action. A sentry holds position to keep theirs. If the sentry already reacted this round, waiting grants no extra reaction.",
+        "text": "Time favors the patient. At initiative count 20 after clashes each hostile inside receives a delay until the next count or collapse, without an attack or initial save. While delayed it loses its bonus action and reaction. It still has its action and movement.\n\nWait it out. At the start of its own turn a delayed creature may set all its speeds to zero until turn’s end to clear the delay immediately. This requires at least one positive speed and the ability to move willingly. Forced movement does not break the choice. Clearing a delay never refreshes a spent reaction.\n\nDefense. A protected hostile makes a Wisdom saving throw against your Domain DC at the count. Success avoids the delay. Contested space suppresses it locally. You gain 1 Patience at the start of each of your turns while the Domain stands, up to PB. The Siege That Waits is a separate Simple Domain. It cannot double this income.\n\nExample. A runner keeps moving and loses their bonus action. A sentry holds position to keep theirs. If the sentry already reacted this round, waiting grants no extra reaction.",
         "domain_anchor": "domain-play"
       },
       "era": "179–251 · Han–Three Kingdoms",
@@ -348,7 +348,7 @@
         "name": "Domain Expansion — Records of the Three Kingdoms: What Was Written",
         "cost_line": "Disclosed",
         "kind": "domain",
-        "text": "Sixty-five chapters, and no second editions. This is a truth-domain, and its sure-hit is the continuous law No Revision: no creature inside the domain can reroll a d20 — features granting rerolls fail while inside. (Advantage and disadvantage on the initial roll still apply; what was written cannot be unwritten.) (The Sanguozhi has no errata.)"
+        "text": "Sixty-five chapters, and no second editions. This is a truth-domain, and its sure-hit is the continuous law No Revision: no creature inside the domain can reroll a d20 — features granting rerolls fail while inside. (Advantage and disadvantage on the initial roll still apply; what was written cannot be unwritten.) "
       },
       "era": "233–297 · Three Kingdoms–Jin",
       "features": [
@@ -385,7 +385,7 @@
           "name": "Third Person Only",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "You can never record your own rolls. The historian is always third person. (Heaven enforces this. He tried, once.)"
+          "text": "You can never record your own rolls. The historian is always third person. "
         },
         {
           "level": 6,
@@ -413,7 +413,7 @@
           "name": "Write Truthfully",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "If you attempt to record an event that did not occur (the GM judges), the record rejects you: you take 3d8 psychic damage and lose all held entries. (The witness must be honest. Heaven checks.)"
+          "text": "If you attempt to record an event that did not occur (the GM judges), the record rejects you: you take 3d8 psychic damage and lose all held entries. The witness must testify honestly."
         },
         {
           "level": 18,
@@ -437,7 +437,7 @@
         "name": "Maximum — The Verdict of History",
         "cost_line": "Action, 10 CE",
         "kind": "maximum",
-        "text": "You close the record on one enemy within 60 ft: it must make a Wisdom save. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"
+        "text": "You close the record on one enemy within 60 ft: it must make a Wisdom saving throw. On a failure, for 1 minute it cannot benefit from advantage on any d20 roll — its story is written; no revisions. (The save is the decline. The verdict, once entered, stands.)"
       },
       "module": "85",
       "primary_verb": "Record",

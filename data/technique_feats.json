@@ -34,7 +34,7 @@
       {
         "name": "Maximum: Kamikaze",
         "prereq": "Prerequisite: Bird Strike and CE score 20",
-        "text": "When your Bird Strike destroys its crow, the death-cry becomes an Omen of Death. Each creature within 15 feet of the target must make your Omen Wisdom save or become frightened of you until the end of your next turn. A creature that succeeds is immune to this effect until the next dawn."
+        "text": "When your Bird Strike destroys its crow, the death-cry becomes an Omen of Death. Each creature within 15 feet of the target must make your Omen Wisdom saving throw or become frightened of you until the end of your next turn. A creature that succeeds is immune to this effect until the next dawn."
       },
       {
         "name": "All Seeing",
@@ -76,12 +76,12 @@
       {
         "name": "Maximum: Supernova",
         "prereq": "Prerequisite: Piercing Blood and CE score 20",
-        "text": "Action: create up to PB orbs in open spaces within 30 feet. Each costs 10 CE and 10 HP as Piercing Blood. An orb lasts 1 minute and detonates immediately or by your reaction: creatures within 10 feet make Dexterity saves, taking 10d8 piercing and prone on failure, half and no prone on success. Resolve overlapping orbs separately."
+        "text": "Action: create up to PB orbs in open spaces within 30 feet. Each costs 10 CE and 10 HP as Piercing Blood. An orb lasts 1 minute and detonates immediately or by your reaction: creatures within 10 feet make Dexterity saving throws, taking 10d8 piercing and prone on a failure, half and no prone on success. Resolve overlapping orbs separately."
       },
       {
         "name": "Maximum: Wing King",
         "prereq": "Prerequisite: Piercing Blood and CE score 20",
-        "text": "Bonus action, 10 CE, once per long rest: for 1 minute with Technique Focus, quadruple walking speed and gain flying speed equal to half that walking speed. Gain one restricted extra action that can make three ranged CE attacks, each dealing 3d10 + CE modifier necrotic on hit."
+        "text": "Bonus action, 10 CE, once per long rest: for 1 minute with Technique Focus, quadruple walking speed and gain flying speed equal to half that walking speed. Gain one restricted extra action that can make three ranged CE attacks, each dealing 3d10 + CE modifier necrotic on a hit."
       },
       {
         "name": "Flowing Red Scale: Stack",
@@ -119,7 +119,7 @@
       {
         "name": "Beguiling Tactics",
         "prereq": "Prerequisite: Woogie",
-        "text": "An unwilling creature swapped by Woogie makes an Intelligence save; failure stuns it until the start of its next turn. After its first success it has advantage on later saves that encounter. As an action, fake-clap with Performance or Deception contested by Insight; on a win it has disadvantage on its next Beguiling save before end of your next turn."
+        "text": "An unwilling creature swapped by Woogie makes an Intelligence saving throw; failure stuns it until the start of its next turn. After its first success it has advantage on later saves that encounter. As an action, fake-clap with Performance or Deception contested by Insight; on a win it has disadvantage on its next Beguiling save before end of your next turn."
       },
       {
         "name": "Maximum: Best Friend",
@@ -141,7 +141,7 @@
       {
         "name": "Maximum: Perfect Sphere",
         "prereq": "Prerequisite: Insectoid Armor and CE score 20",
-        "text": "Action, 10 CE: create one 5-foot-radius sphere within 10 feet for 1 minute with Technique Focus. It is indestructible while maintained. Ending a turn adjacent or being rammed forces one Dexterity save per turn for 5d12 force, half on success. Bonus action moves it 30 feet; it destroys barriers and unattended nonmagical structures in its path."
+        "text": "Action, 10 CE: create one 5-foot-radius sphere within 10 feet for 1 minute with Technique Focus. It is indestructible while maintained. Ending a turn adjacent or being rammed forces one Dexterity saving throw per turn for 5d12 force, half on success. Bonus action moves it 30 feet; it destroys barriers and unattended nonmagical structures in its path."
       }
     ],
     "e007": [
@@ -174,7 +174,7 @@
       {
         "name": "Fighting Words",
         "prereq": "Prerequisite: Power of Words",
-        "text": "When a creature fails a save against your cursed word, it makes a second Wisdom save. On failure, for 1 minute it has disadvantage on attacks that do not include you as a target; it repeats the save at the end of each turn. A creature can be affected by only one Fighting Words at a time."
+        "text": "When a creature fails a save against your cursed word, it makes a second Wisdom saving throw. On a failure, for 1 minute it has disadvantage on attacks that do not include you as a target; it repeats the save at the end of each turn. A creature can be affected by only one Fighting Words at a time."
       },
       {
         "name": "Hushed Word",
@@ -229,7 +229,7 @@
       {
         "name": "Weight of Judgment",
         "prereq": "Prerequisite: Judge’s Gavel",
-        "text": "As an action, spend 2 CE to slam your gavel into the ground. Each creature within 15 feet that can hear the slam must make a Wisdom save against your CE DC. On a failure, it cannot take reactions until the start of your next turn: order in the court."
+        "text": "As an action, spend 2 CE to slam your gavel into the ground. Each creature within 15 feet that can hear the slam must make a Wisdom saving throw against your CE DC. On a failure, it cannot take reactions until the start of your next turn: order in the court."
       },
       {
         "name": "Judgeman Release",
@@ -251,7 +251,7 @@
       {
         "name": "Hellscape",
         "prereq": "Prerequisite: Maximum: Meteor",
-        "text": "Action, 15 CE, Technique Focus for 1 minute: unattended nonmagical objects and ground in a 100-foot radius melt into lava. It is difficult terrain; entering or ending a turn there causes a Constitution save, 4d6 fire on failure, half on success, once per turn. Bonus action moves one 10-foot lava square up to 20 feet along a surface."
+        "text": "Action, 15 CE, Technique Focus for 1 minute: unattended nonmagical objects and ground in a 100-foot radius melt into lava. It is difficult terrain; entering or ending a turn there causes a Constitution saving throw, 4d6 fire on a failure, half on a success, once per turn. Bonus action moves one 10-foot lava square up to 20 feet along a surface."
       },
       {
         "name": "Pyrokinesis",
@@ -264,7 +264,7 @@
         "name": "Hydrokinesis",
         "level": 1,
         "prereq": "Prerequisite: Tides",
-        "text": "Action, 2 CE, one ranged CE attack within 30 ft. Hit for 2d10 cold + 2d6 piercing. A failed Constitution save knocks the target prone and repeats the rolled damage once. Reapply defenses separately. The repeat copies the dice result, with no second hit, Flash multiplication or riders. It does not lay a current."
+        "text": "Action, 2 CE, one ranged CE attack within 30 ft. Hit for 2d10 cold + 2d6 piercing. A failed Constitution saving throw knocks the target prone and repeats the rolled damage once. Reapply defenses separately. The repeat copies the dice result, with no second hit, Flash multiplication or riders. It does not lay a current."
       },
       {
         "name": "Shoal",
@@ -276,7 +276,7 @@
         "name": "Typhoon",
         "level": 6,
         "prereq": "Prerequisite: level 6, Ring",
-        "text": "Add 4 CE when raising it. A 20-ft-radius storm centered on you moves with you, difficult terrain for others. Focus up to one minute or until Ring ends. Other creatures save STR when it appears and at each turn end inside, taking 2d6 bludgeoning on failure. Bonus action each turn, strike a point within 60 ft. All within 5 ft save DEX against 4d6 lightning, half on success. Losing storm Focus leaves the ordinary Ring on its own timer."
+        "text": "Add 4 CE when raising it. A 20-ft-radius storm centered on you moves with you, difficult terrain for others. Focus up to one minute or until Ring ends. Other creatures make a Strength saving throw when it appears and at each turn end inside, taking 2d6 bludgeoning on failure. Bonus action each turn, strike a point within 60 ft. All within 5 ft make a Dexterity saving throw against 4d6 lightning, half on success. Losing storm Focus leaves the ordinary Ring on its own timer."
       }
     ],
     "e013": [
@@ -293,7 +293,7 @@
       {
         "name": "Stranglehold",
         "prereq": "Prerequisite: Cursed Bud",
-        "text": "As a bonus action, choose one creature hosting at least one of your buds. The buds constrict: it must make a Strength save against your CE DC. On a failure, it is restrained until the end of its next turn. On a success, it tears one bud off, destroying it."
+        "text": "As a bonus action, choose one creature hosting at least one of your buds. The buds constrict: it must make a Strength saving throw against your CE DC. On a failure, it is restrained until the end of its next turn. On a success, it tears one bud off, destroying it."
       },
       {
         "name": "Sapping Roots",
@@ -306,13 +306,13 @@
         "name": "Black Belt",
         "level": 3,
         "prereq": "Prerequisite: level 3, Martial Prowess",
-        "text": "Repeat for distinct maneuvers. Takedown uses a bonus action after a melee hit for a normal grapple attempt. Judo Throw on a hit against a grappled Huge or smaller target forces STR against your physical Prowess DC. Failure knocks prone, failure by 5+ also stuns through its next turn. Flying Drop Kick uses an action, a legal jump paid from movement and one unarmed attack. Push 30 ft on hit. One Belt maneuver per hit, no extra Prowess option."
+        "text": "Repeat for distinct maneuvers. Takedown uses a bonus action after a melee hit for a normal grapple attempt. Judo Throw on a hit against a grappled Huge or smaller target forces STR against your physical Prowess DC. Failure knocks prone, failure by 5+ also stuns through its next turn. Flying Drop Kick uses an action, a legal jump paid from movement and one unarmed attack. Push 30 ft on a hit. One Belt maneuver per hit, no extra Prowess option."
       },
       {
         "name": "Opportunistic Blow",
         "level": 6,
         "prereq": "Prerequisite: level 6, Controlled Flow",
-        "text": "Once per turn after a positive echo lands, force the victim to save INT against your CE DC. On failure all attacks against it have advantage until the start of your next turn. An early payment qualifies. No second check for that same mark."
+        "text": "Once per turn after a positive echo lands, force the victim to make an Intelligence saving throw against your CE DC. On failure all attacks against it have advantage until the start of your next turn. An early payment qualifies. No second check for that same mark."
       },
       {
         "name": "Maximum · Soul Punch",
@@ -326,7 +326,7 @@
       {
         "name": "Thunderous Applause",
         "prereq": "Prerequisite: Hands of Love",
-        "text": "As an action, spend 2 CE to clap your two active hands together around a creature within 5 feet of both. It must make a Constitution save against your CE DC. On a failure, it is deafened until the end of its next turn and pushed 10 feet directly away from the midpoint between the hands. On a success, it is not deafened and is pushed 5 feet."
+        "text": "As an action, spend 2 CE to clap your two active hands together around a creature within 5 feet of both. It must make a Constitution saving throw against your CE DC. On a failure, it is deafened until the end of its next turn and pushed 10 feet directly away from the midpoint between the hands. On a success, it is not deafened and is pushed 5 feet."
       },
       {
         "name": "Handy Dandy",
@@ -336,7 +336,7 @@
       {
         "name": "Maximum: Love at First Sight",
         "prereq": "Prerequisite: Cutie Honey and CE score 20",
-        "text": "Action, 10 CE: one creature within an active Hand’s reach makes the Cutie Honey Wisdom save. On failure it suffers that feature’s full 1-minute effect and repeating save without requiring a hit or restraint first."
+        "text": "Action, 10 CE: one creature within an active Hand’s reach makes the Cutie Honey Wisdom saving throw. On failure it suffers that feature’s full 1-minute effect and repeating save without requiring a hit or restraint first."
       },
       {
         "name": "Lover's Embrace",
@@ -353,12 +353,12 @@
       {
         "name": "Permafrost",
         "prereq": "Prerequisite: Frost Calm",
-        "text": "When a creature restrained by your ice succeeds on the Strength save to end the restraint, you can use your reaction to keep its feet frozen in clinging ice. Its speed is halved until the end of its next turn."
+        "text": "When a creature restrained by your ice succeeds on the Strength saving throw to end the restraint, you can use your reaction to keep its feet frozen in clinging ice. Its speed is halved until the end of its next turn."
       },
       {
         "name": "Maximum: Shatter",
         "prereq": "Prerequisite: Ice Fall",
-        "text": "Action: choose a creature restrained by your ice; it makes a Constitution save. Failure breaks one chosen limb and ends the restraint. It severs instead only if the restraint or same activation meets the revised Sever threshold, or the target is at or below 25% maximum HP. Success ends the restraint without injury."
+        "text": "Action: choose a creature restrained by your ice; it makes a Constitution saving throw. Failure breaks one chosen limb and ends the restraint. It severs instead only if the restraint or same activation meets the revised Sever threshold, or the target is at or below 25% maximum HP. Success ends the restraint without injury."
       },
       {
         "name": "Frostbite",
@@ -392,12 +392,12 @@
       {
         "name": "Offensive Infinity",
         "prereq": "Prerequisite: Infinity",
-        "text": "Action, spend 1–PB CE: choose a creature within 15 feet and within 10 feet of a solid surface. Constitution save; failure takes Xd6 force and is restrained against that surface until start of your next turn, success takes half and is not restrained. X equals CE spent."
+        "text": "Action, spend 1–PB CE: choose a creature within 15 feet and within 10 feet of a solid surface. Constitution saving throw; failure takes Xd6 force and is restrained against that surface until start of your next turn, success takes half and is not restrained. X equals CE spent."
       },
       {
         "name": "Spatial Skirmishing",
         "prereq": "Prerequisite: Blue",
-        "text": "Once per turn when making an unarmed strike, pay Blue’s normal cost and use CE ability for the attack; on hit apply Blue and gain advantage on that attack. After learning Red, choose Red instead: on hit the target makes the normal Strength save and is launched as Red states. One strike cannot carry both."
+        "text": "Once per turn when making an unarmed strike, pay Blue’s normal cost and use CE ability for the attack; on a hit apply Blue and gain advantage on that attack. After learning Red, choose Red instead: on a hit, the target makes the normal Strength saving throw and is launched as Red states. One strike cannot carry both."
       },
       {
         "name": "Teleportation",
@@ -407,7 +407,7 @@
       {
         "name": "Delayed Purple",
         "prereq": "Prerequisite: Hollow Purple",
-        "text": "While one of your Blues persists within 120 feet, activate Red into it as an action, or as a reaction when a creature enters or ends a turn in the Blue. Pay both Red and Hollow Purple costs. Every creature—including you—in a 100-foot radius centered on the Blue makes a Dexterity save; failure takes the maximum value of Hollow Purple’s 20d12 base dice (240 force damage), success half. Riders and amplifier dice are rolled normally."
+        "text": "While one of your Blues persists within 120 feet, activate Red into it as an action, or as a reaction when a creature enters or ends a turn in the Blue. Pay both Red and Hollow Purple costs. Every creature—including you—in a 100-foot radius centered on the Blue makes a Dexterity saving throw; failure takes the maximum value of Hollow Purple’s 20d12 base dice (240 force damage), success half. Riders and amplifier dice are rolled normally."
       }
     ],
     "e019": [
@@ -424,7 +424,7 @@
       {
         "name": "Collapsing Stars",
         "prereq": "Prerequisite: Shining Star and CE score 20",
-        "text": "Action, 10 CE: choose a creature within 120 feet carrying all five marks. The marks collapse into it; Constitution save, taking 25d4 force on failure or half on success. All five marks are consumed. This damage cannot be multiplied by critical hits or other effects."
+        "text": "Action, 10 CE: choose a creature within 120 feet carrying all five marks. The marks collapse into it; Constitution saving throw, taking 25d4 force on failure or half on success. All five marks are consumed. This damage cannot be multiplied by critical hits or other effects."
       },
       {
         "name": "Comet Reactions",
@@ -436,17 +436,17 @@
       {
         "name": "Defensive Surge",
         "prereq": "Prerequisite: Electric Energy",
-        "text": "Reaction when a melee attack hits you: the attacker makes a Constitution save. On failure it is paralyzed until the start of its next turn. This does not cancel the triggering hit and can affect a creature only once per turn."
+        "text": "Reaction when a melee attack hits you: the attacker makes a Constitution saving throw. On failure it is paralyzed until the start of its next turn. This does not cancel the triggering hit and can affect a creature only once per turn."
       },
       {
         "name": "Imbued Weapon",
         "prereq": "Prerequisite: Lightning Discharge",
-        "text": "Each melee weapon hit may place one positive charge in that weapon, maximum twice CE modifier for one weapon. Bonus action while it is within 60 feet: consume all charges to create a 5-foot-wide line between you and it. Creatures in the line make Dexterity saves, taking 1d12 lightning per charge, half on success."
+        "text": "Each melee weapon hit may place one positive charge in that weapon, maximum twice CE modifier for one weapon. Bonus action while it is within 60 feet: consume all charges to create a 5-foot-wide line between you and it. Creatures in the line make Dexterity saving throws, taking 1d12 lightning per charge, half on success."
       },
       {
         "name": "Final Discharge",
         "prereq": "Prerequisite: CE score 20 and Mythical Beast Amber Release",
-        "text": "When you deactivate your Mythical Beast Amber Release with a bonus action before the minute-5 collapse, you can vent its remaining charge as a final blast. Each creature within 30 feet of you must make a Dexterity save against your CE DC, taking 2d12 lightning damage per full minute endured (maximum 8d12), or half on a success. You still resolve the Release's deactivation Constitution saves normally."
+        "text": "When you deactivate your Mythical Beast Amber Release with a bonus action before the minute-5 collapse, you can vent its remaining charge as a final blast. Each creature within 30 feet of you must make a Dexterity saving throw against your CE DC, taking 2d12 lightning damage per full minute endured (maximum 8d12), or half on a success. You still resolve the Release's deactivation Constitution saving throws normally."
       }
     ],
     "e021": [
@@ -513,7 +513,7 @@
       {
         "name": "Air Shatter",
         "prereq": "Prerequisite: 24 Frame Rule",
-        "text": "When you complete a straight, uninterrupted segment of at least 20 feet on your declared route, use a bonus action and 3 CE to shatter the displaced air. Creatures in a 30-foot line along the segment you just traveled make a Dexterity save, taking CE modifier d10 force on failure or half on success. Roll damage once."
+        "text": "When you complete a straight, uninterrupted segment of at least 20 feet on your declared route, use a bonus action and 3 CE to shatter the displaced air. Creatures in a 30-foot line along the segment you just traveled make a Dexterity saving throw, taking CE modifier d10 force on failure or half on success. Roll damage once."
       },
       {
         "name": "Maximum: Sakuga",
@@ -552,20 +552,20 @@
         "name": "Weapon Breaker",
         "level": 6,
         "prereq": "Prerequisite: level 6, Collapse",
-        "text": "Reaction when targeted by a weapon attack, 3 CE. Wielder saves DEX against CE DC. On failure a mundane weapon breaks before damage. Break a cursed tool only with an equal or higher grade striking tool. Otherwise deflect for a miss. Artifacts and unique Special Grades require their own story permission. Success leaves the attack intact."
+        "text": "Reaction when targeted by a weapon attack, 3 CE. Wielder makes a Dexterity saving throw against CE DC. On failure a mundane weapon breaks before damage. Break a cursed tool only with an equal or higher grade striking tool. Otherwise deflect for a miss. Artifacts and unique Special Grades require their own story permission. Success leaves the attack intact."
       },
       {
         "name": "Fatal Ratio",
         "level": 11,
         "prereq": "Prerequisite: level 11, Improved Ratio",
-        "text": "After your paid Ratio succeeds or your own perfect cut makes a critical, pay 2 CE to name a limb without the usual targeting penalty. Use your campaign’s injury threshold and required save. With the Field Guide’s optional limb table, ordinary limb threshold is CON modifier × level and loss takes double. For an undefined nonpositive threshold use a minimum of 1 per level. The feat grants no automatic injury or severing."
+        "text": "After your paid Ratio succeeds or your own perfect cut makes a critical, pay 2 CE to name a limb without the usual targeting penalty. Use your campaign’s injury threshold and required save. With the Field Guide’s optional limb table, ordinary limb threshold is Constitution modifier × level and loss takes double. For an undefined nonpositive threshold use a minimum of 1 per level. The feat grants no automatic injury or severing."
       }
     ],
     "e027": [
       {
         "name": "Spiderweb",
         "prereq": "Prerequisite: Dismantle",
-        "text": "For 1 additional CE, replace Dismantle’s attack with a 30-foot cone. Creatures make Dexterity saves, taking the normal Dismantle damage on failure or half on success. Roll once for the area."
+        "text": "For 1 additional CE, replace Dismantle’s attack with a 30-foot cone. Creatures make Dexterity saving throws, taking the normal Dismantle damage on failure or half on success. Roll once for the area."
       },
       {
         "name": "Form of Battle",
@@ -587,12 +587,12 @@
       {
         "name": "Spatial Tear",
         "prereq": "Prerequisite: Thin Ice Breaker",
-        "text": "When activating Thin Ice Breaker, spend 2 additional CE to replace the line and save with one melee CE attack. On hit, deal force damage equal to a number of d10s equal to your CE modifier and knock the target prone; on miss, no damage. It remains one activation."
+        "text": "When activating Thin Ice Breaker, spend 2 additional CE to replace the line and save with one melee CE attack. On a hit, deal force damage equal to a number of d10s equal to your CE modifier and knock the target prone; on a miss, no damage. It remains one activation."
       },
       {
         "name": "Maximum: Hurricane",
         "prereq": "Prerequisite: Thin Ice Breaker and CE score 20",
-        "text": "Action, 10 CE: creatures of your choice within 30 feet make Strength saves. Failure launches a creature 1,000 feet upward; success leaves it in place. Flying, reactions, ceilings, and normal falling damage apply; a ceiling stops ascent at the available distance."
+        "text": "Action, 10 CE: creatures of your choice within 30 feet make Strength saving throws. Failure launches a creature 1,000 feet upward; success leaves it in place. Flying, reactions, ceilings, and normal falling damage apply; a ceiling stops ascent at the available distance."
       }
     ],
     "e029": [
@@ -627,20 +627,20 @@
         "name": "Shooting Star",
         "level": 6,
         "prereq": "Prerequisite: level 6, Virtual Mass Improvement",
-        "text": "Action, 5 CE while mass remains. Kick an unsecured object in reach through a 50-by-5-ft line. All creatures save DEX against two sets of your current base unarmed dice plus one attack ability modifier, bludgeoning. Half on success. No flat mass bonus. On a failure check for injury only if this single result meets your table’s revised injury threshold. No guaranteed injury."
+        "text": "Action, 5 CE while mass remains. Kick an unsecured object in reach through a 50-by-5-ft line. All creatures make a Dexterity saving throw against two sets of your current base unarmed dice plus one attack ability modifier, bludgeoning. Half on success. No flat mass bonus. On a failure check for injury only if this single result meets your table’s revised injury threshold. No guaranteed injury."
       },
       {
         "name": "Maximum · Black Hole",
         "level": 11,
         "prereq": "Prerequisite: level 11, Virtual Mass Mastery",
-        "text": "Action, 20 CE. Choose a radius up to 100 ft centered on yourself. Irrevocably sacrifice yourself. Every other creature inside saves STR. On failure it dies. On success it survives and is pulled 30 ft toward the center. An instant-death-immune creature takes 20d10 force instead on failure, half on success, and is pulled on success. No ordinary revival, RCT, substitute body, puppet or Insurance can pay the sacrifice for you. Declare the consequence before spending."
+        "text": "Action, 20 CE. Choose a radius up to 100 ft centered on yourself. Irrevocably sacrifice yourself. Every other creature inside makes a Strength saving throw. On failure it dies. On success it survives and is pulled 30 ft toward the center. An instant-death-immune creature takes 20d10 force instead on a failure, half on a success, and is pulled on success. No ordinary revival, RCT, substitute body, puppet or Insurance can pay the sacrifice for you. Declare the consequence before spending."
       }
     ],
     "e031": [
       {
         "name": "Nail Volley",
         "prereq": "Prerequisite: Nail Projectile",
-        "text": "Action: spend X CE and consume X nails. Create a cone 10 × X feet long. Creatures make Dexterity saves, taking Xd4 piercing on failure or half on success. All nails land in the area and may be recovered normally."
+        "text": "Action: spend X CE and consume X nails. Create a cone 10 × X feet long. Creatures make Dexterity saving throws, taking Xd4 piercing on failure or half on success. All nails land in the area and may be recovered normally."
       },
       {
         "name": "1000 Needles",
@@ -650,7 +650,7 @@
       {
         "name": "Maximum: Last Nail in the Coffin",
         "prereq": "Prerequisite: Improved Resonance",
-        "text": "Action, 10 CE while a Resonance link persists: every nail you planted with Hairpin uproots and streaks unerringly to the linked target, detonating on arrival as Hairpin - one Dexterity save, 6d8 + (X - 1)d8 force for X nails, half on success - regardless of where they were planted. All nails are consumed and the link ends."
+        "text": "Action, 10 CE while a Resonance link persists: every nail you planted with Hairpin uproots and streaks unerringly to the linked target, detonating on arrival as Hairpin - one Dexterity saving throw, 6d8 + (X - 1)d8 force for X nails, half on success - regardless of where they were planted. All nails are consumed and the link ends."
       }
     ],
     "e032": [
@@ -658,7 +658,7 @@
         "name": "Blessed Blow",
         "level": 1,
         "prereq": "Prerequisite: Extinguishment",
-        "text": "On a weapon hit before damage spend 1 CE and forgo all attack damage. The target saves CHA. Failure gives the current suppression through the end of your next turn. Success does nothing. No radiant damage or Flash payout from the surrendered hit. Apply the initial sacrifice choice and usual recovery."
+        "text": "On a weapon hit before damage spend 1 CE and forgo all attack damage. The target makes a Charisma saving throw. Failure gives the current suppression through the end of your next turn. Success does nothing. No radiant damage or Flash payout from the surrendered hit. Apply the initial sacrifice choice and usual recovery."
       },
       {
         "name": "Archangel’s Present",
@@ -686,14 +686,14 @@
         "name": "Maximum · Blast Away",
         "level": 3,
         "prereq": "Prerequisite: level 3, Energy Blast and CE score 20",
-        "text": "Use Blast on empty space within 5 ft instead of a damaging shot. Move yourself 20 ft in a chosen direction without opportunity attacks or damage from the blast. Stop at an obstacle. At 5 or more CE, all creatures in a 15-ft cone from your starting space opposite your travel save STR. Failure pushes 10 ft away and knocks prone. No free attack or immunity to later falling.",
+        "text": "Use Blast on empty space within 5 ft instead of a damaging shot. Move yourself 20 ft in a chosen direction without opportunity attacks or damage from the blast. Stop at an obstacle. At 5 or more CE, all creatures in a 15-ft cone from your starting space opposite your travel make a Strength saving throw. Failure pushes 10 ft away and knocks prone. No free attack or immunity to later falling.",
         "ceScore": 20
       },
       {
         "name": "Maximum · Fortress",
         "level": 3,
         "prereq": "Prerequisite: level 3, Defensive Form and CE score 20",
-        "text": "Action while holding its ward. Consume the remaining temporary HP and end the form. Other creatures within 10 ft save CON. Failure takes force equal to HP consumed and pushes 10 ft away. Success halves without push. In the Domain you can rebuild with another paid bonus action. No unrelated temporary HP or additional damage dice.",
+        "text": "Action while holding its ward. Consume the remaining temporary HP and end the form. Other creatures within 10 ft make a Constitution saving throw. Failure takes force equal to HP consumed and pushes 10 ft away. Success halves without push. In the Domain you can rebuild with another paid bonus action. No unrelated temporary HP or additional damage dice.",
         "ceScore": 20
       }
     ],
@@ -725,7 +725,7 @@
         "name": "Shadow Skulker",
         "level": 1,
         "prereq": "",
-        "text": "Action and 2 CE to submerge for consecutive turns equal to CON modifier, minimum one. Total cover, perception from the shadow, half speed across connected surfaces. You can summon, dismiss and command, but cannot personally attack, use RCT, expand a Domain or use other techniques. Bonus action to emerge within 5 ft. Force emergence there on expiry or at the end of your next turn if no manifestations remain. You cannot start a trial while submerged. A trial already in progress continues, with your tamed shadows still at risk."
+        "text": "Action and 2 CE to submerge for consecutive turns equal to Constitution modifier, minimum one. Total cover, perception from the shadow, half speed across connected surfaces. You can summon, dismiss and command, but cannot personally attack, use RCT, expand a Domain or use other techniques. Bonus action to emerge within 5 ft. Force emergence there on expiry or at the end of your next turn if no manifestations remain. You cannot start a trial while submerged. A trial already in progress continues, with your tamed shadows still at risk."
       },
       {
         "name": "Chimerafication",
@@ -791,7 +791,7 @@
         "name": "Relativistic Break",
         "level": 11,
         "prereq": "Prerequisite: level 11, Redline, CE 20+, breakthrough",
-        "text": "While at Gear 10 during Redline, as a full-turn action spend 10 CE and lower all 10 Gears. Travel instantly through a 300-foot, 15-foot-wide line. Creatures make Dexterity saves: failure takes 20d12 force, moves to the end, falls prone, and cannot react; success takes half only. Damage ignores resistance; immunity becomes resistance. Structures automatically fail and take maximum damage. Redline ends; take 4 Drive Dice unavoidable recoil and suffer Technique Burnout.",
+        "text": "While at Gear 10 during Redline, as a full-turn action spend 10 CE and lower all 10 Gears. Travel instantly through a 300-foot, 15-foot-wide line. Creatures make Dexterity saving throws: failure takes 20d12 force, moves to the end, falls prone, and cannot react; success takes half only. Damage ignores resistance; immunity becomes resistance. Structures automatically fail and take maximum damage. Redline ends; take 4 Drive Dice unavoidable recoil and suffer Technique Burnout.",
         "ceScore": 20
       }
     ],
@@ -799,7 +799,7 @@
       {
         "name": "Snare Glyph",
         "prereq": "Prerequisite: Directive Inscription",
-        "text": "When you inscribe arrows, you may designate up to PB of them as snares. When a hostile creature enters a snare's space, use your reaction to expend it: the creature makes a Strength save or is moved the full Arrow Distance in the arrow's direction without provoking opportunity attacks. You decide which arrows are snares when placing them."
+        "text": "When you inscribe arrows, you may designate up to PB of them as snares. When a hostile creature enters a snare's space, use your reaction to expend it: the creature makes a Strength saving throw or is moved the full Arrow Distance in the arrow's direction without provoking opportunity attacks. You decide which arrows are snares when placing them."
       },
       {
         "name": "Rescue Vector",
@@ -828,7 +828,7 @@
         "name": "Corona of Command",
         "level": 1,
         "prereq": "Prerequisite: Sunshine",
-        "text": "While your effective rank is at least 2, use an action and 3 CE to release a corona pulse: each hostile within 15 feet makes a Constitution save or is blinded until the end of your next turn, and each ally in the pulse has advantage on saves against being frightened or charmed until the end of your next turn. You cannot pulse again until 1 minute passes."
+        "text": "While your effective rank is at least 2, use an action and 3 CE to release a corona pulse: each hostile within 15 feet makes a Constitution saving throw or is blinded until the end of your next turn, and each ally in the pulse has advantage on saves against being frightened or charmed until the end of your next turn. You cannot pulse again until 1 minute passes."
       },
       {
         "name": "Night-Prowling Lion",
@@ -862,7 +862,7 @@
       {
         "name": "Royal Flush",
         "prereq": "Prerequisite: Cardsharp Barrage, level 9",
-        "text": "After one Cardsharp Barrage resolves, if at least four of its separate attacks hit the same creature, that creature makes a Constitution save. On failure it is stunned until the start of your next turn as overlapping kinetic vectors arrest its body. On success it cannot take reactions until the start of your next turn. The condition is one result of the barrage, not an additional hit or detonation."
+        "text": "After one Cardsharp Barrage resolves, if at least four of its separate attacks hit the same creature, that creature makes a Constitution saving throw. On failure it is stunned until the start of your next turn as overlapping kinetic vectors arrest its body. On success it cannot take reactions until the start of your next turn. The condition is one result of the barrage, not an additional hit or detonation."
       }
     ],
     "e041": [
@@ -961,7 +961,7 @@
         "name": "Unreliable Narrator",
         "level": 4,
         "prereq": "Prerequisite: level 4",
-        "text": "Action, 3 CE. Active Edit, ten minutes. Fill a 30-ft cube in range with false sights, text, sounds, touch, temperature, scent and CE texture. Investigate as an action with Intelligence save to see through it. Interaction alone does not reveal. Cannot damage, restrain or bear weight."
+        "text": "Action, 3 CE. Active Edit, ten minutes. Fill a 30-ft cube in range with false sights, text, sounds, touch, temperature, scent and CE texture. Investigate as an action with Intelligence saving throw to see through it. Interaction alone does not reveal. Cannot damage, restrain or bear weight."
       },
       {
         "name": "Smash Cut",
@@ -1018,22 +1018,22 @@
       {
         "name": "Beast’s Agility",
         "prereq": "Prerequisite: Destined Death",
-        "text": "After using Beast Step, he may move along walls or ceilings for that movement without falling until it ends, the beast’s stride ignoring the floor’s claim on it."
+        "text": "When you use Beast Step, you can move along walls and ceilings without falling until that movement ends."
       },
       {
         "name": "Rune-Eater",
         "prereq": "Prerequisite: Deathbrand",
-        "text": "When a creature bearing Fate Scars spends 3+ CE on one activation, once per round he may use his reaction to extend all its Fate Scars by 1 round."
+        "text": "Once per round, when a creature with Fate Scars spends at least 3 CE on a single activation, you can use your reaction to extend all its Fate Scars by 1 round."
       },
       {
         "name": "Black Knife Geometry",
         "prereq": "Prerequisite: Black Blade Wave",
-        "text": "Black Blade Wave ignores half and three-quarters cover and can originate from the edge of his manifested blade even while he is airborne."
+        "text": "Black Blade Wave ignores half cover and three-quarters cover. You can originate the wave from the edge of your manifested blade, even while airborne."
       },
       {
         "name": "The Beast Collects",
         "prereq": "Prerequisite: level 11",
-        "text": "He harvests the dooms he has marked: when he would drop to 0 HP, use his reaction and spend 3 CE to consume all Fate Scars on one creature he can see within 60 ft., regaining 10 HP per scar consumed. If the healing leaves him above 0 HP, he does not fall unconscious."
+        "text": "When you would drop to 0 HP, you can use your reaction and spend 3 CE to consume all Fate Scars on one creature you can see within 60 feet. Regain 10 HP per scar consumed. If this leaves you above 0 HP, you remain conscious."
       }
     ],
     "e048": [
@@ -1053,7 +1053,7 @@
         "name": "Bell of Many Ashes",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "When a familiar is destroyed, creatures within 10 ft save CON. Failure takes 5 cold and −10 speed until the end of your next turn. Success takes 2. A sigil already transferred to the doll cannot help this blast."
+        "text": "When a familiar is destroyed, creatures within 10 ft make a Constitution saving throw. Failure takes 5 cold and −10 speed until the end of your next turn. Success takes 2. A sigil already transferred to the doll cannot help this blast."
       },
       {
         "name": "Fingerslayer Principle",
@@ -1066,22 +1066,22 @@
       {
         "name": "Feed the Flame",
         "prereq": "Prerequisite: Flame of Frenzy",
-        "text": "As a bonus action, voluntarily gain 1 Madness, feeding the fire on purpose. The next Frenzy feature he uses before the end of his turn deals +1 Frenzy Die."
+        "text": "As a bonus action, gain 1 Madness. The next Frenzy feature you use before the end of this turn deals 1 extra Frenzy Die of damage."
       },
       {
         "name": "Shabriri’s Cry",
         "prereq": "Prerequisite: Howl of Frenzy",
-        "text": "He learns to aim the howl: while Howl of Frenzy is active, he may use his bonus action to loose a focused cry at one creature within 30 ft. that can hear him, Wisdom save against his Technique DC, frightened of him until the end of its next turn on failure. The cry adds no Madness."
+        "text": "While Howl of Frenzy is active, you can use a bonus action to choose one creature within 30 feet that can hear you. It must succeed on a Wisdom saving throw against your Technique DC or be frightened of you until the end of its next turn. This action adds no Madness."
       },
       {
         "name": "Yellow-Eyed Prophet",
         "prereq": "Prerequisite: level 6",
-        "text": "He can sense frightened, charmed, or Madness-affected creatures within 120 ft. even without line of sight."
+        "text": "You can sense creatures within 120 feet that are frightened, charmed, or affected by Madness. You do not need line of sight."
       },
       {
         "name": "Lord Candidate",
         "prereq": "Prerequisite: level 11",
-        "text": "The first time each long rest he would gain Madness above 10: instead gain PB temporary HP per excess point and remain at 10."
+        "text": "The first time between long rests that your Madness would exceed 10, it stays at 10. For each excess point, gain temporary HP equal to your proficiency bonus."
       }
     ],
     "e050": [
@@ -1089,25 +1089,25 @@
         "name": "Apostle’s Reach",
         "level": 1,
         "prereq": "Prerequisite: Black Flame Apostasy",
-        "text": "In Apostle stance, his opportunity attacks may apply Kindling, paying its normal CE cost, the long limb punishes retreat with godfire."
+        "text": "While in Apostle stance, you can apply Kindling to opportunity attacks by paying its normal CE cost."
       },
       {
         "name": "Shared Vestments",
         "level": 1,
         "prereq": "Prerequisite: Black Flame Apostasy",
-        "text": "As a bonus action for 1 CE, extend his Godskin Stance to one willing creature within 15 ft. until the start of his next turn. It gains the stance’s passive benefits, Apostle’s speed and reach, or Noble’s armor and stability, but not his armament, Black Flame, or stance actions."
+        "text": "As a bonus action, spend 1 CE to share your Godskin Stance with one willing creature within 15 feet until the start of your next turn. It gains the passive benefits of your current stance, either Apostle’s speed and reach or Noble’s armor and stability. It gains no armament, Black Flame, or stance actions."
       },
       {
         "name": "Swaddling Cloth",
         "level": 1,
         "prereq": "Prerequisite: Swaddling Recovery",
-        "text": "When he would gain temporary HP from Swaddling Recovery, he may instead grant those temporary HP to one willing creature within 15 ft., wrapping it in spectral swaddling cloth."
+        "text": "When Swaddling Recovery would grant you temporary HP, you can give those temporary HP to one willing creature within 15 feet instead."
       },
       {
         "name": "Choir of Two",
         "level": 11,
         "prereq": "Prerequisite: level 11, Skinbound Partner",
-        "text": "The partner gains proficiency in one skill he has; while within 30 ft., he may perceive through its senses without an action."
+        "text": "Your partner gains proficiency in one skill in which you are proficient. While your partner is within 30 feet of you, you can perceive through its senses without using an action."
       }
     ],
     "e051": [
@@ -1142,25 +1142,25 @@
         "name": "Flowing Blade Disciple",
         "level": 1,
         "prereq": "Prerequisite: Scarlet Bloom",
-        "text": "When she moves through a hostile creature’s threatened space using Flowing Sword, she may leave an afterimage behind: the next attack that creature makes against her before the start of her next turn has disadvantage, striking the image instead. Once per round."
+        "text": "Once per round, when you use Flowing Sword to move through a space a hostile creature threatens, you can impose disadvantage on that creature’s next attack against you before the start of your next turn."
       },
       {
         "name": "Cleanrot Resolve",
         "level": 1,
         "prereq": "Prerequisite: Rot Marks",
-        "text": "The hand that sows the rot can reap it: as an action for 2 CE, touch a creature bearing her Rot Marks or suffering her Scarlet Rot and end the condition, removing all marks. Mercy, interrogation, or cleaning up after her own Aeonia, the rot obeys its gardener."
+        "text": "As an action, spend 2 CE to touch a creature with your Rot Marks or Scarlet Rot. End your Scarlet Rot on it and remove all your Rot Marks from it."
       },
       {
         "name": "Waterfowl Savant",
         "level": 6,
         "prereq": "Prerequisite: level 6, Waterfowl Dance",
-        "text": "She may perform Waterfowl Dance as a defensive spiral, forgoing all of its attacks: until the start of her next turn, melee attacks against her have disadvantage and her movement does not provoke opportunity attacks."
+        "text": "When you use Waterfowl Dance, you can forgo all its attacks. Until the start of your next turn, melee attacks against you have disadvantage and your movement does not provoke opportunity attacks."
       },
       {
         "name": "Rot-Petal Squall",
         "level": 11,
         "prereq": "Prerequisite: level 11, Scarlet Wings",
-        "text": "While Scarlet Wings is active, as a bonus action for 1 CE, beat her wings in a rot-laden gust: each hostile creature within 15 ft. saves on Constitution against her Technique DC, failure gains one Rot Mark. A creature can gain only one mark this way per round."
+        "text": "While Scarlet Wings is active, you can spend 1 CE as a bonus action. Each hostile creature within 15 feet must make a Constitution saving throw against your Technique DC. On a failure, it gains 1 Rot Mark. A creature can gain only 1 Rot Mark per round this way."
       }
     ],
     "e053": [
@@ -1202,7 +1202,7 @@
         "name": "Winged Predator",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Descend at least 20 ft immediately before a melee attack. Land safely. Target saves STR or falls prone. If Horn would also apply, use the same STR result for both and push only once."
+        "text": "Descend at least 20 ft immediately before a melee attack. Land safely. Target makes a Strength saving throw or falls prone. If Horn would also apply, use the same STR result for both and push only once."
       },
       {
         "name": "Dragonlord’s Echo",
@@ -1222,7 +1222,7 @@
         "name": "Signal Paper",
         "level": 3,
         "prereq": "Prerequisite: level 3, Paper",
-        "text": "Subtlety was never part of the game. You may fire Paper straight into the sky as a signal instead of an attack: a palm of aura visible for miles in daylight, farther at night, shaping one short word if you form it. It deals no damage. Gon never needed subtlety."
+        "text": "Subtlety was never part of the game. You may fire Paper straight into the sky as a signal instead of an attack: a palm of aura visible for miles in daylight, farther at night, shaping one short word if you form it. It deals no damage. "
       },
       {
         "name": "Sunder",
@@ -1240,7 +1240,7 @@
         "name": "Paper Mine",
         "level": 3,
         "prereq": "Prerequisite: level 3, Paper",
-        "text": "Even an honest game has traps. As an action, spend 1 CE to press a Paper charge into an object you touch: the next creature to pick up or handle the object triggers the blast (Dexterity saving throw against your CE save DC; 3d8 bludgeoning on a failure, half on a success). The mine lasts 1 hour or until triggered. Even an honest game has traps."
+        "text": " As an action, spend 1 CE to press a Paper charge into an object you touch: the next creature to pick up or handle the object triggers the blast (Dexterity saving throw against your CE save DC; 3d8 bludgeoning on a failure, half on a success). The mine lasts 1 hour or until triggered. "
       }
     ],
     "e056": [
@@ -1260,7 +1260,7 @@
         "name": "Backblast",
         "level": 6,
         "prereq": "Prerequisite: level 6, Bleed-Off",
-        "text": "Requires Bleed-Off. When venting at least two winds, choose one adjacent creature. On a failed Strength save against your CE save DC it is pushed 10 feet away. No extra damage."
+        "text": "Requires Bleed-Off. When venting at least two winds, choose one adjacent creature. On a failed Strength saving throw against your CE save DC it is pushed 10 feet away. No extra damage."
       },
       {
         "name": "Gyroscope",
@@ -1302,19 +1302,19 @@
         "name": "Payment Plan",
         "level": 1,
         "prereq": "Prerequisite: A.P.R. (Potclean)",
-        "text": "The debtor may use its action to pay down the debt 1-for-1 with its own CE. Owing becomes a negotiation, and every payment is a turn not spent fighting you. The lender profits from the installments and the distraction alike."
+        "text": "The debtor may use its action to pay down the debt 1-for-1 with its own CE. Owing becomes a negotiation, and every payment is a turn not spent fighting you. "
       },
       {
         "name": "Credit Check",
         "level": 3,
         "prereq": "Prerequisite: level 3, Audit",
-        "text": "Spend 1 CE and glance at any creature within sixty feet: read its books, current and maximum CE, with no loan required. You’d be amazed what people leave lying around. Foreknowledge is the cheapest instrument in the firm."
+        "text": "Spend 1 CE and glance at any creature within sixty feet: read its books, current and maximum CE, with no loan required. You’d be amazed what people leave lying around. "
       },
       {
         "name": "Predatory Lending",
         "level": 1,
         "prereq": "Prerequisite: A.P.R. (Potclean)",
-        "text": "Seal a Binding Vow: once Potclean latches, you can’t dismiss it for a minute, and in exchange, interest rises to fifteen percent per round, compounding on old debt plus fresh damage. The vow is the rate hike; the restriction is the price of the arithmetic."
+        "text": "Seal a Binding Vow: once Potclean latches, you can’t dismiss it for a minute, and in exchange, interest rises to fifteen percent per round, compounding on old debt plus fresh damage. "
       },
       {
         "name": "Debt Transfer",
@@ -1396,7 +1396,7 @@
       {
         "name": "Tendril Snare",
         "prereq": "Prerequisite: Blackwhip",
-        "text": "As an action for 2 CE, weave Blackwhip tendrils into a lattice across a 15-foot cube within reach. Until the start of your next turn the cube is difficult terrain for hostiles, and the first hostile to enter it must succeed on a Strength save against your Technique DC or be restrained until the end of its next turn. "
+        "text": "As an action for 2 CE, weave Blackwhip tendrils into a lattice across a 15-foot cube within reach. Until the start of your next turn the cube is difficult terrain for hostiles, and the first hostile to enter it must succeed on a Strength saving throw against your Technique DC or be restrained until the end of its next turn. "
       },
       {
         "name": "Council of Embers",
@@ -1406,51 +1406,51 @@
       {
         "name": "Smash Artisan",
         "prereq": "Prerequisite: Air Force or Kinetic Surge",
-        "text": "When you hit with a Smash, you may spend 2 CE to add one rider from another Smash form you know: Groundbreak's prone (Dexterity save negates), St. Louis's push (5 feet × Output Band; Strength save halves), or Whip-Sling's continued movement (up to half your remaining speed). Only one added rider per Smash. The stockpile’s forms, crossbred."
+        "text": "When you hit with a Smash, you may spend 2 CE to add one rider from another Smash form you know: Groundbreak's prone (Dexterity saving throw negates), St. Louis's push (5 feet × Output Band; Strength saving throw halves), or Whip-Sling's continued movement (up to half your remaining speed). Only one added rider per Smash. The stockpile’s forms, crossbred."
       }
     ],
     "e099": [
       {
         "name": "Passive Filter",
         "prereq": "Prerequisite: level 3",
-        "text": "He extends his customs house over his allies. Command extends its protection outward."
+        "text": "Your protection extends to allies. The rules do not specify which attacks this covers, how many allies you can protect, or the range or cost."
       },
       {
         "name": "Kihara Counterstudy",
         "prereq": "Prerequisite: level 6",
-        "text": "He learns from the one who got through. The reflection travels the attacker’s own road home, and cannot be dodged the second time."
+        "text": "A second reflection along the attacker’s original path cannot be dodged. The rules do not specify what triggers that reflection or how to resolve it."
       },
       {
         "name": "Borrowed Vector",
         "prereq": "Prerequisite: level 9",
-        "text": "Even generosity is a vector, and he is its master."
+        "text": "This feat has no defined mechanical effect. Agree on its effect with the GM before selecting it."
       },
       {
         "name": "White Wings",
         "prereq": "Prerequisite: Black Wings",
-        "text": "When Black Wings would end, you may spend 4 CE to shed the wings in a single vector discharge instead: each creature within 20 ft makes a Strength save, taking 4 Vector Dice force and being pushed 20 ft on a failure, or half damage and no push on a success. Black Wings then ends. A wing that ends as a weapon. "
+        "text": "When Black Wings would end, you can spend 4 CE to force each creature within 20 feet to make a Strength saving throw. On a failure, a creature takes force damage equal to 4 Vector Dice and is pushed 20 feet. On a success, it takes half damage and is not pushed. Black Wings then ends."
       }
     ],
     "e100": [
       {
         "name": "Good Dog",
         "prereq": "Prerequisite: Dominion",
-        "text": "Your Compelled creatures throw themselves in harm's way: once per round, when you would be hit by an attack, a Compelled creature within 15 ft may use its reaction to interpose itself, becoming the target instead. "
+        "text": "Once per round, when an attack would hit you, a Compelled creature within 15 feet can use its reaction to become the target instead."
       },
       {
         "name": "Contract Lawyer",
         "prereq": "Prerequisite: Public Safety Contract",
-        "text": "You enforce the fine print: when a creature breaks the stated price of a written contract you hold or witnessed, you may spend a reaction and 2 CE to call in the debt, it makes a Charisma save, becoming Dominion-eligible until the end of its next turn on a failure. "
+        "text": "When a creature violates the stated price of a written contract you hold or witnessed, you can use your reaction and spend 2 CE. The creature must make a Charisma saving throw. On a failure, it becomes eligible for Dominion until the end of its next turn."
       },
       {
         "name": "Lower Yourself",
         "prereq": "Prerequisite: level 6",
-        "text": "Bonus action, 2 CE: one creature you damaged this turn makes Wisdom save; failure is Frightened of you until end next turn and therefore becomes Dominion-eligible. She manufactures the very conditions her leash requires."
+        "text": "As a bonus action, spend 2 CE to choose one creature you damaged this turn. It must make a Wisdom saving throw. On a failure, it is frightened of you until the end of the next turn and qualifies for Dominion while frightened."
       },
       {
         "name": "Remote Handler",
         "prereq": "Prerequisite: Eyes and Ears",
-        "text": "You may issue simple commands telepathically to Dominated creatures within 1 mile. The chain of command, at the speed of thought."
+        "text": "You can issue simple commands telepathically to Dominated creatures within 1 mile."
       }
     ],
     "e101": [
@@ -1458,7 +1458,7 @@
         "name": "Vrrrm Vrrrm",
         "level": 1,
         "prereq": "",
-        "text": "On paid Rip Cord activation spend two Blood. Other creatures within 5 ft save DEX or take one Devour Die slashing. No gain of Blood from this activation. Requires an actual supply, ordinarily from level 3."
+        "text": "On paid Rip Cord activation spend two Blood. Other creatures within 5 ft make a Dexterity saving throw or take one Devour Die slashing. No gain of Blood from this activation. Requires an actual supply, ordinarily from level 3."
       },
       {
         "name": "Blood Lash",
@@ -1470,7 +1470,7 @@
         "name": "Door to Hell",
         "level": 9,
         "prereq": "Prerequisite: level 9",
-        "text": "On reducing a cursed spirit to 0 HP, learn whether it has manifested elsewhere or could reincarnate under campaign lore. This identifies prospects without promising a future encounter."
+        "text": "On reducing a cursed spirit to 0 HP, learn whether it has manifested elsewhere or could reincarnate under campaign lore. "
       },
       {
         "name": "Save Me",
@@ -1483,22 +1483,22 @@
       {
         "name": "Ki Savant",
         "prereq": "Prerequisite: Ki Read",
-        "text": "While Ki Read is active, a bonus action focuses on one sensed creature: he learns whether it concentrates on a technique, with advantage on his first Black Hole contest against its effects this round. Reading precedes erasing."
+        "text": "While Ki Read is active, use a bonus action to choose one creature you sense. You learn whether it is concentrating on a technique. You have advantage on your first Black Hole contest against its effects this round."
       },
       {
         "name": "Dark Cloaked Blade",
         "prereq": "Prerequisite: level 3",
-        "text": "His weapon counts as magical and cursed while the technique is available, and may deal necrotic instead of its normal physical type. The blade is no longer merely steel with intentions."
+        "text": "While your technique is available, your weapon counts as magical and cursed. You can have it deal necrotic damage instead of its normal physical damage type."
       },
       {
         "name": "Black Hole Mastery",
         "prereq": "Prerequisite: Black Hole",
-        "text": "He learns to catch rather than merely erase: when Black Hole consumes a projectile or line, a reaction and 2 CE holds it for one round, then releases it as a 60-ft line with its original dice. What he swallows, he may return."
+        "text": "When Black Hole consumes a projectile or line, you can use your reaction and spend 2 CE to hold it for 1 round. Then release it in a 60-foot line using its original damage dice."
       },
       {
         "name": "Surpass Your Limits",
         "prereq": "Prerequisite: level 11",
-        "text": "At 0 HP, before falling, he may spend all remaining CE (minimum 5) to release one final Dimension Slash along his facing, then fall. The last thing he ever does is the truest thing he knows."
+        "text": "When you drop to 0 HP, you can spend all your remaining CE to use Dimension Slash once in the direction you face before falling. You must have at least 5 CE."
       }
     ],
     "e103": [
@@ -1506,91 +1506,91 @@
         "name": "Second Hand",
         "level": 1,
         "prereq": "Prerequisite: Time Theft",
-        "text": "He lends his hoard: reaction, 1 CE + 2 TU, when an ally within 30 ft fails a save, a borrowed moment, a reroll, the better result kept. Once per round. "
+        "text": "Once per round, when an ally within 30 feet fails a saving throw, you can use your reaction and spend 1 CE and 2 TU. The ally rerolls the saving throw and uses the higher result."
       },
       {
         "name": "Precise Stasis",
         "level": 6,
         "prereq": "Prerequisite: level 6, Stasis Sphere",
-        "text": "His frozen may perceive and speak while still unable to move or act. "
+        "text": "Creatures you freeze can perceive their surroundings and speak. They still cannot move or act."
       },
       {
         "name": "Borrowed Second",
         "level": 9,
         "prereq": "Prerequisite: level 9",
-        "text": "Reaction, 2 CE + 3 TU: an ally within 30 ft gains +10 ft movement and one object interaction, immediately. He loans time the way a banker loans coin, briefly, and at exactly the right moment."
+        "text": "Use your reaction and spend 2 CE and 3 TU to grant one ally within 30 feet an immediate 10 feet of additional movement and one object interaction."
       },
       {
         "name": "Grand Clock",
         "level": 15,
         "prereq": "Prerequisite: level 15",
-        "text": "His rewind turns surgical: when using Chrono Anastasis, 2 TU per creature excludes up to PB creatures from the rewind, they keep current HP, positions, and conditions. The clockmaker decides who the hands spare."
+        "text": "When you use Chrono Anastasis, you can exclude a number of creatures up to your proficiency bonus. Spend 2 TU per excluded creature. Each keeps its current HP, position, and conditions."
       }
     ],
     "e104": [
       {
         "name": "Anti-Magic Swordsman",
         "prereq": "Prerequisite: Demon-Slayer",
-        "text": "His sword drinks curses aimed at others: reaction when an ally within 5 ft saves against an external CE effect, they use his save result instead. The shield is a greatsword held flat."
+        "text": "When an ally within 5 feet makes a saving throw against an external CE effect, you can use your reaction to substitute your saving throw result for theirs."
       },
       {
         "name": "Bull Thrust",
         "prereq": "Prerequisite: Black Form",
-        "text": "Dash at least 20 ft in a straight line, and a bonus action drives the anti-cursed sword into a creature moved adjacent to during the dash, one melee attack, momentum carrying the cut. The charge is the technique; the sword merely attends."
+        "text": "When you Dash at least 20 feet in a straight line, you can use a bonus action to make one melee attack with your anti-cursed sword against a creature you moved adjacent to during the Dash."
       },
       {
         "name": "Sword Flight",
         "prereq": "Prerequisite: Demon-Dweller",
-        "text": "He rides the Demon-Slayer or Dweller, fly speed equal to walking while Black Form is active. "
+        "text": "While Black Form is active, you can ride the Demon-Slayer or Dweller to gain a flying speed equal to your walking speed."
       },
       {
         "name": "Liebe's Partner",
         "prereq": "Prerequisite: Devil Union",
-        "text": "When Devil Union ends, the departing devil’s anti-magic discharges as a parting gift: reaction, end one ongoing CE effect on each hostile within 30 ft, as Demon-Destroyer, with no check required. The devil leaves the room the way it entered it: unmaking things."
+        "text": "When Devil Union ends, you can use your reaction to end one ongoing CE effect on each hostile creature within 30 feet. Apply Demon-Destroyer without making a check."
       }
     ],
     "e105": [
       {
         "name": "Dustproof",
         "prereq": "Prerequisite: Decay",
-        "text": "His Decay recognizes its maker: immune to his own Decay damage, and his ruined terrain is never difficult terrain for him. When triggering Awakening or Deika Collapse, he may ride the crumble as part of the same action, moving up to his speed across it, sinking through his own ruin like a ship through its own wake. This movement does not provoke opportunity attacks from creatures standing in the decay."
+        "text": "You are immune to your own Decay damage. Terrain you destroy with Decay is never difficult terrain for you. When you trigger Awakening or Deika Collapse, you can move up to your speed across the collapsing terrain as part of the same action. This movement does not provoke opportunity attacks from creatures standing in the decay."
       },
       {
         "name": "Chain Reaction",
         "prereq": "Prerequisite: level 9",
-        "text": "A creature reduced to 0 by Decay automatically spreads 1 Mark to all creatures touching it. Death, too, is a surface."
+        "text": "When Decay reduces a creature to 0 HP, each creature touching it automatically gains 1 Mark."
       },
       {
         "name": "Selective Hand",
         "prereq": "Prerequisite: level 6",
-        "text": "He can make ordinary hand contact without accidental Decay, even under stress, with advantage on saves against effects that would force the technique to trigger. The hand learns the difference between touching and unmaking."
+        "text": "You can touch creatures and objects without accidentally activating Decay, even under stress. You have advantage on saving throws against effects that would force you to activate Decay."
       },
       {
         "name": "Ruined City",
         "prereq": "Prerequisite: Awakening",
-        "text": "He shapes the ruin as he makes it: when using Awakening, 1 CE raises a 10-ft section of debris into a 5-ft rubble rampart (half cover) or collapses it into a 10-ft pit (climb to escape). "
+        "text": "When you use Awakening, you can spend 1 CE to reshape a 10-foot section of debris. Raise a 5-foot rampart that provides half cover, or create a 10-foot pit that creatures must climb to escape."
       }
     ],
     "e106": [
       {
         "name": "Surgeon's Hand",
         "prereq": "Prerequisite: Reconstruction",
-        "text": "His repairs rebuild more than flesh: when healing with Overhaul, 1 AP also ends one poison or disease, the affliction disassembled outright. The surgeon removes the illness the way he removes a splinter: by taking it apart."
+        "text": "When you heal a creature with Overhaul, you can spend 1 AP to end one poison or disease affecting it."
       },
       {
         "name": "Living Architecture",
         "prereq": "Prerequisite: Ground Spikes",
-        "text": "His structures wake at his command: when creating terrain with Ground Spikes or Terrain Dominion, 1 CE animates one 10-ft section for a minute, 20 ft per round under his bonus-action command, one slam attack at his CE bonus for 2 Overhaul Dice. "
+        "text": "When you create terrain with Ground Spikes or Terrain Dominion, you can spend 1 CE to animate one 10-foot section for 1 minute. As a bonus action, command it to move up to 20 feet per round and make one slam attack using your CE attack bonus. A hit deals 2 Overhaul Dice of damage."
       },
       {
         "name": "Clean Fusion",
         "prereq": "Prerequisite: Fusion",
-        "text": "He fuses cleanly under pressure: when he or a willing creature within 5 ft takes damage, a reaction and 1 AP begins Fusion immediately, completing at the start of his next turn, the triggering damage divided evenly between the two. Normal costs apply on completion. "
+        "text": "When you or a willing creature within 5 feet takes damage, you can use your reaction and spend 1 AP to begin Fusion with that creature immediately. Divide the triggering damage evenly between you. Fusion completes at the start of your next turn, when you pay its normal costs."
       },
       {
         "name": "Plague Mask",
         "prereq": "Prerequisite: level 9",
-        "text": "He overhauls the very air: action, 1 AP + 1 CE, a 15-ft cube around him for a minute, inhaled poisons and diseases disassembled on contact, advantage on saves against airborne hazards. The surgeon’s mask is the atmosphere itself."
+        "text": "As an action, spend 1 AP and 1 CE to purify the air in a 15-foot cube around you for 1 minute. The air neutralizes inhaled poisons and diseases on contact. Creatures in the cube have advantage on saving throws against airborne hazards."
       }
     ],
     "e107": [
@@ -1598,25 +1598,25 @@
         "name": "Baskerville",
         "level": 3,
         "prereq": "Prerequisite: level 3, Black Hound",
-        "text": "His hound hunts with a body now: Black Hound may grapple creatures up to Large with his CE attack bonus, and while it holds a victim, 1 CE + 1 soul as a bonus action drags them 15 ft. The court’s first citizen learns the second trade."
+        "text": "Black Hound can grapple creatures of Large size or smaller using your CE attack bonus. While it grapples a creature, you can spend 1 CE and 1 soul as a bonus action to have it drag that creature 15 feet."
       },
       {
         "name": "Casull & Jackal",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "Paired cursed firearms (1d10 piercing each): 60/240-ft ranged attacks using Dex or CE ability, qualifying for technique riders, but not for automatic soul consumption. Even the king’s guns observe the court’s dining rules."
+        "text": "You gain two cursed firearms. Each deals 1d10 piercing damage and has a normal range of 60 feet and a long range of 240 feet. Use Dexterity or your CE ability for ranged attacks with them. These attacks qualify for additional technique effects but do not automatically consume souls."
       },
       {
         "name": "No Life King",
         "level": 6,
         "prereq": "Prerequisite: level 6, Extra Life",
-        "text": "They watched him refuse to die: when Extra Life triggers, 1 additional soul lets the moment land, each hostile within 10 ft that witnessed it makes a Wisdom save, becoming Frightened of him until the end of his next turn. Death refused publicly is its own kind of conquest."
+        "text": "When Extra Life triggers, you can spend 1 additional soul. Each hostile creature within 10 feet that witnessed the activation must succeed on a Wisdom saving throw or be frightened of you until the end of your next turn."
       },
       {
         "name": "Named Dead",
         "level": 9,
         "prereq": "Prerequisite: level 9, Named Familiar",
-        "text": "The named dead still talk: 10 minutes communing with one stored Elite or Named soul, three questions about its life, answered truthfully for what it knew, or advantage on one History, Arcana, or Insight check drawing on its expertise. The court’s archives are open to its king."
+        "text": "Spend 10 minutes communing with one stored Elite or Named soul. Ask it three questions about its life, which it answers truthfully to the best of its knowledge, or gain advantage on one History, Arcana, or Insight check involving its expertise."
       }
     ],
     "e108": [
@@ -1624,25 +1624,25 @@
         "name": "Crimson Bullet",
         "level": 3,
         "prereq": "Prerequisite: level 3, Parts Bullet",
-        "text": "He has learned to plant rather than merely fire: a Parts Bullet may be fired into an unattended object or surface within 60 ft without damaging it, embedded for a minute, detonated as a bonus action: creatures within 10 ft make a Dexterity save or take 3 Undead Dice slashing. The finger is a mine now."
+        "text": "You can embed a Parts Bullet in an unattended object or surface within 60 feet without damaging it. The bullet remains for 1 minute. As a bonus action, detonate it. Each creature within 10 feet of the bullet must succeed on a Dexterity saving throw or take slashing damage equal to 3 Undead Dice."
       },
       {
         "name": "Bloody Arts",
         "level": 6,
         "prereq": "Prerequisite: level 6, Blood Propulsion",
-        "text": "His propulsion carries more than him: when he Blood Propels, one willing creature he touches comes along (no provoking), or one grappled creature is dragged; a carried willing creature may make one melee attack at any point during the movement. "
+        "text": "When you use Blood Propel, you can carry one willing creature you touch without provoking opportunity attacks or drag one creature you have grappled. A willing creature you carry can make one melee attack at any point during the movement."
       },
       {
         "name": "Sword in the Body",
         "level": 9,
         "prereq": "Prerequisite: level 9, Repair Boost",
-        "text": "He draws or stores one one-handed weapon inside his regenerating body, and cannot be disarmed of it while conscious. The sheath is himself. "
+        "text": "You can store one one-handed weapon inside your body and draw it from there. While conscious, you cannot be disarmed of that weapon."
       },
       {
         "name": "Never Stop",
         "level": 15,
         "prereq": "Prerequisite: level 15",
-        "text": "Once per short rest, when Restrained, Paralyzed, or Stunned: spend 10 Repair to immediately repeat the relevant save. Conditions are suggestions. He declines most of them."
+        "text": "Once per short rest, while restrained, paralyzed, or stunned, you can spend 10 Repair to immediately repeat the saving throw against that condition."
       }
     ],
     "e109": [
@@ -1650,31 +1650,31 @@
         "name": "Perfect Sheathe",
         "level": 1,
         "prereq": "",
-        "text": "When he reduces a hostile to 0 HP, 2 Concentration as a reaction: sheathe Yamato in one perfect motion, each hostile within 10 ft that witnessed it saves or is Frightened of him until the end of his next turn. The kill is the technique. The sheathe is the signature."
+        "text": "When you reduce a hostile creature to 0 HP, you can use your reaction and spend 2 Concentration to sheathe Yamato. Each hostile creature within 10 feet that witnessed this must succeed on a saving throw or be frightened of you until the end of your next turn. The saving throw ability is unspecified."
       },
       {
         "name": "Rapid Slash",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "After using Trick, his first Yamato attack this turn may cleave into a second creature within 10 ft of the first, damage dice split evenly, one attack roll against each. Teleportation, with a follow-through."
+        "text": "After you use Trick, your first Yamato attack this turn can also target a second creature within 10 feet of the first. Split the damage dice evenly between the targets and make a separate attack roll against each."
       },
       {
         "name": "Summoned Sword Master",
         "level": 9,
         "prereq": "Prerequisite: level 9",
-        "text": "2 unspent Mirage Blades as a bonus action weave a spinning guard: until his next turn, ranged attacks against him have disadvantage and he gains +2 AC against them. The swords that attack learn, on command, to defend."
+        "text": "As a bonus action, spend 2 unused Mirage Blades. Until your next turn, ranged attacks against you have disadvantage and you gain +2 AC against them."
       },
       {
         "name": "Dark Slayer",
         "level": 1,
         "prereq": "",
-        "text": "While at 10 Concentration, when targeted by an attack: reaction, 1 CE, Trick up to 30 ft before it resolves, the attack misses if it can no longer reach him; and if he reappears within 10 ft of the attacker, one Yamato attack as part of the same motion. The perfect defense is to have been somewhere else, rudely."
+        "text": "While you have 10 Concentration, when an attack targets you, you can use your reaction and spend 1 CE to use Trick to move up to 30 feet before the attack resolves. The attack misses if it can no longer reach you. If you reappear within 10 feet of the attacker, you can make one Yamato attack against it as part of the same reaction."
       },
       {
         "name": "Rift Doorway",
         "level": 3,
         "prereq": "Prerequisite: level 3, Trick",
-        "text": "The Yamato does not only cut what is there. It cuts what is between. He draws the blade across empty air and leaves the cut open: a doorway that was never built, hanging where the slash ended. Bonus action, 2 CE: cut a 5-ft doorway at a point within 60 ft that you can see, linked to your space. The doorway lasts 1 minute; any creature that steps through exits the other side for 5 ft of movement. You can maintain only one doorway at a time."
+        "text": "As a bonus action, spend 2 CE to link your space to a point you can see within 60 feet with a 5-foot doorway. The doorway lasts 1 minute. Any creature can spend 5 feet of movement to step through and exit on the other side. You can maintain only one doorway at a time."
       }
     ],
     "e110": [
@@ -1734,25 +1734,25 @@
         "name": "Moon of Mahaa-Kalaa",
         "level": 1,
         "prereq": "",
-        "text": "When a creature misses her with a melee attack: reaction and 1 Tempo, parry the blow into another creature within 5 ft, rerolling the attack against it. The miss was hers. The hit is negotiable."
+        "text": "When a creature misses you with a melee attack, you can use your reaction and spend 1 Tempo to redirect the attack to another creature within 5 feet. Reroll the attack against that creature."
       },
       {
         "name": "Bat Within",
         "level": 1,
         "prereq": "",
-        "text": "When damaged by an effect she could see: 1 Tempo as a reaction, burst into a swarm of bats, half damage, immediately move 15 ft without provoking, reforming at the destination. The body declines to be where the damage was."
+        "text": "When an effect you can see damages you, you can use your reaction and spend 1 Tempo to take half damage. Transform into a swarm of bats, immediately move 15 feet without provoking opportunity attacks, and return to your normal form at your destination."
       },
       {
         "name": "Umbran Sidestep",
         "level": 1,
         "prereq": "",
-        "text": "Her dodge carries her: when she triggers Witch Time, she may move up to half her speed as part of the same reaction; this movement doesn't provoke opportunity attacks. The dance doesn't pause. It relocates."
+        "text": "When you trigger Witch Time, you can move up to half your speed as part of the same reaction. This movement does not provoke opportunity attacks."
       },
       {
         "name": "Pure Platinum",
         "level": 1,
         "prereq": "",
-        "text": "Her debut is flawless: the first time each combat she triggers Witch Time, she may extend its effects to one additional creature within 30 ft, speed 0, no reactions, until the end of her next turn. Perfection, shared selectively."
+        "text": "The first time you trigger Witch Time in each combat, you can affect one additional creature within 30 feet. Its speed becomes 0 and it cannot take reactions until the end of your next turn."
       }
     ],
     "e113": [
@@ -1760,7 +1760,7 @@
         "name": "Conductive Arc",
         "level": 1,
         "prereq": "",
-        "text": "Aim an ordinary or boosted Bolt at unattended metal or a conductive surface in range. Replace the attack roll with a Dexterity save by every creature within 10 ft. Failed saves take the Bolt dice. Success avoids damage. No Flash."
+        "text": "Aim an ordinary or boosted Bolt at unattended metal or a conductive surface in range. Replace the attack roll with a Dexterity saving throw by every creature within 10 ft. Failed saves take the Bolt dice. Success avoids damage. No Flash."
       },
       {
         "name": "Polarity Shift",
@@ -1772,13 +1772,13 @@
         "name": "Thunder Drop",
         "level": 1,
         "prereq": "",
-        "text": "Reaction just before landing after falling 20 ft or more. Pay 1 CE + one Charge. Ignore the fall. Other creatures within 10 ft save DEX or take 2d8 lightning. Structures and unattended metal take 4d8. Gliding still needs a real drop."
+        "text": "Reaction just before landing after falling 20 ft or more. Pay 1 CE + one Charge. Ignore the fall. Other creatures within 10 ft make a Dexterity saving throw or take 2d8 lightning. Structures and unattended metal take 4d8. Gliding still needs a real drop."
       },
       {
         "name": "Karmic Overload",
         "level": 1,
         "prereq": "",
-        "text": "Action, 2 CE and all current Charge, at least six. Other creatures within 20 ft save CON against one d8 lightning per full two Charge, half on success. Leave zero. Pack stock stays separate. Check the actual cap before selecting this feat."
+        "text": "Action, 2 CE and all current Charge, at least six. Other creatures within 20 ft make a Constitution saving throw against one d8 lightning per full two Charge, half on success. Leave zero. Pack stock stays separate. Check the actual cap before selecting this feat."
       }
     ],
     "e114": [
@@ -1792,7 +1792,7 @@
         "name": "Neon Runner",
         "level": 6,
         "prereq": "Prerequisite: level 6, Neon",
-        "text": "Neon Dash can pass through enemy spaces. Each such enemy makes one Dexterity save per dash or takes 2d8 radiant."
+        "text": "Neon Dash can pass through enemy spaces. Each such enemy makes one Dexterity saving throw per dash or takes 2d8 radiant."
       },
       {
         "name": "Digital Angel",
@@ -1860,25 +1860,25 @@
         "name": "Spider-Sense Echo",
         "level": 1,
         "prereq": "",
-        "text": "The blind spots are someone else's job now. The symbiote watches your blind spots: attackers gain no advantage against you from flanking or pack tactics, and when a hidden creature attacks you, you learn its direction immediately after the attack resolves."
+        "text": "Attackers gain no advantage against you from flanking or Pack Tactics. Immediately after a hidden creature’s attack against you resolves, you learn the direction of that creature."
       },
       {
         "name": "Living Parachute",
         "level": 1,
         "prereq": "",
-        "text": "The fall is outsourced. When you begin to fall, you may use your reaction to have the symbiote snap out web-wings: you take no falling damage and glide instead, moving up to 60 ft horizontally for every 10 ft you descend, and you land on your feet. You may steer around obstacles while gliding but cannot gain altitude."
+        "text": "When you begin to fall, you can use your reaction to glide. You take no falling damage and land on your feet. You can move up to 60 feet horizontally for every 10 feet you descend. You can steer around obstacles but cannot gain altitude."
       },
       {
         "name": "Eat Your Brains",
         "level": 1,
         "prereq": "",
-        "text": "He tastes the mind with the flesh. You taste memories with the flesh: when you damage a grappled creature with a bite, you may spend 1 CE to learn one fact it knows (GM's discretion) or gain advantage on your next Insight check against it."
+        "text": "When you damage a grappled creature with a bite, you can spend 1 CE to learn one fact it knows, chosen by the GM, or gain advantage on your next Insight check against it."
       },
       {
         "name": "Anti-Sonic Conditioning",
         "level": 1,
         "prereq": "",
-        "text": "He separates on his own terms. A retreat filed as a maneuver. You separate on your own terms: once per long rest, when sonic damage would forcibly separate you, you may instead partially detach on purpose, one tendril swarm (half the King in Black Echo swarm's dice) acts independently for 1 minute while you remain bonded."
+        "text": "Once per long rest, when sonic damage would force you to separate, you can remain bonded and detach one tendril swarm instead. It acts independently for 1 minute and uses half the dice of the King in Black Echo swarm."
       }
     ],
     "e118": [
@@ -1892,7 +1892,7 @@
         "name": "Wall of Teeth",
         "level": 1,
         "prereq": "",
-        "text": "Reaction when hit in melee. The attacker saves STR or is grappled, normal escape action against CE DC. The hit remains. No Chain. Competes with Tendril guard."
+        "text": "Reaction when hit in melee. The attacker makes a Strength saving throw or is grappled, normal escape action against CE DC. The hit remains. No Chain. Competes with Tendril guard."
       },
       {
         "name": "Red Rain",
@@ -1912,25 +1912,25 @@
         "name": "Invisible Objects",
         "level": 1,
         "prereq": "",
-        "text": "The equipment follows the same rule as the woman: seen only when it strikes. When you activate Invisibility, objects you wear and carry share it, they flicker visible for a round when you attack, exactly as you do. Additionally, you may spend 1 extra CE to veil one unattended object or 10-ft surface you touch; it remains invisible for the full 10 minutes even if your own invisibility ends early, letting you hide a door, a trap, or an ally's hiding spot."
+        "text": "When you activate Invisibility, objects you wear or carry also become invisible. They become visible for 1 round when you attack, as you do. You can spend 1 additional CE to make one unattended object or 10-foot surface you touch invisible for 10 minutes. This effect lasts even if your own invisibility ends early."
       },
       {
         "name": "Hard-Light Step",
         "level": 1,
         "prereq": "",
-        "text": "Gravity is merely a suggestion. When you are shoved, knocked prone, or begin to fall, you may use your reaction and spend 1 CE to flash-form a hard-light foothold beneath you: move up to 10 ft to an unoccupied space, including mid-air, without provoking opportunity attacks. If you were falling, you land safely on the platform instead, and it supports your weight until the start of your next turn."
+        "text": "When you are shoved, knocked prone, or begin to fall, you can use your reaction and spend 1 CE to create a platform beneath you. Move up to 10 feet to an unoccupied space, including one in midair, without provoking opportunity attacks. If you were falling, you land safely on the platform. It supports you until the start of your next turn."
       },
       {
         "name": "Fine Control",
         "level": 1,
         "prereq": "",
-        "text": "Her constructs grow fingers. Fortifications that pick pockets. Your force constructs gain fine articulation: any platform, bubble, wall, or dome you create can manipulate objects like a spectral hand. As a bonus action you may have a construct make a Dexterity (Sleight of Hand) check using your CE attack bonus, lift up to 10 lb, or operate a simple mechanism within 60 ft, picking a lock, turning a key, or pulling a lever from across the room."
+        "text": "Your platforms, bubbles, walls, and domes can manipulate objects. As a bonus action, have one of these constructs make a Dexterity (Sleight of Hand) check using your CE attack bonus, lift up to 10 pounds, or operate a simple mechanism within 60 feet, such as a lock or lever."
       },
       {
         "name": "Mother's Shield",
         "level": 1,
         "prereq": "",
-        "text": "Protection, filed as logistics. When you intercept an attack targeting an ally with Force Screen, you may also slide the ally up to 10 ft to unoccupied ground as part of the same reaction."
+        "text": "When you use Force Screen to intercept an attack targeting an ally, you can also move that ally up to 10 feet to unoccupied ground as part of the same reaction."
       }
     ],
     "e120": [
@@ -1994,7 +1994,7 @@
         "name": "Witch’s Grief",
         "level": 1,
         "prereq": "",
-        "text": "Once per short rest on dropping below one-quarter maximum HP, each hostile within 30 ft saves WIS. Failure grants disadvantage on its next attack, check or save. No extra reduction on existing disadvantage."
+        "text": "Once per short rest on dropping below one-quarter maximum HP, each hostile within 30 ft makes a Wisdom saving throw. Failure grants disadvantage on its next attack, check or save. No extra reduction on existing disadvantage."
       }
     ],
     "e122": [
@@ -2016,7 +2016,7 @@
       {
         "name": "Green Scar",
         "prereq": "",
-        "text": "At Rage 5+, as a bonus action you can spend 1 CE and 1 Rage to roar: creatures of your choice within 15 ft. make a Wisdom save or become Frightened of you until the end of your next turn."
+        "text": "At Rage 5+, as a bonus action you can spend 1 CE and 1 Rage to roar: creatures of your choice within 15 ft. make a Wisdom saving throw or become Frightened of you until the end of your next turn."
       }
     ],
     "e123": [
@@ -2042,7 +2042,7 @@
         "name": "DOOM Does Not Beg",
         "level": 3,
         "prereq": "Prerequisite: level 3, Arcane Bolt",
-        "text": "Once per short rest on failing a Wisdom or Charisma save, react to learn the source’s technique and the feature used. Gain advantage on further saves against it for 1 minute. Resolve the failure normally."
+        "text": "Once per short rest on failing a Wisdom or Charisma saving throw, react to learn the source’s technique and the feature used. Gain advantage on further saves against it for 1 minute. Resolve the failure normally."
       }
     ],
     "e124": [
@@ -2056,7 +2056,7 @@
         "name": "Freeze Breath",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Use Super Breath’s action and 2 CE. Replace its modes with a Constitution save. Failure takes 3d8 cold and restrains through the end of your next turn. Success takes half without restraint. At least 10 fire damage in one instance melts the ice early."
+        "text": "Use Super Breath’s action and 2 CE. Replace its modes with a Constitution saving throw. Failure takes 3d8 cold and restrains through the end of your next turn. Success takes half without restraint. At least 10 fire damage in one instance melts the ice early."
       },
       {
         "name": "Hope",
@@ -2076,25 +2076,25 @@
         "name": "Bullets & Bracelets",
         "level": 1,
         "prereq": "",
-        "text": "Use the same payment and reaction. Instead of returning to the sender, you may redirect the negated projectile at any other visible enemy within 60 feet. Use the original attack total and damage."
+        "text": "When you use your reaction to negate and return a projectile, you can redirect it to another enemy you can see within 60 feet for the same cost. Use the original attack total and damage."
       },
       {
         "name": "Amazon Grappler",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "The lasso'd cannot use reactions, and a bonus action · 1 CE · drags them fifteen feet. Truth is also a leash."
+        "text": "A creature caught in your lasso cannot take reactions. As a bonus action, spend 1 CE to drag it 15 feet."
       },
       {
         "name": "Princess of Peace",
         "level": 1,
         "prereq": "",
-        "text": "She is an emissary, not only a blade: one full minute of formal de-escalation earns her expertise, the Lasso's spirit of truth presiding over the table. If you spend one full minute formally de-escalating, speaking terms, offering quarter, letting the Lasso's spirit of truth hang over the table, you gain expertise in Charisma (Persuasion) for the duration of the negotiation, and any creature that accepts your terms must succeed on a Wisdom save to break its word to you within the next 24 hours. Rushed words gain nothing; peace takes a minute."
+        "text": "After you spend 1 full minute negotiating terms or offering quarter to de-escalate a conflict, you gain expertise in Charisma (Persuasion) for the rest of the negotiation. For the next 24 hours, a creature that accepts your terms must succeed on a Wisdom saving throw to break its word to you."
       },
       {
         "name": "Warrior Born",
         "level": 1,
         "prereq": "",
-        "text": "The weapon is an oath, not an object: ten minutes of weapon-rites in a rest rebinds sword to spear to shield. The arsenal is a single vow in different clothes. Carrying the same divine enchantment, damage die, and Favor interactions. You may also reshape its appearance freely each rest; the gods recognize the wielder, not the shape."
+        "text": "During a rest, spend 10 minutes performing weapon rites to change your weapon into a sword, spear, or shield. It retains its divine enchantment, damage die, and interactions with Favor. You can also change its appearance freely each rest."
       }
     ],
     "e126": [
@@ -2102,25 +2102,25 @@
         "name": "Creative Mind",
         "level": 1,
         "prereq": "",
-        "text": "His constructs are never single-purpose: one utility function woven free into every Complex Construct, silence, light, sealed air. The blueprint has margins, and he uses them. When you forge a Complex Construct, you may weave one additional utility function into it at no extra Charge: silent operation, a built-in light source, a sealed airtight compartment, wheels or skids, or a fine-manipulation limb. The utility shares the construct's Integrity and duration, and cannot duplicate another feature's damage. There is always one more use for the ring."
+        "text": "When you forge a Complex Construct, you can add one utility function at no extra Charge. Choose silent operation, a built-in light source, an airtight compartment, wheels or skids, or a limb capable of fine manipulation. The function shares the construct’s Integrity and duration and cannot duplicate another feature’s damage."
       },
       {
         "name": "Ring Slinging",
         "level": 1,
         "prereq": "",
-        "text": "The projectile may launch from any point he can see within thirty feet, not from himself. The ring's arm is longer than his."
+        "text": "You can launch the projectile from any point you can see within 30 feet of you instead of from your space."
       },
       {
         "name": "Fearless",
         "level": 1,
         "prereq": "",
-        "text": "An attempt to Frighten him becomes raw material: a reaction · 1 CE · forges the fear into a ten-Integrity construct shaped like its source, and if it survives to his next turn, the fear is spent. He builds with the enemy's threats. If it still exists at the start of your next turn, you gain 1 Will."
+        "text": "When an effect attempts to frighten you, you can use your reaction and spend 1 CE to create a construct with 10 Integrity in the shape of the source of the fear. If the construct still exists at the start of your next turn, the fear ends and you gain 1 Will."
       },
       {
         "name": "Emergency Protocol",
         "level": 1,
         "prereq": "",
-        "text": "Once per long rest, at zero HP you spend 2 CE and the ring flares on instinct: automatic stabilization and temporary HP equal to remaining Will plus proficiency. The will outlives the body, literally. The temporary HP lasts 1 minute. You remain unconscious, but your constructs do not fall. Any you were maintaining persist for the minute, held together by refusal alone."
+        "text": "Once per long rest, at 0 HP, spend 2 CE to stabilize and gain temporary HP equal to your remaining Will plus your proficiency bonus. You remain unconscious. The temporary HP and any constructs you were maintaining last for 1 minute."
       }
     ],
     "e127": [
@@ -2178,13 +2178,13 @@
         "name": "Contagious Defeat",
         "level": 1,
         "prereq": "",
-        "text": "Reaction, 1 CE when you cause a hostile to kneel, surrender or reach 0 HP. One other hostile within 30 ft that sees it saves WIS or is frightened of you through your next turn. Avoid a second Defiance payout that round."
+        "text": "Reaction, 1 CE when you cause a hostile to kneel, surrender or reach 0 HP. One other hostile within 30 ft that sees it makes a Wisdom saving throw or is frightened of you through your next turn. Avoid a second Defiance payout that round."
       },
       {
         "name": "Tyrant’s Decree",
         "level": 1,
         "prereq": "",
-        "text": "Action, 1 CE and two Dominion. One creature within 60 ft that hears and understands saves WIS. Failure follows a safe one-word order on its next turn, then ends that turn. Choose approach, flee, halt, drop a held item or grovel prone. No directly harmful orders or coerced Public Terms. Kneel is a voluntary concession under Public Terms. Tyrant’s Decree is a separate command."
+        "text": "Action, 1 CE and two Dominion. One creature within 60 ft that hears and understands makes a Wisdom saving throw. Failure follows a safe one-word order on its next turn, then ends that turn. Choose approach, flee, halt, drop a held item or grovel prone. No directly harmful orders or coerced Public Terms. Kneel is a voluntary concession under Public Terms. Tyrant’s Decree is a separate command."
       },
       {
         "name": "Final Crisis",
@@ -2198,7 +2198,7 @@
         "name": "Mental Fortress",
         "level": 1,
         "prereq": "",
-        "text": "When you succeed on an INT or Wisdom save spend your reaction and 1 Thought to read the targeting creature as Telepath without a save. Use a real source within 60 ft. No automatic Thought gain. A new card replaces the old one."
+        "text": "When you succeed on an INT or Wisdom saving throw spend your reaction and 1 Thought to read the targeting creature as Telepath without a save. Use a real source within 60 ft. No automatic Thought gain. A new card replaces the old one."
       },
       {
         "name": "False Memory",
@@ -2230,7 +2230,7 @@
         "name": "Cruel Bargain",
         "level": 3,
         "prereq": "Prerequisite: level 3, Dark Bargain",
-        "text": "Replace the payout with an explosion. Each creature within 10 ft takes 2d8 necrotic, Dexterity save for half. Include allies."
+        "text": "Replace the payout with an explosion. Each creature within 10 ft takes 2d8 necrotic, Dexterity saving throw for half. Include allies."
       },
       {
         "name": "Necromancer’s Command",
@@ -2362,25 +2362,25 @@
         "name": "Walking Ballista",
         "level": 1,
         "prereq": "",
-        "text": "He animates with purpose. An object with a ranged function wakes as a Walking Ballista, a sixty-foot ranged strike for two dice of force, no melee, five fewer hit points for the delicate clockwork. The household has artillery now. You can animate with purpose. When you use Animate Artifact on an object with a ranged function or shape, bow, crossbow, cannon, sling, or similar, it becomes a Walking Ballista: its attack becomes a 60-foot ranged attack dealing 2d8 force, but it cannot make melee attacks and its HP is reduced by 5 for the delicate clockwork. You choose this configuration when you animate it; changing it requires re-animating."
+        "text": "When you use Animate Artifact on an object with a ranged function or shape, such as a bow, crossbow, cannon, or sling, you can make it a Walking Ballista. Reduce its HP by 5. It cannot make melee attacks. Its ranged attack has a range of 60 feet and deals 2d8 force damage. To change this configuration, animate the object again."
       },
       {
         "name": "Voltaic Key",
         "level": 1,
         "prereq": "",
-        "text": "He carries a silver wand of command. Once per round on his turn he may move one animated Artifact ten feet, no action, no command spent, though the key's pull is gentle: nothing lifted, nothing dragged through barriers or out of grapples. A shepherd's crook, not a chain. You carry a voltaic key, a silver wand of command for your machines. Once per round on your turn, you may move one animated Artifact you control up to 10 feet; this costs no action and does not consume your command. The key's pull is gentle: it cannot lift an Artifact off the ground, move it through a barrier, or drag it out of a grapple."
+        "text": "Once per round on your turn, you can use your voltaic key to move one animated Artifact you control up to 10 feet. This costs no action or command. You cannot lift the Artifact off the ground, move it through a barrier, or pull it out of a grapple."
       },
       {
         "name": "Darksteel",
         "level": 1,
         "prereq": "",
-        "text": "His plating can lock rigid: as a bonus action one animated Artifact goes immobile until his next turn, granting half cover to those behind it. Sometimes the kindest thing a relation can do is stand still and be a wall. as a bonus action, one animated Artifact becomes immobile until the start of your next turn; while immobile it grants half cover to creatures behind it."
+        "text": "As a bonus action, make one animated Artifact immobile until the start of your next turn. While immobile, it grants half cover to creatures behind it."
       },
       {
         "name": "Urza's Legacy",
         "level": 1,
         "prereq": "",
-        "text": "When he uses Creator's Touch he may grant a temporary modification instead of healing, ten feet of range, one damage resistance, or advantage on one save type, lasting until his next long rest. The mending hand also improves. when you use Creator's Touch, you may grant a temporary modification instead of healing: +10 ft range, one damage resistance, or advantage on one save type, lasting until your next long rest."
+        "text": "When you use Creator’s Touch, you can modify the target instead of healing it. Choose one benefit that lasts until your next long rest. Increase its range by 10 feet, give it resistance to one damage type, or grant it advantage on one type of saving throw."
       }
     ],
     "e136": [
@@ -2452,7 +2452,7 @@
         "name": "Trample",
         "level": 1,
         "prereq": "",
-        "text": "A charging beast is a siege engine. When one of your beasts with the Charge trait moves at least 20 feet straight toward a creature and hits it with a melee attack, the target must succeed on a Strength save against your technique DC or be pushed 10 feet directly away from the beast. The beast may continue its movement after the push if it has speed remaining."
+        "text": "A charging beast is a siege engine. When one of your beasts with the Charge trait moves at least 20 feet straight toward a creature and hits it with a melee attack, the target must succeed on a Strength saving throw against your technique DC or be pushed 10 feet directly away from the beast. The beast may continue its movement after the push if it has speed remaining."
       },
       {
         "name": "Unnatural Predation",
@@ -2504,13 +2504,13 @@
         "name": "Toxic",
         "level": 1,
         "prereq": "",
-        "text": "Once you reach 5 Oil today, other creatures starting a turn within 5 ft save CON or gain one Infection, including allies in combat. One save per creature per turn, no lasting marks outside combat. An ally wearing your extension can opt out of the loan but still has to respect the aura."
+        "text": "Once you reach 5 Oil today, other creatures starting a turn within 5 ft make a Constitution saving throw or gain one Infection, including allies in combat. One save per creature per turn, no lasting marks outside combat. An ally wearing your extension can opt out of the loan but still has to respect the aura."
       },
       {
         "name": "Viral Drake",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Once after a Proliferate action or event, choose one bearer of Infection that was increased. One different unmarked creature within 10 ft of it saves CON or receives 1. No chain or growth on this same event. With the Domain, do this after its damage."
+        "text": "Once after a Proliferate action or event, choose one bearer of Infection that was increased. One different unmarked creature within 10 ft of it makes a Constitution saving throw or receives 1. No chain or growth on this same event. With the Domain, do this after its damage."
       },
       {
         "name": "Steel Thane",
@@ -2554,7 +2554,7 @@
         "name": "Kozilek’s Distortion",
         "level": 1,
         "prereq": "",
-        "text": "React after a successful save against a hostile illusion, spending 1 Void. Its caster saves INT or suffers that illusion as its target with the time remaining. No reflected reflection or copying its source."
+        "text": "React after a successful save against a hostile illusion, spending 1 Void. Its caster makes an Intelligence saving throw or suffers that illusion as its target with the time remaining. No reflected reflection or copying its source."
       },
       {
         "name": "Emrakul’s Whisper",
@@ -2620,7 +2620,7 @@
         "name": "Door to Nothingness",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "Once per long rest with every color ranked, action and 10 CE. One creature within 60 ft saves CHA or is removed through your next turn. Cannot act or be targeted. Return to its space or the nearest clear one with one exhaustion. Mastery first permits five 1s at level 5."
+        "text": "Once per long rest with every color ranked, action and 10 CE. One creature within 60 ft makes a Charisma saving throw or is removed through your next turn. Cannot act or be targeted. Return to its space or the nearest clear one with one exhaustion. Mastery first permits five 1s at level 5."
       }
     ],
     "e144": [
@@ -2649,7 +2649,7 @@
       {
         "name": "Shock Absorber",
         "prereq": "",
-        "text": "When you take damage redirected through Weight Distribution, you can Discharge the shock as part of the same reaction: one creature within 15 feet makes a Dexterity save or takes that damage as thunder and is pushed 10 feet away from you. Once per round."
+        "text": "When you take damage redirected through Weight Distribution, you can Discharge the shock as part of the same reaction: one creature within 15 feet makes a Dexterity saving throw or takes that damage as thunder and is pushed 10 feet away from you. Once per round."
       },
       {
         "name": "Counterweight",
@@ -2674,7 +2674,7 @@
         "name": "Executioner’s Knot",
         "level": 6,
         "prereq": "Prerequisite: level 6, Compound Knot",
-        "text": "Action, 3 CE. A target with three Knots within 30 ft makes a Constitution save. On failure it is restrained and cannot speak through the end of your next turn. This consumes no Knots."
+        "text": "Action, 3 CE. A target with three Knots within 30 ft makes a Constitution saving throw. On failure it is restrained and cannot speak through the end of your next turn. This consumes no Knots."
       },
       {
         "name": "Spare Hand",
@@ -2712,7 +2712,7 @@
       {
         "name": "Sacrifice Play",
         "prereq": "",
-        "text": "A stone may be given to take: when one would be destroyed, she detonates it, the sacrifice was always the plan. Reaction for 1 CE when one of your Stones would be destroyed: detonate it. Creatures within 5 feet make a Dexterity save or take 2 Influence Dice force damage."
+        "text": "A stone may be given to take: when one would be destroyed, she detonates it, the sacrifice was always the plan. Reaction for 1 CE when one of your Stones would be destroyed: detonate it. Creatures within 5 feet make a Dexterity saving throw or take 2 Influence Dice force damage."
       },
       {
         "name": "Reading Ahead",
@@ -2765,7 +2765,7 @@
         "name": "Emergency Lane",
         "level": 1,
         "prereq": "",
-        "text": "As a bonus action, spend 1 CE and declare one of your Lanes an emergency lane until the start of your next turn: willing creatures traveling along it gain 10 feet of speed, and the first hostile creature each turn that enters it must make a Strength save or be pushed 10 feet along the lane's direction."
+        "text": "As a bonus action, spend 1 CE and declare one of your Lanes an emergency lane until the start of your next turn: willing creatures traveling along it gain 10 feet of speed, and the first hostile creature each turn that enters it must make a Strength saving throw or be pushed 10 feet along the lane's direction."
       },
       {
         "name": "Traffic Camera",
@@ -2785,7 +2785,7 @@
         "name": "Perfumer’s Case",
         "level": 1,
         "prereq": "",
-        "text": "You can decant a formula into a thrown vial: as an action, throw one prepared bottle up to 30 feet. It shatters on impact, applying its effect in a 10-foot radius (single-target formulas allow a Dexterity save for half). A thrown Courage Accord is a splash of fortitude: each creature in the radius that fails the Dexterity save gains half the Veil’s temporary HP (rounded down); every creature’s Scent Veil still blooms when depleted."
+        "text": "You can decant a formula into a thrown vial: as an action, throw one prepared bottle up to 30 feet. It shatters on impact, applying its effect in a 10-foot radius (single-target formulas allow a Dexterity saving throw for half). A thrown Courage Accord is a splash of fortitude: each creature in the radius that fails the Dexterity saving throw gains half the Veil’s temporary HP (rounded down); every creature’s Scent Veil still blooms when depleted."
       },
       {
         "name": "Cold Extraction",
@@ -2797,7 +2797,7 @@
         "name": "Acquired Taste",
         "level": 1,
         "prereq": "",
-        "text": "A creature that fails its save against one of your formulas develops a craving for it: for the next hour, you can use a bonus action and 1 CE to release a trace of that scent. The craving creature must make a Wisdom save or use its reaction to move up to half its speed toward you by the safest route."
+        "text": "A creature that fails its save against one of your formulas develops a craving for it: for the next hour, you can use a bonus action and 1 CE to release a trace of that scent. The craving creature must make a Wisdom saving throw or use its reaction to move up to half its speed toward you by the safest route."
       }
     ],
     "e153": [
@@ -2834,12 +2834,12 @@
       {
         "name": "No Peripheral Vision",
         "prereq": "Blind Spot, level 6",
-        "text": "If exactly one Observer can see you, you may attempt Blind Spot Step by paying +2 CE. That Observer makes a Wisdom save; on failure it experiences a micro-blink and ceases Observing before the Step resolves."
+        "text": "If exactly one Observer can see you, you may attempt Blind Spot Step by paying +2 CE. That Observer makes a Wisdom saving throw; on failure it experiences a micro-blink and ceases Observing before the Step resolves."
       },
       {
         "name": "Neck-Line Anatomy",
         "prereq": "Blind Spot, level 11",
-        "text": "Once per short rest when Snap Strike hits and the target fails its Constitution save by 5 or more, it is stunned until the end of your next turn instead of the normal failed-save result."
+        "text": "Once per short rest when Snap Strike hits and the target fails its Constitution saving throw by 5 or more, it is stunned until the end of your next turn instead of the normal failed-save result."
       }
     ],
     "e155": [
@@ -2891,7 +2891,7 @@
         "name": "Humoral Imbalance",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "While at four or more Symptoms reduce speed 10 ft. A creature with at least four at the relevant check that fails a Constitution save against this technique also loses reactions until its next turn starts. Use the stored count for The Cure. No stacking."
+        "text": "While at four or more Symptoms reduce speed 10 ft. A creature with at least four at the relevant check that fails a Constitution saving throw against this technique also loses reactions until its next turn starts. Use the stored count for The Cure. No stacking."
       }
     ],
     "e157": [
@@ -3017,7 +3017,7 @@
         "name": "Flat-Pack Trap",
         "level": 1,
         "prereq": "",
-        "text": "Manifest around a prone creature within 30 ft instead. Strength save vs your DC. On failure restrained until the item ends, breaks or the target uses an action to succeed on a STR check vs your DC. On success no trap, CE spent. No Blind Corner while enclosing a creature."
+        "text": "Manifest around a prone creature within 30 ft instead. Strength saving throw vs your DC. On failure restrained until the item ends, breaks or the target uses an action to succeed on a Strength check vs your DC. On success no trap, CE spent. No Blind Corner while enclosing a creature."
       },
       {
         "name": "Fire Exit Plan",
@@ -3265,7 +3265,7 @@
       {
         "name": "Roof Scratcher",
         "prereq": "",
-        "text": "A creature starting its turn directly beneath the swarm on a ceiling makes Wisdom save or has disadvantage on its first attack that turn."
+        "text": "A creature starting its turn directly beneath the swarm on a ceiling makes Wisdom saving throw or has disadvantage on its first attack that turn."
       },
       {
         "name": "Tiny Thieves",
@@ -3311,7 +3311,7 @@
         "name": "Guarding Heads",
         "level": 1,
         "prereq": "",
-        "text": "When an adjacent ally is hit, spend 1 Head Die and 1 CE and your reaction to reduce its damage by the die + CON modifier."
+        "text": "When an adjacent ally is hit, spend 1 Head Die and 1 CE and your reaction to reduce its damage by the die + Constitution modifier."
       },
       {
         "name": "Venom Reservoir",
@@ -3525,13 +3525,13 @@
         "name": "Tireless Coils",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "While limbs are active use a bonus action to root until your next start. You cannot move or be forcibly moved. Advantage on STR checks and saves for shoves and grapples."
+        "text": "While limbs are active use a bonus action to root until your next start. You cannot move or be forcibly moved. Advantage on Strength checks and saves for shoves and grapples."
       },
       {
         "name": "Volcanic Prison",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "Action, 2 Cataclysm. One creature held by your coils saves STR or is restrained until your next turn ends. Deal 1d8 fire at each start while restrained. Escape from the grapple ends the prison."
+        "text": "Action, 2 Cataclysm. One creature held by your coils makes a Strength saving throw or is restrained until your next turn ends. Deal 1d8 fire at each start while restrained. Escape from the grapple ends the prison."
       },
       {
         "name": "Last Challenge of Olympus",
@@ -3563,7 +3563,7 @@
         "name": "Briarean Barrage",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Replace the normal 2 CE Barrage with a single melee CE attack with 30-ft reach. Spend up to PB Hands. On hit deal 1d8 bludgeoning per Hand plus CE modifier once and force a Strength save or knock prone. A separate Burial still needs its own unspent Hands and CE."
+        "text": "Replace the normal 2 CE Barrage with a single melee CE attack with 30-ft reach. Spend up to PB Hands. On a hit deal 1d8 bludgeoning per Hand plus CE modifier once and force a Strength saving throw or knock prone. A separate Burial still needs its own unspent Hands and CE."
       }
     ],
     "e185": [
@@ -3611,7 +3611,7 @@
       {
         "name": "Unquiet Dead (11+)",
         "prereq": "",
-        "text": "When Too Angry to Die triggers, your rage infects the field: each hostile creature within 15 ft. must succeed on a Wisdom save against your CE DC or be frightened of you until the end of your next turn."
+        "text": "When Too Angry to Die triggers, your rage infects the field: each hostile creature within 15 ft. must succeed on a Wisdom saving throw against your CE DC or be frightened of you until the end of your next turn."
       }
     ],
     "e187": [
@@ -3653,7 +3653,7 @@
         "name": "Snowblind",
         "level": 1,
         "prereq": "",
-        "text": "On reaching exactly 2 react for a Constitution save. Failure blinds the target until its next end. No retrigger for staying at two."
+        "text": "On reaching exactly 2 react for a Constitution saving throw. Failure blinds the target until its next end. No retrigger for staying at two."
       },
       {
         "name": "First Flurry",
@@ -3702,7 +3702,7 @@
       {
         "name": "Spider Drop",
         "prereq": "",
-        "text": "When you drop at least 10 ft. from the ceiling onto a creature, you may forgo your attack to land on it instead: it must succeed on a Strength save against your CE DC or be knocked prone and grappled by you."
+        "text": "When you drop at least 10 ft. from the ceiling onto a creature, you may forgo your attack to land on it instead: it must succeed on a Strength saving throw against your CE DC or be knocked prone and grappled by you."
       },
       {
         "name": "Eightfold Knot (11+)",
@@ -3766,7 +3766,7 @@
       {
         "name": "Light-Eater",
         "prereq": "",
-        "text": "When Swallow the Light extinguishes a light source, you may use your bonus action to weaponize the eaten light: one creature within 30 ft. that you can see must succeed on a Constitution save against your CE DC or be blinded until the end of your next turn."
+        "text": "When Swallow the Light extinguishes a light source, you may use your bonus action to weaponize the eaten light: one creature within 30 ft. that you can see must succeed on a Constitution saving throw against your CE DC or be blinded until the end of your next turn."
       },
       {
         "name": "Endless Coil",
@@ -3776,12 +3776,12 @@
       {
         "name": "Enemy of Sunrise",
         "prereq": "",
-        "text": "When a radiant effect reduces your Night Depth, you may use your reaction to lash back at the light-bringer: it must succeed on a Constitution save against your CE DC or take 2 Night Dice necrotic damage."
+        "text": "When a radiant effect reduces your Night Depth, you may use your reaction to lash back at the light-bringer: it must succeed on a Constitution saving throw against your CE DC or take 2 Night Dice necrotic damage."
       },
       {
         "name": "Chaos Before Creation (11+)",
         "prereq": "",
-        "text": "The first time each long rest your Night Depth would fall to 0, you may unleash its dregs instead: every light source within 30 ft. is extinguished, and each creature of your choice within 15 ft. must succeed on a Constitution save against your CE DC or be blinded until the end of your next turn. Your Depth becomes 0 afterward."
+        "text": "The first time each long rest your Night Depth would fall to 0, you may unleash its dregs instead: every light source within 30 ft. is extinguished, and each creature of your choice within 15 ft. must succeed on a Constitution saving throw against your CE DC or be blinded until the end of your next turn. Your Depth becomes 0 afterward."
       }
     ],
     "e194": [
@@ -3829,7 +3829,7 @@
         "name": "Last Name Spoken",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Bonus action to call one Road’s End that can hear you within 120 ft. On a failed Wisdom save it uses its available reaction to move up to its speed toward you by the most direct legal route. This movement can provoke. No reaction means no movement."
+        "text": "Bonus action to call one Road’s End that can hear you within 120 ft. On a failed Wisdom saving throw it uses its available reaction to move up to its speed toward you by the most direct legal route. This movement can provoke. No reaction means no movement."
       }
     ],
     "e196": [
@@ -3951,7 +3951,7 @@
         "name": "No Unrecorded Passage",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Know the crossing space of an invisible hostile. A separate Wisdom save prevents revelation. On failure suppress its invisibility and similar concealment through the end of its turn. Total cover and anti-divination still work. Income follows the ordinary first-crossing rule."
+        "text": "Know the crossing space of an invisible hostile. A separate Wisdom saving throw prevents revelation. On failure suppress its invisibility and similar concealment through the end of its turn. Total cover and anti-divination still work. Income follows the ordinary first-crossing rule."
       }
     ],
     "e201": [
@@ -3971,7 +3971,7 @@
         "name": "Terrible Countenance",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "On actual destruction immediately switch and test the attacker against the new Face as for a crossing, with the ordinary Wisdom save. Share the free destruction switch limit from 11. Positional Faces need actual coverage. No chained destruction."
+        "text": "On actual destruction immediately switch and test the attacker against the new Face as for a crossing, with the ordinary Wisdom saving throw. Share the free destruction switch limit from 11. Positional Faces need actual coverage. No chained destruction."
       },
       {
         "name": "Sevenfold Guardian",
@@ -3991,7 +3991,7 @@
         "name": "Scorpion Tail",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "On a Maw hit spend 1 Spine already in the magazine before recovery to force Venom’s Constitution save. Keep the bite damage. Resolve recovery or Worry normally."
+        "text": "On a Maw hit spend 1 Spine already in the magazine before recovery to force Venom’s Constitution saving throw. Keep the bite damage. Resolve recovery or Worry normally."
       },
       {
         "name": "Quill Catcher",
@@ -4116,7 +4116,7 @@
         "name": "Wingbeat",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "During Wing King use a bonus action. All creatures within 15 ft save STR or are pushed 10 ft and knocked prone."
+        "text": "During Wing King use a bonus action. All creatures within 15 ft make a Strength saving throw or are pushed 10 ft and knocked prone."
       }
     ],
     "e249": [
@@ -4175,7 +4175,7 @@
         "name": "Bloodshot Constellation",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Formerly Supernova. Action, 1 to PB distinct visible free spaces within 30 ft. Each orb costs 5 CE + 5 HP. Explode immediately, on expiry at a minute or as one reaction when someone enters a blast zone, choosing any of your eligible orbs within 30 ft. Each 10-ft burst is its own Dexterity save, 8d8 piercing and prone on failure, half without prone on success. All orbs use the charged die size. Give each target the extra Convergence and Refinement dice only once per casting, on its first burst. Mark that target even on a successful save. Only grant Domain dice when the burst resolves inside your active Domain. Pay the whole input for Output."
+        "text": "Formerly Supernova. Action, 1 to PB distinct visible free spaces within 30 ft. Each orb costs 5 CE + 5 HP. Explode immediately, on expiry at a minute or as one reaction when someone enters a blast zone, choosing any of your eligible orbs within 30 ft. Each 10-ft burst is its own Dexterity saving throw, 8d8 piercing and prone on a failure, half without prone on success. All orbs use the charged die size. Give each target the extra Convergence and Refinement dice only once per casting, on its first burst. Mark that target even on a successful save. Only grant Domain dice when the burst resolves inside your active Domain. Pay the whole input for Output."
       },
       {
         "name": "Wing King Imitation",
@@ -4218,7 +4218,7 @@
       {
         "name": "Festering Life Sword",
         "prereq": "Prerequisite: Must have Parthenogenesis",
-        "text": "As a bonus action for 6 CE, you transform a weapon you are holding. It loses all previous benefits and becomes the Special Grade Cursed Tool: Festering Life Sword, 1d8 slashing (invented); on a hit the target makes a Constitution save vs your CE DC or is poisoned until the end of your next turn (invented). You can only have one weapon transformed this way at a time and this tool disappears when you finish a long rest or die."
+        "text": "As a bonus action for 6 CE, you transform a weapon you are holding. It loses all previous benefits and becomes the Special Grade Cursed Tool: Festering Life Sword, 1d8 slashing (invented); on a hit, the target makes a Constitution saving throw vs your CE DC or is poisoned until the end of your next turn (invented). You can only have one weapon transformed this way at a time and this tool disappears when you finish a long rest or die."
       },
       {
         "name": "Reinforced Vermin",
@@ -4257,7 +4257,7 @@
       {
         "name": "Offensive Creations",
         "prereq": "Prerequisite: Must have Black Box Reinforcement",
-        "text": "You have focused on using your technique to devastating effects and have learned offensive applications of your cursed technique: Crushing Cube. As an action for 4 CE, you target a 30 feet tall, 10 feet wide square cylinder within 30 feet. All creatures in range must make a Strength saving throw. On a failure they take 5d10 necrotic damage and fall prone as they are crushed under a massive Dark Cube. On a success, they take half as much damage and are not prone. Block Strike. As a bonus action for 2 CE, you cover your fist or other part of your body with a Dark Cube for 1 minute. You can make a melee cursed energy attack with your unarmed strikes. On a hit you deal your proficiency bonus in d4s + your CE modifier in necrotic damage. Dark Press. As an action for 5 CE, you can create a Dark Cube in front of you that explodes in length on one side. All creatures in a 10 feet wide 60 feet long line must make a Dexterity saving throw. On a failure, they take 6d8 necrotic damage and are pushed back to the edge of the line. If they impact a solid object or structure, they take the remaining distance as fall damage."
+        "text": "You have focused on using your technique to devastating effects and have learned offensive applications of your cursed technique: Crushing Cube. As an action for 4 CE, you target a 30 feet tall, 10 feet wide square cylinder within 30 feet. All creatures in range must make a Strength saving throw. On a failure they take 5d10 necrotic damage and fall prone as they are crushed under a massive Dark Cube. On a success, they take half as much damage and are not prone. Block Strike. As a bonus action for 2 CE, you cover your fist or other part of your body with a Dark Cube for 1 minute. You can make a melee cursed energy attack with your unarmed strikes. On a hit, you deal your proficiency bonus in d4s + your CE modifier in necrotic damage. Dark Press. As an action for 5 CE, you can create a Dark Cube in front of you that explodes in length on one side. All creatures in a 10 feet wide 60 feet long line must make a Dexterity saving throw. On a failure, they take 6d8 necrotic damage and are pushed back to the edge of the line. If they impact a solid object or structure, they take the remaining distance as fall damage."
       },
       {
         "name": "Sealing Cube",
@@ -4288,7 +4288,7 @@
         "name": "Last Coal",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Formerly Technique Release. On an attack hit end a paid Ignition early after the hit. Roll its remaining attack dice. Every creature within 10 ft of the target except you saves DEX for half that fire damage. The loan and aura end immediately. No release from the Domain’s inexhaustible pool. Requires a remaining die."
+        "text": "Formerly Technique Release. On an attack hit end a paid Ignition early after the hit. Roll its remaining attack dice. Every creature within 10 ft of the target except you makes a Dexterity saving throw for half that fire damage. The loan and aura end immediately. No release from the Domain’s inexhaustible pool. Requires a remaining die."
       }
     ],
     "e256": [
@@ -4313,7 +4313,7 @@
         "name": "Forcible Confession",
         "level": 1,
         "prereq": "",
-        "text": "Bonus action, 2 CE. A willing, able communicator within 30 ft may speak only truth for up to one minute. Charisma save at each turn end ends it. They may keep silent, omit or refuse. No coerced disclosure or knowledge test."
+        "text": "Bonus action, 2 CE. A willing, able communicator within 30 ft may speak only truth for up to one minute. Charisma saving throw at each turn end ends it. They may keep silent, omit or refuse. No coerced disclosure or knowledge test."
       },
       {
         "name": "Cunning Judicator",
@@ -4381,13 +4381,13 @@
         "name": "Mahoraga’s Fury",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "At half maximum HP or less while the claw is active, bonus action and 2 CE, once per short or long rest. Slam the ground. All creatures in a 15-ft radius save DEX for half your current unarmed strike damage, including the fixed claw and active coating. No hit effects. The user is exposed under the printed all-creatures wording."
+        "text": "At half maximum HP or less while the claw is active, bonus action and 2 CE, once per short or long rest. Slam the ground. All creatures in a 15-ft radius make a Dexterity saving throw for half your current unarmed strike damage, including the fixed claw and active coating. No hit effects. The user is exposed under the printed all-creatures wording."
       },
       {
         "name": "Perfect Adaptation",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Action, 3 CE. Choose one undischarged learned type this combat. In a 30-ft cone all save DEX for half of 1d8 of that type per distinct type learned this combat, maximum 5d8. End that type’s answer and coating. Cross that type off as fuel until freshly learned. Keep it in the distinct-type count. No firing an empty memory twice."
+        "text": "Action, 3 CE. Choose one undischarged learned type this combat. In a 30-ft cone all make a Dexterity saving throw for half of 1d8 of that type per distinct type learned this combat, maximum 5d8. End that type’s answer and coating. Cross that type off as fuel until freshly learned. Keep it in the distinct-type count. No firing an empty memory twice."
       }
     ],
     "e261": [
@@ -4557,7 +4557,7 @@
         "name": "Quick Pose",
         "level": 3,
         "prereq": "Prerequisite: level 3, Majestic Pose",
-        "text": "Once on your own turn use Golden Hour for 1 CE as a free action. Repeating the same stop yields nothing. At 6 Week can use a bonus action. As a reaction for 5 CE when targeted by an attack or required to make a Dexterity save, move up to speed and Dodge before resolution. Recheck targeting. No retroactive evasion. No attack in this limited portion. On resumption speed 0 and no actions or bonus actions through your next normal turn. The same restriction applies to Prime Time."
+        "text": "Once on your own turn use Golden Hour for 1 CE as a free action. Repeating the same stop yields nothing. At 6 Week can use a bonus action. As a reaction for 5 CE when targeted by an attack or required to make a Dexterity saving throw, move up to speed and Dodge before resolution. Recheck targeting. No retroactive evasion. No attack in this limited portion. On resumption speed 0 and no actions or bonus actions through your next normal turn. The same restriction applies to Prime Time."
       },
       {
         "name": "Prime Time",
@@ -4613,7 +4613,7 @@
         "name": "Combat IQ",
         "level": 1,
         "prereq": "Prerequisite: Demonic Intellect",
-        "text": "Always add INT modifier to initiative. During overclock add PB only on saves lacking it. Gain one extra unrestricted reaction and one INT addition to one damage roll per round. Refresh at your own normal turn start. Track spending across restarts. Alternatively spend that damage use, a bonus action and 1 CE to grant a visible ally within 30 ft advantage on its next attack before your next turn ends. No doubled area bonus per target."
+        "text": "Always add Intelligence modifier to initiative. During overclock add PB only on saves lacking it. Gain one extra unrestricted reaction and one INT addition to one damage roll per round. Refresh at your own normal turn start. Track spending across restarts. Alternatively spend that damage use, a bonus action and 1 CE to grant a visible ally within 30 ft advantage on its next attack before your next turn ends. No doubled area bonus per target."
       },
       {
         "name": "Read the Board",
@@ -4739,7 +4739,7 @@
         "name": "Shatter the Seal",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "On a weapon hit pay 2 CE for critical damage and a Strength save against prone. Or before rolling add 4 CE to a paid Wave. Double weapon dice once, keep flat bonuses once, DEX still halves and failed DEX targets also save STR against prone. Break after resolution even if everyone saves. A forced critical gives no natural Flash attempt."
+        "text": "On a weapon hit pay 2 CE for critical damage and a Strength saving throw against prone. Or before rolling add 4 CE to a paid Wave. Double weapon dice once, keep flat bonuses once, DEX still halves and failed DEX targets also make a Strength saving throw against prone. Break after resolution even if everyone saves. A forced critical gives no natural Flash attempt."
       }
     ],
     "e280": [
@@ -4770,7 +4770,7 @@
         "name": "Emotional Melodies",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Bonus action, 5 CE, Focus one minute. Choose Happy, Sad or Angry. A Blast hit makes the target save CHA. Deafened targets automatically succeed. On failure Happy charms and permits hearing only you and the music. Sad knocks prone and sets speed 0. Angry requires a reaction melee attack against the closest other creature in reach, then an Attack action against a legal target if able. Resolve these on its turn, using only available actions. At each turn start first repeat CHA, success ends the effect before compulsion. Losing Focus frees everyone."
+        "text": "Bonus action, 5 CE, Focus one minute. Choose Happy, Sad or Angry. A Blast hit makes the target make a Charisma saving throw. Deafened targets automatically succeed. On failure Happy charms and permits hearing only you and the music. Sad knocks prone and sets speed 0. Angry requires a reaction melee attack against the closest other creature in reach, then an Attack action against a legal target if able. Resolve these on its turn, using only available actions. At each turn start first repeat CHA, success ends the effect before compulsion. Losing Focus frees everyone."
       },
       {
         "name": "Rock Squad",
@@ -4831,7 +4831,7 @@
         "name": "Fox Fire",
         "level": 6,
         "prereq": "Prerequisite: level 6",
-        "text": "Add 3 CE to your ordinary fog when creating it. While Focus holds spend an action to consume it. Everyone inside except you saves CON for half of twice CE modifier d8 cold, minimum one die. Foxes are eligible."
+        "text": "Add 3 CE to your ordinary fog when creating it. While Focus holds spend an action to consume it. Everyone inside except you makes a Constitution saving throw for half of twice CE modifier d8 cold, minimum one die. Foxes are eligible."
       }
     ],
     "e286": [
@@ -4969,7 +4969,7 @@
       {
         "name": "Elastic Rebound",
         "prereq": "",
-        "text": "When a ranged attack targets you, you may use your reaction and spend 2 CE to stretch a catching membrane: reduce the attack's damage by your proficiency bonus + your CE modifier as the rubber gives. If this reduces the damage to 0, you catch the projectile, fling it back as part of the same reaction by making a ranged technique attack against a creature within 60 ft; on a hit it takes the caught attack's original damage."
+        "text": "When a ranged attack targets you, you may use your reaction and spend 2 CE to stretch a catching membrane: reduce the attack's damage by your proficiency bonus + your CE modifier as the rubber gives. If this reduces the damage to 0, you catch the projectile, fling it back as part of the same reaction by making a ranged technique attack against a creature within 60 ft; on a hit, it takes the caught attack's original damage."
       }
     ],
     "e293": [
@@ -5071,7 +5071,7 @@
         "name": "Measured Velocity",
         "level": 18,
         "prereq": "Prerequisite: Level 18 • Cataclysm",
-        "text": "Bonus action, 3 CE. Travel up to 60 ft using Passage. One creature crossed makes a Dexterity save against 5d12 force, half on success. Take 2d12 unavoidable recoil as under Cataclysm. No limb break, extra strike or reaction lock."
+        "text": "Bonus action, 3 CE. Travel up to 60 ft using Passage. One creature crossed makes a Dexterity saving throw against 5d12 force, half on success. Take 2d12 unavoidable recoil as under Cataclysm. No limb break, extra strike or reaction lock."
       },
       {
         "name": "Black Sun Dominion",
@@ -5085,7 +5085,7 @@
         "name": "Keystone Break",
         "level": 1,
         "prereq": "Prerequisite: Strike",
-        "text": "When your attack destroys a real object or structure, pay 1 CE. All creatures within 10 ft, yourself included, make Dexterity saves for PB + the Strike bonus actually applied to the killing blow in bludgeoning damage, half on success. No bonus on a plain finishing hit. This is a single burst. Loose expendable gear and conjured debris cannot supply it."
+        "text": "When your attack destroys a real object or structure, pay 1 CE. All creatures within 10 ft, yourself included, make Dexterity saving throws for PB + the Strike bonus actually applied to the killing blow in bludgeoning damage, half on success. No bonus on a plain finishing hit. This is a single burst. Loose expendable gear and conjured debris cannot supply it."
       },
       {
         "name": "Mason’s Eye",
@@ -5135,7 +5135,7 @@
         "name": "Petal Screen",
         "level": 1,
         "prereq": "",
-        "text": "On an ordinary full detonation replace damage with half cover for chosen creatures within 10 ft of the centre until the start of your next turn. +2 AC and Dexterity saves. No stacking with other half cover. No line or drift on that opening."
+        "text": "On an ordinary full detonation replace damage with half cover for chosen creatures within 10 ft of the centre until the start of your next turn. +2 AC and Dexterity saving throws. No stacking with other half cover. No line or drift on that opening."
       },
       {
         "name": "Seeded Ground",
@@ -5387,7 +5387,7 @@
         "name": "Banked Light",
         "level": 1,
         "prereq": "Prerequisite: Pain Packer",
-        "text": "As an action, spend 1 CE and vent at least 10 Pain. Subtract the vented amount from your bank. Choose either a beacon of dawn-light visible for miles or a blinding flash. For the flash, each creature within 30 ft makes a Constitution save against your CE save DC. On a failure it is blinded until the end of your next turn. Neither option deals damage."
+        "text": "As an action, spend 1 CE and vent at least 10 Pain. Subtract the vented amount from your bank. Choose either a beacon of dawn-light visible for miles or a blinding flash. For the flash, each creature within 30 ft makes a Constitution saving throw against your CE save DC. On a failure it is blinded until the end of your next turn. Neither option deals damage."
       },
       {
         "name": "Cauterize",
@@ -5483,7 +5483,7 @@
         "name": "Funny Faces",
         "level": 1,
         "prereq": "",
-        "text": "When a cursed creature sees the face, pay 2 CE for disadvantage on the Intelligence save. Once per turn for 1 CE change the distortion and force another Intelligence save on that creature’s next turn if it sees the face and remains cursed. No stacked disadvantage or multiple pending rerolls."
+        "text": "When a cursed creature sees the face, pay 2 CE for disadvantage on the Intelligence saving throw. Once per turn for 1 CE change the distortion and force another Intelligence saving throw on that creature’s next turn if it sees the face and remains cursed. No stacked disadvantage or multiple pending rerolls."
       },
       {
         "name": "The Unseen Thread",
@@ -5547,7 +5547,7 @@
         "name": "Demolition Order",
         "level": 1,
         "prereq": "",
-        "text": "Bonus action to order the entire active workforce to detonate together at its next activation instead of working. All builders break, including the original. No further replication this round. If a worker is out of earshot the order cannot be given until the whole group can receive it. Each explodes in a 10-ft radius for 2d6 fire, Dexterity save for half. One save per exposed creature including allies. Add 1d6 per additional overlapping blast, at most 6d6 total per creature. Destruction leaves no reusable units or unattended timed bombs."
+        "text": "Bonus action to order the entire active workforce to detonate together at its next activation instead of working. All builders break, including the original. No further replication this round. If a worker is out of earshot the order cannot be given until the whole group can receive it. Each explodes in a 10-ft radius for 2d6 fire, Dexterity saving throw for half. One save per exposed creature including allies. Add 1d6 per additional overlapping blast, at most 6d6 total per creature. Destruction leaves no reusable units or unattended timed bombs."
       }
     ],
     "e525": [
@@ -5555,7 +5555,7 @@
         "name": "Redacted",
         "level": 1,
         "prereq": "Prerequisite: The Unwritten",
-        "text": "Your name cannot be spoken in reference to you — speakers stumble, cough, and change the subject (Wisdom save vs your CE DC to force it out)."
+        "text": "Your name cannot be spoken in reference to you — speakers stumble, cough, and change the subject (Wisdom saving throw vs your CE DC to force it out)."
       },
       {
         "name": "Footnote",
@@ -5635,7 +5635,7 @@
         "name": "The Giggles Linger",
         "level": 1,
         "prereq": "",
-        "text": "Only failed-save lingering giggles prevent Focus. End existing Focus as the lingering stage begins and prevent new Focus until cleared. A successful initial Wisdom save leaves concentration intact. A real Domain collapse still incurs Burnout."
+        "text": "Only failed-save lingering giggles prevent Focus. End existing Focus as the lingering stage begins and prevent new Focus until cleared. A successful initial Wisdom saving throw leaves concentration intact. A real Domain collapse still incurs Burnout."
       },
       {
         "name": "Comfort",
@@ -5733,7 +5733,7 @@
         "name": "Keep Your Own Tempo",
         "level": 1,
         "prereq": "",
-        "text": "Advantage on all Wisdom saves against your own compulsion, including repeats. No benefit on CON Focus or hostile control."
+        "text": "Advantage on all Wisdom saving throws against your own compulsion, including repeats. No benefit on CON Focus or hostile control."
       },
       {
         "name": "Ensemble",
@@ -5813,13 +5813,13 @@
         "name": "AP Shot: Auto-Cannon",
         "level": 3,
         "prereq": "Prerequisite: level 3, AP Shot",
-        "text": "Bonus action · 1 CE + 1 Sweat · Fire a quick AP Shot: 30-ft line, 5 ft wide · 2d6 piercing damage, Dexterity save for half. The full-power version takes aim; this one just takes offense."
+        "text": "Bonus action · 1 CE + 1 Sweat · Fire a quick AP Shot: 30-ft line, 5 ft wide · 2d6 piercing damage, Dexterity saving throw for half. The full-power version takes aim; this one just takes offense."
       },
       {
         "name": "Point-Blank",
         "level": 1,
         "prereq": "Prerequisite: Explosion",
-        "text": "When you hit a creature within 5 ft with Explosion, add 2d6 fire damage and push it 10 ft (no save on the push if it failed the Dexterity save). He has never understood the concept of a minimum safe distance. There isn't one."
+        "text": "When you hit a creature within 5 ft with Explosion, add 2d6 fire damage and push it 10 ft (no save on the push if it failed the Dexterity saving throw). He has never understood the concept of a minimum safe distance. There isn't one."
       },
       {
         "name": "Final Howitzer",
@@ -5845,7 +5845,7 @@
         "name": "Tether Pull",
         "level": 1,
         "prereq": "Prerequisite: Zero Gravity",
-        "text": "Bonus action · 1 CE · Drag one weightless creature within 30 ft up to 15 ft toward you (unwilling: Strength save negates). Weightless things go where they're pulled. She pulls."
+        "text": "Bonus action · 1 CE · Drag one weightless creature within 30 ft up to 15 ft toward you (unwilling: Strength saving throw negates). Weightless things go where they're pulled. She pulls."
       },
       {
         "name": "Combat Float",
@@ -5871,20 +5871,20 @@
         "name": "Stormcaller’s Wake",
         "level": 3,
         "prereq": "Prerequisite: level 3",
-        "text": "Action, 2 CE with trident wielded. A point within 120 ft erupts in a 10-ft radius. Dexterity save for half of 2d10 lightning. A planted trident is unavailable."
+        "text": "Action, 2 CE with trident wielded. A point within 120 ft erupts in a 10-ft radius. Dexterity saving throw for half of 2d10 lightning. A planted trident is unavailable."
       },
       {
         "name": "Abyssal Gaze",
         "level": 1,
         "prereq": "",
-        "text": "Action, 2 CE. One creature within 30 ft that sees you saves WIS or is frightened of you for one minute. Repeat at each turn end to recover."
+        "text": "Action, 2 CE. One creature within 30 ft that sees you makes a Wisdom saving throw or is frightened of you for one minute. Repeat at each turn end to recover."
       }
     ],
     "e538": [
       {
         "name": "Wisdom's Price",
         "prereq": "",
-        "text": "When you fail an Intelligence, Wisdom, or Charisma save while transformed, you may choose to succeed instead — but the Word spends itself and you immediately revert to mortal form. Solomon's wisdom was never free; it just lets you choose what it costs."
+        "text": "When you fail an Intelligence, Wisdom, or Charisma saving throw while transformed, you may choose to succeed instead — but the Word spends itself and you immediately revert to mortal form. Solomon's wisdom was never free; it just lets you choose what it costs."
       },
       {
         "name": "Seven Thrones",
@@ -5919,7 +5919,7 @@
         "name": "Stage Fright",
         "level": 3,
         "prereq": "Prerequisite: level 3, Stagecraft",
-        "text": "Once on your turn after a verb resolves, one observer within 30 ft that sees you makes a Wisdom save or is frightened of you until the end of your next turn. A successful save protects it for 24 hours."
+        "text": "Once on your turn after a verb resolves, one observer within 30 ft that sees you makes a Wisdom saving throw or is frightened of you until the end of your next turn. A successful save protects it for 24 hours."
       },
       {
         "name": "Rabbit Out of the Hat",
@@ -5945,7 +5945,7 @@
         "name": "Nevermore",
         "level": 1,
         "prereq": "",
-        "text": "Action, 2 CE. Other creatures within 30 ft save WIS or become frightened of you for one minute. Repeat at each turn end. No stored Emotion from failed saves."
+        "text": "Action, 2 CE. Other creatures within 30 ft make a Wisdom saving throw or become frightened of you for one minute. Repeat at each turn end. No stored Emotion from failed saves."
       },
       {
         "name": "Trigon’s Bargain",
@@ -5990,7 +5990,7 @@
       {
         "name": "Dissonance",
         "prereq": "",
-        "text": "Reaction · 2 CE · When a creature hits you with an attack, emit a counter-frequency: the attacker takes 2d8 thunder damage and must make a Constitution save or have disadvantage on attack rolls until the end of its next turn. Resonance, worn as armor — the blow arrives already unmade."
+        "text": "Reaction · 2 CE · When a creature hits you with an attack, emit a counter-frequency: the attacker takes 2d8 thunder damage and must make a Constitution saving throw or have disadvantage on attack rolls until the end of its next turn. "
       },
       {
         "name": "Sympathetic Ear",
@@ -6000,29 +6000,29 @@
       {
         "name": "Dead Air",
         "prereq": "",
-        "text": "Action · 3 CE · Create a 20-foot-radius zone of destructive interference for 1 minute: the area is magically silenced, and creatures inside have disadvantage on Constitution saves to maintain concentration. The pitch, inverted — instead of breaking things with sound, you unmake the sound itself."
+        "text": "Action · 3 CE · Create a 20-foot-radius zone of destructive interference for 1 minute: the area is magically silenced, and creatures inside have disadvantage on Constitution saving throws to maintain concentration. The pitch, inverted — instead of breaking things with sound, you unmake the sound itself."
       }
     ],
     "e543": [
       {
         "name": "Many Eyes",
         "prereq": "",
-        "text": "Passive while in superposition: you perceive through all instances simultaneously. You cannot be surprised, you have advantage on Perception checks, and flanking grants no advantage against you. Superposition, but as perception."
+        "text": "Passive while in superposition: you perceive through all instances simultaneously. You cannot be surprised, you have advantage on Perception checks, and flanking grants no advantage against you. "
       },
       {
         "name": "Uncertain Blade",
         "prereq": "",
-        "text": "The first attack you make each turn while in superposition has advantage — the defender cannot tell which strike is real until it lands. Superposition, but as accuracy."
+        "text": "The first attack you make each turn while in superposition has advantage — the defender cannot tell which strike is real until it lands. "
       },
       {
         "name": "The Other Hand",
         "prereq": "",
-        "text": "While you are in superposition, you may use your object interaction through any of your instances as if you stood there: open a door, pull a lever, take or leave an object. Once per turn, you may interact through two instances at once. Things your echo moves stay moved — if that instance collapses, whatever it carried is left where it stood. The errand was real, even if the errand-runner wasn't. Superposition, but as reach."
+        "text": "While you are in superposition, you may use your object interaction through any of your instances as if you stood there: open a door, pull a lever, take or leave an object. Once per turn, you may interact through two instances at once. Things your echo moves stay moved — if that instance collapses, whatever it carried is left where it stood. The errand was real, even if the errand-runner wasn't. "
       },
       {
         "name": "Entangled Ally",
         "prereq": "",
-        "text": "When you use Superpose, you may grant the split to a willing creature within 30 feet instead of yourself (same cost). They place the echo, and they choose real-or-echo when observed. Superposition, but for another."
+        "text": "When you use Superpose, you may grant the split to a willing creature within 30 feet instead of yourself (same cost). They place the echo, and they choose real-or-echo when observed. "
       }
     ],
     "e544": [
@@ -6055,22 +6055,22 @@
       {
         "name": "Double Exposure",
         "prereq": "",
-        "text": "Action · 2 CE · Overlay two captured moments and develop them as one: replay a captured attack originating from a captured position, or combine two captured attacks into a single strike using the higher of the two rolls. Two negatives, one print — the images bleed together into something neither was alone."
+        "text": "Action · 2 CE · Overlay two captured moments and develop them as one: replay a captured attack originating from a captured position, or combine two captured attacks into a single strike using the higher of the two rolls. "
       },
       {
         "name": "Spirit Photograph",
         "prereq": "",
-        "text": "Action · 2 CE · Capture a willing creature's memory — or the last sight of a corpse dead less than 1 hour — and project it as a visible image for 1 minute. The camera as witness: what they saw, shown. Courts, interrogations, and crime scenes all answer to the shutter eventually."
+        "text": "Action · 2 CE · Capture a willing creature's memory — or the last sight of a corpse dead less than 1 hour — and project it as a visible image for 1 minute. The camera as witness: what they saw, shown. "
       },
       {
         "name": "Tripwire Shutter",
         "prereq": "",
-        "text": "Bonus action · 1 CE · Set a captured moment to develop automatically when a trigger condition you name occurs (\"when a hostile enters this doorway,\" \"when I drop below half health\"). The trap waits patiently — photography as an ambush, the shutter pressed by someone else's footstep."
+        "text": "Bonus action · 1 CE · Set a captured moment to develop automatically when a trigger condition you name occurs (\"when a hostile enters this doorway,\" \"when I drop below half health\"). "
       },
       {
         "name": "Negative",
         "prereq": "",
-        "text": "Reaction · 2 CE · When you take damage, capture the wound as a moment — then develop its negative: instead of replaying the damage, you heal it. The inverse print. The camera that took the picture of the injury develops the picture of it never happening."
+        "text": "Reaction · 2 CE · When you take damage, capture the wound as a moment — then develop its negative: instead of replaying the damage, you heal it. The inverse print. "
       }
     ],
     "e546": [
@@ -6082,39 +6082,39 @@
       {
         "name": "Spiked",
         "prereq": "",
-        "text": "When a creature drinks one of your bottles — willingly, tricked, or slipped into their own cup (Sleight of Hand vs. their Perception) — you decide at serving time whether it nourishes or harms. The same bottle, your call, their surprise. Brewing, but as a trick."
+        "text": "When a creature drinks one of your bottles — willingly, tricked, or slipped into their own cup (Sleight of Hand vs. their Perception) — you decide at serving time whether it nourishes or harms. The same bottle, your call, their surprise. "
       },
       {
         "name": "Last Call",
         "prereq": "",
-        "text": "Bonus action · 1 CE · Crack a bottle without throwing it: a 15-foot radius of clinging vapor for 1 minute (heavily obscured; 1d8 acid to creatures that enter or start their turn inside). Brewing, but as a smokescreen — the bar closes, and nobody sees who left."
+        "text": "Bonus action · 1 CE · Crack a bottle without throwing it: a 15-foot radius of clinging vapor for 1 minute (heavily obscured; 1d8 acid to creatures that enter or start their turn inside). "
       },
       {
         "name": "Mother Culture",
         "prereq": "",
-        "text": "You keep a living starter — the mother of every bottle you will ever brew. Once per long rest, brew a bottle without spending CE (the culture provides). Your bottles never go stale from age, and the starter remembers your recipes: you always know exactly how old every bottle you brewed is. Brewing, but as self-sufficiency."
+        "text": "You keep a living starter — the mother of every bottle you will ever brew. Once per long rest, brew a bottle without spending CE (the culture provides). Your bottles never go stale from age, and the starter remembers your recipes: you always know exactly how old every bottle you brewed is. "
       }
     ],
     "e547": [
       {
         "name": "Quilted Armor",
         "prereq": "",
-        "text": "Bonus action · 2 CE · Stitch cursed energy into a garment: you or a willing creature within 30 feet gains +2 AC for 1 minute, the ward quilted invisibly into the cloth. Tailoring, but as armor."
+        "text": "Bonus action · 2 CE · Stitch cursed energy into a garment: you or a willing creature within 30 feet gains +2 AC for 1 minute, the ward quilted invisibly into the cloth. "
       },
       {
         "name": "Reattached",
         "prereq": "",
-        "text": "Action · 10 CE · Stitch a severed limb or torn organ back into a living creature: the part is reattached and functional, though it bears your stitching forever. For 30 CE, you may instead reattach the killing wound of a creature reduced to 0 HP by dismemberment within 1 minute — they stabilize and return to 1 HP. You can also do it cruelly — stitch someone else’s severed part onto a living host; it works, and it horrifies. Nothing about this is casual. Tailoring, but as surgery."
+        "text": "Action · 10 CE · Stitch a severed limb or torn organ back into a living creature: the part is reattached and functional, though it bears your stitching forever. For 30 CE, you may instead reattach the killing wound of a creature reduced to 0 HP by dismemberment within 1 minute — they stabilize and return to 1 HP. You can also do it cruelly — stitch someone else’s severed part onto a living host; it works, and it horrifies. Nothing about this is casual. "
       },
       {
         "name": "Marionette",
         "prereq": "",
-        "text": "Bonus action · 3 CE · A Threaded creature makes a Wisdom save or must use its reaction to move up to its speed in a direction you choose. The strings were always there — you merely decided to pull them all at once. Tailoring, but as puppetry."
+        "text": "Bonus action · 3 CE · A Threaded creature makes a Wisdom saving throw or must use its reaction to move up to its speed in a direction you choose. The strings were always there — you merely decided to pull them all at once. "
       },
       {
         "name": "Unpick",
         "prereq": "",
-        "text": "Reaction · 3 CE · When a Threaded creature within 60 feet activates a technique or spell, pull the thread through the working: they make a Wisdom save or the effect unravels, countered as though by Counterspell. Every working has seams. You know where they are. Stitching, but as countermagic."
+        "text": "Reaction · 3 CE · When a Threaded creature within 60 feet activates a technique or spell, pull the thread through the working: they make a Wisdom saving throw or the effect unravels, countered as though by Counterspell. Every working has seams. You know where they are. "
       }
     ],
     "e548": [
@@ -6147,12 +6147,12 @@
       {
         "name": "Read the Grains",
         "prereq": "",
-        "text": "Action · 1 CE · Touch a creature, or study one you can see for 1 minute: learn their current CE total and the remaining duration of every timed effect on them — buffs, poisons, transformations, countdowns. The glass shows you their sand. The hourglass, but as diagnosis."
+        "text": "Action · 1 CE · Touch a creature, or study one you can see for 1 minute: learn their current CE total and the remaining duration of every timed effect on them — buffs, poisons, transformations, countdowns. The glass shows you their sand. "
       },
       {
         "name": "Borrowed Time",
         "prereq": "",
-        "text": "Bonus action · 2 CE · Once per short rest · One willing creature within 30 feet gains an additional bonus action on their next turn — sand lent from your own glass, to be repaid never. The hourglass, but as generosity."
+        "text": "Bonus action · 2 CE · Once per short rest · One willing creature within 30 feet gains an additional bonus action on their next turn — sand lent from your own glass, to be repaid never. "
       },
       {
         "name": "Against the Grain",
@@ -6162,29 +6162,29 @@
       {
         "name": "Pocket Glass",
         "prereq": "",
-        "text": "Action · 4 CE · Trap one creature within 60 feet in a personal hourglass for 1 minute (Wisdom save negates; they may repeat the save as an action on their turn): name 1 condition from the Domain list — at the end of each of their turns they fail it, they take 2d8 force damage. The Domain, but as a snare."
+        "text": "Action · 4 CE · Trap one creature within 60 feet in a personal hourglass for 1 minute (Wisdom saving throw negates; they may repeat the save as an action on their turn): name 1 condition from the Domain list — at the end of each of their turns they fail it, they take 2d8 force damage. The Domain, but as a snare."
       }
     ],
     "e550": [
       {
         "name": "Worthy Is the Lamb",
         "prereq": "",
-        "text": "Once per long rest, when you break a seal, one ally within 30 feet gains its judgment until the end of your next turn — the conqueror's aim, the famine's scales, the starfall, lent, not given. You still lose the protection; the cost is yours alone. The judgment was never only for you. Seals, but shared."
+        "text": "Once per long rest, when you break a seal, one ally within 30 feet gains its judgment until the end of your next turn — the conqueror's aim, the famine's scales, the starfall, lent, not given. You still lose the protection; the cost is yours alone. The judgment was never only for you. "
       },
       {
         "name": "The Intercession",
         "prereq": "",
-        "text": "Reaction · 2 CE · When an ally within 60 feet drops to 0 HP, the martyrs cry out on their behalf: the ally stabilizes at 1 HP and gains temporary HP equal to 5 × the number of seals you have broken. The slain do not only demand justice. Sometimes they plead for the living. Judgment, but as mercy."
+        "text": "Reaction · 2 CE · When an ally within 60 feet drops to 0 HP, the martyrs cry out on their behalf: the ally stabilizes at 1 HP and gains temporary HP equal to 5 × the number of seals you have broken. The slain do not only demand justice. Sometimes they plead for the living. "
       },
       {
         "name": "Sound It Again",
         "prereq": "",
-        "text": "Once per short rest, as a bonus action, invoke one broken seal's judgment a second time — call down another falling star, pulse the famine aura, loose the conqueror's volley again. The seals were opened once. Nothing says the judgments only sound once. A seal, but as an echo."
+        "text": "Once per short rest, as a bonus action, invoke one broken seal's judgment a second time — call down another falling star, pulse the famine aura, loose the conqueror's volley again. The seals were opened once. Nothing says the judgments only sound once. "
       },
       {
         "name": "The Sealed Scroll",
         "prereq": "",
-        "text": "Once per long rest, when damage would drop you to 0 HP, the next unbroken seal shatters on its own — you drop to 1 HP instead, immediately lose its protection, and gain its judgment. The scroll protects its reader the way scripture protects no one: by continuing. Seals, but as a last resort."
+        "text": "Once per long rest, when damage would drop you to 0 HP, the next unbroken seal shatters on its own — you drop to 1 HP instead, immediately lose its protection, and gain its judgment. The scroll protects its reader the way scripture protects no one: by continuing. "
       }
     ],
     "e551": [
@@ -6192,7 +6192,7 @@
         "name": "Lunacy",
         "level": 1,
         "prereq": "",
-        "text": "On using a Full rider or activating Both Faces of the Moon, hostiles within 30 ft that see you save WIS or are frightened of you through the end of your next turn. Once per turn. A creature that succeeds is immune to this feat for the rest of this scene. No pulse for merely waking on a Full day."
+        "text": "On using a Full rider or activating Both Faces of the Moon, hostiles within 30 ft that see you make a Wisdom saving throw or are frightened of you through the end of your next turn. Once per turn. A creature that succeeds is immune to this feat for the rest of this scene. No pulse for merely waking on a Full day."
       },
       {
         "name": "Moonrest",
@@ -6243,39 +6243,39 @@
       {
         "name": "Test Anxiety",
         "prereq": "",
-        "text": "Bonus action · 2 CE · For 1 minute, dread radiates 15 feet from you: hostile creatures in the aura have disadvantage on concentration saving throws. The room feels like an exam hall and everyone's hands are shaking. Dread, but as disruption."
+        "text": "Bonus action · 2 CE · For 1 minute, dread radiates 15 feet from you: hostile creatures in the aura have disadvantage on concentration saving throws. The room feels like an exam hall and everyone's hands are shaking. "
       },
       {
         "name": "Cliff Notes",
         "prereq": "",
-        "text": "Passive · When you roll initiative, you may immediately Cram one creature you can see, no action or CE required — you skimmed their file before class started. Cramming, but in advance."
+        "text": "Passive · When you roll initiative, you may immediately Cram one creature you can see, no action or CE required — you skimmed their file before class started. "
       },
       {
         "name": "The Curve",
         "prereq": "",
-        "text": "Reaction · 2 CE · When an ally within 30 feet fails a saving throw, grade on a curve: they reroll the save and take the better result. Everybody fails sometimes; the generous teacher pretends not to notice. Testing, but as protection."
+        "text": "Reaction · 2 CE · When an ally within 30 feet fails a saving throw, grade on a curve: they reroll the save and take the better result. Everybody fails sometimes; the generous teacher pretends not to notice. "
       },
       {
         "name": "Senioritis",
         "prereq": "",
-        "text": "Passive · You have advantage on Intelligence saving throws and immunity to the frightened condition. You have survived so many exams that fear itself reads as a Tuesday. Dread, but as armor."
+        "text": "Passive · You have advantage on Intelligence saving throws and immunity to the frightened condition. You have survived so many exams that fear itself reads as a Tuesday. "
       }
     ],
     "e554": [
       {
         "name": "The Lock Remembers",
         "prereq": "",
-        "text": "Action · 1 CE · Touch any lock — mundane or magical — and read its history: who made it, who last opened it, and what it was made to guard. Locks are confessions; you just learned to take them. Locking, but as memory."
+        "text": "Action · 1 CE · Touch any lock — mundane or magical — and read its history: who made it, who last opened it, and what it was made to guard. Locks are confessions; you just learned to take them. "
       },
       {
         "name": "Sealed Room",
         "prereq": "",
-        "text": "Action · 3 CE · Lock a creature inside a sealed space: a 10-foot cube barrier snaps shut around a creature within 60 feet (Dexterity save negates, DC = your CE save DC). They cannot leave until the lock is picked, broken (DC = your CE save DC), or you dismiss it. Lasts 1 minute. Locking, but as imprisonment."
+        "text": "Action · 3 CE · Lock a creature inside a sealed space: a 10-foot cube barrier snaps shut around a creature within 60 feet (Dexterity saving throw negates, DC = your CE save DC). They cannot leave until the lock is picked, broken (DC = your CE save DC), or you dismiss it. Lasts 1 minute. "
       },
       {
         "name": "Spare Key",
         "prereq": "",
-        "text": "Bonus action · 1 CE · Press a copy of one of your key-copies into an ally's hand. For 1 hour, they may open or seal that lock as if they were you — your authority, lent. The copy fades after the hour; the trust doesn't have to. Keys, but for others."
+        "text": "Bonus action · 1 CE · Press a copy of one of your key-copies into an ally's hand. For 1 hour, they may open or seal that lock as if they were you — your authority, lent. The copy fades after the hour; the trust doesn't have to. "
       },
       {
         "name": "Deadlock",
@@ -6287,12 +6287,12 @@
       {
         "name": "Storytime",
         "prereq": "",
-        "text": "Action · 3 CE · Read aloud from a shelved volume: every ally within 30 feet gains the buff of one Lending Menu volume of your choice until the start of your next turn. No lending, no due date, no fines — it is a reading, not a loan. Lending, but as a chorus."
+        "text": "Action · 3 CE · Read aloud from a shelved volume: every ally within 30 feet gains the buff of one Lending Menu volume of your choice until the start of your next turn. No lending, no due date, no fines — it is a reading, not a loan. "
       },
       {
         "name": "Marginalia",
         "prereq": "",
-        "text": "When you lend a book, you may inscribe a note in its margins (1 CE): choose a kind note or a barbed note. When the book is returned or recalled — on time or overdue — the note triggers: a kind note restores 2d8 HP to the returner; a barbed note deals 2d8 psychic damage to the returner. The handwriting is unmistakably yours. Lending, but as a trap."
+        "text": "When you lend a book, you may inscribe a note in its margins (1 CE): choose a kind note or a barbed note. When the book is returned or recalled — on time or overdue — the note triggers: a kind note restores 2d8 HP to the returner; a barbed note deals 2d8 psychic damage to the returner. The handwriting is unmistakably yours. "
       },
       {
         "name": "The Quiet Floor",
@@ -6309,22 +6309,22 @@
       {
         "name": "The Viewing",
         "prereq": "",
-        "text": "While preparing a corpse (settling), you may ask it three questions; it answers truthfully. The dead do not lie at their own viewing — the rites compel honesty the way the room compels quiet. The rite, but as divination."
+        "text": "While preparing a corpse (settling), you may ask it three questions; it answers truthfully. The dead do not lie at their own viewing — the rites compel honesty the way the room compels quiet. "
       },
       {
         "name": "Eulogy",
         "prereq": "",
-        "text": "Action · 2 CE · Perform an abbreviated rite over a willing living creature within 30 feet: it gains temporary hit points equal to your level + your WIS modifier and has advantage on death saving throws for 1 hour. The same hands, the same words, turned to keeping instead of releasing. The rite, but as blessing."
+        "text": "Action · 2 CE · Perform an abbreviated rite over a willing living creature within 30 feet: it gains temporary hit points equal to your level + your Wisdom modifier and has advantage on death saving throws for 1 hour. The same hands, the same words, turned to keeping instead of releasing. "
       },
       {
         "name": "The Pall",
         "prereq": "",
-        "text": "Bonus action · 2 CE · Drape the funeral pall over a 20-foot-radius area within 60 feet for 1 minute: the area is heavily obscured and silenced. Mourners lower their voices; so does everything inside. The rite, but as control."
+        "text": "Bonus action · 2 CE · Drape the funeral pall over a 20-foot-radius area within 60 feet for 1 minute: the area is heavily obscured and silenced. Mourners lower their voices; so does everything inside. "
       },
       {
         "name": "Cremation",
         "prereq": "",
-        "text": "Action · 3 CE · Reduce a corpse within 30 feet to ash instantly. It can never be raised, questioned, settled, or used — not by you, not by anyone. Some families ask for this. Some bodies require it. The rite, but as denial."
+        "text": "Action · 3 CE · Reduce a corpse within 30 feet to ash instantly. It can never be raised, questioned, settled, or used — not by you, not by anyone. Some families ask for this. Some bodies require it. "
       }
     ],
     "e557": [
@@ -6362,7 +6362,7 @@
       {
         "name": "Sonic Boom",
         "prereq": "Prerequisite: Snap Shot",
-        "text": "Action · 4 CE · Snap with both claws at once. Each creature within a 20-foot radius of you must make a Constitution saving throw against your CE save DC. Fail: 4d8 thunder damage, knocked Prone, and Deafened until the end of its next turn. Success: half damage, not Prone, not Deafened. The Snap, but as control — the crack becomes a shockwave, and everything standing in it falls down."
+        "text": "Action · 4 CE · Snap with both claws at once. Each creature within a 20-foot radius of you must make a Constitution saving throw against your CE save DC. Fail: 4d8 thunder damage, knocked Prone, and Deafened until the end of its next turn. Success: half damage, not Prone, not Deafened. "
       },
       {
         "name": "Molt",
@@ -6420,7 +6420,7 @@
         "name": "Cover the Sin",
         "level": 11,
         "prereq": "Prerequisite: level 11",
-        "text": "Protect at 60 ft with Captain’s Counter. Successfully answering for another creature gives it CHA modifier + PB temporary HP, minimum 0, replacing only a smaller amount."
+        "text": "Protect at 60 ft with Captain’s Counter. Successfully answering for another creature gives it Charisma modifier + PB temporary HP, minimum 0, replacing only a smaller amount."
       }
     ],
     "e561": [
@@ -6437,7 +6437,7 @@
       {
         "name": "Neutral",
         "prereq": "Prerequisite: Touch Shift, level 6",
-        "text": "A reaction, 3 CE. Touch Shift a projectile or a moving creature into Neutral: the projectile stops dead in the air. A creature makes a Constitution save, or its movement ends where it stands and it can't move until the end of its next turn. Once each Short Rest per creature."
+        "text": "A reaction, 3 CE. Touch Shift a projectile or a moving creature into Neutral: the projectile stops dead in the air. A creature makes a Constitution saving throw, or its movement ends where it stands and it can't move until the end of its next turn. Once each Short Rest per creature."
       },
       {
         "name": "Reverse Lights",
