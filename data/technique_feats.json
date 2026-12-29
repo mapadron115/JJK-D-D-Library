@@ -81,12 +81,12 @@
       {
         "name": "Maximum: Wing King",
         "prereq": "Prerequisite: Piercing Blood and CE score 20",
-        "text": "Bonus action, 10 CE, once per long rest: for 1 minute with Technique Focus, quadruple walking speed and gain flying speed equal to half that walking speed. Gain one restricted extra action that can make three ranged CE attacks, each dealing 3d10 + CE modifier necrotic on a hit."
+        "text": "Bonus action, 10 CE, once per long rest: for 1 minute with Technique Focus, quadruple walking speed and gain flying speed equal to half that walking speed. Gain one restricted extra action that can make three ranged CE attacks within 60 feet, each dealing 3d10 + CE modifier necrotic on a hit."
       },
       {
         "name": "Flowing Red Scale: Stack",
         "prereq": "Prerequisites: Must have Flowing Red Scale",
-        "text": "As a bonus action, spend 6 CE, or 3 CE if Flowing Red Scale is already active. For 1 minute, use these benefits in place of the normal benefits of Flowing Red Scale. Triple your speed and gain +4 AC. You have advantage on Dexterity saving throws, Strength saving throws, and Strength checks. Once per round, you can reroll one ability check or saving throw. You gain one extra action and one extra reaction."
+        "text": "As a bonus action, spend 6 CE, or 3 CE if Flowing Red Scale is already active. For 1 minute, use these benefits in place of the normal benefits of Flowing Red Scale. Triple your speed and gain +4 AC. You have advantage on Dexterity saving throws, Strength saving throws, and Strength checks. Once per round, you can reroll one ability check or saving throw. You gain one extra reaction. Stack requires Technique Focus for its minute and replaces Flowing Red Scale. Its extra action allows one weapon attack, Dash, Disengage, Hide or Use an Object. It cannot stack with another extra action."
       }
     ],
     "e004": [
@@ -136,7 +136,7 @@
       {
         "name": "Imbue",
         "prereq": "Prerequisite: Cursed Creation",
-        "text": "When using Cursed Creation to construct a cursed tool, pay twice that tool’s normal CE cost to imbue the creation with the tool’s Technique for 7 days. There is no added one-item cap. The created tool uses the normal attunement rules and your CE attack/DC when its technique needs them. Creating a Special Grade tool still kills the creator afterward and cannot be reversed or revived."
+        "text": "When using Cursed Creation to construct a cursed tool, pay twice that tool’s normal CE cost to imbue the creation with the tool’s Technique for 7 days. The tool lasts for those same 7 days instead of the usual number of hours. It vanishes when the imbuement ends. There is no added one-item cap. The created tool uses the normal attunement rules and your CE attack/DC when its technique needs them. Creating a Special Grade tool still kills the creator afterward and cannot be reversed or revived."
       },
       {
         "name": "Maximum: Perfect Sphere",
@@ -283,7 +283,7 @@
       {
         "name": "Chlorokinesis",
         "prereq": "Prerequisite: Forests of Disaster",
-        "text": "As a bonus action, transform one active root wall into a different wall option without refreshing its HP or duration."
+        "text": "As a bonus action, use Chlorokinesis to rotate one active Wall of Roots 90 degrees around its center or reshape it between a 10-by-10-foot wall and a 20-foot-wide, 5-foot-high wall. Thickness stays 5 feet. Require ground support and an unobstructed new footprint. Keep current HP and expiration."
       },
       {
         "name": "Bouquet",
@@ -341,7 +341,7 @@
       {
         "name": "Lover's Embrace",
         "prereq": "Prerequisites: Must have Hands of Love",
-        "text": "When you push a creature with a shove, you push it 10 feet instead. When creatures are grappled or restrained, they take a d6 bludgeoning damage at the start of their turn. Structures also take maximum damage from your Love Hands."
+        "text": "When you push a creature with a shove, you push it 10 feet instead. At the start of its turn a creature takes 1d6 bludgeoning damage once if at least one of your Love Hands is grappling or restraining it. Other sources do not qualify. Structures also take maximum damage from your Love Hands."
       }
     ],
     "e016": [
@@ -363,7 +363,7 @@
       {
         "name": "Frostbite",
         "prereq": "Prerequisites: Must have Frost Calm",
-        "text": "While restrained by your ice, your opponent gains an additional temporary level of exhaustion and a -2 to attack rolls and ability checks."
+        "text": "While an opponent is restrained by your ice, it has −2 to attack rolls and ability checks. It gains one temporary exhaustion level in addition to the one from Extreme Cold, for two total if both apply. Neither feature stacks with itself. Remove these levels and penalties when the restraint ends."
       }
     ],
     "e017": [
@@ -397,7 +397,7 @@
       {
         "name": "Spatial Skirmishing",
         "prereq": "Prerequisite: Blue",
-        "text": "Once per turn when making an unarmed strike, pay Blue’s normal cost and use CE ability for the attack; on a hit apply Blue and gain advantage on that attack. After learning Red, choose Red instead: on a hit, the target makes the normal Strength saving throw and is launched as Red states. One strike cannot carry both."
+        "text": "Once per turn, declare Spatial Skirmishing and pay Blue’s normal cost before rolling an unarmed strike. Use your CE ability. For Blue, roll with advantage and apply Blue on a hit. After learning Red you may choose it instead. On a hit, resolve Red’s normal Strength save and launch without Blue’s advantage. A miss spends the CE. One strike cannot carry both."
       },
       {
         "name": "Teleportation",
@@ -463,7 +463,7 @@
       {
         "name": "First Strike",
         "prereq": "Prerequisite: Evening Moon Sword Drawing",
-        "text": "Once per combat, before your first turn begins, you may use your reaction to assume the Evening Moon stance without an active Simple Domain. Until the end of your first turn, you may use the normal Evening Moon reaction attack when a hostile creature enters your weapon reach. The stance ends early if you activate your Simple Domain."
+        "text": "Once per combat, before your first turn begins, you may use your reaction to assume the Evening Moon stance without an active Simple Domain. The reaction spent to enter First Strike also authorizes one Evening Moon attack without another reaction when an enemy enters reach before your first turn. This permission expires at the start of that turn. From then until the stance ends, attacks cost reactions normally. The stance ends at the end of your first turn. The stance ends early if you activate your Simple Domain."
       }
     ],
     "e022": [
@@ -764,7 +764,7 @@
         "name": "Curator of Spoils",
         "level": 6,
         "prereq": "Prerequisite: level 6, Colosseum Spoils",
-        "text": "You may lend a Spoil you hold to a willing creature: it gains the Spoil's benefit until your next long rest, and you cannot benefit from it meanwhile. Reclaim it as a bonus action while within 60 feet."
+        "text": "As a bonus action, lend one Spoil you hold to a willing creature within 60 feet. Only the borrower gains its benefit. You may reclaim it as a bonus action within 60 feet. Lending a Spoil transfers its remaining duration. End the loan at the earliest of its normal expiration, dismissal, your unconsciousness, reclamation or your next long rest. Reclaiming never resets time. Emperor’s Favor still extends the original duration to 10 minutes."
       }
     ],
     "e037": [
@@ -791,7 +791,7 @@
         "name": "Relativistic Break",
         "level": 11,
         "prereq": "Prerequisite: level 11, Redline, CE 20+, breakthrough",
-        "text": "While at Gear 10 during Redline, as a full-turn action spend 10 CE and lower all 10 Gears. Travel instantly through a 300-foot, 15-foot-wide line. Creatures make Dexterity saving throws: failure takes 20d12 force, moves to the end, falls prone, and cannot react; success takes half only. Damage ignores resistance; immunity becomes resistance. Structures automatically fail and take maximum damage. Redline ends; take 4 Drive Dice unavoidable recoil and suffer Technique Burnout.",
+        "text": "While at Gear 10 during Redline, as a full-turn action spend 10 CE and lower all 10 Gears. Travel instantly through a 300-foot, 15-foot-wide line. Creatures make Dexterity saving throws: failure takes 20d12 force, moves to the end, falls prone, and cannot react until the start of your next turn; success takes half only. Damage ignores resistance; immunity becomes resistance. Structures automatically fail and take maximum damage. Relativistic Break ends Redline and Kinetic Transmission, and replaces Redline’s normal recoil and extra exhaustion with the listed 4 Drive Dice of unavoidable recoil and Technique Burnout. Apply Burnout’s own consequences once. A separate Domain collapse still follows its own rules.",
         "ceScore": 20
       }
     ],
@@ -941,7 +941,7 @@
         "name": "Blessed Beyond Death",
         "level": 12,
         "prereq": "Prerequisite: Blessed Vessel, level 12",
-        "text": "When a non-Blessed Regalia would become Broken, your Blessed Vessel may use its reaction to suffer the breaking in its place: the Blessed Vessel becomes Broken instead, and the other Regalia remains at 1 Integrity."
+        "text": "When a non-Blessed Regalia would become Broken, an active, unbroken Blessed Vessel eligible to use its benefits can use its own reaction to become Broken instead. The protected Regalia remains at 1 Integrity. The Vessel has one reaction solely for this purpose, refreshed at the start of your turn. You keep your own reaction."
       },
       {
         "name": "Cavalry of Heaven",
@@ -1134,7 +1134,7 @@
       {
         "name": "Dead-Man's Program",
         "prereq": "Prerequisite: Counter-Program",
-        "text": "While Godspeed (Whirlwind) is active, you may set one contingency order (\"if I fall unconscious, move 30 ft. toward the door\"). If the trigger occurs, even if you are incapacitated or unconscious, Whirlwind executes it immediately, no action required."
+        "text": "While Whirlwind is active, set one trigger and one fixed response. Choose movement up to your speed along a specified route, one ordinary unarmed strike against a specified legal target, or one simple object interaction. Resolve it once immediately without an action, reaction or extra CE, even if unconscious. Ignore only the incapacity or unconsciousness that prevents that response. Normal terrain, opportunity attacks and other restrictions apply. No techniques, extra attacks, resource spending or chained orders. The order expires on use or when Whirlwind ends."
       }
     ],
     "e052": [
@@ -1216,7 +1216,7 @@
         "name": "Ground Slam",
         "level": 1,
         "prereq": "Prerequisite: Rock, Charging Fist",
-        "text": " You may release a Rock charge downward instead of at a creature: each creature within 15 feet of you must succeed on a Strength saving throw against your CE save DC or take the Rock's damage and be knocked prone (half damage on a success, no prone). The charge is spent. "
+        "text": " Release Rock downward. Each creature within 15 feet of you makes a Strength save against your CE save DC. Replace one attack as for Rock and spend all held charges before targets save. Roll 2d12 bludgeoning plus 2d12 per charge once for the area. Failure deals full damage and knocks prone. Success halves damage and prevents prone. Three charges deal 8d12 before saves. "
       },
       {
         "name": "Signal Paper",
@@ -1314,7 +1314,7 @@
         "name": "Predatory Lending",
         "level": 1,
         "prereq": "Prerequisite: A.P.R. (Potclean)",
-        "text": "Seal a Binding Vow: once Potclean latches, you can’t dismiss it for a minute, and in exchange, interest rises to fifteen percent per round, compounding on old debt plus fresh damage. "
+        "text": "Seal a Binding Vow. Once Potclean latches, you cannot dismiss it for 1 minute. Replace the ordinary 10% tick with 15% at the start of each debtor turn, including extra turns. Multiply the current debt by 1.15 and round down. Never add another round-end tick. "
       },
       {
         "name": "Debt Transfer",
@@ -1496,7 +1496,7 @@
       {
         "name": "Black Hole Mastery",
         "prereq": "Prerequisite: Black Hole",
-        "text": "When Black Hole consumes a projectile or line, you can use your reaction and spend 2 CE to hold it for 1 round. Then release it in a 60-foot line using its original damage dice."
+        "text": "When you win the Black Hole contest and consume a projectile or line effect, you may spend 2 additional CE as part of the same reaction to hold it for 1 round. At the end of that round, release it in a 60-foot line using its original damage dice. Releasing it requires no further reaction."
       },
       {
         "name": "Surpass Your Limits",
@@ -1556,7 +1556,7 @@
       {
         "name": "Dustproof",
         "prereq": "Prerequisite: Decay",
-        "text": "You are immune to your own Decay damage. Terrain you destroy with Decay is never difficult terrain for you. When you trigger Awakening or Deika Collapse, you can move up to your speed across the collapsing terrain as part of the same action. This movement does not provoke opportunity attacks from creatures standing in the decay."
+        "text": "You are immune to your own ordinary Decay damage, including the area damage from Deika Collapse. You must still take its four Decay Dice of unpreventable recoil damage and make the arm Break check. Terrain you destroy with Decay is never difficult terrain for you. When you trigger Awakening or Deika Collapse, you can move up to your speed across the collapsing terrain as part of the same action. This movement does not provoke opportunity attacks from creatures standing in the decay."
       },
       {
         "name": "Chain Reaction",
@@ -1583,7 +1583,7 @@
       {
         "name": "Living Architecture",
         "prereq": "Prerequisite: Ground Spikes",
-        "text": "When you create terrain with Ground Spikes or Terrain Dominion, you can spend 1 CE to animate one 10-foot section for 1 minute. As a bonus action, command it to move up to 20 feet per round and make one slam attack using your CE attack bonus. A hit deals 2 Overhaul Dice of damage."
+        "text": "When you create terrain with Ground Spikes or Terrain Dominion, you can spend 1 CE to animate one 10-foot section for 1 minute. As a bonus action, command it to move up to 20 feet per round and make one slam attack using your CE attack bonus. A hit deals 2 Overhaul Dice of bludgeoning damage."
       },
       {
         "name": "Clean Fusion",
@@ -2788,7 +2788,7 @@
         "name": "Perfumer’s Case",
         "level": 1,
         "prereq": "",
-        "text": "Action. Throw one prepared bottle up to 30 feet. It breaks on impact and applies its formula in a 10-foot radius. Single-target formulas allow a Dexterity save for half effect. For a thrown Courage Accord, each creature in the radius that fails the Dexterity save gains half the Veil’s temporary HP, rounded down. Each Veil still blooms when depleted."
+        "text": "Action. Throw one prepared bottle up to 30 feet. It breaks on impact and applies its formula in a 10-foot radius. For a single-target formula, each affected creature makes a Dexterity saving throw for half effect on success, except as follows. For thrown Courage Accord, each willing creature in the radius makes a Dexterity saving throw. On a success, it gains the full Veil temporary HP (twice your proficiency bonus plus your CE modifier). On a failure, it gains half that amount, rounded down. Either way, it gains advantage on its next save against fear or charm before the end of your next turn. Each Veil triggers one Bloom as described in Courage Accord when damage fully depletes it."
       },
       {
         "name": "Cold Extraction",
@@ -3208,7 +3208,7 @@
       {
         "name": "Purging Molt",
         "prereq": "",
-        "text": "Action. Regress one stage on the Metamorphosis Track, to a minimum of Gaunt Predator, to end one disease or the poisoned condition affecting you."
+        "text": "Action. End one disease or the poisoned condition affecting you. If you are at Swollen Apex, set your feeding total to 3. At Fed Hunter, subtract 2 feedings. At Gaunt Predator, keep your current total. Apply the resulting stage immediately."
       }
     ],
     "e170": [
@@ -3391,7 +3391,7 @@
       {
         "name": "Venom of the World",
         "prereq": "",
-        "text": "Poison immunity treats your Coil poison as resistance; poison resistance still functions normally."
+        "text": "Treat immunity to poison damage as resistance against your Coil’s poison damage. Existing resistance and immunity to the poisoned condition are unchanged. A creature that fails a Venom save still cannot regain HP until the start of its next turn, even if it cannot be poisoned."
       },
       {
         "name": "Closing Snap",
@@ -3599,7 +3599,7 @@
       {
         "name": "Burial Goods",
         "prereq": "",
-        "text": "You may maintain a second, portable Grave Anchor, a sealed burial token weighing 5 lb, alongside your main Anchor, though only one Anchor projects your Grave Mound at a time; switching which Anchor projects the Mound costs a bonus action and 1 CE. A hostile creature that moves while carrying or touching the portable Anchor generates Restlessness for you as though it were moving inside your guarded space. If the portable Anchor is destroyed, you take psychic damage equal to one Grave Die per Restlessness you hold, up to a number of dice equal to your PB."
+        "text": "You may maintain a second, portable Grave Anchor, a sealed burial token weighing 5 lb, alongside your main Anchor, though only one Anchor projects your Grave Mound at a time; switching which Anchor projects the Mound costs a bonus action and 1 CE. A hostile moving while touching or carrying the portable Anchor counts as moving inside your guarded space. Moving the Anchor and moving more than 10 feet inside share the same limit of 1 Restlessness per hostile per turn. If the portable Anchor is destroyed, you take psychic damage equal to one Grave Die per Restlessness you hold, up to a number of dice equal to your PB."
       },
       {
         "name": "Anchor's Pull",
@@ -3621,7 +3621,7 @@
       {
         "name": "Winged Escort",
         "prereq": "",
-        "text": "When you fly, under your own power or by Carry from the Field, you may carry one willing creature without any reduction to your flying speed. While carrying a creature this way, your Ride to the Fallen reaction move extends to 30 ft. toward a Deed-holder, and the carried creature gains half cover against attacks made from below you. You cannot carry a creature larger than you or heavier than your carrying capacity."
+        "text": "When you fly, under your own power or by Carry from the Field, you may carry one willing creature without any reduction to your flying speed. Carry from the Field still limits the carrying portion to 20 feet. While carrying a creature this way, your Ride to the Fallen reaction move extends to 30 ft. toward a Deed-holder, and the carried creature gains half cover against attacks made from below you. You cannot carry a creature larger than you or heavier than your carrying capacity."
       },
       {
         "name": "Saga-Keeper",
@@ -3791,7 +3791,7 @@
       {
         "name": "Lion's Pursuit",
         "prereq": "",
-        "text": "At Heat 3+, when you take the Dash action you may leave a 5-foot-wide trail of fire along your path: creatures that enter it before the start of your next turn take 1 fire die."
+        "text": "At Heat 3+, when you take the Dash action you may leave a 5-foot-wide trail of fire along your path: creatures that enter it before the start of your next turn take 1d8 fire damage."
       },
       {
         "name": "Red Beer Ritual",
@@ -4526,18 +4526,13 @@
         "name": "Web of Fate",
         "prereq": "Prerequisite: Must have Cursed Eyes of Fate",
         "text": "When you cast a Fate onto targets, you can instead target a number of creatures equal to 1 + your proficiency bonus within range. If the Fate requires Touch, you must touch all targets of the technique."
-      },
-      {
-        "name": "Maximum: Shears of Three Fates",
-        "prereq": "Prerequisite: Must have Road of Karma",
-        "text": "Spend 15 CE to cut a thread belonging to one creature you can see within 5 ft. At the start of each of its turns, the target makes a DC 10 death save without advantage or disadvantage. Each roll counts as one success or failure, even on a natural 1 or 20. Each failure adds one level of exhaustion. Healing does not reset either total. At three failures, the creature drops to 0 HP and dies. Cursed techniques cannot revive it. At three successes, or if you drop to 0 HP or die, the effect ends and the target becomes immune to this technique for 3 days."
       }
     ],
     "e269": [
       {
         "name": "Greater Foresight",
         "prereq": "Prerequisite: Must have Predictable Strikes",
-        "text": "As a reaction for 1 CE when a creature you can see within 30 ft makes an attack roll, ability check, or saving throw, you can call out what you have already seen and grant them advantage on the roll. You can use this a number of times equal to your CE modifier per long rest."
+        "text": "When a creature you can see within 30 feet makes an attack roll, ability check or saving throw, use your reaction and spend 1 CE to grant it advantage on that roll. When Greater Foresight grants advantage, roll three d20s and keep the highest. Additional sources of advantage grant no further dice. If disadvantage cancels advantage, roll one d20. You can use this a number of times equal to your CE modifier per long rest."
       },
       {
         "name": "True Warstaff: Full Spread",
@@ -4651,7 +4646,7 @@
       {
         "name": "Innate Luck",
         "prereq": "Prerequisite: Must have Fated for Fortune",
-        "text": "When Fated for Fortune grants a critical success, spend 1 CE to choose one enemy you can see within 30 ft. It has disadvantage on its next d20 roll within 1 minute."
+        "text": "Roll each die generated by your Miracle technique twice and keep the higher result. Once per long rest, you can instead set one such die to its maximum. When Fated for Fortune grants a critical success, you can spend 1 CE to choose one enemy you see within 30 feet. It has disadvantage on its next d20 roll within 1 minute."
       }
     ],
     "e275": [
@@ -5206,7 +5201,7 @@
         "name": "Deep Current",
         "level": 1,
         "prereq": "",
-        "text": "The next attack against you before the end of your next turn has its damage reduced by PB, including a non-cursed one. A miss uses the protection. Apply before deciding to Catch a new hit. Never store several copies. It protects you even after you helped someone else."
+        "text": "After a Catch prevents at least 1 damage to any eligible subject, you automatically gain protection until the end of your next turn. Reduce the damage of the next attack against you by PB, even if it is non-cursed. A miss also consumes the protection. Apply before deciding to Catch a new hit. Never store several copies. It protects you even after you helped someone else."
       },
       {
         "name": "Ripples",
@@ -5498,7 +5493,7 @@
         "name": "Maximum · Absolute Perspective",
         "level": 11,
         "prereq": "Prerequisite: level 11, Terrain",
-        "text": "Action and 10 CE, visible creature within 60 ft makes a CE save at disadvantage. On a failure, you can deceive all its senses for up to 1 minute while maintaining Focus. Face and terrain illusions affecting it require no additional saves or CE. It automatically fails checks to discern them. Once on your turn, including casting, a harmful image deals PB d6 psychic. An ally can still move or guide the victim. No forced commands, free strikes or attacks on other turns."
+        "text": "As an action, spend 10 CE and choose one creature you can see within 60 feet. It makes an Intelligence saving throw at disadvantage against your CE save DC. On a failure, you can deceive all its senses for up to 1 minute while maintaining Focus. Face and terrain illusions affecting it require no additional saves or CE. It automatically fails checks to discern them. Once on your turn, including casting, a harmful image deals PB d6 psychic. An ally can still move or guide the victim. No forced commands, free strikes or attacks on other turns."
       }
     ],
     "e516": [
@@ -5564,7 +5559,7 @@
         "name": "Footnote",
         "level": 1,
         "prereq": "Prerequisite: The Unwritten",
-        "text": "Plant a false memory in one witness. The witness remembers a janitor in your place. The janitor has an alibi."
+        "text": "As an action at no CE cost, choose one witness you can see within 30 feet who has forgotten you. No new save is made. The Exception and Damage Exception both prevent this effect. The witness remembers a janitor in your place. The janitor has an alibi."
       },
       {
         "name": "Read the Blank Page",
@@ -5576,7 +5571,7 @@
         "name": "Expunged",
         "level": 1,
         "prereq": "Prerequisite: The Unwritten",
-        "text": "Once per long rest, one creature forgets the last minute entirely. It does not notice the gap unless told."
+        "text": "Once per long rest, as an action at no CE cost, choose one creature you can see within 30 feet. No new save is made. The Exception and Damage Exception both prevent this effect. The target forgets the last minute entirely. It does not notice the gap unless told."
       }
     ],
     "e526": [
@@ -5619,7 +5614,7 @@
       {
         "name": "Keep Your Hand In",
         "prereq": "The Hole",
-        "text": "Retrieve as a bonus action instead of an action."
+        "text": "While the hole is open, retrieve one object as a bonus action instead of an action. Depositing still takes an action. You must still make the usual exchange when searching for a lost object."
       },
       {
         "name": "The Hole Remembers",
@@ -5722,7 +5717,7 @@
         "name": "It Follows",
         "level": 1,
         "prereq": "Prerequisite: The Downward Stair",
-        "text": "Once per long rest, choose a target to be haunted in your place. It has disadvantage on checks to notice being followed. The GM determines any other effects."
+        "text": "Once per long rest when you open a stair, choose one creature you can see within 60 feet. This takes no additional action. The target is haunted in your place for 10 minutes, even if the entrance closes early. It has disadvantage only on checks to notice it is being followed. The GM determines any other effects."
       },
       {
         "name": "Down Only",
@@ -5822,7 +5817,7 @@
         "name": "Point-Blank",
         "level": 1,
         "prereq": "Prerequisite: Explosion",
-        "text": "When you hit a creature within 5 ft with Explosion, add 2d6 fire damage and push it 10 ft (no save on the push if it failed the Dexterity saving throw)."
+        "text": "For each creature within 5 feet affected by Explosion, add 2d6 fire damage before resolving its Dexterity save. On a failed save, it takes full damage and is pushed 10 feet away automatically. On a successful save, it takes half damage and makes a Strength saving throw against your CE save DC. A failed Strength save pushes it 10 feet away. A successful Strength save prevents the push."
       },
       {
         "name": "Final Howitzer",
@@ -5897,7 +5892,7 @@
       {
         "name": "Lightning Rod",
         "prereq": "",
-        "text": "Champion only: when lightning or thunder damage would hit you, use a reaction · 1 CE · to catch the bolt and hurl it back as a ranged CE attack against a creature within 120 feet, dealing 2d10 lightning damage on a hit."
+        "text": "Champion only. When you would take lightning or thunder damage, you can use your reaction and spend 1 CE to return a bolt. Resolve the incoming damage normally, applying your existing defenses. Make a ranged CE attack against a creature within 120 feet, dealing 2d10 lightning damage on a hit."
       },
       {
         "name": "The Family Shares",
@@ -6058,7 +6053,7 @@
       {
         "name": "Double Exposure",
         "prereq": "",
-        "text": "Action · 2 CE · Overlay two captured moments and develop them as one: replay a captured attack originating from a captured position, or combine two captured attacks into a single strike using the higher of the two rolls. "
+        "text": "Action · 2 CE · Consume two captures to develop one attack. With a captured attack and a captured position, replay the attack from that position. With two captured attacks, resolve only the attack with the higher total, using its own damage and effects. If the totals tie, choose which attack to resolve. "
       },
       {
         "name": "Spirit Photograph",
@@ -6085,7 +6080,7 @@
       {
         "name": "Spiked",
         "prereq": "",
-        "text": "When a creature drinks one of your bottles — willingly, tricked, or slipped into their own cup (Sleight of Hand vs. their Perception) — you decide at serving time whether it nourishes or harms. "
+        "text": "When serving a bottle, choose whether to use Spiked. The creature can drink willingly or be tricked. To slip the drink into its cup unnoticed, contest your Sleight of Hand against its Perception. A creature that drinks a spiked bottle gains none of its benefits and makes a Constitution saving throw against your technique DC. Roll the temporary HP dice listed for the bottle’s age. The drinker takes that much poison damage on a failure or half as much on a success. The bottle is consumed either way. "
       },
       {
         "name": "Last Call",
@@ -6182,7 +6177,7 @@
       {
         "name": "Sound It Again",
         "prereq": "",
-        "text": "Once per short rest as a bonus action, invoke the judgment of one broken seal a second time. "
+        "text": "Once per short rest as a bonus action, invoke the judgment of one broken seal a second time. A repeated passive judgment applies one extra time to its next eligible event before the end of your next turn. Apply a damage bonus once more to the next sealed blow. For Famine, charge 1 more CE on the next qualifying activation. For a timed condition or silence, refresh its duration without stacking effects or creating a second delayed trigger. Repeating a judgment never breaks another seal or removes another defense. "
       },
       {
         "name": "The Sealed Scroll",

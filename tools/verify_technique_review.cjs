@@ -25,3 +25,10 @@ for (const t of techniques) {
   questions+=t.issues.length;
 }
 console.log(techniques.length+' techniques, '+total+' reviewed cards, '+edited+' edited cards, '+questions+' open ruling notes.');
+
+const approved = techniques.filter(t=>t.rulings?.length);
+const decisions = approved.flatMap(t=>t.rulings);
+assert.equal(approved.length,133);
+assert.deepEqual(decisions.map(d=>d.number).sort((a,b)=>a-b),Array.from({length:150},(_,i)=>i+1));
+assert(decisions.every(d=>d.question.trim() && d.ruling.trim()));
+console.log('150 numbered decisions verified across 133 techniques.');
