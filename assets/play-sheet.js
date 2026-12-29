@@ -119,7 +119,8 @@
     sheet.append(controlsBar);
     const activeRules=new Map();
     for(const p of paths)for(const row of p.rows){
-      activeRules.set(p.title+'|'+row.title,{...row,url:p.url});
+      const label = p.id==='e562' && !row.title ? 'Level '+row.level : row.title;
+      activeRules.set(p.title+'|'+label,{...row,url:p.url,pathId:p.id});
     }
     const pathQuick=panel('rs-path-links no-print',paths.map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join(''));
     if(paths.length){
@@ -301,7 +302,8 @@
         }
         row.dataset.search=ra.norm([a.name,a.src,price,a.one,detail?.rules].join(' '));
         diceForRule(row,a,detail);
-        if(detail?.rules&&detail.rules!==a.one){
+        const vital = detail?.pathId==='e562' && window.vitalLinkLayout?.(detail.level,detail.rules);
+        if(detail?.rules&&(vital||detail.rules!==a.one)){
           const more=panel('rs-ability-text no-print','<summary>Full rule</summary><p></p><a href="'+esc(detail.url)+'" target="_blank" rel="noopener">Dossier ↗</a>','details');
           const p=query('p',more),s=detail.rules;
           let offset=0;
@@ -310,7 +312,20 @@
             const b=document.createElement('button');b.type='button';b.dataset.die=m[2];b.dataset.qty=m[1];b.textContent=m[0];b.title='Roll '+m[0];p.append(b);
             offset=m.index+m[0].length;
           }
-          p.append(s.slice(offset));row.append(more);
+          p.append(s.slice(offset));
+          if(vital){
+            // Move the sheet’s original dice buttons into the corresponding bullets.
+            const buttons=Array.from(p.querySelectorAll('button[data-die]'));
+            const walker=document.createTreeWalker(vital,NodeFilter.SHOW_TEXT);
+            const nodes=[];
+            while(walker.nextNode())nodes.push(walker.currentNode);
+            for(const text of nodes){
+              const parts=text.data.split(/(\b\d{1,2}d(?:4|6|8|10|12|20|100)\b)/gi);
+              if(parts.length>1)text.replaceWith(...parts.map((part,i)=>i%2 ? buttons.shift()||part : part));
+            }
+            p.replaceWith(vital);
+          }
+          row.append(more);
         }
       }
     }
