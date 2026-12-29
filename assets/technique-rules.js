@@ -4,8 +4,49 @@
   const migrations = w.TECHNIQUE_MIGRATIONS || {};
   const own = (o, name) => o && Object.prototype.hasOwnProperty.call(o,name) ? o[name] : undefined;
   const resolve = id => own(migrations.redirects,id) || id;
+  // Player-facing rules for standalone figures. Keep the imported catalog intact.
+  // Match by ability name so reordering or adding features cannot shift rulings.
+  const displayRules = {
+    "cleopatra": {
+      "Terms": {
+        "text": "As a bonus action, spend 1 CE to offer a bargain to one creature that can hear and understand you. Magical translation can provide understanding. State one available benefit and one specific, observable condition that the creature can fulfill within 1 hour. The creature can freely accept or decline. Accepting the bargain immediately grants its benefit and binds the creature to its condition for 1 hour or until the condition is fulfilled. A creature that willingly violates an accepted condition triggers Poison Rider. Declining a bargain has no consequence. A creature that cannot hear you is immune to your bargain features. Your technique save DC equals 8 + proficiency bonus (PB) + Charisma modifier."
+      },
+      "Opening Terms": {
+        "text": "Choose one benefit when offering Terms. Restoration. The creature regains 1d8 + your Charisma modifier hit points. A creature can benefit from Restoration only once per short or long rest. Protection. The creature gains 1d8 + your Charisma modifier temporary hit points. Opportunity. The creature gains advantage on its next attack roll, ability check, or saving throw made within 1 hour."
+      },
+      "Court of Asps": {
+        "text": "30-foot aura. 1 minute. At level 20, the aura stays active while you have CE. Enemies in the aura have disadvantage on saves against being charmed or frightened. Allies have advantage on Charisma checks. While Court of Asps is active, you can offer the same Terms to any number of eligible creatures within its aura using a single bonus action and spending 1 CE. Each creature independently accepts or declines the offer."
+      },
+      "Terms of Surrender": {
+        "text": "As an action, spend 5 CE to offer Terms to a number of creatures up to your proficiency bonus that can hear and understand you. In addition to the benefits available through Opening Terms, you can offer to end one of the following conditions on an accepting creature. Choose charmed, frightened, or poisoned. Each creature independently accepts or declines the offer."
+      }
+    },
+    "bruce-lee": {
+      "The Final Draft": {
+        "text": "When an attack would reduce you to 0 hit points, you can use your reaction and spend 10 CE to negate all damage from that attack. You can immediately make one unarmed strike against the attacker with advantage, provided it is within your reach. On a hit, the target takes 10d10 force damage and must succeed on a Constitution saving throw against your technique save DC or be stunned until the end of your next turn. After resolving this feature, you gain two levels of exhaustion. You can remove only one level of exhaustion gained from this feature per completed long rest. No other effect can remove these levels. Once you use this feature, you cannot use it again until you finish a long rest."
+      }
+    },
+    "alan-turing": {
+      "Imitation": {
+        "text": "As modeled. Half the original, minimum 1 round. Cross-Compilation improves damage and save DC at level 6. Activate one stored model. Reduce each damage die by one step along d12 → d10 → d8 → d6 → d4. Reduce the save DC by 2. If the original ability allows you to select multiple targets, reduce its maximum number of targets by one, to a minimum of one. An ability that originally targets one creature retains that target. Reduce each area dimension by 5 feet, to a minimum of 5 feet. The ability affects all eligible creatures within the reduced area. You cannot imitate an excluded ability or an uncomputable model."
+      },
+      "Rapid Execution": {
+        "text": "Once per round, you can activate Imitation as a bonus action by spending 2 CE in addition to its normal activation cost. All other restrictions and penalties associated with Imitation apply.",
+        "cost_line": "Bonus action · Normal Imitation cost + 2 CE"
+      }
+    }
+  };
+  function playerFigure(entry) {
+    const rules=own(displayRules,entry.id);
+    if (!rules) return entry;
+    const show=feature=>{
+      const rule=feature && own(rules,feature.name);
+      return rule ? {...feature,...rule} : feature;
+    };
+    return {...entry,features:entry.features.map(show),l20:show(entry.l20)};
+  }
   function figures() {
-    return (w.CODEX?.techniques || []).filter(e => !e.canonical_id);
+    return (w.CODEX?.techniques || []).filter(e => !e.canonical_id).map(playerFigure);
   }
   function progression(entry) {
     if (!entry) return [];

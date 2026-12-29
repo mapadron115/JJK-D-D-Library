@@ -240,7 +240,12 @@ extra('estate','Totality ledger','Quote a future summon after the one-hour rite.
  let price=Math.max(costs(a),costs(b))+Math.ceil(Math.min(costs(a),costs(b))/2);
  return metrics(['Later cost',price+' CE'],['Combined HP',hps(a)+hps(b)],['Base AC',roster[b][3]+pb],['Slots',1])+box(rn[b]+' inherits '+rn[a],'Pass once. One turn. '+(a===b?'Record distinct Gama.':'')+' Round half CE up.');
 });
-let wellNames=all('#manual [data-cat="wells"]').map(e=>e.querySelector('summary').childNodes[1].textContent.trim());
+const recipes=all('#manual [data-cat="wells"], #manual [data-cat="chimera"]');
+// Read the recipe name without the separate ordinal and CE price labels.
+const wellNames=recipes.filter(el=>el.dataset.cat==='wells').map(el=>{
+ const title=el.querySelector('summary .ra-title')||el.querySelector('summary');
+ return Array.from(title.childNodes).filter(node=>node.nodeType===3).map(node=>node.textContent).join('').trim();
+});
 const combos=[[1,3],[0,3],[4,3],[2,1],[5,3],[8,6],[7,3],[4,7],[10,5],[1,8],[6,2],[4,5],[10,7],[8,2],[6,3],[10,6,7,4],[8,5,3,2],[3,4,7,5]];
 extra('fuse','Fusion bench','Wells prices include both summons outside a Domain. The merge itself is free. Base and donor selectors apply only to a freeform chimera.',[
  S('recipe','Recipe or preset',wellNames.concat(['Zagroth','Hageshi','Agito','Build a freeform chimera'])),
@@ -251,7 +256,7 @@ extra('fuse','Fusion bench','Wells prices include both summons outside a Domain.
  let total=c.reduce((n,k)=>n+costs(k),0)+(j===1?1:0);
  let hp=j===17?370+13*pb:hps(c[0])+(w?(j===9?25:0):c.slice(1).reduce((n,k)=>n+Math.floor(hps(k)/4),0));
  let s=box(c.map(k=>rn[k]).join(' + '),w?'Two slots before merging. One afterward. '+(j===1?'Both Dogs, HP per Dog.':''):'One slot. One minute. All contributors die at 0 HP.')+metrics([w?'Setup cost':'Action cost',total+' CE'],['Healthy HP',hp]);
- if(j<18)s+='<p><a href="#manual" data-fusion="'+j+'">Read this recipe ↓</a></p>';
+ if(j<18)s+='<p><a href="#'+recipes[j].id+'" data-fusion="'+j+'">Read this recipe ↓</a></p>';
  if(lv<11)return s+lock(11,'Fusion');
  if(!p.ok)return s+warn('Contributors unavailable');
  if(!w&&!p.feat)return s+warn('Feat and CE score 20 required');

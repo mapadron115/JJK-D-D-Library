@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const labels = ['Ability name','Required level','Activation','CE cost','Range','Duration','Target','Scaling','Restrictions'];
-let pages = 0, cards = 0;
+let pages = 0, cards = 0, groups = 0;
 for (const file of fs.readdirSync('dossiers').filter(name => name.endsWith('.html'))) {
   const source = fs.readFileSync('dossiers/' + file,'utf8');
   if (!source.includes('class="ra-reader"')) {
@@ -19,6 +19,9 @@ for (const file of fs.readdirSync('dossiers').filter(name => name.endsWith('.htm
       continue;
     }
     depth++;
+    assert.match(source.slice(token.index + token[0].length, token.index + token[0].length + 80),
+      /^\s*<summary\b/,file+' disclosure needs a native summary');
+    if (!token[0].includes('class="ra-skill"')) groups++;
     if (!token[0].includes('class="ra-skill"')) continue;
     assert.equal(active,0,file+' nested card');
     active = depth;
@@ -32,4 +35,4 @@ for (const file of fs.readdirSync('dossiers').filter(name => name.endsWith('.htm
   assert(total>0,file);
   cards+=total;
 }
-console.log(pages+' interactive dossiers, '+cards+' cards');
+console.log(pages+' interactive dossiers, '+cards+' cards, '+groups+' parent and utility disclosures');

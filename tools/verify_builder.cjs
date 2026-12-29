@@ -31,6 +31,12 @@ const thresholds={Warrior:[5,11,17,20],'Heavenly Restriction':[5,11,18,20],Scout
 const extra=(name,n)=>thresholds[name].filter(x=>x<=n).length;
 let checks=0;
 function same(a,b,at){assert.equal(a,b,at);checks++}
+context.window.CODEX=JSON.parse(read('data/codex.json'));
+const copying=context.rules21.figures().find(t=>t.id==='alan-turing');
+for (const name of ['Imitation','Rapid Execution']) {
+  same(context.qrFixedCE(copying.features.find(f=>f.name===name).cost_line),null,name+' requires the model cost');
+}
+same(context.qrFixedCE('Bonus action · 1 CE'),1,'Terms fixed cost');
 for(const [name,rows] of Object.entries(thresholds)){
   assert.ok(context.window.CLASS_FEATURES[name],name);
   for(level=1;level<=20;level++){
