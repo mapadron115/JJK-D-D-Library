@@ -633,7 +633,7 @@ img{max-width:100%;height:auto}
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/false-dawn.js?v=bat6"></script>
 <script src="assets/domain-guide.js?v=1"></script>
-<script src="assets/technique-trackers.js?v=20261226bat"></script>
+<script src="assets/technique-trackers.js?v=vl562a"></script>
 <script src="data/class_features.js?v=20260926a"></script>
 <script src="data/class_choices.js?v=20260926a"></script>
 <script src="data/backgrounds.js?v=20260913a"></script>
@@ -10535,7 +10535,7 @@ function bindTrackers(hpMaxV, ceMaxV){
   function recordContext21(){
     return {level:char.level,pb:pb(char.level),mod:ceModEff(),has:hasFeatNamed,spend:spendCe,save:save,toast:toast,
       refinement:refinementPts(),grant:techGrant,
-      paths:getTechniques().filter(function(e){return e&&e.revision===21}).map(function(e){return {id:e.id,url:tHref(e)}})};
+      paths:getTechniques().filter(function(e){return e&&(e.revision===21||e.id==='e562')}).map(function(e){return {id:e.id,url:tHref(e)}})};
   }
   function renderRecords21(){CampaignTrackers.mount($('pathLedgers'),st,recordContext21())}
   renderRecords21();

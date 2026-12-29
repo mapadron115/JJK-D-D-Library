@@ -50,6 +50,58 @@
     for(const [id,f] of Object.entries(st.ledgers||{}))handlers[id]?.rest?.(f,ctx,long);
   }
 
+  const organs=['Strength · Muscle Failure','Dexterity · Nerve Colapse','Constitution · Heart Failure','Intelligence · Brain Failure','Wisdom · Occular Failure','Charisma · Stomatic Failure'];
+  const limbs=['Arm','Leg'];
+  const vitalOptions=(level,limb)=>limb?['None','Decay 1','Decay 2','Enhancement 1','Enhancement 2']:['None','Failure',...(level>=3?['RCT']:[])];
+  handlers.e562={
+    title:'Vital Link · Targets',
+    blank:()=>({targets:[],active:0}),
+    html(f,c){
+      let h=row(field('target','Target name','','maxlength="90" autocomplete="off"')+button('add','Add target'));
+      if(!f.targets.length)return h;
+      h+=row(f.targets.map((t,i)=>button('pick',t.name+' · '+(t.lumps+t.rct)+' lumps · '+t.organs.filter(Boolean).length+' stats · '+t.limbs.filter(Boolean).length+' augments',i===f.active,i)).join(''));
+      const t=f.targets[f.active];
+      h+=row('<strong>'+safe(t.name)+'</strong>'+button('remove','Remove target'));
+      h+=row('<b>Lumps · '+t.lumps+'</b>'+button('minus','−1 lump',!t.lumps)+button('plus','+1 lump'));
+      if(c.level>=3||t.rct)h+=row('<b>RCT lumps · '+t.rct+'</b>'+button('rminus','−1 RCT lump',!t.rct)+button('rplus','+1 RCT lump',c.level<3));
+      h+=para('4th lump causes organ failure. Record the outcome manually. Counts stay as entered until you change them.');
+      const choices=(label,i,limb)=>{
+        const state=(limb?t.limbs:t.organs)[i];
+        return '<div role="group" aria-label="'+label+'">'+row('<strong style="flex:1 0 100%">'+label+'</strong>'+vitalOptions(Math.max(c.level,state===2?3:1),limb).map((v,j)=>button((limb?'limb':'organ')+j,(state===j?'✓ ':'')+v,state===j,i)).join(''))+'</div>';
+      };
+      h+='<h4>Organ Failure</h4>'+organs.map((v,i)=>choices(v,i,false)).join('');
+      if(c.level>=11)h+='<h4>Perfect Impurities · Limb Augments</h4>'+limbs.map((v,i)=>choices(v,i,true)).join('');
+      return h;
+    },
+    run(f,c,{action:a,i,value,finish,fail}){
+      if(a==='add'){
+        const name=value('target');
+        if(!name)return fail('Enter a target name.');
+        if(f.targets.some(t=>key(t.name)===key(name)))return fail('Use distinct names to tell targets apart.');
+        f.active=f.targets.length;
+        f.targets.push({name,lumps:0,rct:0,organs:Array(6).fill(0),limbs:[0,0]});
+        return finish(name+' added.');
+      }
+      if(a==='pick'&&f.targets[i]){f.active=i;return finish('Tracking '+f.targets[i].name+'.')}
+      const t=f.targets[f.active];if(!t)return;
+      if(a==='remove'){
+        if(!w.confirm('Remove the Vital Link record for '+t.name+'?'))return;
+        f.targets.splice(f.active,1);f.active=Math.max(0,f.active-1);
+        return finish(t.name+' removed.');
+      }
+      if(['plus','minus','rplus','rminus'].includes(a)){
+        const k=a.startsWith('r')?'rct':'lumps';
+        if(a==='rplus'&&c.level<3)return;
+        t[k]=Math.max(0,t[k]+(a.endsWith('plus')?1:-1));
+        return finish(t.name+' · '+t[k]+(k==='rct'?' RCT':'')+' lumps'+(t[k]===4&&a.endsWith('plus')?' · 4th lump causes organ failure.':''));
+      }
+      const match=/^(organ|limb)([0-4])$/.exec(a);if(!match)return;
+      const limb=match[1]==='limb',v=Number(match[2]),label=(limb?limbs:organs)[i],choice=vitalOptions(c.level,limb)[v];
+      if(!label||!choice||(limb&&c.level<11))return;
+      (limb?t.limbs:t.organs)[i]=v;
+      return finish(t.name+' · '+label+' · '+choice);
+    }
+  };
   handlers.e198=w.FalseDawn;
   handlers.e004={
     title:'Skill Theft · Donor catalogue',level:3,
