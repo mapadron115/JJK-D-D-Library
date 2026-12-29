@@ -1,0 +1,21 @@
+body ul.ra-rule-list {
+  display:block;list-style:disc outside;padding:0 0 0 1.32em !important;margin:.45em 0 .95em;
+  background:none;letter-spacing:normal;overflow-wrap:anywhere;
+}
+body.ra-dossier .dossier-content .ra-skill ul.ra-rule-list {
+  color:var(--ra-ink,#302523);font:400 1rem/1.58 var(--ra-font,serif);
+}
+body ul.ra-rule-list > li {
+  display:list-item;list-style:disc outside;padding:0 0 0 .18em;margin:0;
+  font:inherit;color:inherit;line-height:1.55;background:none;border:none;
+}
+body ul.ra-rule-list > li + li {margin-top:.46em}
+body ul.ra-rule-list > li::marker {color:var(--ra-burgundy,#86243b)}
+body ul.ra-rule-list > li::before {content:none}
+body.ra-dossier .dossier-content .ra-skill ul.ra-rule-list .ra-line {
+  display:inline;border:0;padding:0;margin:0;
+}
+@media print {
+  body ul.ra-rule-list > li {break-inside:avoid}
+  body ul.ra-rule-list > li + li {margin-top:.18em}
+}

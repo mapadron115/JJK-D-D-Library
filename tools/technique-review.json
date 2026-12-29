@@ -1415,6 +1415,7 @@
         3,
         14,
         17,
+        32,
         67,
         71,
         72,
@@ -1469,7 +1470,7 @@
       ],
       "notes": "Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. Clarified who can participate in Totality after Hageshi falls and the choice of Bite for both Multiattack and Pounce.",
       "issues": [],
-      "revision": "665a50580dc58490"
+      "revision": "484409e8624eef29"
     },
     {
       "id": "e036",
@@ -1794,11 +1795,15 @@
         6,
         7,
         8,
+        12,
         15,
+        17,
         20,
+        22,
         25,
         26,
         28,
+        29,
         44,
         47,
         57,
@@ -1807,7 +1812,7 @@
       ],
       "notes": "Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. Crazy Prominence lists total Solar Dice per hit at each milestone.",
       "issues": [],
-      "revision": "f13c34aa622e40cf"
+      "revision": "1d75a710dc15c885"
     },
     {
       "id": "e040",
@@ -9088,7 +9093,7 @@
       ],
       "notes": "Clarified valid material, scaling, occupancy, actions, costs and discharge saves.",
       "issues": [],
-      "revision": "85d0cca3343ce49a"
+      "revision": "04b0d849d8b148a5"
     },
     {
       "id": "e260",
@@ -9911,7 +9916,7 @@
       ],
       "notes": "Distinguished movement restrictions, mark activation, hit timing, and the optional Maximum.",
       "issues": [],
-      "revision": "5477b5a6c5a2cb7b"
+      "revision": "55147798c938b255"
     },
     {
       "id": "e283",

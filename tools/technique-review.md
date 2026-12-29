@@ -1,8 +1,10 @@
 # Technique wording review
 
-The catalog contains **358 techniques**. The review covers **357 techniques**. [Vital Link](../dossiers/e562.html) is a player original excluded from all future passes. Its five cards are outside the totals below. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,791 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
+The catalog contains **358 techniques**. The review covers **357 techniques**. [Vital Link](../dossiers/e562.html) is a player original excluded from all future passes. Its five cards are outside the totals below. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,796 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
 
 All 150 remaining decisions across 133 techniques are implemented. Each numbered ruling below links to its dossier.
+
+The reader also groups longer rules into bullets at display time. These presentation changes are outside the edited card count.
 
 ## Implemented rulings
 
@@ -455,7 +457,7 @@ Each card is counted once. The [structured record](technique-review.json) includ
 | [Straw Doll Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e031.html) | 10 | 8 | Restored the five eligibility conditions, retained recovery saves without disadvantage, and removed obsolete table commentary. Restored both damage formulas and kept end-of-turn recovery saves free of disadvantage. |
 | [Style Devil](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e110.html) | 23 | 0 | Confirmed action qualification, rank changes, separate Guard pools, weapon switching, transformation windows and all four feats. No editorial changes needed. |
 | [Sun-Eater Wings](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e192.html) | 10 | 9 | Clarified separate Pinion rewards and costs, cleansing and emergency glide. |
-| [Sunshine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e039.html) | 63 | 18 | Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. Crazy Prominence lists total Solar Dice per hit at each milestone. |
+| [Sunshine](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e039.html) | 63 | 22 | Separated Pride and Grace benefits and clarified Solar Memory, damage timing, true Zenith and artificial Zenith. Crazy Prominence lists total Solar Dice per hit at each milestone. |
 | [Super Automaton β](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-nikola-tesla.html) | 7 | 7 | Rebuilt the two Experiment tables as numbered trials and listed all Vector thresholds. |
 | [Superposition](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e543.html) | 11 | 6 | Restored missing level 6 and 11 names and clarified how single-target and area attacks resolve. |
 | [Symbiote](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e117.html) | 17 | 10 | Clarified optional damage and interception costs, attack targets, and independent once-per-long-rest limits. |
@@ -464,7 +466,7 @@ Each card is counted once. The [structured record](technique-review.json) includ
 | [Technique Extermination](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e032.html) | 12 | 8 | Clarified suppression exceptions, barrier targets, gift choices and interactions with independent restrictions. |
 | [Teleportation](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e288.html) | 12 | 11 | Distinguished marking from travel, clarified distances and restored the Crossed Marks cost. |
 | [Temporal Archmage](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e133.html) | 15 | 12 | Removed a duplicated Maximum paragraph and rewrote the four feat instructions. |
-| [Ten Shadows Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e035.html) | 121 | 55 | Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. Clarified who can participate in Totality after Hageshi falls and the choice of Bite for both Multiattack and Pounce. |
+| [Ten Shadows Technique](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e035.html) | 121 | 56 | Reviewed command timing, Wearing, all 15 Wells recipes and three chimera presets. Reunited split profiles with their saving throws and effects. Applied the explicit Agito wing limit. Clarified who can participate in Totality after Hageshi falls and the choice of Bite for both Multiattack and Pounce. |
 | [Ten Thousand Horses](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-khutulun.html) | 15 | 13 | Clarified contest timing, movement and transfers of temporary benefits. |
 | [TENKA FUBU](https://mapadron115.github.io/JJK-D-D-Library/dossiers/fig-oda-nobunaga.html) | 10 | 7 | Removed campaign commentary and clarified the effects of each claim and its expiration. |
 | [Territorial Influence](https://mapadron115.github.io/JJK-D-D-Library/dossiers/e148.html) | 13 | 10 | Removed board-game narration and clarified influence radii, Stone limits and Domain relocation. |
