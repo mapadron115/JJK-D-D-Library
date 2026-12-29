@@ -375,7 +375,7 @@
       {
         "name": "Awakening",
         "prereq": "Prerequisite: Ally Alteration",
-        "text": "When altering a willing Non-Sorcerer, make one DC 15 CE ability check per creature. Success and 10 CE awaken a latent, lore-consistent innate technique after 1d4+1 days. The GM records the technique; it uses the target’s character level and does not grant class features or a second technique. The permanent change can reshape a campaign."
+        "text": "When altering a willing Non-Sorcerer, make one DC 15 CE ability check per creature. Success and 10 CE awaken a latent, lore-consistent innate technique after 1d4+1 days. The GM records the technique; it uses the target’s character level and does not grant class features or a second technique. "
       },
       {
         "name": "Maximum: Spirit Body of Distorted Killing",
@@ -558,7 +558,7 @@
         "name": "Fatal Ratio",
         "level": 11,
         "prereq": "Prerequisite: level 11, Improved Ratio",
-        "text": "After your paid Ratio succeeds or your own perfect cut makes a critical, pay 2 CE to name a limb without the usual targeting penalty. Use your campaign’s injury threshold and required save. With the Field Guide’s optional limb table, ordinary limb threshold is Constitution modifier × level and loss takes double. For an undefined nonpositive threshold use a minimum of 1 per level. The feat grants no automatic injury or severing."
+        "text": "After your paid Ratio succeeds or your own perfect cut makes a critical, pay 2 CE to name a limb without the usual targeting penalty. Use the applicable injury threshold and required save. With the Field Guide’s optional limb table, ordinary limb threshold is Constitution modifier × level and loss takes double. For an undefined nonpositive threshold use a minimum of 1 per level. The feat grants no automatic injury or severing."
       }
     ],
     "e027": [
@@ -1216,7 +1216,7 @@
         "name": "Ground Slam",
         "level": 1,
         "prereq": "Prerequisite: Rock, Charging Fist",
-        "text": "Sometimes the honest target is the floor. You may release a Rock charge downward instead of at a creature: each creature within 15 feet of you must succeed on a Strength saving throw against your CE save DC or take the Rock's damage and be knocked prone (half damage on a success, no prone). The charge is spent. Sometimes the honest target is the floor."
+        "text": " You may release a Rock charge downward instead of at a creature: each creature within 15 feet of you must succeed on a Strength saving throw against your CE save DC or take the Rock's damage and be knocked prone (half damage on a success, no prone). The charge is spent. "
       },
       {
         "name": "Signal Paper",
@@ -1473,7 +1473,7 @@
         "name": "Door to Hell",
         "level": 9,
         "prereq": "Prerequisite: level 9",
-        "text": "On reducing a cursed spirit to 0 HP, learn whether it has manifested elsewhere or could reincarnate under campaign lore. "
+        "text": "On reducing a cursed spirit to 0 HP, learn whether it has manifested elsewhere or could reincarnate under the setting’s reincarnation rules. "
       },
       {
         "name": "Save Me",
@@ -4093,7 +4093,7 @@
       {
         "name": "Cling to Life",
         "prereq": "Prerequisite: Must have Maximum: Black Seance",
-        "text": "When a target runs out of cursed energy and can no longer maintain the seance, they can choose to forcefully hold the spirit within their body. At the beginning of the target’s turn, they instead spend 5 HP, reducing their maximum by the same amount. The target regains up to 15 of the lost hit point maximum after each long rest (invented)."
+        "text": "When a target runs out of cursed energy and can no longer maintain the seance, they can choose to forcefully hold the spirit within their body. At the beginning of the target’s turn, they instead spend 5 HP, reducing their maximum by the same amount. The target regains up to 15 of the lost hit point maximum after each long rest."
       }
     ],
     "e248": [
@@ -4131,7 +4131,7 @@
       {
         "name": "Soul Imbuement",
         "prereq": "Prerequisites: Must have Cursed Corpse Creation",
-        "text": "You have learned to copy a creature’s soul information into a Cursed Corpse. You can only have 1 soul imbued corpse at a time. This increases to 2 at 11th level and 3 at 18th level. It takes 3 long rests to imbue someone’s soul information into the core. You must have the person readily available or have a good memory of the person to turn their physical information into soul information. Once a corpse has been created, it takes 2 weeks to develop before it becomes sentient. It gains the Autonomy mutation and can choose any Innate Technique feat the GM deems appropriate (invented) as if it were a player. A corpse with this core is sentient and mimics the behavior of the soul they are imbued with, but it does not gain its memories."
+        "text": "You have learned to copy a creature’s soul information into a Cursed Corpse. You can only have 1 soul imbued corpse at a time. This increases to 2 at 11th level and 3 at 18th level. It takes 3 long rests to imbue someone’s soul information into the core. You must have the person readily available or have a good memory of the person to turn their physical information into soul information. Once a corpse has been created, it takes 2 weeks to develop before it becomes sentient. It gains the Autonomy mutation and can choose any Innate Technique feat the GM deems appropriate  as if it were a player. A corpse with this core is sentient and mimics the behavior of the soul they are imbued with, but it does not gain its memories."
       },
       {
         "name": "Cursed Tactician",
@@ -4221,7 +4221,7 @@
       {
         "name": "Festering Life Sword",
         "prereq": "Prerequisite: Must have Parthenogenesis",
-        "text": "As a bonus action for 6 CE, you transform a weapon you are holding. It loses all previous benefits and becomes the Special Grade Cursed Tool: Festering Life Sword, 1d8 slashing (invented); on a hit, the target makes a Constitution saving throw vs your CE DC or is poisoned until the end of your next turn (invented). You can only have one weapon transformed this way at a time and this tool disappears when you finish a long rest or die."
+        "text": "As a bonus action for 6 CE, you transform a weapon you are holding. It loses all previous benefits and becomes the Special Grade Cursed Tool: Festering Life Sword, 1d8 slashing; on a hit, the target makes a Constitution saving throw vs your CE DC or is poisoned until the end of your next turn. You can only have one weapon transformed this way at a time and this tool disappears when you finish a long rest or die."
       },
       {
         "name": "Reinforced Vermin",
@@ -5326,7 +5326,7 @@
         "name": "The Snare Left Behind",
         "level": 1,
         "prereq": "Prerequisite: Chain Jail",
-        "text": "Justice, pre-positioned. As an action, spend 2 CE and lay a loop of Chain Jail on a surface as a trap. The first member of the designated group to enter its 5-foot space is bound as though struck, with no attack roll. The snare lasts until triggered or you finish a long rest, and you can maintain only one at a time."
+        "text": " As an action, spend 2 CE and lay a loop of Chain Jail on a surface as a trap. The first member of the designated group to enter its 5-foot space is bound as though struck, with no attack roll. The snare lasts until triggered or you finish a long rest, and you can maintain only one at a time."
       },
       {
         "name": "The Pulse Remembers",
@@ -5350,7 +5350,7 @@
         "name": "The Thumb's Diagnosis",
         "level": 1,
         "prereq": "Prerequisite: Holy Chain",
-        "text": "The thumb reads before it mends. Lay the Holy Chain on a creature: you learn its current hit points, every condition afflicting it, and whether any curse, vow, or foreign technique rides inside it. The thumb reads before it mends."
+        "text": " Lay the Holy Chain on a creature: you learn its current hit points, every condition afflicting it, and whether any curse, vow, or foreign technique rides inside it. "
       }
     ],
     "e511": [
