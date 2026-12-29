@@ -5217,49 +5217,49 @@
         "name": "Pick Up Your Sword",
         "level": 1,
         "prereq": "Prerequisite: The Whistle",
-        "text": "When a creature frightened of you makes an attack against anyone other than you, you can use your reaction and spend 1 CE to snarl a challenge: it must succeed on a Wisdom saving throw against your CE save DC or target you with the attack instead."
+        "text": "When a creature frightened of you attacks someone else, you can use your reaction and spend 1 CE. The attacker must succeed on a Wisdom saving throw against your CE save DC or target you instead."
       },
       {
         "name": "Red in the Dark",
         "level": 1,
         "prereq": "Prerequisite: Death's Mark",
-        "text": "His eyes burn red in the dark, and they have never once blinked at a locked door or a shadowed corner. For the marked, concealment is a courtesy Death does not extend. You gain darkvision out to 60 feet (or extend your existing darkvision by 30 feet), and your marked target gains no benefit from invisibility, darkness, or heavy obscurement against you."
+        "text": "You gain darkvision out to 60 feet. If you already have darkvision, extend its range by 30 feet instead. Your marked target gains no benefit from invisibility, darkness, or heavy obscurement against you."
       },
       {
         "name": "Snuffed Light",
         "level": 1,
         "prereq": "Prerequisite: \"Why Did You Run?\"",
-        "text": "When you teleport with Why Did You Run?, you can spend 1 additional CE to bring the dark with you: nonmagical light within 20 feet of your destination is extinguished, and magical light there is suppressed for 1 minute."
+        "text": "When you teleport with Why Did You Run?, you can spend 1 additional CE to extinguish nonmagical light within 20 feet of your destination and suppress magical light there for 1 minute."
       },
       {
         "name": "The Parting Cleave",
         "level": 1,
         "prereq": "Prerequisite: Reaper's Sickles",
-        "text": "When you hit a creature with the greatsickle, you can spend 1 CE to split the weapon mid-swing: choose a second creature within 5 feet of the target, which takes 1d6 slashing damage as the separating blades bite."
+        "text": "When you hit a creature with the greatsickle, you can spend 1 CE to deal 1d6 slashing damage to a second creature of your choice within 5 feet of the target."
       },
       {
         "name": "Death's Mercy",
         "level": 1,
         "prereq": "Prerequisite: Wounds That Do Not Close",
-        "text": "Once per long rest, when a creature within 30 feet of you drops to 0 hit points, you can use your reaction and spend 1 CE to stay its end: it stabilizes at 1 hit point instead."
+        "text": "Once per long rest, when a creature within 30 feet drops to 0 HP, you can use your reaction and spend 1 CE. The creature stabilizes at 1 HP instead."
       },
       {
         "name": "The Whistle Carries",
         "level": 3,
         "prereq": "Prerequisite: level 3, The Whistle",
-        "text": "Your marked target hears The Whistle no matter where it is, provided it is within 1 mile of you and on the same plane. Distance is no shelter from a debt. Other creatures must still be within 90 ft to be affected."
+        "text": "Your marked target hears The Whistle if it is within 1 mile of you and on the same plane. Other creatures must be within 90 feet to be affected."
       },
       {
         "name": "Pursuit of the Fearful",
         "level": 6,
         "prereq": "Prerequisite: level 6, \"Why Did You Run?\"",
-        "text": "If a creature frightened by your Whistle willingly moves away, you may use the 1 CE pursuit reaction from Why Did You Run? against it as if it were your mark. This grants neither the teleport nor a new mark."
+        "text": "When a creature frightened by The Whistle willingly moves away, you can use the 1 CE pursuit reaction from Why Did You Run? as if that creature were your marked target. This does not mark it or let you teleport to it."
       },
       {
         "name": "The Final Accounting",
         "level": 11,
         "prereq": "Prerequisite: level 11, Wounds That Do Not Close",
-        "text": "When your sickles reduce your marked due to 0 hit points, the wounds speak: each hostile creature within 15 ft of the fallen must succeed on a Wisdom save against your CE save DC or be frightened of you until the end of your next turn. They have watched the ledger close. They know their page is still open."
+        "text": "When your sickles reduce your marked target to 0 HP, each hostile creature within 15 feet of that target must succeed on a Wisdom saving throw against your CE save DC or become frightened of you until the end of your next turn."
       }
     ],
     "e509": [

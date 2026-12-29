@@ -2470,7 +2470,7 @@
           "name": "The first defector",
           "cost_line": "Once per scene per standard",
           "kind": "feature",
-          "text": "A free bystander or former opponent within 30 ft of a standard who actually risks something by rejecting the opposing claim may use their reaction to pledge shelter there. Move its centre up to 10 ft toward them to a legal visible point. Each person can do this once per scene. No passengers or attack. The supporter may then step up to 10 ft toward the Seat without provoking opportunity attacks. No manufactured subjects, summons or compelled changes of side. If nobody switches sides, once on your turn use your bonus action to move one standard 5 ft within sight instead. Only one voluntary border move per standard per round across all features."
+          "text": "Once per scene per standard, a bystander or former opponent within 30 feet of the standard can use their reaction to pledge support if rejecting the opposing claim puts them at genuine risk. Each person can do this once per scene. Summons, fabricated supporters, and compelled changes of allegiance do not qualify. Move the standard’s center up to 10 feet toward the supporter to a legal point you can see. The move carries no creatures and grants no attack. The supporter can then move up to 10 feet toward the Seat without provoking opportunity attacks. If nobody changes sides, you can instead use a bonus action once on your turn to move one standard 5 feet within sight. Each standard can make only one voluntary border move per round across all features."
         },
         {
           "level": 3,
@@ -2632,7 +2632,7 @@
           "name": "Consult the Shew-Stone",
           "cost_line": "Action · 1 CE",
           "kind": "feature",
-          "text": "Ask one objective yes/no question about the present state of something you or your witness perceives. The GM gives a truthful Yes, No or Obscured privately to that Skryer. No futures, intentions, moral judgments or inaccessible metaphysics. An invalid inquiry still costs the price. A clear answer opens Correspondence. Until the end of your next turn, the first d20 by you or that witness directly exploiting the fact gains your PB once, including on a proficient roll. Explain the connection before rolling. No effect on an unmodified roll such as Flash confirmation.\n\nOne open Correspondence at a time. A new clear Consult replaces an unspent one. No stacking two answers or applying the same fact to multiple attacks. An obscured reply grants no bonus."
+          "text": "As an action, spend 1 CE to ask one objective yes-or-no question about the current state of something you or your witness perceives. The GM privately gives the Skryer a truthful answer of Yes, No, or Obscured. Questions about the future, intentions, moral judgments, or inaccessible metaphysical facts are invalid. You still pay for an invalid question. Yes or No opens one Correspondence, replacing any unused answer. Until the end of your next turn, add your proficiency bonus to the first eligible d20 roll you or the witness makes using that fact, even if the roll already includes proficiency. Explain the connection before rolling. Use the bonus only once. It cannot modify a roll that requires an unmodified result, such as Black Flash confirmation. Obscured grants no bonus."
         },
         {
           "level": 1,
@@ -2780,7 +2780,7 @@
           "kind": "feature",
           "level": 1,
           "name": "Establish Persona",
-          "text": "Maintain **2 Personae** (alias + records + one Credential proficiency — expertise if you are already proficient in it). Switching the active Persona costs a Bonus Action and 1 CE. Identification magic reads the active Persona as truthful."
+          "text": "Maintain two Personae. Each has an alias, records, and one Credential proficiency. If you already have that proficiency, gain expertise in it instead. As a bonus action, spend 1 CE to switch your active Persona. Identification magic treats the active Persona as truthful."
         },
         {
           "cost_line": "Passive.",
@@ -2950,7 +2950,7 @@
           "kind": "feature",
           "level": 1,
           "name": "Elastic Center",
-          "text": "Two ground points ≤30 ft apart define a **Center Line** (1 min). Designate one willing ally as the **Center anchor** (the Center ally) — the formation's keystone. Once per round, when a hostile crosses toward your side, a willing ally within 5 ft of the line may use their Reaction to step 5 ft back (no opportunity attack); the line shifts with them."
+          "text": "As a bonus action, spend 1 CE to choose two points on the ground up to 30 feet apart. The Center Line connects them for 1 minute. Choose one willing ally to anchor the line as your Center ally. Once per round, when a hostile creature crosses the line toward your side, one willing ally within 5 feet of the line can use their reaction to step back 5 feet without provoking opportunity attacks. The line moves with that ally."
         },
         {
           "cost_line": "Passive (requires Center Line).",
@@ -3023,7 +3023,7 @@
           "kind": "feature",
           "level": 1,
           "name": "Sign the Articles",
-          "text": "Up to **PB willing creatures** become Crew during a rest. They can always leave at the next rest; there is no punishment for refusing renewal. Consent is the hull — a Crew member who turns hostile or acts under compulsion loses Crew status immediately, and while fewer than two willing Crew remain, the Fund locks."
+          "text": "During a rest, recruit a number of willing creatures up to your proficiency bonus as Crew. Each member can leave at the next rest without penalty. A member who becomes hostile or acts under compulsion immediately loses Crew status. You cannot use the Fund while fewer than two willing Crew members remain."
         },
         {
           "cost_line": "Passive (Fund).",
@@ -3200,7 +3200,7 @@
           "name": "Chest Holds",
           "cost_line": "Passive · Follow by reaction",
           "kind": "feature",
-          "text": "When the Chest begins and ends its turn within 10 ft of the Quarry or its own longer melee reach, the Quarry is Fixed. This ends outside that distance. As the Quarry moves away on foot, the Chest may use its reaction to follow 5 ft before rechecking the gap. Debit 5 ft of the Chest’s next turn of movement. No follow with speed zero or outstanding debt.\n\nOnce per round while Fixed, when the Chest makes this step one other willing assigned member can also step 5 ft toward an unoccupied flank or out of reach without provoking from the Quarry. Deduct that step from that member’s next movement too. The Quarry can choose to stay put."
+          "text": "If the Chest starts and ends its turn within 10 feet of the Quarry, the Quarry is Fixed. Use the Chest’s melee reach if it is greater than 10 feet. Fixed ends when the distance exceeds this limit. When the Quarry moves away on foot, the Chest can use its reaction to follow 5 feet before you check the distance again. Subtract 5 feet from the Chest’s movement on its next turn. The Chest cannot follow if its speed is 0 or it still owes movement. Once per round while the Quarry is Fixed, when the Chest follows, one other willing formation member can also move 5 feet toward an unoccupied flank or out of reach without provoking opportunity attacks from the Quarry. Subtract 5 feet from that member’s next movement as well."
         },
         {
           "level": 3,
@@ -6851,42 +6851,42 @@
           "name": "Reaper's Sickles",
           "cost_line": "Action · 1 CE",
           "kind": "feature",
-          "text": "The tools of the trade. He does not conjure them from nothing, he is simply never without them, which amounts to the same thing. Light, finesse, and a habit of joining into something longer when the harvest demands it. As an action for 1 CE, you manifest a pair of sickles spun from cursed energy into your hands. Each sickle is a melee weapon with the light and finesse properties, dealing 1d6 slashing damage on a hit."
+          "text": "As an action, spend 1 CE to manifest a pair of sickles in your hands. Each is a light, finesse melee weapon that deals 1d6 slashing damage on a hit."
         },
         {
           "level": 1,
           "name": "Death's Mark",
           "cost_line": "",
           "kind": "feature",
-          "text": "One mark. One debt. One direction on the compass that never lies, the debt of a single soul, outstanding. He can only ever hold one such entry in his ledger, and he does not close books early. \"I am Death, and I come for you.\" As a bonus action, you mark one creature you can see within 120 feet as your due. You always know the marked creature's direction and distance from you, and it has disadvantage on Dexterity (Stealth) checks contested by your Wisdom (Perception)."
+          "text": "As a bonus action, mark one creature you can see within 120 feet. You always know its direction and distance from you. It has disadvantage on Dexterity (Stealth) checks contested by your Wisdom (Perception)."
         },
         {
           "level": 3,
           "name": "The Whistle",
           "cost_line": "",
           "kind": "feature",
-          "text": "You hear him before you see him. The whistle is not a flourish; it is the announcement of proceedings. The frightened are already half-collected; the already-frightened are charged interest in psychic coin. The tune carries farther than it has any right to, and the legs it reaches forget how to run. As an action for 2 CE, you whistle, a thin, merry tune that freezes the blood. Each creature of your choice within 90 feet that can hear you must succeed on a Wisdom saving throw against your CE save DC or become frightened of you for 1 minute; while frightened this way, its speed is halved. A frightened creature repeats the saving throw at the end of each of its turns, ending the effect on a success. A creature already frightened of you when you whistle takes 4d6 psychic damage (6d6 at 11th level). You hear him before you see him."
+          "text": "As an action, spend 2 CE to whistle. Choose any number of creatures within 90 feet that can hear you. Each must succeed on a Wisdom saving throw against your CE save DC or become frightened of you for 1 minute. While frightened this way, its speed is halved. It repeats the save at the end of each of its turns, ending the effect on a success. A chosen creature already frightened of you when you whistle takes 4d6 psychic damage. This increases to 6d6 at level 11."
         },
         {
           "level": 6,
           "name": "\"Why Did You Run?\"",
           "cost_line": "Reaction · 1 CE or bonus action · 1 CE",
           "kind": "feature",
-          "text": "When your marked target moves, spend your reaction and 1 CE to move up to your speed toward it without provoking opportunity attacks. Separately, for a bonus action and 1 CE teleport up to 120 ft to a visible unoccupied space within 15 ft of the mark. Using both costs 2 CE.\n\nWhen Your Due Falls. When your mark drops to 0 HP, each chosen creature within 60 ft that saw it must pass a Wisdom save against your CE save DC or fear you for 1 minute, repeating the save at each turn end. Immediately mark a new creature you see within 120 ft without an action."
+          "text": "When your marked target moves, you can use your reaction and spend 1 CE to move up to your speed toward it without provoking opportunity attacks. Separately, as a bonus action, you can spend 1 CE to teleport up to 120 feet to an unoccupied space you can see within 15 feet of the marked target. Using both options costs 2 CE. When your marked target drops to 0 HP, each creature you choose within 60 feet that saw it fall must succeed on a Wisdom saving throw against your CE save DC or become frightened of you for 1 minute. It repeats the save at the end of each of its turns, ending the effect on a success. Immediately mark a new creature you can see within 120 feet without using an action."
         },
         {
           "level": 11,
           "name": "Wounds That Do Not Close",
           "cost_line": "",
           "kind": "feature",
-          "text": "Death's cuts are double-entry: what they take, they keep. Healing arrives halved, or not at all, unless the healer pays extra to settle the wound cleanly. Even reverse cursed technique must balance this ledger. The cuts of Death's sickles refuse to mend. When you damage a creature with your sickles, it can't regain hit points until the end of your next turn, and any magical healing, including reverse cursed technique, restores only half its rolled amount unless the healer spends 2 additional CE to close the wound cleanly."
+          "text": "When you damage a creature with your sickles, it cannot regain HP until the end of your next turn. Magical healing, including reverse cursed technique, restores only half the amount rolled unless the healer spends 2 additional CE. The rules do not specify when the healing reduction ends or whether paying this cost overrides the initial restriction."
         },
         {
           "level": 14,
           "name": "The Circle Closes",
           "cost_line": "",
           "kind": "feature",
-          "text": "In the final duel Death slams his sickles into the earth and the world narrows to a ring of black-red flame — no audience, no escape, no interruption. Then the ring begins to close, and the duel gets smaller. Action · 5 CE. With Death's own move, you raise a 60-foot-radius ring of flame centered on yourself, 10 feet high, lasting 1 minute (no concentration required). At the start of each of your turns, the ring's radius shrinks by 10 feet, to a minimum of 15 feet. The flames do not block sight. When a creature other than you tries to cross the ring's edge, it takes 4d10 fire damage and its movement ends; it does not cross. When the closing edge passes over a creature inside, it takes 4d10 fire damage and is pushed to the nearest unoccupied space inside the ring. Your marked target cannot cross at all; the flames deny it utterly, and the duel is joined. You may dismiss the ring as a free action."
+          "text": "As an action, spend 5 CE to create a ring of fire centered on yourself. It has a radius of 60 feet and a height of 10 feet. It lasts 1 minute without concentration and does not block sight. You can dismiss it as a free action. At the start of each of your turns, reduce the radius by 10 feet, to a minimum of 15 feet. If the shrinking ring passes over a creature inside, that creature takes 4d10 fire damage and is pushed to the nearest unoccupied space inside the ring. When a creature other than you tries to cross the edge, it takes 4d10 fire damage and its movement ends before it crosses. Your marked target cannot cross the ring by any means."
         }
       ],
       "maximum": {
@@ -6894,7 +6894,7 @@
         "name": "Maximum Technique: The Reaping",
         "cost_line": "",
         "kind": "maximum",
-        "text": "The harvest, at last. The two sickles lock into one long blade, and Death stops collecting a single debt to settle every account within reach in one stroke. The frightened fold first. As an action for 8 CE, your sickles join into the greatsickle and you sweep a 60-foot cone in front of you. Each creature of your choice in the cone must make a Dexterity saving throw against your CE save DC, taking 8d10 slashing damage on a failed save, or half as much damage on a successful one. A creature frightened of you that fails the save is also knocked prone."
+        "text": "As an action, spend 8 CE to join your sickles into a greatsickle. Choose any number of creatures in a 60-foot cone in front of you. Each makes a Dexterity saving throw against your CE save DC. On a failure, it takes 8d10 slashing damage and falls prone if it is frightened of you. On a success, it takes half damage."
       },
       "domain": {
         "level": 18,
@@ -6909,7 +6909,7 @@
         "name": "The Inevitable",
         "cost_line": "",
         "kind": "l20",
-        "text": "Once per long rest, he may simply declare. The killing blow is not an attack, it is a sentence read aloud. The Constitution save is the last appeal; the necrotic damage, the costs of the trial. Once per long rest, when you hit your marked target with a sickle attack, you can declare the blow a killing one. The target must succeed on a Constitution saving throw against your CE save DC or drop to 0 hit points. On a success it takes 8d10 necrotic damage instead. Death collects."
+        "text": "Once per long rest, when you hit your marked target with a sickle attack, you can force it to make a Constitution saving throw against your CE save DC. On a failure, it drops to 0 HP. On a success, it takes 8d10 necrotic damage instead."
       },
       "summary_text": null,
       "dossier": "e508.html",
