@@ -44,7 +44,7 @@
     if(id==='e274'){manual=true;note='Use the Stored Luck tracker to roll the variable cost and resolve calls.';}
     if(id==='e541'){manual=true;note='Open and deal in the deck tracker.';}
     if(id==='e182') radius=Math.max(90,radius);
-    if(id==='e198') note='False Dawn is a rules Domain. Pick one eligible watcher. Two Dawn points end the cave. Two Night points begin a three-turn hunt. No sure-hit.';
+    if(id==='e198') note='False Dawn is a rules Domain. Pick one eligible watcher. First to six closes the Domain. Caster victory grants Apex Predator for one minute before Burnout and exhaustion. Otherwise apply both immediately. No sure-hit.';
     if(id==='e012') {note='Two standard openings free per long rest. Pay the listed price after both.';manual=true}
     if(id==='e052') {note='Requires at least one lifetime Bloom.';manual=true}
     if(id==='e037') {note='Meet the open-barrier prerequisite. Follow First Ignition for the initial reaction.';manual=true}

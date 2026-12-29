@@ -121,8 +121,8 @@
     if (get('rival').value!=='') {
       const gap=r-value('rival'), p=document.createElement('p');
       const procedure=!!document.querySelector('[data-domain-kind="rules"]');
-      const victory=procedure?'Rival collapses. Continue the disclosed procedure on its next trigger.':path==='e196'?'Rival collapses. Resume the house’s continuous effect.':path==='e198'?'Rival collapses. Continue the trial or hunt.':'Rival collapses. Resume the sure-hit at the next initiative 20.';
-      const tie=procedure?'Follow the procedure’s clash rules. Suppress its contested effects in the overlap.':path==='e198'?'Continue the trial or hunt. Do not count travel in the overlap toward the darkness penalty.':'Suppress guarantees in the overlap until the clash resolves.';
+      const victory=procedure?'Rival collapses. Continue the disclosed procedure on its next trigger.':path==='e196'?'Rival collapses. Resume the house’s continuous effect.':path==='e198'?'Rival collapses. Continue predicting movement.':'Rival collapses. Resume the sure-hit at the next initiative 20.';
+      const tie=procedure?'Follow the procedure’s clash rules. Suppress its contested effects in the overlap.':path==='e198'?'Keep scoring. Suppress prediction attacks in contested space.':'Suppress guarantees in the overlap until the clash resolves.';
       p.textContent='Clash gap '+Math.abs(gap)+' · '+(gap>=100?victory:gap<=-100?'Your Domain collapses. Pay the opening cost and apply Burnout.':tie);
       out.append(p);
     }

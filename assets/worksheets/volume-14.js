@@ -70,24 +70,24 @@ tool('e185',[N('g','Greed now',4,0,6),N('marks','Nearby marks',3,0,12),S('move',
  let why=[p.used?'Daily use spent':'',p.marks<3?'Fewer than three exposed marks':'',left<p.life?'Need '+(p.life-left)+' more Greed':'',ce-cost<2?'Need 2 CE':''].filter(Boolean);
  return s+(why.length?warn('You fall at 0 HP',why.join('. ')):box('Stay at 1 HP · '+(5*p.life)+' temporary HP',(ce-cost-2)+' CE and '+(left-p.life)+' Greed remain.'));
 });
-tool('e198',[N('nodes','Nodes held',1,0,6),N('add','New nodes',1,0,6),S('mode','Turn',['Ordinary bonus action','Start Ceiling now','Ceiling running','Open cave','No placement','Inside cave · no placement','Hunt · free Swoop at watcher']),C('bright','Bright ground',true),C('start','Start beside a node',true),C('unseen','Unseen by target'),C('swoop','Make Swoop',true),N('hp','Target HP',19,1,9999),N('max','Maximum HP',80,1,9999),N('gap','Exit distance',20),C('exit','Legal landing and take exit',true),C('fail','Failed CON save',true)],p=>{
- const opening=p.mode===3,hunt=p.mode===6,cave=opening||p.mode>=5;
+tool('e198',[N('nodes','Nodes held',1,0,18),N('add','New nodes',1,0,18),S('mode','Turn',['Ordinary bonus action','Start Ceiling now','Ceiling running','Open cave','No placement','Inside cave · no placement','Correct prediction · free Swoop at Watcher','Apex Predator · free attack against Watcher','Apex Predator · paid Swoop']),C('bright','Bright ground',true),C('start','Start beside a node',true),C('unseen','Unseen by target'),C('swoop','Make Swoop',true),N('hp','Target HP',19,1,9999),N('max','Maximum HP',80,1,9999),N('gap','Exit distance',20),C('exit','Legal landing and take exit',true),C('fail','Failed CON save',true)],p=>{
+ const opening=p.mode===3,reward=p.mode===6,apex=p.mode>=7,cave=opening||p.mode===5||reward,limit=cave?3*pb:pb;
  if((p.mode===1||p.mode===2)&&lv<6)return lock(6,'Ceiling');
- if(cave&&lv<18)return lock(18,'House Where Dawn Was Tested');
+ if((cave||apex)&&lv<18)return lock(18,'House Where Dawn Was Tested');
  if(p.swoop&&lv<3)return lock(3,'Swoop');
  let add=p.mode>=4?0:p.add;
- if(p.nodes>pb||add>pb||(!p.mode&&add>1)||p.hp>p.max)return warn('Check setup','Cap '+pb+' nodes. One ordinary placement. Current HP cannot exceed maximum.');
+ if(p.nodes>(opening?pb:limit)||add>limit||(!p.mode&&add>1)||p.hp>p.max)return warn('Check setup','Cap '+limit+' nodes. One ordinary placement. Current HP cannot exceed maximum.');
  if(opening&&p.swoop&&rf<1000)return warn('No action to Swoop','Clear Make Swoop to price the opening. Choose Inside cave for a later turn.');
- let cost=[add,2+add,add,fee,0,0,0][p.mode]+(p.swoop&&!hunt?2:0);if(ce<cost)return pay(cost);
- let n=Math.min(pb,p.nodes+add),exit=lv>=11&&p.swoop&&p.hp*2<=p.max&&p.gap<=(cave?45:30)&&p.exit&&n>0,crit=exit&&p.hp*4<p.max&&p.fail;
+ let cost=[add,2+add,add,fee,0,0,0,0,0][p.mode]+(p.swoop&&!reward&&p.mode!==7?2:0);if(ce<cost)return pay(cost);
+ let n=Math.min(limit,p.nodes+add),exit=lv>=11&&p.swoop&&(apex||p.hp*2<=p.max)&&p.gap<=(cave?45:30)&&p.exit&&n>0,crit=exit&&p.hp*(apex?2:4)<p.max&&p.fail;
  let d=(lv>=11?3:2)+(cave?dice:0);
- let note=opening?box('False Dawn · Night 0, Dawn 0','Choose the watcher. No opening attack from the Domain. <a href="#false-dawn">Run the trial ↑</a>'):
-   hunt?box('Hunt · Requires two Night points',p.swoop?'No action or CE. Roll against the watcher. No other Swoop this turn, even on a miss.':'A skipped opportunity expires at the end of the turn.'):
+ let note=opening?box('False Dawn · Caster 0, Watcher 0','Choose the watcher. No opening attack from the Domain. <a href="#false-dawn">Run the trial ↑</a>'):
+   reward?box('Correct prediction','Roll before awarding the point. Protection suppresses the attack only.'):apex?box('Apex Predator','Outside the Domain. Use ordinary dice. Burnout and exhaustion follow the minute.'):
    cave?box('Inside the cave','Opening already paid. During the trial, Swoop costs its normal 2 CE.'):
    box(p.bright?'Daylight placement is legal':'Placement needs sight');
  let attack=p.swoop?box('Melee CE attack · '+sign(pb+m),(p.unseen||p.start&&n)?'Advantage.':'No automatic advantage.')+
-   box('On hit · '+d*(crit?2:1)+'d6 '+sign(m)+' slashing',(exit&&p.hp*4<p.max?'CON DC '+(cave?ddc:dc)+'. ':'')+(crit?'Forced critical and exit. This alone cannot confirm Black Flash.':exit?'Exit available. No forced critical.':'Normal hit. No exit.')):'';
- return pay(cost)+metrics(['Nodes after',n+' / '+pb],['Oldest replaced',Math.max(0,p.nodes+add-pb)])+note+attack;
+   box('On hit · '+d*(crit?2:1)+'d6 '+sign(m)+' slashing',(exit&&p.hp*(apex?2:4)<p.max?'CON DC '+(cave?ddc:dc)+'. ':'')+(crit?'Forced critical and exit. This alone cannot confirm Black Flash.':exit?'Exit available. No forced critical.':'Normal hit. No exit.')):'';
+ return pay(cost)+metrics(['Nodes after',n+' / '+limit],['Oldest replaced',Math.max(0,p.nodes+add-limit)])+note+attack;
 });
 tool('e184',[
  N('held','Held grapples',1,0,2),N('reach','Hands on reach',0,0,30),C('jail','Jailor of Titans taken'),
