@@ -29,7 +29,7 @@
           "name": "Inherited Spear",
           "cost_line": "Passive · Polearms",
           "kind": "feature",
-          "text": "On the first hit on your turn with a spear, pike or comparable polearm add force equal to your count. On further hits and off-turn attacks add the lesser of that amount and PB. Holding a spear does not improve a sidearm. Treat a thrown spear as a spear. A miss never spends the full hit. At 18 double the count before applying the later-hit ceiling."
+          "text": "On your first hit each turn you take with a spear, pike, or comparable polearm, deal extra force damage equal to your Expedition count. On later hits with those weapons that turn and on hits outside your turn, use the lower of your count and your proficiency bonus. At level 18, double the count before applying the limit. A thrown spear qualifies. Attacks with other weapons gain no benefit from holding a spear. A miss does not use up your first-hit bonus."
         },
         {
           "level": 1,
