@@ -30,7 +30,7 @@
           "name": "Tempo Debt",
           "cost_line": "Activation · 3 CE, or 1 CE if the Responder accepts Tempo Debt",
           "kind": "feature",
-          "text": "Before the response resolves, only the Responder can choose the discount. You cannot force a creature to accept Tempo Debt. At the start of its next normal turn, it loses the action or all movement corresponding to its response, then clears the debt. Until then, it cannot respond to another Plan. Perfect predictions, rest, a change of controller, death and revival do not clear debt. Pay the activation cost even if a legal response fails.\n\nWhen writing the Plan, identify an uncertain enemy decision with at least two plausible choices. Ask the GM to confirm eligibility. Set aside the normal activation cost. If the enemy makes the exact choice you predicted and the response resolves as written, release the reserved CE. This waives the entire activation cost, including any minimum. You still pay to write the Plan, and the Responder still pays its own costs.\n\nAgreed misses, your own commands, guaranteed outcomes of other Plans and routine initiative events cannot qualify. If the trigger occurs but debt, insufficient CE or an illegal response prevents activation, expend the Plan without resolving it. An unmatched Plan stays active while its trigger remains possible, subject to its normal expiration."
+          "text": "Before the response resolves, the Responder alone can voluntarily accept Tempo Debt to reduce this cost to 1 CE. At the start of its next normal turn, it loses the action or all movement corresponding to its response, then clears the debt. Until then, it cannot respond to another Plan. Perfect predictions, rest, a change of controller, death and revival do not clear debt. Pay the activation cost even if a legal response fails.\n\nWhen writing the Plan, identify an uncertain enemy decision with at least two plausible choices. Ask the GM to confirm eligibility. Set aside the normal activation cost. If the enemy makes the exact choice you predicted and the response resolves as written, release the reserved CE. This waives the entire activation cost, including any minimum. You still pay to write the Plan, and the Responder still pays its own costs.\n\nAgreed misses, your own commands, guaranteed outcomes of other Plans and routine initiative events cannot qualify. If the trigger occurs but debt, insufficient CE or an illegal response prevents activation, expend the Plan without resolving it. An unmatched Plan stays active while its trigger remains possible, subject to its normal expiration."
         },
         {
           "level": 3,
@@ -130,14 +130,14 @@
           "name": "The Answering Cut",
           "cost_line": "Reaction · no CE cost · once per turn.",
           "kind": "feature",
-          "text": "When a creature misses you with a melee attack, you may make one melee weapon attack against that creature. (The miss was the trigger. The cut was already decided.)"
+          "text": "When a creature misses you with a melee attack, you may make one melee weapon attack against that creature. "
         },
         {
           "level": 3,
           "name": "Read the Rhythm",
           "cost_line": "Bonus action · 2 CE · 1 minute (ends if you mark a different creature).",
           "kind": "feature",
-          "text": "Mark one creature you can see within 60 ft as your **Duelist**. Your weapon attacks against your Duelist deal an additional 1d8 force damage, and your Duelist cannot surprise you. (You have read its rhythm. The conclusion is a formality.)"
+          "text": "Mark one creature you can see within 60 ft as your **Duelist**. Your weapon attacks against your Duelist deal an additional 1d8 force damage, and your Duelist cannot surprise you. "
         },
         {
           "level": 3,
@@ -158,7 +158,7 @@
           "name": "The Oar Suffices",
           "cost_line": "Passive.",
           "kind": "feature",
-          "text": "Any object you wield counts as a longsword you are proficient with. Your weapon attacks ignore resistance to slashing, piercing, and bludgeoning damage (not immunity). (He killed the finest swordsman of a generation with a boat oar.)"
+          "text": "Any object you wield counts as a longsword you are proficient with. Your weapon attacks ignore resistance to slashing, piercing, and bludgeoning damage (not immunity). "
         },
         {
           "level": 11,
@@ -187,7 +187,7 @@
         "name": "Iai: The Single Stroke",
         "cost_line": "Action · 10 CE.",
         "kind": "maximum",
-        "text": "Move up to 30 ft to a creature you can see — this movement does not provoke opportunity attacks — and make one melee weapon attack against it. This attack scores a critical hit on a roll of 18–20. On a hit, it deals an additional 8d10 slashing damage. On a miss, it still deals half of the additional damage. (One stroke. The duel, concluded.)"
+        "text": "Move up to 30 ft to a creature you can see — this movement does not provoke opportunity attacks — and make one melee weapon attack against it. This attack scores a critical hit on a roll of 18–20. On a hit, it deals an additional 8d10 slashing damage. On a miss, it still deals half of the additional damage. "
       },
       "domain": {
         "level": null,
@@ -231,14 +231,14 @@
           "name": "The Code Spoken",
           "cost_line": "Bonus action · 1 CE.",
           "kind": "feature",
-          "text": "**Tier III · Tank · suggested CE ability CON · Primary verb: *Shield.*** *Courtesy made battlefield law. The Code is declared, and Heaven enforces it: strike the shielded, and the field punishes you; break the Law, and the Law breaks you.*\n\nChoose up to PB willing creatures within 30 ft — they are **Shielded** until the start of your next turn (willing creatures may decline). While Shielded, when an enemy within 30 ft of you attacks a Shielded creature, you may use your reaction to interpose: the attack targets you instead, and you gain resistance to that attack's damage. (The law is spoken. The shield is raised.)"
+          "text": "**Tier III · Tank · suggested CE ability CON · Primary verb: *Shield.*** *Courtesy made battlefield law. The Code is declared, and Heaven enforces it: strike the shielded, and the field punishes you; break the Law, and the Law breaks you.*\n\nChoose up to PB willing creatures within 30 ft — they are **Shielded** until the start of your next turn (willing creatures may decline). While Shielded, when an enemy within 30 ft of you attacks a Shielded creature, you may use your reaction to interpose: the attack targets you instead, and you gain resistance to that attack's damage. "
         },
         {
           "level": 1,
           "name": "Fearless",
           "cost_line": "Passive.",
           "kind": "feature",
-          "text": "You have advantage on saving throws against being frightened, and Shielded creatures within 10 ft of you share this advantage. (He sent horses to Richard. Fear never governed him.)"
+          "text": "You have advantage on saving throws against being frightened, and Shielded creatures within 10 ft of you share this advantage. "
         },
         {
           "level": 3,
@@ -259,7 +259,7 @@
           "name": "The Walls of Jerusalem",
           "cost_line": "Reaction · 4 CE · once per round.",
           "kind": "feature",
-          "text": "When an ally within 30 ft of you takes damage, grant them resistance to that damage. (The walls held. They always held.)"
+          "text": "When an ally within 30 ft of you takes damage, grant them resistance to that damage. "
         },
         {
           "level": 6,
@@ -288,7 +288,7 @@
         "name": "Hattin: The Horns Encircled",
         "cost_line": "Action · 10 CE.",
         "kind": "maximum",
-        "text": "The trap of Hattin, reenacted: every enemy within 30 ft must make a Wisdom save against your technique DC. On a failure, for 1 minute the creature has disadvantage on attack rolls against creatures other than you and cannot willingly move farther away from you (it may repeat the save at the end of each of its turns). (The horns closed. There was never any other direction.)"
+        "text": "The trap of Hattin, reenacted: every enemy within 30 ft must make a Wisdom save against your technique DC. On a failure, for 1 minute the creature has disadvantage on attack rolls against creatures other than you and cannot willingly move farther away from you (it may repeat the save at the end of each of its turns). "
       },
       "domain": null,
       "l20": {
@@ -296,7 +296,7 @@
         "name": "The Code Outlives the Man",
         "cost_line": "Once per long rest.",
         "kind": "l20",
-        "text": "When you drop to 0 hit points, you do not fall: you drop to 1 hit point instead, your active Siege Laws become permanent for the rest of the encounter (no concentration required), and every ally within 60 ft gains temporary hit points equal to 5 × your PB. (He was buried with one dinar. The Code was the treasury.)"
+        "text": "When you drop to 0 hit points, you do not fall: you drop to 1 hit point instead, your active Siege Laws become permanent for the rest of the encounter (no concentration required), and every ally within 60 ft gains temporary hit points equal to 5 × your PB. "
       },
       "summary_text": null,
       "source_file": "02-saladin.md",
@@ -325,7 +325,7 @@
           "name": "The Golden Section",
           "cost_line": "Bonus action · 1 CE.",
           "kind": "feature",
-          "text": "*The world is miscomposed. Vitruvian Proportion treats position as negotiable: the ideal arrangement is known — he always knows it — so the real arrangement can be corrected, the way a painter corrects a sketch.*\n\nSlide one creature you can see within 60 ft up to 10 ft in a direction you choose. A willing creature may decline; an unwilling creature may resist — it stays put, but the attempt still costs you the bonus action. (Half an inch left. The composition demands it.)"
+          "text": "*The world is miscomposed. Vitruvian Proportion treats position as negotiable: the ideal arrangement is known — he always knows it — so the real arrangement can be corrected, the way a painter corrects a sketch.*\n\nSlide one creature you can see within 60 ft up to 10 ft in a direction you choose. A willing creature may decline; an unwilling creature may resist — it stays put, but the attempt still costs you the bonus action. "
         },
         {
           "level": 1,
@@ -339,14 +339,14 @@
           "name": "Recompose",
           "cost_line": "Action · 3 CE.",
           "kind": "feature",
-          "text": "Choose up to PB creatures you can see within 60 ft. Each willing creature is slid up to 15 ft; each unwilling creature must make a Strength save against your technique DC or be slid up to 15 ft. (The figures, rearranged.)"
+          "text": "Choose up to PB creatures you can see within 60 ft. Each willing creature is slid up to 15 ft; each unwilling creature must make a Strength save against your technique DC or be slid up to 15 ft. "
         },
         {
           "level": 3,
           "name": "Terrain Study",
           "cost_line": "Action · 2 CE · 1 minute.",
           "kind": "feature",
-          "text": "Choose a 20-ft cube within 60 ft. It becomes difficult terrain, or ceases to be difficult terrain, for the duration — your choice. (The ground is part of the composition.)"
+          "text": "Choose a 20-ft cube within 60 ft. It becomes difficult terrain, or ceases to be difficult terrain, for the duration — your choice. "
         },
         {
           "level": 6,
@@ -382,7 +382,7 @@
         "name": "Vitruvian Man: The Perfected Field",
         "cost_line": "Action · 10 CE · 1 minute (concentration) · 60-ft radius centered on you.",
         "kind": "maximum",
-        "text": "You project the Vitruvian circle. At the start of each of your turns, you may slide every creature in the area up to 10 ft (willing creatures may decline; unwilling creatures that failed a Strength save when the field was created are slid — those that succeeded are immune to the field's slides for the duration). While the field stands, your Golden Section costs no CE. (The man in the circle. The circle in the square. Everything where it should be.)"
+        "text": "You project the Vitruvian circle. At the start of each of your turns, you may slide every creature in the area up to 10 ft (willing creatures may decline; unwilling creatures that failed a Strength save when the field was created are slid — those that succeeded are immune to the field's slides for the duration). While the field stands, your Golden Section costs no CE. "
       },
       "domain": null,
       "l20": {
@@ -531,7 +531,7 @@
           "name": "Nagashino's Thunder",
           "cost_line": "Volley — Action · 2 CE · Claimed Ground — Bonus action · 1 CE.",
           "kind": "feature",
-          "text": "*Ground is not geography. Ground is a claim. Tenka Fubu makes the claim physical: claimed earth strengthens him, burns his enemies, and rejects the unclaimed. The realm under heaven — spread by force.* **Nagashino's Thunder (the volley — Action, 2 CE):** spectral arquebusiers fire: make a ranged technique attack (+PB + STR to hit, range 80/240) dealing 2d10 piercing damage. (The future belongs to whoever brings the new weapon first.)\n\n**Claimed Ground (core mechanic — Bonus action, 1 CE):** claim a 15-ft radius zone centered on a point within 60 ft for 1 minute. You may maintain up to PB active claims. While you stand in claimed ground, your weapon attacks deal additional damage equal to your PB. (The land knows its master.)"
+          "text": "*Ground is not geography. Ground is a claim. Tenka Fubu makes the claim physical: claimed earth strengthens him, burns his enemies, and rejects the unclaimed. The realm under heaven — spread by force.* **Nagashino's Thunder (the volley — Action, 2 CE):** spectral arquebusiers fire: make a ranged technique attack (+PB + STR to hit, range 80/240) dealing 2d10 piercing damage. (The future belongs to whoever brings the new weapon first.)\n\n**Claimed Ground (core mechanic — Bonus action, 1 CE):** claim a 15-ft radius zone centered on a point within 60 ft for 1 minute. You may maintain up to PB active claims. While you stand in claimed ground, your weapon attacks deal additional damage equal to your PB. "
         },
         {
           "level": 3,
@@ -545,14 +545,14 @@
           "name": "Three Lines of Gunners",
           "cost_line": "Passive.",
           "kind": "feature",
-          "text": "Your Nagashino's Thunder now fires three shots — make three attack rolls, which may target the same or different creatures. The CE cost becomes 3. (Rotating volleys. The Takeda cavalry learned.)"
+          "text": "Your Nagashino's Thunder now fires three shots — make three attack rolls, which may target the same or different creatures. The CE cost becomes 3. "
         },
         {
           "level": 6,
           "name": "The Demon King's Banner",
           "cost_line": "Passive.",
           "kind": "feature",
-          "text": "Your claims are now 20-ft radius. Enemies in your claimed ground cannot hide from you or benefit from invisibility against you — the land reports to its master. Your damage bonus in claimed ground increases to PB + 2. (The banners fly. The realm is watched.)"
+          "text": "Your claims are now 20-ft radius. Enemies in your claimed ground cannot hide from you or benefit from invisibility against you — the land reports to its master. Your damage bonus in claimed ground increases to PB + 2. "
         },
         {
           "level": 6,
@@ -8301,7 +8301,7 @@
           "name": "Eris Unbound",
           "cost_line": "Passive.",
           "kind": "feature",
-          "text": "Chaos, perfected, is contagious. Your spite-bound and Sow Discord effects ignore immunity to the charmed condition — a creature immune to charm instead makes its saves with advantage: resistance, not refusal. When a creature spite-bound by you drops to 0 hit points, the discord spreads: one hostile creature within 30 ft of it must make a Wisdom save vs your CE DC or become spite-bound for 1 minute. The apple rolls on."
+          "text": "Chaos, perfected, is contagious. Your spite-bound and Sow Discord effects ignore immunity to the charmed condition — a creature immune to charm instead makes its saves with advantage: resistance, not refusal. When a creature spite-bound by you drops to 0 hit points, the discord spreads: one hostile creature within 30 ft of it must make a Wisdom save vs your CE DC or become spite-bound for 1 minute. "
         }
       ],
       "maximum": {
@@ -8309,7 +8309,7 @@
         "kind": "maximum",
         "level": 18,
         "cost_line": "Action · 10 CE · 30-ft-radius sphere within 120 ft.",
-        "text": "The wedding of Peleus, perfected as a weapon. You hurl the true Apple of Discord to a point within 120 ft: each hostile creature in a 30-ft-radius sphere must make a Wisdom save vs your CE DC at disadvantage. On a failure, it is spite-bound for 1 minute. Every failure also shatters order on the victim: its concentration ends, and one beneficial spell affecting it (your choice) ends. A creature that fails by 5 or more immediately uses its reaction to make one weapon attack against the nearest creature other than you. Troy fell for less."
+        "text": "The wedding of Peleus, perfected as a weapon. You hurl the true Apple of Discord to a point within 120 ft: each hostile creature in a 30-ft-radius sphere must make a Wisdom save vs your CE DC at disadvantage. On a failure, it is spite-bound for 1 minute. Every failure also shatters order on the victim: its concentration ends, and one beneficial spell affecting it (your choice) ends. A creature that fails by 5 or more immediately uses its reaction to make one weapon attack against the nearest creature other than you. "
       },
       "domain": null,
       "l20": {
@@ -8355,7 +8355,7 @@
           "name": "Skipper's Orders",
           "cost_line": "Bonus action · 1 Plan.",
           "kind": "feature",
-          "text": "Skipper points a flipper and the field reorganizes. Choose up to PB allies within 60 ft of you: each may use its reaction to move up to half its speed without provoking opportunity attacks. Alternatively, choose one ally within 60 ft: it gains one additional action on its next turn, which it may use only to Dash, Disengage, or Use an Object. Just smile and wave, boys. Smile and wave."
+          "text": "Skipper points a flipper and the field reorganizes. Choose up to PB allies within 60 ft of you: each may use its reaction to move up to half its speed without provoking opportunity attacks. Alternatively, choose one ally within 60 ft: it gains one additional action on its next turn, which it may use only to Dash, Disengage, or Use an Object. Just smile and wave, boys. "
         },
         {
           "level": 6,
@@ -8369,14 +8369,14 @@
           "name": "Rico's Arsenal",
           "cost_line": "Action · 3 CE.",
           "kind": "feature",
-          "text": "Rico hacks up exactly what the moment needs. Produce one nonmagical, mundane item worth no more than $5,000 — it appears in your space and vanishes after 1 hour. Alternatively, Rico produces an improvised explosive: make a ranged attack (range 20/60) against one creature; on a hit it takes 3d6 bludgeoning damage. 'Kaboom' is a complete sentence."
+          "text": "Rico hacks up exactly what the moment needs. Produce one nonmagical, mundane item worth no more than $5,000 — it appears in your space and vanishes after 1 hour. Alternatively, Rico produces an improvised explosive: make a ranged attack (range 20/60) against one creature; on a hit it takes 3d6 bludgeoning damage. "
         },
         {
           "level": 15,
           "name": "Private's Heart",
           "cost_line": "Reaction · 2 Plans · once per combat.",
           "kind": "feature",
-          "text": "The rookie's clutch save. When an ally within 30 ft of you drops to 0 hit points or fails a death saving throw, Private intervenes before the outcome resolves: the ally drops to 1 hit point instead, or the failed save becomes a success, and the ally gains temporary hit points equal to your INT modifier + your PB. You may use this feature once per combat. Everyone underestimates the cute one. That is the plan."
+          "text": "The rookie's clutch save. When an ally within 30 ft of you drops to 0 hit points or fails a death saving throw, Private intervenes before the outcome resolves: the ally drops to 1 hit point instead, or the failed save becomes a success, and the ally gains temporary hit points equal to your INT modifier + your PB. You may use this feature once per combat. Everyone underestimates the cute one. "
         },
         {
           "level": 18,
@@ -8391,7 +8391,7 @@
         "kind": "maximum",
         "level": 11,
         "cost_line": "Action · 10 CE · 2 Plans.",
-        "text": "The whole squad executes at once. Every ally within 60 ft of you may move up to half its speed without provoking opportunity attacks. Every hostile creature within 60 ft of you that you can see must make an Intelligence save against your CE save DC: on a failure it is Analyzed as though by Kowalski's Analysis. Every hostile creature within 20 ft of you takes 6d6 bludgeoning damage (Dexterity save against your CE save DC halves) as Rico detonates. Every ally within 30 ft of you gains temporary hit points equal to 2d6 + your INT modifier as Private checks on everyone. Cute and cuddly, boys. Cute and cuddly."
+        "text": "The whole squad executes at once. Every ally within 60 ft of you may move up to half its speed without provoking opportunity attacks. Every hostile creature within 60 ft of you that you can see must make an Intelligence save against your CE save DC: on a failure it is Analyzed as though by Kowalski's Analysis. Every hostile creature within 20 ft of you takes 6d6 bludgeoning damage (Dexterity save against your CE save DC halves) as Rico detonates. Every ally within 30 ft of you gains temporary hit points equal to 2d6 + your INT modifier as Private checks on everyone. Cute and cuddly, boys. "
       },
       "domain": null,
       "l20": {
@@ -8450,7 +8450,7 @@
           "name": "The Swarm Skirmishes",
           "cost_line": "Bonus action · 2 CE.",
           "kind": "feature",
-          "text": "The collectors become skirmishers. Choose a creature within 60 ft of you: it takes 3d6 piercing damage as a hundred tiny wings become a hundred tiny blades, and it cannot take reactions until the end of your next turn. You may use this feature once per turn. Small is not the same as harmless."
+          "text": "The collectors become skirmishers. Choose a creature within 60 ft of you: it takes 3d6 piercing damage as a hundred tiny wings become a hundred tiny blades, and it cannot take reactions until the end of your next turn. You may use this feature once per turn. "
         },
         {
           "level": 15,
@@ -8553,7 +8553,7 @@
         "name": "The Golden Dawn",
         "cost_line": "Action · 10 CE",
         "kind": "maximum",
-        "text": "Golden sand rises over the battlefield like a sunrise. Each hostile creature within 60 ft makes a Wisdom save vs your CE DC: on a failure it falls into a deep slumber — unconscious for 1 minute (damage wakes it; an ally can wake it with an action). Each ally within 60 ft ends the frightened, charmed, and blinded conditions on itself and gains temporary hit points equal to 3d8 + your WIS modifier. The night was kind first. This is the proof."
+        "text": "Golden sand rises over the battlefield like a sunrise. Each hostile creature within 60 ft makes a Wisdom save vs your CE DC: on a failure it falls into a deep slumber — unconscious for 1 minute (damage wakes it; an ally can wake it with an action). Each ally within 60 ft ends the frightened, charmed, and blinded conditions on itself and gains temporary hit points equal to 3d8 + your WIS modifier. The night was kind first. "
       },
       "module": "",
       "primary_verb": "Guard",

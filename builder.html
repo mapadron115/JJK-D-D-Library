@@ -619,13 +619,13 @@ img{max-width:100%;height:auto}
 <link rel="stylesheet" href="assets/false-dawn.css?v=20261226">
 <!-- cache-bust: bump ?v= on the script tags below whenever data/*.js or assets/*.js changes -->
 
-<script src="data/codex.js?v=20261228rules"></script>
+<script src="data/codex.js?v=style23"></script>
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
-<script src="data/codex_inner_circle.js?v=20261228rules"></script>
+<script src="data/codex_inner_circle.js?v=style23"></script>
 <script src="data/library.js?v=20261228plot"></script>
-<script src="data/dossier_levels.js?v=bat6"></script>
-<script src="data/technique_feats.js?v=20261228rules"></script>
-<script src="data/codex_feats.js?v=20261228rules"></script>
+<script src="data/dossier_levels.js?v=style23"></script>
+<script src="data/technique_feats.js?v=style23"></script>
+<script src="data/codex_feats.js?v=style23"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
@@ -6980,17 +6980,21 @@ function hakowareCardHTML(st){
 var STYLE_RANKS=['D','C','B','A','S','SS','SSS'];
 var STYLE_INFO={
   Swordmaster:'+1 weapon die once/turn'+' (two dice at rank B+)',
-  Gunslinger:'+30 ranged range, ignore half cover',
-  Trickster:'+10 speed, Disengage',
+  Gunslinger:'+30 ft to normal and long ranged weapon ranges. Ignore half cover.',
+  Trickster:'+10 ft speed. Your movement does not provoke opportunity attacks while active.',
   Royalguard:'Reaction · 1 CE: reduce damage by 1d10 + level (2d10 + level at rank B+); preventing damage banks one Guard (max PB)'
 };
 function hasStyle(){
   return (char.techniques||[]).some(function(t){ return t && t.id==='e110'; });
 }
+function styleFloor(st){
+  return char.level>=20 && !(st.conditions||[]).some(function(x){return /^unconscious$/i.test(x)}) && st.hp!==0 ? 2 : 0;
+}
 function styleState(st){
   if(!st.style) st.style={style:'Swordmaster', rankIdx:0, riseUsed:false, aIgnoreUsed:false, guards:0, secondStyle:'', trigger:false, danteUsed:false, gauge:false, sinTrigger:false, sinRounds:0, quadUsed:false};
   var f=st.style;
-  if(char.level>=20 && f.rankIdx<2)f.rankIdx=2;
+  f.rankIdx=Math.max(styleFloor(st),f.rankIdx);
+  if(f.sinTrigger) f.trigger=false;
   if(!Object.prototype.hasOwnProperty.call(STYLE_INFO,f.style))f.style='Swordmaster';
   if(char.level<13 || f.rankIdx<5 || f.secondStyle===f.style || !Object.prototype.hasOwnProperty.call(STYLE_INFO,f.secondStyle))f.secondStyle='';
   f.perfect=char.level>=11?Math.min(pbFor(char.level),Math.max(0,Number(f.perfect)||0)):0;
@@ -7002,8 +7006,10 @@ function styleCardHTML(st){
   var rank=STYLE_RANKS[f.rankIdx];
   var h='<div class="tracker-title">Style Devil · Rank &amp; Styles</div>';
   h+='<div class="bank-num">'+rank+' <span class="small">Style Rank · Style: '+f.style+(f.secondStyle?' + '+f.secondStyle+' (two Styles, SS+)':'')+'</span></div>';
-  h+='<div class="small">D→C→B→A→S→SS→SSS, start D. Rise once/turn for landing a different named attack or style interaction than the last qualifying action. Heavy damage (single instance ≥25% max HP, minimum 20) drops one rank; repeating the same action three turns running cannot raise it. Riders — C: +5 ft speed. B: style riders that roll dice gain one extra die. A: once per combat, ignore one rank drop from heavy damage.</div>';
-  h+='<div style="margin-top:8px"><button id="style-rise"'+(f.riseUsed || f.rankIdx>=6?' disabled':'')+'>Rise one rank</button> <button id="style-drop">Drop one rank (heavy damage)</button> <button id="style-turn">New turn</button> <button id="style-combat">New combat</button></div>';
+  h+='<div class="small">D → C → B → A → S → SS → SSS. Record each qualifying hit or successful Style interaction. Your first qualifies. A different action raises rank once per turn. A single hit dealing at least '+Math.max(20,Math.ceil(hpMax()/4))+' damage after reductions drops one rank.</div>';
+  h+='<div class="small">'+(f.rankIdx>=1?'+5 ft speed. ':'')+(f.rankIdx>=2?'Swordmaster and Royalguard roll two dice. ':'')+(f.rankIdx>=3&&!f.aIgnoreUsed?'Ignore the next heavy hit rank loss. ':'')+(lvl>=20&&f.rankIdx===6?'All four Styles active. ':'')+'</div>';
+  h+='<label>Qualifying action <input id="style-event" maxlength="90" placeholder="Weapon or interaction"></label> <button id="style-record">Record</button><div class="small">Previous action · '+esc(f.lastAction||'None')+'</div>';
+  h+='<div style="margin-top:8px"><button id="style-rise"'+(f.riseUsed || f.rankIdx>=6?' disabled':'')+'>Manual rank increase</button> <button id="style-drop">Drop one rank (heavy damage)</button> <button id="style-turn">New turn</button> <button id="style-combat">New combat</button></div>';
   h+='<div style="margin-top:8px">Style ('+(lvl>=13?'one free switch per turn':'bonus action')+'): ';
   ['Swordmaster','Gunslinger','Trickster','Royalguard'].forEach(function(s){
     h+='<button data-style-pick="'+s+'"'+(f.style===s?' disabled':'')+'>'+s+'</button> ';
@@ -7026,28 +7032,30 @@ function styleCardHTML(st){
   if(hasFeatNamed('Royal Guard Savant'))h+=' <button id="style-savant">Savant · 2 ordinary · reaction</button>';
   h+='</div><p class="small">Each point spent on AC adds +1 until your next turn starts. One reaction per choice. '+(lvl>=11?'Perfect Guard expires at combat end.':'')+'</p>';
 
-  if(lvl>=9 && !f.trigger){
+  if(lvl>=9 && !f.trigger && !f.sinTrigger){
     h+='<div style="margin-top:8px"><button id="style-trigger">Devil Trigger (action, '+(f.rankIdx>=4?'3':'4')+' CE, 1 min)</button></div>';
-    h+='<div class="small">30-ft fly, heal PB HP/turn, resistance to bludgeoning/piercing/slashing, attacks +1d8. Cost 3 CE at S rank.</div>';
+    h+='<div class="small">30-ft fly, regain PB HP at the start of your turn, resistance to bludgeoning/piercing/slashing, +1d8 per attack hit. Cost 3 CE at S rank.</div>';
   }
   if(f.trigger){
-    h+='<div class="fifty-panel"><b>Devil Trigger active (1 min)</b><div class="small">30-ft fly, heal PB HP/turn (mark it), resistance to bludgeoning/piercing/slashing, attacks +1d8.</div><div style="margin-top:6px"><button id="style-trigger-end">End Devil Trigger</button></div></div>';
+    h+='<div class="fifty-panel"><b>Devil Trigger active (1 min)</b><div class="small">30-ft fly, regain PB HP at the start of your turn (mark it), resistance to bludgeoning/piercing/slashing, +1d8 per attack hit.</div><div style="margin-top:6px"><button id="style-trigger-end">End Devil Trigger</button></div></div>';
   }
   if(lvl>=11){
     h+='<div style="margin-top:8px"><button id="style-dante"'+(f.danteUsed?' disabled':'')+'>Devil Sword Dante (once/turn, 2 CE)</button></div>';
-    h+='<div class="small">Weave four Mirage Swords: +2d8 force on an attack, +2 AC until your next turn, or four 1d8 bolts split among targets.</div>';
+    h+='<div class="small">On hit, add 2d8 force before damage. Alternatively, use a bonus action for +2 AC until your next turn or an action for four ranged CE attacks within 60 ft. Each bolt deals 1d8 force on a hit.</div>';
   }
   if(lvl>=15 && f.rankIdx>=6 && !f.gauge && !f.sinTrigger){
-    h+='<div style="margin-top:8px"><button id="style-gauge">Convert 6 CE → full Sin Gauge (SSS)</button></div>';
+    h+='<div style="margin-top:8px"><button id="style-gauge">Fill Sin Gauge · action · 6 CE · SSS</button></div>';
   }
-  if(f.gauge){
+  if(f.gauge && !f.sinTrigger && lvl>=15){
     h+='<div class="fifty-panel"><b>Sin Gauge full</b><div style="margin-top:6px"><button id="style-sin">Sin Devil Trigger (bonus action, consume gauge, 3 rounds)</button></div></div>';
   }
   if(f.sinTrigger){
-    h+='<div class="fifty-panel"><b>Sin Devil Trigger active ('+f.sinRounds+' rounds left)</b><div class="small">80-ft fly, resistance to all but psychic/radiant, attacks +2d10.</div><div style="margin-top:6px"><button id="style-stinger">Sin Stinger (action, 2 CE)</button> <button id="style-demo">Demolition (action, 4 CE)</button> <button id="style-sin-round">Round passed</button> <button id="style-sin-end">End</button></div><div class="small">Sin Stinger: melee CE attack, 4d10 force, Str save or launched 20 ft upward and prone. Demolition: 20-ft burst within 60 ft, Dex save, 6d10 force (half on success).</div></div>';
+    h+='<div class="fifty-panel"><b>Sin Devil Trigger active ('+f.sinRounds+' rounds left)</b><div class="small">80-ft fly, resistance to all but psychic/radiant, +2d10 per attack hit.</div><div style="margin-top:6px"><button id="style-stinger">Sin Stinger (action, 2 CE)</button> <button id="style-demo">Demolition (action, 4 CE)</button> <button id="style-sin-round">Round passed</button> <button id="style-sin-end">End</button></div><div class="small">Sin Stinger: melee CE attack, 4d10 force plus 2d10 from Sin Devil Trigger, Str save or launched 20 ft upward and prone. Demolition: 20-ft radius within 60 ft, all creatures, Dex save, 6d10 force (half on success).</div></div>';
   }
+  if(lvl>=18&&f.sinTrigger)h+='<button id="style-judgement">Judgement · action · end transformation</button><p class="small">Chosen hostiles within 30 ft. Dexterity save for half of each type. No Black Flash.</p>';
+  if(f.judgement)h+='<p class="small">'+esc(f.judgement)+'</p>';
   if(lvl>=18 && f.rankIdx>=6 && !f.quadUsed && !f.sinTrigger){
-    h+='<div style="margin-top:8px"><button id="style-quad">Quadruple S (SSS, 1/short rest: Sin Devil Trigger 1 round, gauge kept)</button></div>';
+    h+='<div style="margin-top:8px"><button id="style-quad">Quadruple S · bonus action · 1/short rest · 1 round · gauge unchanged</button></div>';
   }
   if(lvl>=18) h+='<div style="margin-top:6px"><button id="style-shortrest">Short rest</button></div>';
   if(lvl>=20)h+='<div class="small">While conscious keep rank B or higher. At SSS all Styles function. Once per round when your Guard AC turns a hostile hit into a miss, switch Styles and move up to 10 ft without provoking. This costs no further reaction.</div>';
@@ -7795,7 +7803,7 @@ function bindTrackers(hpMaxV, ceMaxV){
     if(st.miracle){ st.miracle.blindUsed=false; st.miracle.domain=false; st.miracle.pool=Math.min(6,st.miracle.pool); delete st.miracle.table; }
     if(st.visitors){ var vs=st.visitors; vs.swarm=false; vs.swarmHp=null; vs.dispersed=false; vs.freeReformUsed=false; vs.pileFreeUsed=false; vs.maxActive=false; }
     if(st.hakoware){st.hakoware.bailoutUsed=false;st.hakoware.loans.forEach(function(l){l.garnishUsed=false})}
-    if(st.style){ var sy=st.style; sy.perfect=0;sy.guards=0;sy.secondStyle='';sy.blockNote='';sy.rankIdx=(char.level>=20?2:0); sy.riseUsed=false; sy.aIgnoreUsed=false; sy.trigger=false; sy.danteUsed=false; sy.sinTrigger=false; sy.sinRounds=0; sy.quadUsed=false; }
+    if(st.style){ var sy=st.style; sy.style='Swordmaster';sy.gauge=false;sy.lastAction='';sy.perfect=0;sy.guards=0;sy.secondStyle='';sy.blockNote='';sy.rankIdx=styleFloor(st); sy.riseUsed=false; sy.aIgnoreUsed=false; sy.trigger=false; sy.danteUsed=false; sy.sinTrigger=false; sy.sinRounds=0; sy.quadUsed=false; }
     if(st.kinetic) st.kinetic.objects=[];
     if(st.overdue){ st.overdue.books=[]; st.overdue.deniedUsed=false; st.overdue.specialUsed=false; }
     if(st.hunter) st.hunter.invoked=0;
@@ -9470,6 +9478,14 @@ function bindTrackers(hpMaxV, ceMaxV){
       for(var i=0;i<n;i++) total+=Math.floor(Math.random()*sides)+1;
       return total;
     }
+    $('style-record').onclick=function(){
+      var name=$('style-event').value.trim().replace(/\s+/g,' ');
+      if(!name)return toast('Enter the qualifying action first.');
+      var rise=name.toLowerCase()!==(f.lastAction||'').toLowerCase()&&!f.riseUsed&&f.rankIdx<6;
+      f.lastAction=name;
+      if(rise){f.rankIdx++;f.riseUsed=true}
+      refresh();toast(rise?'Style Rank increased.':'Action recorded. Rank unchanged.');
+    };
     var rs=$('style-rise');
     if(rs) rs.addEventListener('click',function(){
       if(f.riseUsed || f.rankIdx>=6) return;
@@ -9484,14 +9500,14 @@ function bindTrackers(hpMaxV, ceMaxV){
         refresh(); toast('A-rank: ignored the rank drop (once per combat).');
         return;
       }
-      var floor=lvl>=20?2:0;
+      var floor=styleFloor(st);
       f.rankIdx=Math.max(floor, f.rankIdx-1);
       refresh(); toast('Style Rank fell to '+STYLE_RANKS[f.rankIdx]+'.');
     });
     var nt=$('style-turn');
     if(nt) nt.addEventListener('click',function(){ f.riseUsed=false; f.danteUsed=false; refresh(); });
     var nc=$('style-combat');
-    if(nc) nc.addEventListener('click',function(){ f.aIgnoreUsed=false; f.perfect=0; f.riseUsed=false; f.danteUsed=false; f.blockNote=''; refresh(); });
+    if(nc) nc.addEventListener('click',function(){ f.rankIdx=styleFloor(st);f.style='Swordmaster';f.secondStyle='';f.lastAction='';f.aIgnoreUsed=false; f.perfect=0; f.riseUsed=false; f.danteUsed=false; f.blockNote=''; refresh(); });
     b.querySelectorAll('[data-style-pick]').forEach(function(el){
       el.addEventListener('click',function(){
         f.style=el.getAttribute('data-style-pick');
@@ -9557,13 +9573,13 @@ function bindTrackers(hpMaxV, ceMaxV){
     });
     var gg=$('style-gauge');
     if(gg) gg.addEventListener('click',function(){
-      if(f.rankIdx!==6) return;
+      if(f.rankIdx!==6||f.sinTrigger||f.gauge) return;
       if(!spendOrToast(6)) return;
       f.gauge=true; refresh(); toast('Sin Gauge full.');
     });
     var sn=$('style-sin');
     if(sn) sn.addEventListener('click',function(){
-      f.gauge=false; f.sinTrigger=true; f.sinRounds=3;
+      f.gauge=false; f.trigger=false; f.sinTrigger=true; f.sinRounds=3;
       refresh(); toast('Sin Devil Trigger (3 rounds).');
     });
     var sr=$('style-sin-round');
@@ -9572,22 +9588,29 @@ function bindTrackers(hpMaxV, ceMaxV){
       if(f.sinRounds<=0){ f.sinTrigger=false; f.sinRounds=0; }
       refresh();
     });
+    if($('style-judgement'))$('style-judgement').onclick=function(){
+      if(!f.sinTrigger||lvl<18)return;
+      var force=rollDice(6,10),fire=rollDice(6,10);
+      f.sinTrigger=false;f.sinRounds=0;
+      f.judgement='Last Judgement · '+force+' force + '+fire+' fire. Successful save · '+Math.floor(force/2)+' force + '+Math.floor(fire/2)+' fire.';
+      refresh();toast(f.judgement);
+    };
     var se=$('style-sin-end');
     if(se) se.addEventListener('click',function(){ f.sinTrigger=false; f.sinRounds=0; refresh(); });
     var st1=$('style-stinger');
     if(st1) st1.addEventListener('click',function(){
       if(!spendOrToast(2)) return;
-      refresh(); toast('Sin Stinger: melee CE attack, 4d10 force, Str save or launched 20 ft upward and prone.');
+      refresh(); toast('Sin Stinger: melee CE attack, 4d10 force plus 2d10 from Sin Devil Trigger, Str save or launched 20 ft upward and prone.');
     });
     var dm=$('style-demo');
     if(dm) dm.addEventListener('click',function(){
       if(!spendOrToast(4)) return;
-      refresh(); toast('Demolition: 20-ft burst within 60 ft, Dex save, 6d10 force (half on success).');
+      refresh(); toast('Demolition: 20-ft radius within 60 ft, all creatures, Dex save, 6d10 force (half on success).');
     });
     var qd=$('style-quad');
     if(qd) qd.addEventListener('click',function(){
       if(f.quadUsed || f.rankIdx!==6) return;
-      f.quadUsed=true; f.sinTrigger=true; f.sinRounds=1;
+      f.quadUsed=true; f.trigger=false; f.sinTrigger=true; f.sinRounds=1;
       refresh(); toast('Quadruple S: Sin Devil Trigger for 1 round, gauge kept.');
     });
     var sh=$('style-shortrest');

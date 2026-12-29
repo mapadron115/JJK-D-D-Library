@@ -152,7 +152,7 @@
           "name": "The Song Remembers",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "You have advantage on History checks. Your verses persist for 10 minutes instead of 1 minute. (The song outlived the singer by six centuries.)"
+          "text": "You have advantage on History checks. Your verses persist for 10 minutes instead of 1 minute. "
         },
         {
           "level": 3,
@@ -194,7 +194,7 @@
           "name": "Read the Court",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "You have advantage on Insight checks; enemies have disadvantage on Deception checks against you. (He reads courts the way other men read books.)"
+          "text": "You have advantage on Insight checks; enemies have disadvantage on Deception checks against you. "
         },
         {
           "level": 18,
@@ -218,7 +218,7 @@
         "name": "Maximum — Shaobing Song, Sung Aloud",
         "cost_line": "Action, 10 CE",
         "kind": "maximum",
-        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an Intelligence save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. (The poem, spoken plainly, is the most frightening thing in the room.)"
+        "text": "You recite the prophecy plainly: each enemy within 60 ft must make an Intelligence save. On a failure, the next action it takes triggers a fulfilled verse against it — disadvantage on its next two d20 rolls, and 4d8 psychic damage as the line lands. "
       },
       "module": "83",
       "primary_verb": "Foretell",
@@ -371,7 +371,7 @@
           "name": "The Biographer's Eye",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "You have advantage on History and Insight checks. (He spent his life reading people into permanence.)"
+          "text": "You have advantage on History and Insight checks. "
         },
         {
           "level": 3,
@@ -399,7 +399,7 @@
           "name": "Heaven Keeps Accounts",
           "cost_line": "Passive",
           "kind": "feature",
-          "text": "When an ally within 60 ft succeeds on a saving throw against a technique feature, you may record it immediately without spending your bonus action. (Some entries write themselves.)"
+          "text": "When an ally within 60 ft succeeds on a saving throw against a technique feature, you may record it immediately without spending your bonus action. "
         },
         {
           "level": 11,
