@@ -539,7 +539,7 @@ img{max-width:100%;height:auto}
 </style>
 <link rel="stylesheet" href="assets/character.css?v=r22">
 <link rel="stylesheet" href="assets/play-sheet.css?v=r22c">
-<link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="builder"></script></head>
+<style>.domain-benefits{margin:.7em 0;padding:.65em;border:1px solid currentColor;border-radius:6px;font-size:.92rem;line-height:1.5;white-space:normal}.domain-benefits summary{cursor:pointer;font-weight:700}.domain-benefits ul{padding-left:1.4em}.domain-benefits li{margin:.35em 0}</style><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22" data-key="builder"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
   <a class="brand" href="index.html"><span class="brand-mark">呪</span><span>Ritual Archive</span></a>
@@ -623,15 +623,15 @@ img{max-width:100%;height:auto}
 <script src="data/codex_role_fixups.js?v=20260911a"></script>
 <script src="data/codex_inner_circle.js?v=20261228rules"></script>
 <script src="data/library.js?v=20261228plot"></script>
-<script src="data/dossier_levels.js?v=20261228rules"></script>
+<script src="data/dossier_levels.js?v=bat6"></script>
 <script src="data/technique_feats.js?v=20261228rules"></script>
 <script src="data/codex_feats.js?v=20261228rules"></script>
 <script src="data/technique_migrations.js?v=20261224r21"></script>
 <script src="assets/builder-files.js?v=r22"></script>
 <script src="assets/play-sheet.js?v=r22c"></script>
-<script src="assets/technique-rules.js?v=20261226dg"></script>
+<script src="assets/technique-rules.js?v=bat6"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
-<script src="assets/false-dawn.js?v=20261226"></script>
+<script src="assets/false-dawn.js?v=bat6"></script>
 <script src="assets/domain-guide.js?v=1"></script>
 <script src="assets/technique-trackers.js?v=20261226bat"></script>
 <script src="data/class_features.js?v=20260926a"></script>
@@ -792,7 +792,7 @@ function collect21(add,entry,l,tn){
   }
   if(hasSiphon()&&entry.id==='e036')amount=null;
   var quote=(cost?cost+' · ':'')+qrOneLiner(narrative);
-  add(bucket,l.title||'Feature',tn,cost,quote,amount!=null?{ce:amount,tech:discount?1:0}:null);
+  add(bucket,l.title||'Feature',tn,cost,quote,l.kind==='domain'?{domain:true,ce:amount,tech:0}:amount!=null?{ce:amount,tech:discount?1:0}:null);
 }
 
 
@@ -1627,6 +1627,25 @@ function domainBaseCost(){
 function domainCost(adj){ return Math.max(1, domainBaseCost()+(adj||0)); }
 function domainAction(){ var r=refinementPts(); return r>=1000?'bonus action':r>=200?'action':'full-turn action'; }
 function domainRadius(){ var r=refinementPts(); return r>=900?120:r>=600?90:r>=300?60:30; }
+function domainBenefitsHTML(){
+  var r=refinementPts(), m=ceModEff(), p=pb(char.level), base=1+Math.floor(r/250), extra=r>=300?Math.max(0,m):0, dc=Math.floor(r/500);
+  var rows=[
+    'Standard opening · '+domainAction()+' · '+domainBaseCost()+' CE · '+domainRadius()+' ft radius · '+(r>=1000?3:r>=500?2:1)+' min. Specific Domain rules override these values.',
+    'Inside · +'+(base+extra)+' damage dice ('+base+' amplification + '+extra+' potency) once per eligible damage event. Technique save DC '+(8+p+m+dc)+' (+'+dc+').',
+    'Technique ranges and areas ×1.5. Effect durations ×2. Do not double the Domain duration or reapply bonuses already included.',
+    'Barrier · AC '+(12+p)+' · '+(10*Math.max(1,m)+r*(r>=800?2:1))+' HP (includes '+(r>=800?2*r:r)+' from Refinement).',
+    'After use · '+(r>=1000?3:r>=500?5:10)+' rounds of Burnout and two exhaustion levels unless the Domain specifies otherwise.'
+  ];
+  if(r>=800)rows.push('Barrier immune to nonmagical damage on both sides. Resistance inside, vulnerability outside.');
+  else if(r>=100)rows.push('At opening choose resistance on one side and vulnerability on the other, or spend 5 extra CE for neither.');
+  if(r>=400)rows.push('Short expansion · 0.2 seconds. Apply the specific short expansion rules, including exceptions for rules Domains.');
+  if(r>=600)rows.push('Separate option · Domain Amplification. Spend an action and half the Domain cost to wear it for 1 minute instead of expanding. Innate technique unavailable while worn.');
+  if(r>=700)rows.push('Opening discounts already included · '+Math.max(0,ceModNow())+' CE from CE modifier'+(r>=1000?' and '+p+' CE from proficiency':'')+'.');
+  if(r>=750&&grantsRCT())rows.push('Burnout Recovery · reaction, 4 CE while in Burnout. Restore the technique and remove its exhaustion.');
+  if(r>=900)rows.push('Compression · bonus action, 5 CE. Outside becomes a 5-foot circle. External attacks have disadvantage. Interior unchanged.');
+  if(r>=1000)rows.push('Inside · techniques costing an action use a bonus action. Techniques normally costing a bonus action are free actions.');
+  return '<details open class="domain-benefits"><summary>Refinement '+r+' · Domain benefits</summary><ul>'+rows.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></details>';
+}
 function domainCostText(){
   var a=domainAction();
   return a.charAt(0).toUpperCase()+a.slice(1)+' · '+domainBaseCost()+' CE · '+domainRadius()+'-ft radius (at '+refinementPts()+' refinement point'+(refinementPts()===1?'':'s')+')';
@@ -4564,6 +4583,7 @@ function libLevelHTML(l, full, extra, entry){
   }else{
     body='<div class="feat-text"><p>'+esc(rules)+'</p></div>';
   }
+  if(l.kind==='domain'||libPinKind(l)==='domain')body+=domainBenefitsHTML();
   if(l.domain_anchor)body='<div class="domain-copy">'+body+domainRulesLink(entry,l)+'</div>';
   return '<div class="lvl"><span class="lvl-chip">'+(l.level>0?'Level '+l.level:'Feature')+'</span></div>'+
     '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+(extra||'')+'</div>';
@@ -4625,7 +4645,7 @@ function roadmapHTML(entry, level){
   var tid=entry.id||'';
   var maxOpen=techGrant(tid,'maximum'), domOpen=techGrant(tid,'domain'), l20Open=lvl>=20||techGrant(tid,'l20');
   if(entry.maximum) html+='<div class="callout callout-maximum'+(maxOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(maxOpen?'✓ Maximum Technique — granted by your GM':'🔒 Maximum Technique — unlocks with CE ability 20 + a Maximum Output breakthrough (confirm with GM)')+'</span><h4>'+esc(entry.maximum.name||'Maximum')+'</h4></div>'+(entry.maximum.cost_line?'<div class="cost">'+esc(entry.maximum.cost_line)+'</div>':'')+(maxOpen&&entry.maximum.text?'<div class="body"><div class="feat-text">'+md(entry.maximum.text)+'</div></div>':'')+grantToggleHTML(tid,'maximum')+'</div>';
-  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">'+(domOpen?esc(domainCostText()):'Activation and CE cost from your refinement points')+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+domainRulesLink(entry,entry.domain)+' '+grantToggleHTML(tid,'domain')+(domOpen?' '+refinementInputHTML():'')+'</div>';
+  if(entry.domain) html+='<div class="callout callout-domain'+(domOpen?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(domOpen?'✓ Domain — granted by your GM · Specific Domain profile':'🔒 Domain — unlocks when your GM grants Domain access · Specific Domain profile')+'</span><h4>'+esc(entry.domain.name||'Domain')+'</h4></div>'+'<div class="cost">'+(domOpen?esc(domainCostText()):'Activation and CE cost from your refinement points')+(entry.domain.cost_line?' · '+esc(entry.domain.cost_line):'')+'</div>'+(domOpen&&entry.domain.text?'<div class="body"><div class="feat-text">'+md(entry.domain.text)+'</div></div>':'')+domainRulesLink(entry,entry.domain)+' '+grantToggleHTML(tid,'domain')+(domOpen?' '+refinementInputHTML()+domainBenefitsHTML():'')+'</div>';
   if(entry.l20){
     html+='<div class="callout'+(l20Open?'':' locked-co')+'"><div class="callout-head"><span class="callout-kicker">'+(l20Open?(lvl>=20?'✓ Level 20 capstone — unlocked':'✓ Level 20 capstone — granted early by your GM'):'🔒 Level 20 capstone')+'</span><h4>'+esc(entry.l20.name||'L20 Capstone')+'</h4></div>'+(entry.l20.cost_line?'<div class="cost">'+esc(entry.l20.cost_line)+'</div>':'')+(l20Open&&entry.l20.text?'<div class="body"><div class="feat-text">'+md(entry.l20.text)+'</div></div>':'')+grantToggleHTML(tid,'l20')+'</div>';
   }
@@ -5478,7 +5498,7 @@ function qrCollect(){
         if(techGrant(gtid,'domain')){
           var dc=domainCostText();
           var df=qrFixedCE(dc);
-          add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),df!=null?{ce:df,tech:1}:null);
+          add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),{domain:true,ce:df,tech:0});
         }else locked.push('🔒 Domain: '+(entry.domain.name||'Domain')+' — GM-granted');
       }
       if(entry.l20){
@@ -5507,7 +5527,7 @@ function qrCollect(){
           if(entry.id==='e541')add('action','Royal Flush',tn,'Action · 10 CE','Use a full Shuffled royal hand in the deck tracker.');
           return;
         }
-        if(entry.revision===21||l.domain_anchor){collect21(add,entry,l,tn);return;}
+        if(entry.revision===21||l.domain_anchor||l.kind==='domain'){collect21(add,entry,l,tn);return;}
         var ce=qrFixedCE(l.rules);
         add(qrBucket(l.rules),l.title||'Feature',tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
       });
@@ -5618,7 +5638,7 @@ function qrEntryHTML(e){
   return '<div class="qr-entry"><div class="qr-name">'+nm+
     (e.src?' <span class="qr-src">'+esc(e.src)+'</span>':'')+
     (e.cost&&e.cost.indexOf('Req: ')===0?' <span class="qr-cost">'+esc(e.cost)+'</span>':'')+btn+'</div>'+
-    (e.one?'<div class="qr-one">'+esc(e.one)+'</div>':'')+'</div>';
+    (e.one?'<div class="qr-one">'+esc(e.one)+'</div>':'')+(e.domain?domainBenefitsHTML():'')+'</div>';
 }
 function qrBucketHTML(title, icon, list){
   if(!list.length) return '';
@@ -5892,6 +5912,7 @@ function trackerHTML(hpMaxV, ceMaxV){
   if(hasTen()){
     html+='<div class="tracker-card"><div id="trkTenBody">'+tenCardHTML(st)+'</div></div>';
   }
+  if(hasCEPool())html+='<div class="tracker-card">'+domainBenefitsHTML()+refinementInputHTML()+'</div>';
   html+='<div id="pathLedgers" style="display:contents"></div>';
   /* custom use-trackers */
   html+='<div class="tracker-card"><div class="tracker-title"><span>Limited Uses</span><span>Mark when expended</span></div>'+
@@ -6321,7 +6342,7 @@ function domainTableHTML(f,id){
   // An encounter saved before the procedure was added starts at the first choice.
   var games=window.RitualDomainGames, table=f.table||(f.table=games.create(id));
   var duration=table.duration?'<p>Duration limit · '+table.duration+' min</p>':'';
-  return '<div class="dg-board">'+duration+games.panel(id,table,{pool:f.pool})+'</div>';
+  return '<div class="dg-board">'+domainBenefitsHTML()+duration+games.panel(id,table,{pool:f.pool})+'</div>';
 }
 function domainTableReport(f){
   return !f.domain&&f.table&&f.table.done?'<p class="small dg-report" role="status">'+esc(f.table.last)+'</p>':'';
@@ -7342,7 +7363,7 @@ function tenSettings(){
     burnout:refinementPts()>=1000?3:refinementPts()>=500?5:10,
     shikigami:classLevelCount('Shikigami User',char.level)>0,garden:techGrant('e035','early:Chimera Shadow Garden')};
 }
-function tenCardHTML(st){return TenShadows.html(st,tenSettings())}
+function tenCardHTML(st){return TenShadows.html(st,tenSettings())+(char.level>=18||tenSettings().garden?domainBenefitsHTML():'')}
 
 
 

@@ -42,3 +42,7 @@ body .dossier-content .move:has(>.ra-skill:nth-of-type(2))>h3,body .dossier-cont
 body .dossier-content .ra-skill>.price,body .dossier-content .ra-skill>.cost{margin:0 0 10px;line-height:1.45}
 body .dossier-content .ra-skill>.rules-line>.activation{display:inline;margin-right:.35rem}
 body a[href]{overflow-wrap:anywhere}
+body .dossier-content .ra-line{display:block;margin:.35em 0;line-height:1.55;text-transform:none;letter-spacing:normal}
+body .dossier-content .ra-line:is(.ra-trigger,.ra-limit,.ra-outcome,.ra-progress){border-left:3px solid #ad9470;padding-left:.75em}
+body .dossier-content .ra-line.ra-outcome{border-color:#86243b}
+body .dossier-content .ra-line.ra-progress{border-color:#547262}
