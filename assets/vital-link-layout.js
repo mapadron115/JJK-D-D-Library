@@ -47,7 +47,7 @@
         list(root, blocks, /^(?:False Vitality|Organ failure buffed)/);
         break;
       case 6:
-        list(root, lines(sections[0]), /^(?:For each organ failure proced|If your needed roll would be over 20)/);
+        list(root, lines(sections[0]), /^(?:For each organ failure procced,|If your needed roll would be over 20,)/);
         break;
       case 11: {
         list(root, blocks.slice(0,3), /^(?:Limb Augments|Augmenting the same limbs)/);
@@ -61,7 +61,7 @@
         break;
       }
       case 18: {
-        list(root, blocks[0].split(/ (?=Further sure hits)/), /^sure hit effect/);
+        list(root, blocks[0].split(/ (?=Further sure-hits)/), /^Sure-hit effect/);
         const tracks = grid();
         for (const block of sections.slice(1)) {
           const [title,...steps] = lines(block);
