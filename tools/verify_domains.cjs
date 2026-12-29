@@ -78,9 +78,10 @@ for(const id of paths.keys()){
     /^(?:Domain Expansion|Enclosed Domain|Domain action|Domain ·|Open Domain)\b/i.test(l.rules));
   assert.equal(listed.has(id),!!found||other.has(id),'Index coverage '+id);
 }
-assert.equal(paths.size,357);
-assert.equal(listed.size,221);
-assert.equal(keys.size,223);
+assert.equal(paths.size,358);
+assert(keys.has('e562') && index.includes('dossiers/e562.html#l18-1'), 'Vital Link Domain link missing');
+assert.equal(listed.size,222);
+assert.equal(keys.size,224);
 assert.equal(updated.size,59);
 assert.equal(new Set([...updated].map(k=>k.split('~')[0])).size,58);
 assert.equal(boards.size,15);

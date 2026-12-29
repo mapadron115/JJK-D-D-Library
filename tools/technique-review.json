@@ -14982,5 +14982,16 @@
       "issues": [],
       "revision": "c3d74e120ca5e696"
     }
+  ],
+  "excluded": [
+    {
+      "id": "e562",
+      "name": "Vital Link",
+      "path": "dossiers/e562.html",
+      "reason": "Player original. Exclude from all future passes. Preserve the original wording and mechanics.",
+      "cards": 5,
+      "dossierSHA256": "4ec006f91656eb1d0f5da1757e40b9f9774ee8c53f21cc8ffbe036f3ea31dcd3",
+      "progressionSHA256": "0b62252f146e3bf120f5e7ed080c3675acf790d31f3aaad3ec4ecc70006b311d"
+    }
   ]
 }

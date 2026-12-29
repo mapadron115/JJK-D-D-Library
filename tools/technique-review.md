@@ -1,6 +1,6 @@
 # Technique wording review
 
-The catalog contains **357 techniques**. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,791 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
+The catalog contains **358 techniques**. The review covers **357 techniques**. [Vital Link](../dossiers/e562.html) is a player original excluded from all future passes. Its five cards are outside the totals below. Reviewers checked **5,534 of 5,534 ability cards** in dossier order. The changes touch **3,791 cards**, including headings, costs, restrictions and effect text. A card can contain several actions or serve as a reference. The counts exclude the separate SCP files, non-technique dossiers and extra copies on character sheets.
 
 All 150 remaining decisions across 133 techniques are implemented. Each numbered ruling below links to its dossier.
 
