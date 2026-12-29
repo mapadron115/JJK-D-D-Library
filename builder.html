@@ -4479,6 +4479,7 @@ function stepTechnique(body){
   html+='<div id="techResults"></div>';
   html+=manuscriptSectionHTML();
   body.innerHTML=html;
+  wireTechniqueless(body);
   bindManuscriptSection(body);
   var tq=$('tq');
   tq.addEventListener('input',function(){ techQ=tq.value; renderTechResults(); });
