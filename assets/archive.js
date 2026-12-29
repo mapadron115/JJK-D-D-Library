@@ -167,7 +167,7 @@
       };
       if(window.RA_SEARCH_INDEX){prepare();return}
       const s=document.createElement('script');
-      s.src=link('data/archive-search.js'+new URL(script.src).search);
+      s.src=link('data/archive-search.js?v=20261229vl');
       s.onload=prepare;s.onerror=()=>{searchPromise=null;s.remove();fail(new Error('Unable to load search'))};document.head.append(s);
     });
     return searchPromise;
