@@ -1849,7 +1849,7 @@ function ancestrySkillProfs(){
 function featSkillLiveName(key){
   if(key==='bg') return char.backgroundFeat||'';
   if(key&&key.indexOf('asi-')===0) return (char.asiFeat||{})[key.slice(4)]||'';
-  if(key&&key.indexOf('tl-')===0) return (char.tlFeat||{})[key.slice(3)]||''; /* Techniqueless (V6 §7.7) feat at level L */
+  if(key&&key.indexOf('tl-')===0) return activeTechniquelessFeat(+key.slice(3)); /* Techniqueless (V6 §7.7) feat at level L */
   return '';
 }
 /* ── half-feat ability increases: feats that grant +1 to an ability ──
@@ -1873,7 +1873,7 @@ var FEAT_ASI_FIXED = {
 function featASILiveName(key){
   if(key==='bg') return char.backgroundFeat||'';
   if(key&&key.indexOf('asi-')===0) return (char.asiFeat||{})[key.slice(4)]||'';
-  if(key&&key.indexOf('tl-')===0) return (char.tlFeat||{})[key.slice(3)]||''; /* Techniqueless (V6 §7.7) feat at level L */
+  if(key&&key.indexOf('tl-')===0) return activeTechniquelessFeat(+key.slice(3)); /* Techniqueless (V6 §7.7) feat at level L */
   return '';
 }
 function featASIOptions(featName){
@@ -2964,13 +2964,16 @@ function isTechniquelessGrant(l){
   if(hrV()==='rce') return false; /* RCE Generation manifests a technique's Reversal — incompatible */
   return !!char.techniqueless && hasCEPool() && l>=1 && l<=char.level && TECHNIQUELESS_LEVELS.indexOf(l)>=0;
 }
+function activeTechniquelessFeat(L){
+  if(!isTechniquelessGrant(L) || (char.tlMode||{})[L]!=='feat') return '';
+  return (char.tlFeat||{})[L]||'';
+}
 function techniquelessFeatEntries(){
   var out=[];
   for(var i=0;i<TECHNIQUELESS_LEVELS.length;i++){
     var L=TECHNIQUELESS_LEVELS[i];
-    if(L>char.level) continue;
-    if((char.tlMode||{})[L]==='feat' && char.tlFeat && char.tlFeat[L])
-      out.push({level:L,name:char.tlFeat[L]});
+    var name=activeTechniquelessFeat(L);
+    if(name) out.push({level:L,name:name});
   }
   return out;
 }
