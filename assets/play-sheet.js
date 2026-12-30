@@ -117,11 +117,7 @@
     const controlsBar=panel('rs-view-options no-print',`<button type="button" data-action="export">${icon('download',16)} Export backup</button>
       <button type="button" data-action="new">New character</button><a href="rules.html#cheat" target="_blank" rel="noopener">Quick reference ↗</a>`);
     sheet.append(controlsBar);
-    const activeRules=new Map();
-    for(const p of paths)for(const row of p.rows){
-      const label = p.id==='e562' && !row.title ? 'Level '+row.level : row.title;
-      activeRules.set(p.title+'|'+label,{...row,url:p.url,pathId:p.id});
-    }
+    const pathLinks=new Map(paths.map(p=>[p.id,p.url]));
     const pathQuick=panel('rs-path-links no-print',paths.map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join(''));
     if(paths.length){
       pathQuick.dataset.rsSection='paths';nav.after(pathQuick);
@@ -386,10 +382,10 @@
       for(const [j,row] of entries.entries()){
         const a=d.actions[key][j];if(!a)continue;
         makeFavorite(row,a,key);
-        const detail=activeRules.get(a.src+'|'+a.name);
+        const detail=a.detail;
         const price=a.cost&&!a.cost.startsWith('Req: ')?a.cost:'';
         row.dataset.rsTimings=timings(key,price,detail?.rules);
-        if(price&&!query('.qr-spend',row)&&!a.one?.startsWith(price)){
+        if(price&&!detail?.rules&&!query('.qr-spend',row)&&!a.one?.startsWith(price)){
           const tag=panel('rs-cost no-print',esc(price));query('.qr-name',row)?.after(tag);
         }
         row.dataset.search=ra.norm([a.name,a.src,price,a.one,detail?.rules].join(' '));
@@ -403,9 +399,28 @@
         if(!dosage || detail.level!==3)diceForRule(row,a,detail);
         const layout = detail?.pathId==='e562' ? window.vitalLinkLayout?.(detail.level,detail.rules)
           : window.RARuleLists?.format(detail?.rules);
-        if(detail?.rules&&(layout||detail.rules!==a.one)){
-          const more=panel('rs-ability-text no-print','<summary>Full rule</summary><p></p><a href="'+esc(detail.url)+'" target="_blank" rel="noopener">Dossier ↗</a>','details');
+        if(detail?.rules){
+          const heading=query('.qr-name',row);
+          const more=panel('rs-ability-text no-print','<summary></summary><p></p>','details');
+          const summary=query('summary',more);
           const p=query('p',more),s=detail.rules;
+          // Keep the compact reference for print. Controls stay outside the toggle.
+          for(const button of els('button',heading))row.insertBefore(button,heading);
+          heading.classList.add('rs-print-reference');
+          query('.qr-one',row)?.classList.add('rs-print-reference');
+          summary.append(panel('rs-rule-name',esc(a.name),'span'));
+          if(a.src)summary.append(' ',panel('qr-src',esc(a.src),'span'));
+          const cost=String(a.cost||'');
+          if(cost && (!query('.qr-spend',row)||!s.startsWith(cost)||a.domain))summary.append(panel('rs-rule-cost',esc(cost),'span'));
+          const url=pathLinks.get(detail.pathId);
+          if(url)more.append(panel('rs-rule-source','<a href="'+esc(url)+'" target="_blank" rel="noopener">Open dossier</a>'));
+          const benefits=query('.domain-benefits',row);
+          if(benefits){
+            benefits.classList.add('rs-print-reference');
+            const block=panel('domain-benefits','');
+            block.append(panel('',esc(query('summary',benefits).textContent),'strong'),query('ul',benefits).cloneNode(true));
+            p.after(block);
+          }
           let offset=0;
           for(const m of s.matchAll(/\b(\d{1,2})d(4|6|8|10|12|20|100)\b/gi)){
             p.append(s.slice(offset,m.index));
@@ -432,7 +447,7 @@
               healingDie.onclick=e=>{e.stopPropagation();openDosage()};
             }
           }
-          row.append(more);
+          heading.after(more);
         }
       }
     }

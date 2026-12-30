@@ -224,7 +224,8 @@ h1 .amp{color:var(--red)}
 .dg-board p{line-height:1.55;font-size:.91rem;margin:.4em 0}
 .dg-board .dg-status,.dg-report{font-weight:600}
 @media print{.dg-board{display:none}}
-.rules-toggle{background:none;border:none;color:var(--red-deep,#a02020);font-size:.8rem;cursor:pointer;padding:2px 0;text-decoration:underline;font-family:inherit}
+.rule-inspector>summary{color:var(--red-deep,#802020);font-weight:650;padding:8px 0;cursor:pointer}
+
 .feat-text ul{margin:.6em 0;padding-left:1.4em}
 .feat-text li{margin:.3em 0}
 .callout{border:2px solid var(--ink);margin:22px 0;background:var(--card)}
@@ -385,8 +386,6 @@ h1 .amp{color:var(--red)}
   .sheet-sec{break-inside:avoid}
   .sheet-sec.qrsec{break-inside:auto}
   .feat-tip{border-bottom:none}
-  .rules-full{display:block !important}
-  .rules-preview,.rules-toggle{display:none !important}
   a{color:#000;text-decoration:none}
 }
 
@@ -538,7 +537,7 @@ img{max-width:100%;height:auto}
 }
 </style>
 <link rel="stylesheet" href="assets/character.css?v=r22">
-<link rel="stylesheet" href="assets/play-sheet.css?v=wf21"><link rel="stylesheet" href="assets/rule-lists.css?v=1"><link rel="stylesheet" href="assets/vital-link-layout.css?v=1">
+<link rel="stylesheet" href="assets/play-sheet.css?v=single22"><link rel="stylesheet" href="assets/rule-lists.css?v=1"><link rel="stylesheet" href="assets/vital-link-layout.css?v=1">
 <style>.domain-benefits{margin:.7em 0;padding:.65em;border:1px solid currentColor;border-radius:6px;font-size:.92rem;line-height:1.5;white-space:normal}.domain-benefits summary{cursor:pointer;font-weight:700}.domain-benefits ul{padding-left:1.4em}.domain-benefits li{margin:.35em 0}</style><link rel="stylesheet" href="assets/archive.css?v=r22"><script defer src="assets/archive.js?v=r22vl2" data-key="builder"></script></head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -628,7 +627,7 @@ img{max-width:100%;height:auto}
 <script src="data/codex_feats.js?v=lists19"></script>
 <script src="data/technique_migrations.js?v=lists19"></script>
 <script src="assets/builder-files.js?v=r22"></script>
-<script src="assets/rule-lists.js?v=1"></script><script src="assets/vital-link-layout.js?v=3"></script><script src="assets/play-sheet.js?v=wf21"></script>
+<script src="assets/rule-lists.js?v=1"></script><script src="assets/vital-link-layout.js?v=3"></script><script src="assets/play-sheet.js?v=single22"></script>
 <script src="assets/technique-rules.js?v=rulings15"></script>
 <script src="assets/ten-shadows.js?v=20261226ts"></script>
 <script src="assets/false-dawn.js?v=bat6"></script>
@@ -793,7 +792,7 @@ function collect21(add,entry,l,tn){
   }
   if(hasSiphon()&&entry.id==='e036')amount=null;
   var quote=(cost?cost+' · ':'')+qrOneLiner(narrative);
-  add(bucket,l.title||'Feature',tn,cost,quote,l.kind==='domain'?{domain:true,ce:amount,tech:0}:amount!=null?{ce:amount,tech:discount?1:0}:null);
+  add(bucket,l.title||'Feature',tn,cost,quote,l.kind==='domain'?{domain:true,ce:amount,tech:0}:amount!=null?{ce:amount,tech:discount?1:0}:null,rules,entry.id,l.level);
 }
 
 
@@ -1629,7 +1628,7 @@ function domainBaseCost(){
 function domainCost(adj){ return Math.max(1, domainBaseCost()+(adj||0)); }
 function domainAction(){ var r=refinementPts(); return r>=1000?'bonus action':r>=200?'action':'full-turn action'; }
 function domainRadius(){ var r=refinementPts(); return r>=900?120:r>=600?90:r>=300?60:30; }
-function domainBenefitsHTML(){
+function domainBenefitsHTML(inline){
   var r=refinementPts(), m=ceModEff(), p=pb(char.level), base=1+Math.floor(r/250), extra=r>=300?Math.max(0,m):0, dc=Math.floor(r/500);
   var rows=[
     'Standard opening · '+domainAction()+' · '+domainBaseCost()+' CE · '+domainRadius()+' ft radius · '+(r>=1000?3:r>=500?2:1)+' min. Specific Domain rules override these values.',
@@ -1646,7 +1645,10 @@ function domainBenefitsHTML(){
   if(r>=750&&grantsRCT())rows.push('Burnout Recovery · reaction, 4 CE while in Burnout. Restore the technique and remove its exhaustion.');
   if(r>=900)rows.push('Compression · bonus action, 5 CE. Outside becomes a 5-foot circle. External attacks have disadvantage. Interior unchanged.');
   if(r>=1000)rows.push('Inside · techniques costing an action use a bonus action. Techniques normally costing a bonus action are free actions.');
-  return '<details open class="domain-benefits"><summary>Refinement '+r+' · Domain benefits</summary><ul>'+rows.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></details>';
+  var title='Refinement '+r+' · Domain benefits';
+  var list='<ul>'+rows.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  return inline ? '<div class="domain-benefits"><strong>'+title+'</strong>'+list+'</div>'
+    : '<details open class="domain-benefits"><summary>'+title+'</summary>'+list+'</details>';
 }
 function domainCostText(){
   var a=domainAction();
@@ -1691,22 +1693,6 @@ function findTechEntry(id){
   for(var p=0;p<pools.length;p++){ var arr=pools[p][1]||[]; for(var i=0;i<arr.length;i++) if(arr[i].id===id) return {e:arr[i],catalog:pools[p][0]}; }
   return null;
 }
-/* Long technique descriptions: expand/collapse toggle (wizard technique
-   inspector + character sheet). One delegated listener survives re-renders on both. */
-document.addEventListener('click', function(ev){
-  var t=ev.target;
-  if(!t||!t.hasAttribute||!t.hasAttribute('data-rules-toggle')) return;
-  var wrap=t.closest?t.closest('.feat-text'):null;
-  if(!wrap) return;
-  var prev=wrap.querySelector('.rules-preview'), full=wrap.querySelector('.rules-full');
-  if(t.getAttribute('data-open')==='1'){
-    if(prev)prev.hidden=false; if(full)full.hidden=true;
-    t.setAttribute('data-open','0'); t.textContent='Read full description';
-  }else{
-    if(prev)prev.hidden=true; if(full)full.hidden=false;
-    t.setAttribute('data-open','1'); t.textContent='Show less';
-  }
-});
 /* GM-grant toggles live in roadmapHTML callouts on two surfaces (wizard technique
    inspector + character sheet). One delegated listener survives re-renders on both. */
 document.addEventListener('change', function(ev){
@@ -4583,21 +4569,17 @@ function libLevelHTML(l, full, extra, entry){
   var grouped=lists && lists.format(rules);
   if(vital){
     body='<div class="feat-text">'+vital.outerHTML+'</div>';
-  }else if(rules.length>600 && !full){
-    /* long descriptions collapse to a preview in the inspector only;
-       the character sheet always shows the full text (same as print) */
-    var cut=rules.slice(0,600), sp=cut.lastIndexOf(' ');
-    var preview=(sp>400?cut.slice(0,sp):cut).replace(/[.,;:\u00b7]\s*$/,'')+'\u2026';
-    body='<div class="feat-text"><div class="rules-preview">'+((lists && lists.format(preview)?.outerHTML)||'<p>'+esc(preview)+'</p>')+'</div>'+
-      '<div class="rules-full" hidden>'+(grouped?.outerHTML||'<p>'+esc(rules)+'</p>')+'</div>'+
-      '<button type="button" class="rules-toggle no-print" data-rules-toggle data-open="0">Read full description</button></div>';
   }else{
     body='<div class="feat-text">'+(grouped?.outerHTML||'<p>'+esc(rules)+'</p>')+'</div>';
   }
-  if(l.kind==='domain'||libPinKind(l)==='domain')body+=domainBenefitsHTML();
+  if(l.kind==='domain'||libPinKind(l)==='domain')body+=domainBenefitsHTML(!full && rules.length>600);
   if(l.domain_anchor)body='<div class="domain-copy">'+body+domainRulesLink(entry,l)+'</div>';
+  var title=esc(l.title||'Level '+l.level+' feature');
+  var content=!full && rules.length>600
+    ? '<details class="rule-inspector"><summary>'+title+'</summary>'+body+'</details>'
+    : '<h5>'+title+'</h5>'+body;
   return '<div class="lvl"><span class="lvl-chip">'+(l.level>0?'Level '+l.level:'Feature')+'</span></div>'+
-    '<div class="feat"><h5>'+esc(l.title||'Feature')+'</h5>'+body+(extra||'')+'</div>';
+    '<div class="feat">'+content+(extra||'')+'</div>';
 }
 function libProgressionHTML(id, level, full){
   var levels=((window.DOSSIER_LEVELS||{})[id])||[];
@@ -5488,9 +5470,11 @@ function qrAttackStats(){
 /* ── collect every usable option into economy buckets ── */
 function qrCollect(){
   var B={action:[],bonus:[],reaction:[],fullturn:[],movement:[],free:[],passive:[],other:[]};
-  function add(bucket,name,src,cost,one,x){
+  function add(bucket,name,src,cost,one,x,rules,pathId,level){
     if(!B[bucket]) bucket='other';
     var e={name:name,src:src,cost:cost,one:one};
+    // Keep the exact source with its action. Titles can repeat across levels.
+    if(rules)e.detail={rules:rules,pathId:pathId,level:level};
     if(x) for(var k in x) e[k]=x[k];
     B[bucket].push(e);
   }
@@ -5504,27 +5488,27 @@ function qrCollect(){
       parts.active.forEach(function(f){
         var fixed=qrFixedCE(f.cost_line);
         add(qrBucket(f.cost_line),f.name,tn,f.cost_line||'',qrOneLiner(f.text),
-            fixed!=null?{ce:fixed,tech:1}:null);
+            fixed!=null?{ce:fixed,tech:1}:null,f.text,entry.id,f.level);
       });
       Object.keys(parts.locked).forEach(function(lv){ locked.push('Lv '+lv+': '+parts.locked[lv].map(function(f){return f.name;}).join(', ')); });
       var gtid=entry.id||'';
       if(entry.maximum){
         if(techGrant(gtid,'maximum')){
           var mf=qrFixedCE(entry.maximum.cost_line);
-          add(qrBucket(entry.maximum.cost_line),entry.maximum.name||'Maximum',tn+' · Maximum',entry.maximum.cost_line||'',qrOneLiner(entry.maximum.text),mf!=null?{ce:mf,tech:1}:null);
+          add(qrBucket(entry.maximum.cost_line),entry.maximum.name||'Maximum',tn+' · Maximum',entry.maximum.cost_line||'',qrOneLiner(entry.maximum.text),mf!=null?{ce:mf,tech:1}:null,entry.maximum.text,entry.id);
         }else locked.push('🔒 Maximum: '+(entry.maximum.name||'Maximum')+' — GM-granted');
       }
       if(entry.domain){
         if(techGrant(gtid,'domain')){
           var dc=domainCostText();
           var df=qrFixedCE(dc);
-          add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),{domain:true,ce:df,tech:0});
+          add(qrBucket(dc),entry.domain.name||'Domain',tn+' · Domain',dc,qrOneLiner(entry.domain.text),{domain:true,ce:df,tech:0},entry.domain.text,entry.id);
         }else locked.push('🔒 Domain: '+(entry.domain.name||'Domain')+' — GM-granted');
       }
       if(entry.l20){
         if(char.level>=20||techGrant(gtid,'l20')){
           var lf=qrFixedCE(entry.l20.cost_line);
-          add(qrBucket(entry.l20.cost_line),entry.l20.name||'L20 Capstone',tn+' · Capstone',entry.l20.cost_line||'',qrOneLiner(entry.l20.text),lf!=null?{ce:lf,tech:1}:null);
+          add(qrBucket(entry.l20.cost_line),entry.l20.name||'L20 Capstone',tn+' · Capstone',entry.l20.cost_line||'',qrOneLiner(entry.l20.text),lf!=null?{ce:lf,tech:1}:null,entry.l20.text,entry.id);
         }else locked.push('🔒 L20 capstone: '+(entry.l20.name||'Capstone'));
       }
       if(locked.length) B.other.push({name:'Roadmap — '+tn,src:'Technique',cost:'',one:locked.join(' · ')});
@@ -5542,14 +5526,14 @@ function qrCollect(){
         if(l.domain_anchor && !l.kind){
           // A mixed level retains the passive and its separate pinnacle.
           var parts=l.title.split(' / Domain Expansion, ');
-          add('passive',parts[0],tn,'',qrOneLiner(l.rules.split('\n\n')[0]));
+          add('passive',parts[0],tn,'',qrOneLiner(l.rules.split('\n\n')[0]),null,l.rules.split('Domain Expansion · ')[0],entry.id,l.level);
           collect21(add,entry,{kind:'domain',title:parts[1],rules:l.rules.split('Domain Expansion · ').pop()},tn);
           if(entry.id==='e541')add('action','Royal Flush',tn,'Action · 10 CE','Use a full Shuffled royal hand in the deck tracker.');
           return;
         }
         if(entry.revision===21||l.domain_anchor||l.kind==='domain'){collect21(add,entry,l,tn);return;}
         var ce=qrFixedCE(l.rules);
-        add(qrBucket(l.rules),l.title||(entry.id==='e562'?'Level '+l.level:'Feature'),tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null);
+        add(qrBucket(l.rules),l.title||(entry.id==='e562'?'Level '+l.level:'Feature'),tn,qrLibCost(l.rules),qrOneLiner(l.rules),ce!=null?{ce:ce,tech:1}:null,l.rules,entry.id,l.level);
       });
       if(!added) B.other.push({name:tn+' — technique actions',src:'Technique',cost:'',
         one:'Full level progression in the technique section below.'});
@@ -5566,8 +5550,7 @@ function qrCollect(){
       if(c==='Shikigami User'&&nm==='Shikigami Companion'&&hasTen())return;
       if((f.level||1)>cl) return;
       var b=qrInfer(nm,f.text);
-      if(b==='passive'){ B.passive.push({name:nm,src:c,cost:'',one:qrOneLiner(f.text)}); return; }
-      add(b,nm,c+' '+cl,'',qrOneLiner(f.text));
+      add(b,nm,b==='passive'?c:c+' '+cl,'',qrOneLiner(f.text),null,f.text);
     });
   });
 
@@ -5584,8 +5567,7 @@ function qrCollect(){
       if(seen[e.n]) return; seen[e.n]=1;
       if(oldFeat21(e.n))return;
       var fi=featInfo(e.n), b=qrInfer(e.n,fi&&fi.text);
-      if(b==='passive'){ B.passive.push({name:e.n,src:e.s,cost:'',one:fi?qrOneLiner(fi.text):''}); return; }
-      add(b,e.n,e.s,fi&&fi.prereq?('Req: '+fi.prereq):'',fi?qrOneLiner(fi.text):'');
+      add(b,e.n,e.s,fi&&fi.prereq?('Req: '+fi.prereq):'',fi?qrOneLiner(fi.text):'',null,fi&&fi.text);
     });
   })();
 
@@ -5726,7 +5708,7 @@ function quickRefHTML(){
   if(B.passive.length){
     html+='<div class="qr-bucket qr-passive"><h4><span class="qr-ico">✦</span> Passive &amp; triggers <span class="qr-n">'+B.passive.length+'</span></h4>'+
       '<ul class="qr-plist">'+B.passive.map(function(e){
-        return '<li><b>'+esc(e.name)+'</b>'+(e.src?' <span class="qr-src">'+esc(e.src)+'</span>':'')+(e.one?' — '+esc(e.one):'')+'</li>';
+        return '<li><span class="qr-name"><b>'+esc(e.name)+'</b>'+(e.src?' <span class="qr-src">'+esc(e.src)+'</span>':'')+'</span>'+(e.one?'<span class="qr-one"> — '+esc(e.one)+'</span>':'')+'</li>';
       }).join('')+'</ul></div>';
   }
   html+='</div>';
